@@ -1,0 +1,113 @@
+<dialog id="gallery">
+ <header><div><span>成人经胸超声 · TTE</span><h2>更多切面</h2></div><button class="icon" data-dismiss="gallery" aria-label="返回超声"><svg><use href="#i-cross"/></svg></button></header>
+ <div class="indexRow"><div id="galTabs"></div><input id="viewSearch" type="search" placeholder="查切面、结构或缩写" aria-label="搜索切面"></div>
+ <div class="galBody" id="galBody"></div>
+ <div class="galFoot"><span id="matches"></span><span>选择切面后移动探头，保持当前心动时刻</span></div>
+</dialog>
+
+<dialog id="settings"><header><h2>血流参数与测量设定</h2><button class="icon" data-dismiss="settings" aria-label="关闭"><svg><use href="#i-cross"/></svg></button></header>
+<div class="article">
+<div class="measureSwitch"><button id="outputView">输出与测量</button><button id="loadView">负荷与泵功能</button></div>
+<div id="outMeasures"><div class="bodyinputs">
+<label>身高 <output id="statureValue"></output><input type="range" id="stature" min="130" max="210" step="1" value="170"></label>
+<label>体重 <output id="weightValue"></output><input type="range" id="weight" min="35" max="150" step="1" value="65"></label>
+<label>LVOT 直径 <output id="diamValue"></output><input type="range" id="diam" min="16" max="28" step="1" value="22"></label>
+</div>
+<p>示例体表面积按 Mosteller 公式计算，身高与体重仅用于标准化。修改流出道直径会改变推算的流速和 VTI，保持同一搏的泵血量。</p>
+<div id="allMeasures"></div>
+
+<p>每搏量 SV 取主动脉前向流积分。CO = SV × HR ÷ 1000，CI = CO ÷ BSA。LVOT 的 VTI 与截面积相乘得到同一 SV。</p>
+</div><div id="inMeasures" hidden><div class="loadRows" id="loadRows"></div>
+<div id="loadNotes"></div><div id="extraMeasures"></div></div><div class="apply"><button id="bodyDefault">恢复示例</button><button data-dismiss="settings">返回观察</button></div></div></dialog>
+
+<dialog id="detail"><header><h2>传导起点与局部时差</h2><button class="icon" data-dismiss="detail" aria-label="关闭"><svg><use href="#i-cross"/></svg></button></header>
+<div class="article">
+<p>以本搏右房最早除极为 0 ms。房间与室间激动时差采用固定示例值 28 ms 和 7 ms。PR 间期仍受心率与房室结自主神经调节影响。</p>
+<div id="eventTable"></div>
+<p>电激动与主动张力的起点是模型输入。以下瓣口事件由压差与流量求得。时间均从本搏 P 波起点计算，跨入下一搏的事件可大于本搏时长。</p>
+<div id="valveTable"></div>
+<div class="apply"><button data-dismiss="detail">返回观察</button></div></div></dialog>
+<dialog id="lockHelp" aria-labelledby="lockTitle"><header><h2 id="lockTitle">为什么要固定心率？</h2><button class="icon" data-dismiss="lockHelp" aria-label="关闭说明"><svg><use href="#i-cross"/></svg></button></header>
+<div class="lockBody"><p>开启后，模拟心脏按滑杆设定的基准心率跳动。调节交感或迷走神经时，你可以在相同心率下比较房室传导、心肌收缩力和舒张速度。</p>
+<p class="lockLimit"><strong>仅用于教学对照</strong>在自然生理状态下，无法像这样单独锁定心率，同时完整保留其他神经效应。临床可通过人工起搏控制心率，但起搏也会改变心脏的激动方式。</p>
+<p>点击「解除固定」，心率就会重新随神经调节而变化。</p></div></dialog>
+<dialog id="comparison"><header><h2>同心率下的神经效应</h2><button class="icon" data-dismiss="comparison" aria-label="关闭"><svg><use href="#i-cross"/></svg></button></header>
+<div class="article"><p id="compareTitle"></p><div id="comparisonTable"></div>
+<p>两组增强均使用满量程输入。末列使用本搏的神经驱动。此表关闭呼吸和反馈，保持其他参数为静息值，比较相同心率下的稳态结果。</p>
+<p>主动弹性增益代表相对基准的收缩性设定。压升速率和每搏量由压力、容积曲线计算。房室结有效不应期为简化的恢复时间参数，未模拟程序刺激测量。</p></div></dialog>
+<dialog id="gateDetail" aria-labelledby="gateHeading">
+<header><h2 id="gateHeading"></h2><button class="icon" data-dismiss="gateDetail" aria-label="关闭"><svg><use href="#i-cross"/></svg></button></header>
+<div class="article">
+ <div class="gateMeta"><span id="gatePrompt"></span><b id="gateNumbers"></b></div>
+ <div class="gateGrid">
+  <section><div class="gatePlot"><canvas id="gateCanvas"></canvas></div><strong id="gateCurrent"></strong></section>
+  <section><b id="gateSide"></b><div id="gateBars"></div></section>
+ </div>
+ <p id="gateHint"></p>
+ <label id="gateAxis" for="gateScrub"></label><input type="range" id="gateScrub" min="0" step="0.001" value="0">
+ <div id="gateStops"></div>
+ <div id="gateText"></div><p id="gateLimits"></p>
+</div></dialog>
+<dialog id="ionHelp" aria-labelledby="ionHelpTitle">
+ <header><h2 id="ionHelpTitle">通道说明</h2><button class="icon" data-dismiss="ionHelp" aria-label="关闭"><svg><use href="#i-cross"/></svg></button></header>
+ <div class="article"><div id="gateHelpFocus"></div>
+  <div class="apZh"><h3>同种通道的最大相对通透性</h3>
+   <p>每一行用同一种通道的参考值定标。数值是该组织的教学权重，包含当前自主神经调节。横向比较 A、B，不宜跨行比较不同通道。横线表示该取样未模拟这项电流，不能据此推断组织中绝对没有该通道。</p>
+  </div>
+  <div class="apEn"><h3>Maximum relative permeability by channel</h3>
+   <p>Compare A and B within each row. These illustrative weights include the current autonomic settings. Channel families have separate references. A dash means omitted in this sample and does not imply biological absence.</p></div>
+  <table id="ionCompare"></table>
+  <div class="apZh">
+   <h3>如何读图</h3>
+   <p>点击 A 或 B 观察其电位和主要电流。横轴以所选细胞的局部激动 AT 为零，零点前显示上一搏末段。选择具体通道可锁定观察，点「自动跟随」恢复逐期切换。</p>
+   <p>默认按同一时刻比较两条通透性条。点「对齐 AT」将另一取样点的局部激动起点对齐，用虚线叠加它的膜电位和共有通道曲线。此时通透性条按各自激动后经过的相同时间比较。顶部取样卡、三维心脏和心电图始终显示真实的模拟时序。</p>
+   <p>点分期、峰值或拖动曲线可暂停并定位。0 期放大后可按 0.1 ms 步进或用 0.002× 极慢放。电流曲线向上为正，表示净正电荷外流。向下为负，表示净正电荷内流。以每种电流的固定参考量为单位，不代表 pA/pF。跨通道的曲线高度不能直接相加或比较。</p>
+   <h3>开放、通透性与电流</h3>
+   <p>相对通透性 P = 最大相对通透性 × 有效导通比例。孔道画出主要状态，独立的箭头表示群体离子流方向。色条为功能状态的模型估计。点「门控详解」回看单搏。Kv4.3 与 KChIP2 用于示意快恢复成分，未将各组织的全部瞬时外向电流归为同一种蛋白。</p>
+   <p>电流还取决于膜电位和离子浓度差。接近反转电位 Erev 时，净电流趋近于零。HCN 同时通透 Na⁺ 和 K⁺，图中箭头分别指示两种离子的流向，数值给出净电流。I<sub>K,ACh</sub> 仅显示相对基础迷走活动的增量。</p>
+   <h3>模型假设</h3>
+   <p>采用动作电位钳思路，用局部电位驱动简化的电压依赖门控，按周期稳态求解。膜电流由 Goldman–Hodgkin–Katz 电流方程估计。示例细胞内/外浓度（mmol/L）为 Na⁺ 10/140、K⁺ 140/4.5、游离 Ca²⁺ 0.0001/1.8，温度 37 °C。HCN 的 Na⁺ 与 K⁺ 通透性比取 1∶4。</p>
+   <p>这是一组正常窦律下的示意计算。通道选择、门控常数和权重均为简化教学参数。未模拟细胞内钙循环、泵和交换体的完整电流平衡，未用这些电流反向计算心电图或膜电位。不能用于病理或药物预测。</p>
+  </div>
+  <div class="apEn">
+   <h3>Reading the plots</h3>
+   <p>Select A or B. Time is relative to that sample’s activation (AT). Negative times show the previous beat. Select a row to pin it. Auto resumes phase tracking.</p>
+   <p>Bars compare sites at the same instant by default. Align AT adds dashed traces for the other site’s voltage and shared channels. Bars then compare equal time since each upstroke. The top cards, heart and ECG always follow the actual simulation clock.</p>
+   <p>Drag, pick a phase or choose Peak to pause and seek. Zoom 0 resolves the upstroke. Step by 0.1 ms or play at 0.002×. Positive current points upward (outward positive charge), negative downward (inward). Each row uses its own reference units. Values are not pA/pF and cannot be summed across rows.</p>
+   <h3>Gates, permeability and current</h3>
+   <p>Relative permeability P = maximum relative permeability × conducting fraction. The pore shows the predominant state. Separate arrows show ensemble flux. Select Gating for a one-beat review. Kv4.3 with KChIP2 represents the fast transient component. Other molecular sources of transient outward current are not resolved.</p>
+   <p>Current also depends on voltage and concentration gradients. Net current approaches zero near Erev. HCN carries both Na⁺ and K⁺. Arrows show individual fluxes and the value is net current. I<sub>K,ACh</sub> shows the increment above baseline vagal tone.</p>
+   <h3>Model assumptions</h3>
+   <p>A local action potential drives reduced, periodic voltage-dependent gates under an AP clamp. Goldman–Hodgkin–Katz currents use fixed internal/external concentrations (mmol/L) of 10/140 Na⁺, 140/4.5 K⁺ and 0.0001/1.8 free Ca²⁺ at 37 °C. The HCN Na⁺/K⁺ permeability ratio is 1∶4.</p>
+   <p>Channel selection, rates and weights are illustrative. This sinus rhythm model omits full Ca²⁺ cycling, pumps and exchanger balance. Currents do not feed back into the action potential or ECG. It cannot predict disease or drug effects.</p>
+  </div>
+  <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4516287/" target="_blank" rel="noopener noreferrer">Ion Channels in the Heart</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9893134/" target="_blank" rel="noopener noreferrer">HCN channels</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK28117/" target="_blank" rel="noopener noreferrer">GHK equation</a></p>
+ </div>
+</dialog>
+
+<dialog id="apHelp">
+ <header><h2>动作电位</h2><button class="icon" data-dismiss="apHelp" aria-label="关闭"><svg><use href="#i-cross"/></svg></button></header>
+ <div class="article">
+  <div id="apDetails"></div>
+  <div class="apZh"><h3>0 期放大 · 局部激动对齐</h3><p>以各自的 AT 为零点，比较 A 实线与 B 虚线的上升速度。圆点标记峰值。实际激动先后见主面板。</p></div>
+  <div class="apEn"><h3>Phase 0 · Aligned upstrokes</h3><p>Each trace starts at its own AT. Compare A (solid) and B (dashed). Dots mark peaks. See the main panel for absolute timing.</p></div>
+  <canvas id="apRise" role="img" aria-label="局部上升支对比"></canvas>
+  <div class="apZh" lang="zh-CN">
+   <h3>如何读图</h3>
+   <p>选择 A 或 B 后点选三维心肌、传导线或标注，也可用下拉框指定部位。字母环是取样位置。遇到结构重叠时，可把「自动取样」切换为「仅心肌」或「仅传导」。左右拖动曲线或使用方向键定位，点击表格数字跳到对应事件。金色为除极，青绿色为复极。曲线颜色区分 A、B。</p>
+   <p>时间以 P 波起点为零。AT 为局部上升支起点，窦房结先于 P 波放电，所以 AT 可为负数。APD₅₀、APD₉₀ 从 AT 算至膜电位从峰值向最大舒张电位恢复 50%、90% 的时刻。RT₉₀ 为 AT 加 APD₉₀。超出本搏的时刻折回相邻心搏显示。</p>
+   <p>图底两条色带为 A、B 的有效不应期 ERP* 估计窗口，亮起表示当前处于该窗口。它是独立的教学参数，不能等同于 APD₉₀，未做程序刺激测定。dV/dt max 是 0 期最大上升速率，DDR 是 4 期平均舒张除极速率，MDP 是最大舒张电位。</p>
+   <h3>不同组织的动作电位</h3>
+   <p>窦房结和典型房室结细胞显示 0、3、4 期。心房肌、心室肌及希氏–浦肯野系统显示 0 至 4 期。窦房结的 4 期自动除极达到阈值，在此模型中窦律周期由心率设定。房室交界及浦肯野系统可见小幅舒张期去极化，在正常窦律下由上游冲动重置。</p>
+   <p>采用周期性传导网络与简化的跨膜电位响应。局部电位、时长、空间分布和不应期是估计值。体表心电图由区域电活动投影合成，共用传导时序。离子通道模块以局部电位驱动通道群，估算通透性和相对电流。未求解组织电场或异位起搏，不把浦肯野复极指定为 U 波来源。</p>
+  </div>
+  <div class="apEn" lang="en">
+   <h3>Read the traces</h3><p>Choose A or B and click muscle, a tract or a label, or use a site menu. Letters mark sampling sites. For overlapping targets, change Auto pick to Muscle or Conduction. Drag the trace, use arrow keys or click a table value to seek. Gold shows depolarization and teal shows recovery. Trace colors identify A and B.</p>
+   <p>AT is local upstroke onset relative to P onset. SA discharge can have negative AT. APD₅₀ and APD₉₀ run from AT to 50% and 90% recovery from peak toward maximum diastolic potential. RT₉₀ = AT + APD₉₀. Times beyond the displayed beat wrap across the boundary.</p>
+   <p>Bars show estimated effective refractory periods (ERP*), independent teaching parameters without programmed stimulation. dV/dt max is peak upstroke velocity, DDR is mean phase 4 slope, and MDP is maximum diastolic potential.</p>
+   <h3>Cell types</h3><p>SA and typical AV nodal cells show phases 0, 3 and 4. Working muscle and His–Purkinje cells show phases 0–4. Rate sets the sinus cycle. Sinus impulses reset latent pacemakers.</p>
+   <p>A periodic conduction network drives reduced voltage responses. Values are illustrative. The surface ECG uses regional projections with shared timing. Local voltage drives channel populations to estimate permeability and relative current. The model omits tissue fields and ectopic rhythms and leaves U-wave origin open.</p>
+  </div>
+  <p><a href="https://journals.physiology.org/doi/full/10.1152/physrev.00024.2019" target="_blank" rel="noopener noreferrer">Physiological Reviews · Cardiac action potentials</a> · <a href="https://cvphysiology.com/arrhythmias/a006" rel="noopener noreferrer" target="_blank">CV Physiology</a></p>
+ </div>
+</dialog>

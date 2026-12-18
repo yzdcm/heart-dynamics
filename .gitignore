@@ -1,0 +1,13 @@
+/dist/
+/qa-output/
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+*.zip
+*.bak
+*.orig
+*.tmp
+*.log
+.DS_Store
+Thumbs.db

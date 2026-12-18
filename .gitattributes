@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.js text eol=lf
+*.py text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.sha256 text eol=lf
+# The ready-to-run root HTML is an exact release artifact (CRLF); never normalize it.
+/*.html -text

@@ -1,1 +1,40 @@
-# heart-dynamics
+# 心脏动力学 V1
+
+**直接打开根目录的 [心脏动力学-V1.html](心脏动力学-V1.html)。** 下载并解压后，在桌面 Chrome 或 Edge 中双击这个文件即可使用；不必安装 Python、登录或联网下载模型。GitHub 的文件预览不是运行页面。成品大小为 **5,282,108 字节**，其 SHA-256 见 [release.sha256](release.sha256)。
+
+校验方法：在本目录运行 `sha256sum -c release.sha256`。Windows PowerShell 可运行 `Get-FileHash -Algorithm SHA256 ".\心脏动力学-V1.html"`，与清单中的值对照。
+
+## 能看到什么
+
+这是一个成人正常心脏生理教学模型。转动心脏观察解剖结构，单独显示心肌、瓣膜或血管，再看同一搏的压力、容积、心电与关瓣事件怎样相互对应。
+
+- **六个模块**：结构与血流、冠脉循环、传导系统、自主神经、超声心动图、综合联动。
+- **超声与图谱**：36 个预设，左侧定位、右侧实时生成切面；可对照灰阶、彩流、PW、流量与 M 型。双语图谱和入门引导在界面内。初次若显示英文，点页首“中文”即可切换。
+- **使用边界**：需要支持 WebGL 2 的浏览器；模型运行可离线，点开外部参考文献才需要联网。影像、曲线和心音用于教学，不是患者数据，不用于诊断、治疗或个体定量测量。
+
+## 从源码重建
+
+仅修改或复验时才需要构建。Python 3.10+ 标准库足够；不依赖 npm、CDN 或服务器。从本目录运行：
+
+```sh
+python build.py
+python tests/check_release.py
+```
+
+构建输出为 `dist/心脏动力学-V1.html`，不会覆盖根目录的成品。第二条命令另在临时目录重建，将全部字节与根目录 HTML 对照。若装有 Node，可用 `python tests/check_release.py --syntax-check` 同时检查主脚本和 Worker 语法。
+
+需要进一步验证时，可运行以下两个只针对当前版本的测试：
+
+```sh
+# 需要 Node：比较主线程与 Worker 的数值结果，并检查每搏量闭合
+python tests/check_engine.py --engine v8
+
+# 需要 Playwright 和 Chromium：从离线成品走六个模块并检查 A4 成像
+python tests/check_offline_entry.py "心脏动力学-V1.html" --browser "/path/to/chromium"
+```
+
+`src/` 内的 69 个文件均参加当前页面或 Worker 的构建；其中 `src/layout/` 的 HTML 是界面片段，不是另存的整页。`manifest.json` 给出装配顺序。正式版本号见 [VERSION](VERSION)。以后改变交付 HTML 时应另定版本、核验后更新相应文件名和摘要，不覆盖 V1。
+
+## 许可证
+
+本项目的原创代码、教学说明、心脏模型和图谱缩略图以 [MIT 许可证](LICENSE) 发布。内嵌的 Three.js 与 Earcut 分别沿用其 MIT、ISC 许可。第三方署名及随成品分发时应保留的文件见 [NOTICE.md](NOTICE.md)。

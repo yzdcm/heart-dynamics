@@ -1,0 +1,83 @@
+/* Cadence is adjacent to the existing on/off switch, not to playback speed. */
+.breathControls{display:inline-flex;align-items:stretch}
+#deck #breathing{border-radius:7px 0 0 7px;min-width:89px}
+#deck #respRateBtn{border-radius:0 7px 7px 0;margin-left:-1px;display:flex;align-items:center;gap:2px;padding-inline:7px}
+#deck #respRateBtn:is(.overridden,[aria-expanded=true]){background:#16463f;border-color:#448479;color:#97f6d9}
+#respRateBtn[aria-expanded=true] svg{transform:rotate(180deg)}
+#respPopover{position:fixed;z-index:300;width:min(296px,calc(100vw - 18px));max-height:calc(100dvh - 18px);overflow:auto;
+ background:linear-gradient(135deg,#172e3e,#0d1b29);border:1px solid #385265;border-radius:15px;padding:13px 15px;
+ box-shadow:0 16px 42px #01081199;font-size:12px;color:#c5d9e8;font-variant-numeric:tabular-nums}
+#respPopover .respRow,#respPopover .respScale{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#respLabel{font-weight:650;font-size:14px;color:#e7f3fc}
+#respPopover #closeResp{font-size:23px;color:#a6bbcb;margin:-5px -6px 0 0;width:32px;height:32px;line-height:1;background:none;border:none}
+#respRateVal{color:#89f1d1;font-size:16px;font-weight:600;white-space:nowrap}
+#respContext{font-weight:600}
+#respPopover .respScope{color:#afc6d9;font-size:10.5px;margin-top:5px;flex-wrap:wrap;gap:3px 8px}
+#respPopover .respScale{height:44px;color:#9eb6ca}
+#respPopover #respRate{width:0;height:36px;touch-action:pan-y}
+#respPopover #respHelp{color:#abc5d6;font-size:11px}
+#respDefault{border:1px solid #456475;background:#1c394c;color:#d1e8f4;font-size:12px;padding:7px 10px;border-radius:7px}
+#respDefault:disabled{opacity:.5;cursor:default}
+#respDefault:not(:disabled):hover,#respPopover #closeResp:hover{color:var(--mint)}
+@media(max-width:1080px){
+ #deck #breathing{min-width:76px;padding-inline:5px}
+ #deck #respRateBtn{padding-inline:4px}
+}
+@media(min-width:611px) and (max-width:720px),(max-width:365px){
+ #deck #respRateBtn svg{display:none}
+}
+#respRateBtn svg{width:12px;height:12px}
+main,.stage,#monitor,#twins,.single,#dock{position:relative}
+.paneGrip{position:absolute;display:grid;place-items:center;z-index:12;touch-action:none;user-select:none;
+ -webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:0}
+.paneGrip::after{content:'';background:#64859a;border-radius:12px;box-shadow:0 0 0 1px #07101a80;transition:background .14s,box-shadow .14s}
+.paneGrip:is(:hover,:focus-visible,.moving)::after{background:#86f3d9;box-shadow:0 0 0 3px #1a4c54,0 0 10px #5ff7dc6b}
+.paneGrip[aria-orientation=vertical]{width:18px;height:100%;top:50%;right:0;transform:translate(50%,-50%);cursor:col-resize}
+.paneGrip[aria-orientation=vertical]::after{width:4px;height:44px}
+#mainSplit,#echoSplit{grid-area:1 / 1 / 2 / 2}
+#mainSplit{right:calc(-.5 * var(--gap))}
+.paneGrip[aria-orientation=horizontal]{width:72px;height:16px;left:50%;top:0;transform:translate(-50%,-50%);cursor:row-resize}
+.paneGrip[aria-orientation=horizontal]::after{height:4px;width:40px}
+#echoSplit[aria-orientation=horizontal],#spectrumSplit,#monitorSplit,#stageSplit{top:auto;bottom:0;transform:translate(-50%,50%)}
+#monitorSplit,#stageSplit{bottom:0;height:21px;transform:translateX(-50%)}
+#monitorSplit::after,#stageSplit::after{align-self:end;margin-bottom:2px}
+#beatSplit{left:23%;top:-1px}
+body[data-resizing],body[data-resizing] *{user-select:none!important;-webkit-user-select:none!important}
+body[data-resizing=x],body[data-resizing=x] *{cursor:col-resize!important}
+body[data-resizing=y],body[data-resizing=y] *{cursor:row-resize!important}
+#paneReset{border-radius:7px;padding:4px 6px;background:#15313b;border:1px solid #31595c;gap:4px;color:#9be9d3;font-size:11px}
+#paneReset svg{width:16px;height:16px}
+@container(max-width:410px){#paneReset span{display:none}}
+@container(max-width:490px){html:lang(en) #paneReset span,#monitor.hasAP #paneReset span{display:none}}
+@container(max-width:490px){.rightTools:has(#paneReset:not([hidden])){gap:5px}}
+@container(max-width:355px){#monitor header:has(#paneReset:not([hidden])) .sectionTitle svg{display:none}}
+.stage.compactStage #dock{height:110px}
+.stage.compactStage .valve{flex-direction:column;gap:4px}
+.stage.compactStage .valve>span{gap:2px;place-items:center}
+.stage.compactStage .valve canvas{width:42px}
+.stage.compactStage .toolrow{left:10px;right:10px}
+.stage.compactStage .tool{padding:6px;font-size:12px;gap:4px}
+.stage.compactStage .tools,.stage.compactStage #comboTools{gap:3px}
+.stage.compactStage :is(#comboLabel,#focusPick){height:28px;font-size:11px;padding:0 2px;max-width:85px}
+.stage.compactStage #views button{padding-inline:6px}
+.stage.compactStage .valve strong{font-size:12px}
+.stage.compactStage .valve small{font-size:11px}
+.stage.compactStage .valve em{font-size:10px}
+.stage.compactStage #moduleInfo{gap:4px;flex-direction:column;align-items:flex-start}
+#dock.customHeight .valves{container-type:size}
+#dock.customHeight .valve canvas{width:clamp(38px,min(63cqh,10cqw),78px)}
+:is(.compactStage,main.large,main.ionWide) #dock.customHeight .valve canvas{width:clamp(38px,min(100cqh - 60px,12cqw),78px)}
+#echo .compactPane .miniHead{padding-inline:5px;gap:3px}
+#echo .compactPane .miniHead strong{font-size:11px;gap:3px}
+#echo .compactPane .miniHead strong i{display:none}
+#echo .compactPane :is(.miniActions,.scanTools){gap:3px}
+#echo .compactPane .miniHead :is(button,select),#echo .compactPane .miniHead #echoLabel{font-size:10.5px;padding:4px 3px}
+#space.compactPane #faceCam{max-width:81px}
+#space.compactPane #handleNote{letter-spacing:0;font-size:10px;white-space:normal}
+@media(max-width:930px){
+ #dock.customHeight .valve canvas{width:clamp(38px,min(100cqh - 60px,12cqw),78px)}
+}
+@media(pointer:coarse){
+ .paneGrip[aria-orientation=horizontal]{height:23px}
+ .paneGrip[aria-orientation=vertical]{width:23px}
+}

@@ -1,0 +1,206 @@
+<main>
+ <section class="stage panel" aria-label="立体心脏图谱">
+  <div id="echo" hidden>
+ <div id="usTools">
+  <div class="windowBar">
+   <div id="favorites" role="group" aria-label="常用切面"></div>
+   <button id="openAtlas" title="浏览所有切面"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="11" y="2" width="5" height="5" rx="1"/><rect x="2" y="11" width="5" height="5" rx="1"/><rect x="11" y="11" width="5" height="5" rx="1"/></svg>更多切面 <b id="totalPlanes"></b></button>
+   </div>
+ </div>
+ <div id="twins">
+   <div id="space">
+    <div class="miniHead"><strong><i></i>三维定位</strong><div class="miniActions">
+       <button id="clipModel" aria-pressed="false" title="沿探头平面切开心脏，露出远侧半部">切开</button><button id="flipClip" title="显示切面的另一半，不改变探头" aria-label="显示切面的另一半，不改变探头" hidden>翻侧</button><select id="faceCam"><option value="oblique">预设斜视</option><option value="front">患者正面</option><option value="plane">正对切面</option><option value="custom" disabled>自由视角</option></select><button id="fitLinked" title="将心脏和当前扇面纳入画面，不改变观察角度" aria-label="将心脏和当前扇面纳入画面，不改变观察角度">适配</button><button id="resetCam" title="恢复三维观察角度和缩放" aria-label="恢复三维观察角度"><svg><use href="#i-reset"/></svg></button>
+    </div></div>
+    <div id="modelMount"></div>
+    <p id="locatorVesselNote">超声定位模型也显示与扫查相关的分支血管。</p>
+    <span id="handleNote">拖探头平移 · 拖扇边旋转 · 拖心脏环视</span>
+   </div>
+   <div id="soundField">
+    <div class="miniHead"><strong id="planeTitle"></strong><div class="scanTools">
+    <div class="seg"><button data-color="0">灰阶</button><button data-color="1">彩色血流</button></div>
+   <button id="echoLabel" aria-pressed="true">标注</button>
+  </div></div>
+ <div id="sector">
+    <canvas id="scan" aria-label="经胸超声动态模拟扫描与彩色多普勒"></canvas><div id="usLabels"></div>
+    <div class="usTitle"><strong id="viewName"></strong><small id="viewWin"></small><small id="viewOrder"></small></div>
+    <div id="noTarget" hidden>声束已离开模型 · 可复位探头</div><div id="echoTip" hidden></div>
+    <div id="barScale"><span>向探头</span><i></i><span>离探头</span></div>
+    <label id="gainWrap">增益<input id="gain" type="range" aria-label="超声图像增益" min="55" max="155" step="5" value="100"></label>
+    <button id="respEcho" hidden>呼吸联动</button>
+ </div>
+   </div>
+ </div>
+ <div id="probePanel">
+   <div class="seg" id="probeTabs"><button data-adjust="0" aria-pressed="true">旋转</button><button data-adjust="1">平移</button></div>
+   <div id="poseRows"></div>
+   <label id="depthTag" for="dpx">深度<select id="dpx" aria-label="扫描深度（厘米，模型比例）"></select></label>
+   <button id="resetProbe" title="恢复当前预设的探头位置、角度和深度">探头复位</button>
+ </div>
+ <div class="spectrumTool">
+   <div class="seg" id="sampleGroup"><button data-gate="0">左室流出道</button><button data-gate="1">二尖瓣</button><button data-gate="2">三尖瓣</button><button data-gate="3">右室流出道</button></div>
+   <div id="mControl" hidden><label for="mAngle">取样线</label><input id="mAngle" type="range" min="-38" max="38" step="1" value="0"><button id="resetM" title="恢复默认取样线">复位</button></div>
+   <div id="reference" hidden></div>
+   <div class="seg" id="waveChoice"><button data-wave="2">M 型</button><button data-wave="0">PW 频谱</button><button data-wave="1">流量 Q</button></div>
+ </div>
+ <div class="dopplerBox"><canvas id="doppler" aria-label="M 型运动轨迹、脉冲多普勒或流量图，拖动定位"></canvas></div>
+ <div class="doppfooter"><span id="dopinfo"></span><b id="dopnow"></b></div>
+</div>
+
+  <div class="viewer" id="viewer">
+   <div class="toolrow">
+    <div class="seg" id="views" role="group" aria-label="观察视图"><button data-view="0">外观</button><button data-view="1" aria-pressed="true">剖面</button><button data-view="2">透视</button></div>
+    <label class="opac" id="opac" hidden>前壁<input type="range" min="0" max="95" step="1" value="25" id="opacity" aria-label="前壁不透明度"><output id="opaVal">25%</output></label>
+    <div class="tools"><div id="comboTools" hidden>
+ <select id="comboLabel" aria-label="标注范围"><option value="auto">精简标注</option><option value="structure">结构标注</option><option value="tree">冠脉标注</option><option value="electric">传导标注</option><option value="nerve">神经标注</option><option value="none">隐藏标注</option></select>
+ <select id="focusPick" aria-label="聚焦结构"></select></div><button class="tool" id="flow" aria-pressed="true" title="血流方向示意；完整血管上的箭头是叠加提示，心腔内箭头受组织遮挡"><svg><use href="#i-drop"/></svg>血流</button><button id="labels" class="tool" aria-pressed="true"><svg><use href="#i-tag"/></svg>标注</button></div>
+   </div>
+   <div id="viewport">
+    <div class="compass" aria-hidden="true"><div></div></div>
+    <canvas id="heart" aria-label="可拖动旋转、滚轮缩放的心脏三维模型" tabindex="0"></canvas>
+    <svg id="lines" aria-hidden="true"></svg><div id="annotations"></div><div id="flashLabels" aria-hidden="true"></div><div id="apPins" aria-hidden="true" hidden></div>
+    <div id="noGL" role="alert" hidden>浏览器未能启动 WebGL。请使用已启用图形加速的新版 Edge 或 Chrome 打开图谱。</div>
+   </div>
+   <div class="viewfoot">
+    <div class="legend" id="legend"></div>
+    <label id="apTarget" hidden><b>A</b><select id="apFilter" aria-label="取样范围"><option value="auto">自动取样</option><option value="wall">仅心肌</option><option value="fiber">仅传导</option></select></label>
+    <div id="septCue" hidden><span>室间隔早期除极</span><b>QRS +<span id="septTime"></span> ms</b></div>
+    <div class="cameraTools"><button id="turn" class="icon" title="前后翻转" aria-label="前后翻转"><svg><use href="#i-turn"/></svg></button><button id="minus" class="icon" title="缩小" aria-label="缩小"><svg><use href="#i-minus"/></svg></button><button id="plus" class="icon" title="放大" aria-label="放大"><svg><use href="#i-plus"/></svg></button><button id="reset" class="icon" title="恢复正面视角" aria-label="恢复正面视角"><svg><use href="#i-reset"/></svg></button></div>
+   </div>
+  </div>
+  <div id="comboBar" hidden>
+   <div id="layerKeys" role="group" aria-label="叠加显示的图层"></div>
+   <button id="layerDefaults" title="恢复推荐图层和精简标注" aria-label="恢复推荐图层"><svg><use href="#i-reset"/></svg></button>
+  </div>
+  <div id="dominanceTip" hidden><div class="domOptions" role="group" aria-label="冠脉优势型">
+    <button type="button" data-dominance="0">右冠优势型</button><button type="button" data-dominance="1">左冠优势型</button><button type="button" data-dominance="2">均衡型</button>
+   </div><span id="dominanceText" aria-live="polite"></span><button id="showPosterior" type="button" title="转到心脏背面，对照后室间支和左室后外侧支">查看背面</button></div>
+  <div id="septECG" hidden>
+   <button id="cyclePlay" aria-pressed="false" title="全搏慢放并单独显示心房电活动">四腔慢放</button>
+   <button id="septPlay">间隔慢放</button>
+   <button id="repolPlay" aria-pressed="false" title="循环观察心室复极与心电图 T 波">T 波慢放</button>
+   <canvas id="septTrace" aria-label="QRS 起始段放大，V1 初始小 r 波与 V6 初始小 q 波"></canvas>
+   <span id="atrCaption" hidden>II 导联心房分量<br><i class="septGap"></i>P 除极 · Ta 复极</span>
+   <span id="tCaption" hidden>心室游离壁复极<br><i class="septGap"></i>跨壁梯度示意</span>
+   <span id="qCaption">室间隔早期除极　左 → 右<br><i class="septGap"></i>V1 小 r 波　·　V6 小 q 波</span>
+  </div>
+  <div id="dock">
+   <aside class="infopop" id="pop" hidden><button class="icon" id="closePop" aria-label="关闭"><svg><use href="#i-cross"/></svg></button><canvas id="bigValve" width="250" height="250" hidden></canvas><div><div class="zoneHeading"><h3 id="infoTitle"></h3><span id="zoneChip" hidden></span></div><p id="infoDesc"></p></div></aside>
+   <div id="valves" class="valves"></div>
+   <div id="moduleInfo" hidden>
+    <div class="explain"><strong id="sysTitle"></strong><p id="sysText"></p></div>
+   </div>
+  </div>
+ </section>
+ <section class="monitor panel" id="monitor" aria-label="实时同步心电图">
+  <header><div class="sectionTitle"><svg><use href="#i-ecg"/></svg><h2 id="monitorTitle">同步监测</h2></div><div class="rightTools"><button id="apToggle" hidden>动作电位</button><button id="wigToggle" hidden>其他监测</button><span id="prRead"></span><small class="live" id="sync"><i></i>同步</small><button class="icon" id="expand" title="扩大监测区" aria-label="展开或收起监测区" aria-pressed="false"><svg><use href="#i-big"/></svg></button></div></header>
+  <div class="panelnav" role="group" aria-label="同步监测项目">
+   <button data-panel="0">12 导联</button><button data-panel="1">心动时序</button><button data-panel="2">压力容积</button><button data-panel="3">全身反应</button><button data-panel="4">血流参数</button><button data-panel="5">冠脉血流</button>
+  </div>
+  <div class="display"><div id="apPanel" class="page" hidden>
+ <div class="apPairs" id="apPairs"></div>
+ <div id="apSites"></div>
+ <div id="ionPanel" hidden>
+ <div class="ionWork">
+  <div id="pairedAP"><div class="ionTop"><b>动作电位</b><button id="soloAP">仅看电位</button></div>
+  <div id="pairedFoot"><button id="pairedGuide">参数说明</button><button id="pairedSlow">慢放</button></div></div>
+  <div id="ionGraph">
+   <div class="ionToolbar">
+    <button id="ionCurr"></button><button id="ionPerm"></button>
+    <span id="ionTime"></span>
+    <button id="ionZoom"></button>
+   </div>
+   <div class="ionTraces">
+    <div id="ionKeys"></div>
+    <canvas id="ionPlot" tabindex="0" role="slider" aria-label="跨膜电位和离子电流，拖动定位"></canvas>
+   </div>
+   <div id="ionScale"></div>
+  </div>
+  <div class="ionCard" id="ionCard">
+   <div class="ionTop"><b id="ionName"></b><button id="gateLink"></button><button id="ionPeak"></button></div>
+   <button class="ionMem" id="gateOpen"><canvas id="ionPore" role="img" aria-label="离子通道和跨膜离子流"></canvas></button>
+   <div id="ionGateStatus"><b id="ionState"></b><span id="ionFlow"></span></div>
+   <div id="ionMatch"><span id="ionBasis"></span><button id="ionAlign"></button></div>
+   <div class="ionPbar" id="ionA"><b>A</b><i><i></i></i><strong></strong></div>
+   <div class="ionPbar" id="ionB"><b>B</b><i><i></i></i><strong></strong></div>
+  </div>
+ </div>
+ <div class="ionActions">
+  <div id="ionPhases"></div>
+  <button id="ionFollow"></button>
+  <button id="ionPrev">−0.1 ms</button><button id="ionNext">+0.1 ms</button>
+  <button id="ionSlow"></button><button id="ionGloss" aria-haspopup="dialog">通道说明</button>
+ </div>
+</div>
+
+ <div class="canvasbox"><canvas id="apTrace" tabindex="0" role="slider" aria-label="跨膜电位曲线，拖动定位" aria-valuemin="0"></canvas></div>
+ <div id="apTable"></div>
+ <div class="apActions">
+  <button id="ionOpen" aria-controls="ionPanel">离子通道</button>
+  <button id="apExplain" aria-haspopup="dialog">参数说明</button>
+  <button id="apMinus">−1 ms</button><button id="apPlus">+1 ms</button>
+  <button id="apSlow">慢放</button>
+ </div>
+</div>
+<div id="metricPanel" class="page" hidden>
+ <div class="cardline"><strong>左心输出</strong><span id="beatCount"></span><button id="measures">测量与明细 ↗</button></div>
+ <div class="metricGrid" id="metricGrid"></div>
+ <div class="footline"><span id="liveFlow">主动脉流量</span><span id="liveFlowVal"></span></div>
+ <div class="flowwrap"><canvas id="flowplot" aria-label="本搏血流曲线"></canvas></div>
+</div>
+   <div class="page" id="wigPanel" hidden>
+    <div id="wigCaption"><button id="wigLead" title="切换心电导联">II 导联</button><span>同一心搏 · 拖动定位</span><button id="wigStep" title="移动到下一次左心瓣膜开闭">下一瓣膜事件 ›</button></div>
+    <div id="wigPlot"><canvas id="wigChart" tabindex="0" role="slider" aria-label="Wiggers 心动周期图，拖动或左右键逐毫秒定位" aria-valuemin="0"></canvas></div>
+    <div id="wigFoot"><span><i></i>瓣膜开放</span><span>冠脉以各自均值为 1×</span><span>时间 / ms</span></div>
+   </div>
+
+    <div id="perfPanel" class="page" hidden>
+     <div class="perfHead"><strong id="perfShare"></strong><span>虚线为均值 1×</span></div><div id="perfOrigin"></div>
+     <div class="perfWrap"><canvas id="perfCanvas" tabindex="0" aria-label="左冠、右冠及心静脉相对血流。拖动定位，左右键逐毫秒查看"></canvas></div>
+     <div class="perfFoot"><button id="perfPeak0" title="暂停在左冠血流峰值"></button><button id="perfPeak1" title="暂停在右冠血流峰值"></button><span>拖动曲线定位</span></div>
+    </div>
+    <div id="signals" class="page">
+     <div id="ecgTimes"></div><div class="ecgwrap"><canvas id="ecg" role="img" aria-label="同步十二导联心电图"></canvas></div>
+     <div class="calibration"><span id="paper"></span><span>合成窦性节律</span></div>
+    </div>
+    <div id="timingPanel" class="page" hidden>
+     <div id="milestones">
+       <button data-event="0"><span>右房 → 左房</span><b></b></button>
+       <button data-event="1"><span>左室 → 右室</span><b></b></button>
+       <button data-event="2" title="三尖瓣减二尖瓣，按前向流停止计时"><span>房室瓣关闭</span><b></b></button>
+       <button data-event="3" title="肺动脉瓣减主动脉瓣，按前向流停止计时"><span>动脉瓣关闭</span><b></b></button>
+     </div>
+     <div class="canvasbox"><canvas id="chron" aria-label="四腔激动及张力曲线和四瓣状态" role="img"></canvas></div>
+     <div class="microbar"><button id="overview">整搏</button><button id="loopRange" title="从当前事件窗口起点以 0.02 倍速循环">区间慢放</button><button id="milliBack">−1 ms</button><button id="milliNext">+1 ms</button><button id="delaySetup">事件表</button></div>
+    </div>
+    <div id="pressurePanel" class="page" hidden>
+     <div class="pressbar"><div><button data-plot="0">压力曲线</button><button data-plot="1">压力容积环</button></div><button id="pvGuide" hidden>静息对照</button></div>
+     <div class="canvasbox"><canvas id="wiggers" role="img" aria-label="由闭环循环计算的左、右心压力曲线及压力容积环"></canvas></div>
+     <div class="pressurefoot"><span id="resp"></span><span id="interval"></span></div>
+    </div>
+    <div id="nervePanel" class="page" hidden>
+     <div class="responseTabs" role="group" aria-label="全身反应">
+      <button data-response="0">逐搏趋势</button><button data-response="1">反馈路径</button><button data-response="2">神经效应</button>
+      <button id="advanceBody" title="按当前条件逐搏推演约十秒">+10 s</button>
+     </div>
+     <div id="historyPane">
+      <div id="trendHead"><select id="trendSet" aria-label="趋势指标"><option value="0">泵血与血压</option><option value="1">充盈与负荷</option><option value="2">反射与心率</option><option value="3">动脉压力</option><option value="4">左右心输出</option></select>
+       <span id="elapsed"></span><span>Δ 静息</span></div>
+      <div class="trendWrap"><canvas id="trendPlot" role="img" aria-label="逐搏趋势，虚线为静息参考"></canvas></div>
+     </div>
+     <div id="feedbackPane" hidden></div>
+     <div id="neuralPane" hidden>
+     <div class="nerveHeading"><b>相对静息的神经驱动</b><button id="compare">同心率对照 ↗</button></div>
+     <div class="toneRead"><div><span>交感</span><meter min="-100" max="120" id="symMeter"></meter><b id="symRead"></b></div><div><span>迷走</span><meter min="-100" max="120" id="vagusMeter"></meter><b id="vagusRead"></b></div></div>
+     <div id="strengths"></div></div>
+    </div>
+  </div>
+  <div id="axisRead"></div><div class="single">
+   <div class="striphead"><button id="currentLead" title="切换单搏导联">II 导联</button><span id="electrical"></span></div>
+   <div class="beatwrap"><canvas id="beat" role="img" aria-label="单搏心电图，标明 P 波、QRS 波群、T 波与当前时刻"></canvas></div>
+  </div>
+  <div class="pcgBar" hidden id="pcgBar"><canvas id="pcg" aria-label="同步心音图，点击定位"></canvas></div>
+
+  <div class="stageInfo"><div class="phasehead"><span class="heading"><svg><use href="#i-clock"/></svg><strong id="phase"></strong></span><span class="time" id="ms">0 / 750 ms</span></div><p id="phaseText"></p></div>
+ </section>
+</main>

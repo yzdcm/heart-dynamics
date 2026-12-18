@@ -1,0 +1,74 @@
+/* The readout is the simulated heart rate. The range control edits only the baseline. */
+.rate .actualName,.rate .baseRow{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.rate .actualName{font-size:14px;font-weight:550}
+.rate .baseRow{margin-top:4px;justify-content:space-between;color:#b3c7d7;font-size:12px}
+.rate .baseRow output{color:#edf4fa;font-size:15px;font-weight:600}
+.rate .hrslider{margin-top:0}
+.rate .hrslider input{min-width:0}
+.rate .ratehead>div{gap:4px;white-space:nowrap}
+.rate #hrVal{font-variant-numeric:tabular-nums;font-size:clamp(24px,2.2vw,32px)}
+.rate #hrVal.changed{color:var(--mint)}
+.rate .baseRow label{cursor:pointer}
+#effect{white-space:nowrap}
+@media(max-width:1180px){.rate .actualName{font-size:13px;gap:4px}.rate .ratehead svg{width:15px}}
+@media(max-width:470px){.rate .actualName{font-size:12px}.rate .baseRow{margin-top:2px;font-size:11px}.rate .baseRow output{font-size:13px}.rate .ratehead>div{font-size:11px}.rate #hrVal{font-size:22px}}
+@media(max-width:360px){.rate .actualName{font-size:11px}.rate #hrVal{font-size:19px}.rate .ratehead>div{gap:2px}.rate .ratehead small{font-size:9px}.cyclehead{gap:2px}#effect{padding:3px}}
+
+
+.lockTools{display:flex;align-items:center;gap:5px;white-space:nowrap}
+#lockInfo{border:1px solid #55768b;color:#a7d9ed;width:22px;height:22px;border-radius:50%;font:600 14px Arial}
+#lockInfo:hover,#lockInfo:focus-visible{background:#234b50;color:#94ffe6}
+#lockHelp{width:min(430px,92vw);padding:0;background:#101e2d;border:1px solid #334b5c;border-radius:15px;color:#eaf4ff}
+#lockHelp header{display:flex;align-items:center;justify-content:space-between}
+#lockTitle{font-size:17px}
+.lockBody{padding:16px 20px 20px;font-size:14px;line-height:1.8;color:#c5d7e5}
+.lockBody p{margin:0}.lockBody .lockLimit{margin:14px 0;padding:12px;background:#192f39;border-radius:8px}.lockLimit strong{display:block;color:#81ebd3}
+@media(max-width:385px){#nervePanel #tone button,#nervePanel #locked{padding-inline:4px;font-size:10px}.lockTools{gap:3px}}
+
+.cyclehead{flex-wrap:wrap}
+#cycleVal{margin-left:auto;white-space:nowrap}
+#resetAll{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:6px;border:1px solid #365063;background:#162938;color:#c7ddeb;font-size:12px;white-space:nowrap}
+#resetAll svg{width:14px;height:14px}
+#resetAll:hover,#resetAll:focus-visible{color:#92f8df;border-color:#4f978c;background:#193c40}
+@media(max-width:480px){#resetAll{font-size:11px;gap:3px;padding:4px 6px}#resetAll svg{width:12px;height:12px}}
+@media(max-width:400px){.cyclehead:has(#effect:not([hidden])) #effect{order:4;flex-basis:100%;text-align:left}}
+
+#septECG{display:flex;flex:none;align-items:center;gap:12px;padding:5px 15px;background:#122331;color:#c6d9e7;font-size:12px;line-height:1.65}
+#septTrace{flex:1;width:0;min-width:0;height:51px}
+#septPlay{color:#99f4dd;background:#1b403f;border:1px solid #44746d;border-radius:7px;padding:7px 10px;font-size:12px}
+@media(max-width:730px){#septECG{gap:5px;padding:4px 7px;flex-wrap:wrap}#septECG span{width:100%;text-align:center;font-size:11px}#septECG br{display:none}}
+#dominanceTip{display:flex;align-items:center;gap:9px;padding:7px 16px;font-size:12px;line-height:1.5;color:#b9cbd9;background:#122331;border-top:1px solid #263d4d;flex:none}
+.zoneHeading #zoneChip{display:inline-flex;align-items:center;gap:6px;flex:none;font-weight:500;white-space:nowrap}
+
+#dominanceTip{container-type:inline-size;flex-wrap:wrap;gap:5px 10px}
+.domOptions{display:flex;align-items:center;gap:2px;padding:2px;border-radius:8px;background:#091722;border:1px solid #2d4757}
+#dominanceTip button{font:inherit;font-weight:500;white-space:nowrap;border-radius:6px;padding:4px 9px;color:#b6cbdc}
+#dominanceTip button:hover,#dominanceTip button:focus-visible{background:#263f50;color:white}
+#dominanceTip button[aria-pressed=true]{background:#214948;box-shadow:inset 0 0 0 1px #36786f;color:#9bf6e0}
+#dominanceTip #showPosterior{color:#91e4d8;border:1px solid #335e64;margin-left:auto}
+#dominanceText{flex:1;line-height:1.45}
+@container(max-width:555px){#dominanceText{order:3;flex-basis:100%}#dominanceTip button{padding:4px 6px}}
+@container(max-width:310px){#dominanceTip button{padding:4px 4px;font-size:11px}}
+
+.zoneHeading{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.zoneHeading #zoneChip{color:var(--zone);font-size:12px}
+#zoneChip:before{content:"";height:9px;width:9px;background:var(--zone);border-radius:3px}
+@media(max-width:750px){#dominanceTip{font-size:11px;padding:6px 10px;gap:7px}.zoneHeading #zoneChip{font-size:11px}#dock .zoneHeading h3{font-size:13px}}
+@media(max-width:480px){#dock .infopop{padding-left:11px;padding-block:8px}.zoneHeading{gap:3px 8px}}
+
+
+.perfHead,.perfFoot{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:12px;color:#a8c1d1}
+.perfHead strong{color:#ffbcaa;font-weight:550}
+.perfWrap{position:relative;min-height:0;flex:1}
+#perfCanvas{width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:crosshair;border-radius:7px}
+.perfFoot button{padding:5px 8px;border-radius:6px;border:1px solid #365063;color:#ffb5a2;background:#182a39;font-size:12px}
+.perfFoot #perfPeak1{color:#ffda95}
+.perfFoot button:hover{background:#274759}
+.monitor{container-type:inline-size}
+@container(max-width:420px){.panelnav button{font-size:11px;padding:0 1px}.perfHead,.perfFoot,.perfFoot button{font-size:11px}}
+@container(max-width:350px){.panelnav button{font-size:10px}.perfFoot span{display:none}.perfFoot button{flex:1}}
+
+#perfOrigin{color:#a4c9dd;font-size:11px;line-height:1.3}
+#perfPanel{gap:5px}
+@container(max-width:345px){#perfPanel .perfHead{font-size:10px}}
+

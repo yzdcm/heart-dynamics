@@ -1,0 +1,134 @@
+// Separate experimental clock. Compare three non-overlapping time-weighted blocks.
+const steadLimits={hr:2,map:2,sv:2,co:.18,svr:.45,cvp:.45};
+const steadKeys=['hr','sbp','dbp','map','sv','co','ef','edv','cvp','svr','pap','pr'];
+function steadyKey(a){return JSON.stringify([a.scene,a.auto,a.onset,a.vent,a.respRate,a.effort,a.auto?null:a.hand])}
+function steadyReset(a){
+ a.track={key:steadyKey(a),rows:[],phase:0,born:a.start.sec,ready:false};
+}
+function steadyAdd(a,m){
+ // A beat spanning two respiratory rates is a transition, not steady data.
+ if(m.resp.steps){steadyReset(a);return}
+ if(!a.track||a.track.key!==steadyKey(a))steadyReset(a);
+ const b=a.track,dt=m.rr/1000,rate=m.breath?m.resp.hz:0;
+ b.phase+=dt*rate;
+ b.rows.push({...m.hemo,pr:m.pr,sec:m.nextBody.sec,phase:b.phase,dt,rate});
+ while(b.rows.length>1&&b.rows[0].sec<m.nextBody.sec-65)b.rows.shift();
+ b.ready=false;
+ if(m.extrapolated||a.scene==='strain'&&m.control.t<30)return;
+ const blocks=[],width=rate?(rate>.15?2:1):6;
+ for(let i=0;i<3;i++){
+   const end=(rate?b.phase:m.nextBody.sec)-i*width,begin=end-width;
+   let sum=0,avg=Object.fromEntries(steadKeys.map(k=>[k,0]));
+   if(begin<(rate?0:b.born)-1e-7)return;
+   for(const row of b.rows){
+     const x=rate?row.phase:row.sec;
+     const w=Math.max(0,Math.min(x,end)-Math.max(begin,x-row.dt*(rate?row.rate:1)))/(rate?row.rate||1:1);
+     if(w<=0)continue;
+     if(steadKeys.some(k=>!Number.isFinite(row[k])))return;
+     sum+=w;for(const k of steadKeys)avg[k]+=w*row[k]
+   }
+   if(sum<1)return;
+   for(const k of steadKeys)avg[k]/=sum;
+   blocks.push(avg)
+ }
+ if(!Object.entries(steadLimits).every(([k,d])=>{const v=blocks.map(r=>r[k]);return Math.max(...v)-Math.min(...v)<=d}))return;
+ b.ready=true;b.avg=blocks[0]
+}
+function steadyLabel(){
+ const a=bodySim;
+ if(!a.track||a.track.key!==steadyKey(a))steadyReset(a);
+ const rest=a.scene==='rest'&&a.auto&&!a.vent&&a.onset===0&&a.track.born===0&&a.start.sec<18;
+ const ok=(rest||a.track.ready)&&!tm.extrapolated;
+ const label=tm.extrapolated?epLang('外推','Outside range'):ok?(tm.breath?epLang('周期稳态','Periodic'):epLang('已达稳态','Steady')):a.scene==='strain'?epLang('瞬态 / 恢复','Transient'):epLang('调节中','Settling');
+ const btn=$('steadyBtn');btn.classList.toggle('settled',ok);
+ read('steadyState',label);read('steadyAction',epLang('稳态对比','Compare'));
+ btn.title=epLang('查看稳态判据与不同状态的对照。暂停时判定也暂停。','Compare states and review criteria. Pausing also holds the assessment.')
+}
+function steadyTrial(a){
+ startExperiment(false,a);
+ while(a.start.sec<100){
+  const m=solveBody(a,true);commitBody(m,null,a);
+  if(a.track.ready&&a.start.sec>=30)return a.track.avg
+ }
+ return null
+}
+function steadyCompare(){
+ const a=bodySim,d=$('steadyDialog'),lang=epLang;
+ const scenes=Object.keys(bodyScenes).filter(k=>k!=='strain'&&(a.auto||k!=='sleep'));
+ const cache={};
+ const names=k=>lang(...bodyScenes[k]);
+ const respSetting=k=>respRateForScene(a,k);
+ const settings=Object.keys(a.respRateByScene).length
+   ?lang('各场景组保留手动呼吸设定','Manual rates follow their scenario groups')
+   :lang('呼吸频率随场景','Scenario-specific breathing rates');
+ const opts=scenes.map(k=>'<option value="'+k+'">'+names(k)+'</option>').join('');
+ const pick=['steadyA','steadyB'].map(id=>$(id));
+ pick.forEach(el=>el.innerHTML=opts);
+ pick[0].value='rest';pick[1].value=['rest','strain'].includes(a.scene)?'stand':a.scene;
+ read('steadyTitle',lang('生理状态的稳态对比','Steady-state comparison'));
+ read('steadyContext',(a.auto?lang('自动调节','Auto'):lang('当前手动设定','Current manual settings'))+'  ·  '+lang('运动负荷 ','Effort ')+a.effort+'%  ·  '+lang('呼吸联动','Breathing')+' '+(a.vent?lang('开','on'):lang('关','off'))+' · '+settings);
+ read('steadyAbout',lang('两组从相同静息条件独立推演，沿用当前调节模式和设置。显示末段时间加权均值，差值为 B − A。深呼吸始终开启呼吸联动。Valsalva 属于短暂刺激，仅观察恢复过程。','Both runs start from the same resting circulation with current controls. Final time-weighted means and B − A are shown. Deep breathing always cycles. Valsalva is transient and excluded.'));
+ read('steadyHow',lang('如何判断稳态','How stability is assessed'));
+ read('steadyRules',lang('连续比较 3 段均值，每段 6 秒。开启呼吸时每段取 2 个完整呼吸周期，呼吸频率 ≤ 9 次/分时取 1 个。三段间 HR、MAP、SV 的极差分别不超过 2 bpm、2 mmHg、2 mL，CO、SVR、CVP 分别不超过 0.18 L/min、0.45 WU、0.45 mmHg。初始静息由预先收敛的循环给出。对比推演至少 30 秒，100 秒仍未收敛或超出范围则不报告。以上为教学模型的数值判据。','Compare three consecutive 6 s means, or two full breaths per block (one at ≤9 breaths/min). Max ranges for HR, MAP and SV are 2 bpm, 2 mmHg and 2 mL. CO, SVR and CVP limits are 0.18 L/min, 0.45 WU and 0.45 mmHg. Initial rest is pre-equilibrated. Trials run for 30–100 s. Unsettled or extrapolated results are withheld. These are numerical teaching criteria.'));
+ const units=['bpm','mmHg','mmHg','mmHg','mL','L/min','%','mL','mmHg','WU','mmHg','ms'];
+ const labels=['HR','SBP','DBP','MAP','SV','CO','LVEF','LVEDV','CVP','SVR','mPAP','PR'];
+ function render(){
+   const [x,y]=pick.map(el=>el.value);
+   const get=k=>Object.hasOwn(cache,k)?cache[k]:cache[k]=steadyTrial({...a,scene:k,respRate:respSetting(k),track:null});
+   const p=get(x),q=get(y);
+   $('steadyRows').innerHTML=htmlTable([lang('指标','Metric'),names(x),names(y),'Δ B − A'],steadKeys.map((k,i)=>{
+    const n=k==='co'?2:1;
+    return [labels[i]+' <small>'+units[i]+'</small>',p?p[k].toFixed(n):'—',q?q[k].toFixed(n):'—',p&&q?signed(Number(q[k].toFixed(n))-Number(p[k].toFixed(n)),n):'—']
+   }));
+   read('steadyMissing',p&&q?'':lang('— 未达到稳态或超出模型范围','— Unsettled or outside model range'))
+ }
+ pick.forEach(el=>el.onchange=render);d.showModal();render()
+}
+
+
+function jumpSteady(){
+ const a=bodySim;
+ if(tm.extrapolated||a.track?.ready)return;
+ cancelRange();stopSounds();
+ const end=a.start.sec+100;
+ let m=tm,n=0;
+ while(!a.track?.ready&&a.start.sec<end&&!m.extrapolated){
+   commitBody(m,n?profiles(m):trace);n++;m=solveBody()
+ }
+ state.clock=Math.floor(state.clock)+n+mod(state.clock);
+ publishBeat(m);previous=performance.now();invalidate();
+ if(!a.track?.ready&&!m.extrapolated)read('steadyState',epLang('未收敛','Unsettled'))
+}
+function intervalLabels(m){
+ $('ecgTimes').innerHTML=[['P',m.pe],['PR',m.pr],['QRS',m.qr],['QT',m.qt],['RR',m.rr]].map(([s,x])=>'<span>'+s+' <b>'+Math.round(x)+'</b></span>').join('')+'<small>ms</small>';
+ $('ecgTimes').title=epLang('QT 按当前 RR 即时估算，未模拟变频后的适应迟滞。','QT is estimated from the current RR; rate-adaptation lag is not simulated.');
+ const delta=m.hr-m.baseHr;
+ if(!m.extrapolated)read('effect',state.lock?epLang('已固定至基准','Locked'):delta?'Δ '+(delta>0?'+':'')+delta+' bpm':m.breath?epLang('呼吸','Resp.'):'' );
+ const ready=bodySim.track?.ready;
+ $('jumpSteady').disabled=!!ready||!!m.extrapolated;
+ read('jumpSteady',epLang('直达稳态','Settle now'));
+ $('jumpSteady').title=epLang('保持当前输入，逐搏快进至稳态，最多推演 100 秒。','Advance up to 100 simulated seconds with current inputs until stable.');
+}
+// The axes depend on panel settings, not playback time.
+let axisSignature;
+function axisNotes(){
+ const signature=[document.documentElement.lang,state.panel,lab.focus,lab.plot,bodySim.page,us.wave].join('/');
+ if(axisSignature===signature)return;
+ axisSignature=signature;
+ const l=epLang, time=l('时间','Time')+' (ms)',v=l('电压','Voltage')+' (mV)';
+ const timing=lab.focus===0||lab.focus===1?l('心电 (mV) / 激活度 (0–1)','ECG (mV) / activation (0–1)'):lab.focus===2||lab.focus===3?l('流量 (mL/s) / 开度 (0–1)','Flow (mL/s) / opening (0–1)'):l('上 · 相对张力 / 下 · 开度 (0–1)','Tension (rel.) / opening (0–1)');
+ const labels=[
+ [time,v],[time,timing],lab.plot?[l('容积','Volume')+' (mL)',l('压力','Pressure')+' (mmHg)']:[time,l('压力','Pressure')+' (mmHg)'],
+ [l('时间','Time')+' (s)',l('各行指标，虚线为静息值','Row units, dashed = rest')],
+ [time,l('流量','Flow')+' (mL/s)'],[time,l('相对血流 (均值 1×)','Relative flow (mean 1×)')],
+ [time,l('各行单位见左侧','Units at left')],[time,l('膜电位','Vm')+' (mV)']];
+ const fmt=pair=>'X · '+pair[0]+'     Y · '+pair[1];
+ read('axisRead',fmt(labels[state.panel]));
+ $('axisRead').hidden=state.panel===3&&bodySim.page!==0||state.panel===6||state.panel===7;
+ for(const [id,i] of Object.entries({ecg:0,beat:0,septTrace:0,apRise:7,chron:1,wiggers:2,trendPlot:3,flowplot:4,perfCanvas:5,wigChart:6,apTrace:7})){
+   const el=$(id);if(el&&el.title!==fmt(labels[i]))el.title=fmt(labels[i])
+ }
+ const echoY=us.wave===2?l('深度 (近至远)','Depth (near to far)'):us.wave?l('流量 (mL/s)','Flow (mL/s)'):l('速度 (cm/s)','Velocity (cm/s)');
+ const caps={doppler:echoY,pcg:l('相对振幅','Relative amplitude'),ionPlot:l('相对电流或通透性，见各行','Relative current or permeability by row')};
+ for(const [key,y] of Object.entries(caps))if($(key))$(key).title=fmt([time,y])
+}

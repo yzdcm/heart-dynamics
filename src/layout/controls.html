@@ -1,0 +1,51 @@
+<dialog id="steadyDialog"><header><h2 id="steadyTitle"></h2><button class="icon" data-dismiss="steadyDialog" aria-label="关闭"><svg><use href="#i-cross"/></svg></button></header>
+<div class="article"><p id="steadyContext"></p><div class="steadyPair"><label>A<select id="steadyA"></select></label><label>B<select id="steadyB"></select></label></div>
+<div id="steadyRows"></div><div id="steadyMissing"></div><p id="steadyAbout"></p><details><summary id="steadyHow"></summary><p id="steadyRules"></p></details></div></dialog>
+<section id="deck" aria-label="模拟调节">
+ <div class="deckTabs" role="group" aria-label="调节模式">
+  <button id="autoMode" aria-pressed="true" title="按上一搏的动脉压和充盈逐搏反馈">自动调节</button>
+  <button id="handMode" aria-pressed="false" title="锁定控制输入，保留机械和血流联动">手动实验</button>
+  <select id="scenario" aria-label="全身状态"></select>
+ </div>
+ <div class="deckInputs" id="bodyAuto">
+  <label id="exerciseDose" hidden><b>运动负荷</b><input type="range" min="15" max="100" step="5" value="65" id="effort"><output id="effortVal" for="effort"></output></label>
+  <span class="deckBP" title="主动脉收缩压与舒张压"><b>BP</b><output id="autoBP"></output><small>mmHg</small></span>
+  <span class="deckCO" title="心输出量"><b>CO</b><output id="autoCO"></output><small>L/min</small></span>
+  <span class="symInput"><b>交感</b><output id="autoSym"></output></span><span class="vagalInput"><b>迷走</b><output id="autoVag"></output></span>
+ </div>
+ <div class="deckInputs" id="bodyHand" hidden>
+  <select id="handBank" aria-label="调节项目"><option value="0">自主神经</option><option value="1">心室充盈</option><option value="2">血管负荷</option><option value="3">心肌功能</option><option id="workOption" value="4" hidden>运动负荷</option></select>
+  <div class="handGroup" id="autonomicInputs">
+   <label class="symInput"><b>交感</b><input id="sym" type="range" min="0" max="100" step="5" value="0"><output for="sym" id="symVal">0%</output></label>
+   <label class="vagalInput"><b>迷走</b><input id="vagus" type="range" min="0" max="100" step="5" value="0"><output for="vagus" id="vagusVal">0%</output></label>
+  </div>
+  <div class="handGroup" id="fillHand" hidden></div><div class="handGroup" id="vesselHand" hidden></div><div class="handGroup" id="muscleHand" hidden></div>
+  <div class="handGroup" id="workHand" hidden><label><b>运动负荷</b><input type="range" min="15" max="100" step="5" value="65" id="workEffort"><output id="workEffortVal" for="workEffort"></output></label></div>
+ </div>
+ <div class="deckFixed">
+  <div class="breathControls">
+   <button id="breathing" aria-pressed="false">呼吸联动</button>
+   <button id="respRateBtn" aria-expanded="false" aria-controls="respPopover" aria-haspopup="dialog"><span id="respRateBtnLabel">频率</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.5 6 4l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <button id="replayCase" title="保留设置，从静息重新开始本次实验" aria-label="重新实验"><svg aria-hidden="true"><use href="#i-reset"/></svg></button>
+  <button id="toBody">逐搏趋势 ↗</button>
+ </div>
+</section>
+
+<footer class="transport panel">
+ <div class="rate">
+   <div class="ratehead"><span class="actualName"><svg><use href="#i-heart"/></svg><span id="hrName">实际心率</span></span><div><output id="hrVal" aria-labelledby="hrName">80</output><small>bpm</small></div></div>
+   <div class="baseRow"><label for="hr">基准心率</label><div id="handLock" hidden><button id="locked" title="教学对照：只固定心率，观察其他神经效应。自然生理中无法这样独立控制。" aria-pressed="false">固定心率</button><button id="lockInfo" aria-haspopup="dialog" aria-controls="lockHelp" aria-label="了解固定心率的作用和生理限制" title="为什么要固定心率？">?</button></div><span><output id="baseHrVal" for="hr" aria-label="基准心率">80</output> bpm</span></div>
+   <div id="autoHR"><span>反射联动</span><span id="autoTime"></span></div>
+   <div class="hrslider"><span>40</span><input type="range" min="40" max="160" step="1" value="80" id="hr" aria-label="基准心率，每分钟心跳次数"><span>160</span></div>
+ </div>
+ <div class="playback">
+  <div class="playrow"><button class="icon" id="prev" title="上一阶段" aria-label="上一阶段"><svg><use href="#i-prev"/></svg></button><button id="play" class="play" aria-label="暂停" title="暂停或继续 · 空格键"><svg><use href="#i-pause"/></svg></button><button class="icon" id="next" title="下一阶段" aria-label="下一阶段"><svg><use href="#i-next"/></svg></button></div>
+  <div class="speeds" role="group" aria-label="播放速度"><button data-speed=".02">0.02×</button><button data-speed=".1">0.1×</button><button data-speed=".25">0.25×</button><button data-speed=".5">0.5×</button><button data-speed="1" aria-pressed="true">1×</button><button data-speed="2">2×</button></div>
+ </div>
+ <div class="cycle"><div class="cyclehead"><b>左心周期</b><button id="effect" hidden></button><button id="jumpSteady"></button><button id="steadyBtn"><span id="steadyState"></span><span id="steadyAction"></span></button><span id="cycleVal"></span><button id="resetAll" type="button" title="恢复全部默认设置，返回结构与血流，基准心率 80 次/分" aria-label="恢复全部默认设置"><svg aria-hidden="true"><use href="#i-reset"/></svg>恢复默认</button></div>
+   <div class="scrub"><div id="bands"></div><input id="seek" type="range" min="0" max="10000" value="8200" aria-label="拖动查看本心动周期的任一时刻"></div>
+   <div id="phaseButtons"></div>
+ </div>
+</footer>
+</div>
