@@ -1,7 +1,7 @@
 ;// Read-only tour. Only an explicit language choice changes an app preference.
 (()=>{
  const steps=[
- ['#viewport','先转动心脏','Explore the heart','拖动心脏转个角度。想看清某处，用缩放按钮、滚轮或双指缩放。点一个标注，对应结构会亮起来。','Drag the heart to turn it. Use the zoom buttons, wheel or a pinch for a closer look. Select a label to highlight its structure.'],
+ ['#viewport','先转动心脏','Explore the heart','拖动心脏转个角度，也可以聚焦模型后按 Shift 加方向键。用缩放按钮、滚轮或双指放大，点标注高亮结构。','Drag the heart to turn it, or focus it and use Shift plus an arrow key. Use the zoom buttons, wheel or a pinch. Select a label to highlight a structure.'],
  ['.playback','放慢一搏','Slow down a beat','点 0.25×，先盯住一扇瓣膜。暂停后，用播放键两侧的按钮在心动周期的不同阶段之间切换。','Choose 0.25× and watch one valve open and close. Pause, then use the buttons beside Play to move between phases of the beat.'],
  ['#monitor > header','对照同一时刻的信号','Connect motion to signals','在右侧选「12 导联」或「心动时序」。暂停时，心脏和曲线游标停在同一刻。对照着看，不用猜哪一搏。','On the right, choose 12-lead or Events. Pause to hold the heart and the cursor at the same instant.'],
  ['.deckTabs','尝试改变身体状态','Try a different scenario','从自动调节开始，在下拉菜单里换一种状态。想单独调节交感或迷走活动时，再选手动实验。','Start in Auto and choose a scenario from the menu. For direct control of sympathetic or vagal activity, switch to Manual.'],
@@ -66,7 +66,7 @@
    try{localStorage.setItem(key,'1')}catch{}
    if(card.contains(document.activeElement)||document.activeElement===document.body)$('manual').focus({preventScroll:true})
  }
- again.onclick=()=>{$('help').close();go(0)};
+ again.onclick=()=>{closeAtlasGuide();go(0)};
  $('wtLang').onclick=()=>changeLanguage(!isEnglish());
  $('wtNext').onclick=()=>go(step+1);
  $('wtBack').onclick=()=>go(step-1);

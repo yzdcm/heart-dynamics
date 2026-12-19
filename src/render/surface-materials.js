@@ -770,7 +770,7 @@ void main(){
    if(!gl_FrontFacing)opacity*=.14;
    if(picked>.5&&pigment.g>.54&&pigment.r>.7)opacity=max(opacity,.92);
  }
- if((sense.x==1.||combined.x>.5)&&section<.5&&(role==5.)){
+ if((sense.x==1.||(combined.x>.5&&combined.x<1.5))&&section<.5&&(role==5.)){
    if(abs(partId-16.)<.5&&P.z<-.92)opacity*=mix(.075,1.,smoothstep(.45,1.48,P.y));
    if(abs(partId-15.)<.5)opacity*=.16;
  }

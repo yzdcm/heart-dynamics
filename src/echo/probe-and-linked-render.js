@@ -288,6 +288,7 @@ function initProbeDrag(){
  },{passive:false,capture:true})
 }
 function mountProbe(on,deferLayout=false){
+ if(!on)interruptMotionTrace();
  const main=document.querySelector('main');
  for(const s of sectionCaps)s.cap.visible=false;clippedFrame=null;
  clipProbe.value.set(0,0,0,-1);main.classList.toggle('linked',on);probeRoot.visible=on;extraGroup.visible=on;beam.live=null;

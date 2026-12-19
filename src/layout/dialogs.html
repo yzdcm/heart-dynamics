@@ -1,11 +1,11 @@
-<dialog id="gallery">
- <header><div><span>成人经胸超声 · TTE</span><h2>更多切面</h2></div><button class="icon" data-dismiss="gallery" aria-label="返回超声"><svg><use href="#i-cross"/></svg></button></header>
+<dialog id="gallery" aria-labelledby="galleryTitle">
+ <header><div><span>成人经胸超声 · TTE</span><h2 id="galleryTitle">更多切面</h2></div><button class="icon" data-dismiss="gallery" aria-label="返回超声"><svg><use href="#i-cross"/></svg></button></header>
  <div class="indexRow"><div id="galTabs"></div><input id="viewSearch" type="search" placeholder="查切面、结构或缩写" aria-label="搜索切面"></div>
  <div class="galBody" id="galBody"></div>
  <div class="galFoot"><span id="matches"></span><span>选择切面后移动探头，保持当前心动时刻</span></div>
 </dialog>
 
-<dialog id="settings"><header><h2>血流参数与测量设定</h2><button class="icon" data-dismiss="settings" aria-label="关闭"><svg><use href="#i-cross"/></svg></button></header>
+<dialog id="settings" aria-labelledby="settingsTitle"><header><h2 id="settingsTitle">血流参数与测量设定</h2><button class="icon" data-dismiss="settings" aria-label="关闭"><svg><use href="#i-cross"/></svg></button></header>
 <div class="article">
 <div class="measureSwitch"><button id="outputView">输出与测量</button><button id="loadView">负荷与泵功能</button></div>
 <div id="outMeasures"><div class="bodyinputs">
@@ -20,7 +20,7 @@
 </div><div id="inMeasures" hidden><div class="loadRows" id="loadRows"></div>
 <div id="loadNotes"></div><div id="extraMeasures"></div></div><div class="apply"><button id="bodyDefault">恢复示例</button><button data-dismiss="settings">返回观察</button></div></div></dialog>
 
-<dialog id="detail"><header><h2>传导起点与局部时差</h2><button class="icon" data-dismiss="detail" aria-label="关闭"><svg><use href="#i-cross"/></svg></button></header>
+<dialog id="detail" aria-labelledby="detailTitle"><header><h2 id="detailTitle">传导起点与局部时差</h2><button class="icon" data-dismiss="detail" aria-label="关闭"><svg><use href="#i-cross"/></svg></button></header>
 <div class="article">
 <p>以本搏右房最早除极为 0 ms。房间与室间激动时差采用固定示例值 28 ms 和 7 ms。PR 间期仍受心率与房室结自主神经调节影响。</p>
 <div id="eventTable"></div>
@@ -31,7 +31,7 @@
 <div class="lockBody"><p>开启后，模拟心脏按滑杆设定的基准心率跳动。调节交感或迷走神经时，你可以在相同心率下比较房室传导、心肌收缩力和舒张速度。</p>
 <p class="lockLimit"><strong>仅用于教学对照</strong>在自然生理状态下，无法像这样单独锁定心率，同时完整保留其他神经效应。临床可通过人工起搏控制心率，但起搏也会改变心脏的激动方式。</p>
 <p>点击「解除固定」，心率就会重新随神经调节而变化。</p></div></dialog>
-<dialog id="comparison"><header><h2>同心率下的神经效应</h2><button class="icon" data-dismiss="comparison" aria-label="关闭"><svg><use href="#i-cross"/></svg></button></header>
+<dialog id="comparison" aria-labelledby="comparisonTitle"><header><h2 id="comparisonTitle">同心率下的神经效应</h2><button class="icon" data-dismiss="comparison" aria-label="关闭"><svg><use href="#i-cross"/></svg></button></header>
 <div class="article"><p id="compareTitle"></p><div id="comparisonTable"></div>
 <p>两组增强均使用满量程输入。末列使用本搏的神经驱动。此表关闭呼吸和反馈，保持其他参数为静息值，比较相同心率下的稳态结果。</p>
 <p>主动弹性增益代表相对基准的收缩性设定。压升速率和每搏量由压力、容积曲线计算。房室结有效不应期为简化的恢复时间参数，未模拟程序刺激测量。</p></div></dialog>
@@ -85,8 +85,8 @@
  </div>
 </dialog>
 
-<dialog id="apHelp">
- <header><h2>动作电位</h2><button class="icon" data-dismiss="apHelp" aria-label="关闭"><svg><use href="#i-cross"/></svg></button></header>
+<dialog id="apHelp" aria-labelledby="apHelpTitle">
+ <header><h2 id="apHelpTitle">动作电位</h2><button class="icon" data-dismiss="apHelp" aria-label="关闭"><svg><use href="#i-cross"/></svg></button></header>
  <div class="article">
   <div id="apDetails"></div>
   <div class="apZh"><h3>0 期放大 · 局部激动对齐</h3><p>以各自的 AT 为零点，比较 A 实线与 B 虚线的上升速度。圆点标记峰值。实际激动先后见主面板。</p></div>

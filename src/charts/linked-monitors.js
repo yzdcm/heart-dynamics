@@ -612,8 +612,33 @@ function drawLab(f){
  if(state.panel===2)pressureGraph(f);
  if(state.panel===3)drawResponse(f);
 }
+// The phase partition follows the main ejection window, not net chamber
+// volume. In unusual manual/transient beats both modeled forward flows can
+// coexist. Report the two rates honestly instead of teaching a standard phase.
+function overlapNote(inflow,outflow,side){
+ const chamber=side?epLang('右室','RV'):epLang('左室','LV');
+ const net=inflow>outflow?epLang('净流入','net inflow'):
+   inflow<outflow?epLang('净流出','net outflow'):epLang('净流量为零','zero net flow');
+ return epLang(chamber+'流入瓣和流出瓣在模型中同时有前向血流（'+net+'）；这不是正常心动时相示例。',
+   'Modeled '+chamber+' inflow and outflow overlap ('+net+'). Not a normal phase example.');
+}
+// A beat summary explains the existing RV SV gate, independently of the cursor.
+// Use the exact sampled valve runs and the single pulmonary ejection window;
+// their intersection quantifies the modeled co-flow, not a clinical cutoff.
+function rightEjectionOverlapNote(f){
+ const {h,tm:m}=f,{pv,tv}=h,run=pv.main;
+ if(h.rvComparable||!pv.paired||!run)return '';
+ let samples=0;
+ for(const span of tv.spans)
+   samples+=Math.max(0,Math.min(span.end,run.end)-Math.max(span.begin,run.begin));
+ if(!samples)return '';
+ const duration=Number((samples*m.dt).toFixed(1));
+ return epLang('本搏右室射血窗内重叠 '+duration+' ms。不能只看容积变化来算流出量，右室每搏量不可比（仅模拟）。',
+   'This beat: RV flows overlap for '+duration+' ms in the ejection window. Volume change alone does not give outflow; RV stroke volume is not comparable (simulation only).');
+}
 function note(f){
  const {h,p,t,tm:m}=f;
+ const leftOverlap=p.mv>0&&p.av>0,rightOverlap=p.tv>0&&p.pv>0;
  let msg='';
  if(state.panel===7){
    refreshProbes(m);msg=apNote()
@@ -643,18 +668,25 @@ function note(f){
    msg=t<m.la?'右心房已开始除极，兴奋正沿房间通路传播。':t<m.pe?'左心房开始除极，两房电活动共同形成 P 波。':t<m.pr?'兴奋经房室结延搁后进入希氏束。':t<m.rv?'左室已出现早期激动，右室尚未开始。':t<m.pr+m.qr?'心室激动在心内膜下迅速传播，向外扩展。':'选择「心动时序」可对照局部除极与机械收缩。'
  }else if(state.mode===3)msg='紫色交感支分布于结区和心肌，绿色迷走支主要调节结区与心房。';
  else if(state.mode===1)msg='左室壁内血管在收缩期受压，左冠脉灌注以舒张期为主。旋转心脏可查看后方的冠状窦。';
+ else if(leftOverlap||rightOverlap)msg='';
  else if((p.av>0)!==(p.pv>0))msg=p.pv>0?'肺动脉瓣仍有前向血流，主动脉瓣已关闭或尚未开放。两侧压力和射血时序不同。':'当前仅左室向主动脉射血，两侧动脉瓣分别受各自的跨瓣压差和血流惯性影响。';
  else if((p.mv>0)!==(p.tv>0))msg=p.tv>0?'三尖瓣有前向血流，二尖瓣已关闭或尚未开放。':'二尖瓣有前向血流，三尖瓣已关闭或尚未开放。';
  else msg=['心房肌激动后收缩，完成心室舒张末期的补充充盈。','心室肌张力上升，房室瓣已闭，动脉瓣等待开放。','右室向肺动脉射血，左室向主动脉射血。心室容积下降，肌壁增厚。','动脉瓣已闭，心室压力下降，房室瓣等待开放。','心房压高于舒张中的心室压，血液迅速流入心室。','房室压差减小，心室继续充盈。心率增快时减慢充盈可消失。'][f.phase];
+ if(leftOverlap)msg+=(msg?' ':'')+overlapNote(p.mv,p.av,0);
+ if(rightOverlap)msg+=(msg?' ':'')+overlapNote(p.tv,p.pv,1);
+ const rightBeatNote=rightEjectionOverlapNote(f);
+ if(rightBeatNote)msg+=(msg?' ':'')+rightBeatNote;
  read('phaseText',msg);
- const phaseName=(side,v)=>{
+ const phaseName=v=>{
    if(v===2)return '射血';
    if(v===0)return '房缩';
    if(v===4)return '快充';
    if(v===5)return '缓充';
    return phases[v]
  };
- const caption='<span class="leftCh">左 · '+phaseName(0,f.phase)+'</span>　<span class="rightCh">右 · '+phaseName(1,f.rightPhase)+'</span>';
+ const leftLabel=leftOverlap?epLang('左 · 流入与流出重叠','Left · flow overlap'):'左 · '+phaseName(f.phase);
+ const rightLabel=rightOverlap?epLang('右 · 流入与流出重叠','Right · flow overlap'):'右 · '+phaseName(f.rightPhase);
+ const caption='<span class="leftCh">'+leftLabel+'</span>　<span class="rightCh">'+rightLabel+'</span>';
  if(lab.last!==caption){$('phase').innerHTML=caption;lab.last=caption}
 }
 

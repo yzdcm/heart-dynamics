@@ -1006,14 +1006,3 @@ function retainInspection(prev,next){
    state.clock=beat+mod(d.at+mix(y[n],y[n+1],frac),next.rr)/next.rr
  }
 }
-function bookPage(i){
- const pages=all('#pages>section');
- $('pages').scrollTop=0;
- pages.forEach((el,j)=>el.hidden=i!==j);
- all('#contents button').forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j));
- $('bookNumber').textContent=(i+1)+' / '+pages.length;
- $('bookPrev').disabled=i===0;$('bookNext').disabled=i===pages.length-1;
- $('bookPrev').onclick=()=>bookPage(i-1);$('bookNext').onclick=()=>bookPage(i+1);
- const item=$('contents').children[i];
- if(item&&$('help').open)$('contents').scrollLeft=item.offsetLeft-$('contents').offsetLeft-8
-}

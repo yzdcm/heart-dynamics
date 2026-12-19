@@ -1,8 +1,10 @@
-# 心脏动力学 V1
+# 心脏动力学 V1.1
 
-**直接打开根目录的 [心脏动力学-V1.html](心脏动力学-V1.html)。** 下载并解压后，在桌面 Chrome 或 Edge 中双击这个文件即可使用；不必安装 Python、登录或联网下载模型。GitHub 的文件预览不是运行页面。成品大小为 **5,282,108 字节**，其 SHA-256 见 [release.sha256](release.sha256)。
+**直接打开根目录的 [心脏动力学-V1.1.html](心脏动力学-V1.1.html)。** 下载并解压后，在桌面 Chrome 或 Edge 中双击这个文件即可使用；不必安装 Python、登录或联网下载模型。GitHub 的文件预览不是运行页面。成品大小为 **5,291,305 字节**，其 SHA-256 见 [release.sha256](release.sha256)。
 
-校验方法：在本目录运行 `sha256sum -c release.sha256`。Windows PowerShell 可运行 `Get-FileHash -Algorithm SHA256 ".\心脏动力学-V1.html"`，与清单中的值对照。
+校验方法：在本目录运行 `sha256sum -c release.sha256`。Windows PowerShell 可运行 `Get-FileHash -Algorithm SHA256 ".\心脏动力学-V1.1.html"`，与清单中的值对照。
+
+查看 [V1.1 更新日志](CHANGELOG.md) 或 [V1 技术报告](docs/TECHNICAL_REPORT.md)。原版见 [V1 固定归档](https://github.com/yzdcm/heart-dynamics/tree/a2b9ac1d19fbc167366ee656328aa7775042609e)。
 
 ## 能看到什么
 
@@ -21,7 +23,7 @@ python build.py
 python tests/check_release.py
 ```
 
-构建输出为 `dist/心脏动力学-V1.html`，不会覆盖根目录的成品。第二条命令另在临时目录重建，将全部字节与根目录 HTML 对照。若装有 Node，可用 `python tests/check_release.py --syntax-check` 同时检查主脚本和 Worker 语法。
+构建输出为 `dist/心脏动力学-V1.1.html`，不会覆盖根目录的成品。第二条命令另在临时目录重建，将全部字节与根目录 HTML 对照。若装有 Node，可用 `python tests/check_release.py --syntax-check` 同时检查主脚本和 Worker 语法。
 
 需要进一步验证时，可运行以下两个只针对当前版本的测试：
 
@@ -30,10 +32,10 @@ python tests/check_release.py
 python tests/check_engine.py --engine v8
 
 # 需要 Playwright 和 Chromium：从离线成品走六个模块并检查 A4 成像
-python tests/check_offline_entry.py "心脏动力学-V1.html" --browser "/path/to/chromium"
+python tests/check_offline_entry.py "心脏动力学-V1.1.html" --browser "/path/to/chromium"
 ```
 
-`src/` 内的 69 个文件均参加当前页面或 Worker 的构建；其中 `src/layout/` 的 HTML 是界面片段，不是另存的整页。`manifest.json` 给出装配顺序。正式版本号见 [VERSION](VERSION)。以后改变交付 HTML 时应另定版本、核验后更新相应文件名和摘要，不覆盖 V1。
+`src/` 内的 69 个文件均参加当前页面或 Worker 的构建；其中 `src/layout/` 的 HTML 是界面片段，不是另存的整页。`manifest.json` 给出装配顺序。正式版本号见 [VERSION](VERSION)。以后改变交付 HTML 时应另定版本、核验后更新相应文件名和摘要，不覆盖已归档版本。
 
 ## 许可证
 

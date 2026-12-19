@@ -70,6 +70,7 @@ function choosePlane(key,fromGallery=false){
 }
 function advancePlane(k){choosePlane(slices[mod(currentSlice().idx+k,slices.length)].key)}
 function selectTrace(id){
+ if(us.wave===2&&id!==2)interruptMotionTrace();
  if(id===0&&!us.points?.[us.gate]){
    const valid=us.points?.findIndex(x=>!!x);if(valid>=0)us.gate=valid
  }
@@ -77,7 +78,7 @@ function selectTrace(id){
 }
 function selectProbe(gate){
  if(us.wave!==1&&!us.points?.[gate])return;
- us.gate=gate;if(us.wave===2)us.wave=us.prefWave=0;
+ us.gate=gate;if(us.wave===2){interruptMotionTrace();us.wave=us.prefWave=0;}
  us.spectral=null;echoSettings()
 }
 function renderCatalog(){

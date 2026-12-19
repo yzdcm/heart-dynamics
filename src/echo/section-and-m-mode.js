@@ -841,12 +841,16 @@ function motionBuffer(m){
 function markM(buf,a,b){
  for(let i=Math.max(a,0);i<Math.min(b,buf.filled.length);i++)if(!buf.filled[i]){buf.filled[i]=1;buf.count++}
 }
-function mSweep(f,key){return {key,current:motionBuffer(f.tm),previous:null,covered:0}}
+function mSweep(f,key){return {key,current:motionBuffer(f.tm),previous:null,covered:0,interrupted:false}}
+function interruptMotionTrace(){
+ // Keep measured columns and both strips; only suspend interpolation.
+ if(us.mscan)us.mscan.interrupted=true;
+}
 function mSample(f,m){
  const clock=f.tm;
  let cur=m.current,now=clock.startMs+f.t;
  const gap=cur.last===null?Infinity:now-cur.last.time;
- const append=state.run&&gap>0&&gap<Math.min(240,cur.rr*.5);
+ const append=!m.interrupted&&state.run&&gap>0&&gap<Math.min(240,cur.rr*.5);
  let first=false;
  if(cur.data!==clock.data){
    if(clock.prev?.data===cur.data){
@@ -867,7 +871,7 @@ function mSample(f,m){
  g.save();g.beginPath();g.rect(left,0,n,h);g.clip();
  g.translate(left+n*.5,0);g.scale(n*.58,h/455);g.rotate(scanAngle());g.translate(-330,0);
  g.filter='brightness('+us.gain+')';g.drawImage(us.g.canvas,0,0);g.restore();
- markM(cur,left,i+1);cur.last={i,time:now};
+ markM(cur,left,i+1);cur.last={i,time:now};m.interrupted=false;
  m.covered=cur.count/w+(m.previous?m.previous.count/m.previous.img.width:0)
 }
 function motionPlot(f){

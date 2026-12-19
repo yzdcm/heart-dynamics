@@ -308,7 +308,12 @@ all('[data-mode]').forEach(b=>b.onclick=event=>{
 all('[data-view]').forEach(b=>b.onclick=()=>{
  const retain=zoneU.value.w>0;
  state.view=+b.dataset.view;
- if(!retain&&state.mode!==1&&!comboOn()){closeInfo();center()}
+ if(!retain&&state.mode!==1&&!comboOn()){
+   closeInfo();
+   // In Anatomy the view buttons change only how the same pose is drawn.
+   // An explicit camera reset remains available for a fresh orientation.
+   if(state.mode!==0)center()
+ }
  layerControls();
  if(retain)setSelected(state.info)
 });
@@ -358,8 +363,8 @@ $('resetAll').onclick=()=>{
  window.scrollTo(0,0);
  resize();setRunning(initialState.run);draw()
 };
-$('manual').onclick=()=>{renderGuide();$('help').showModal();bookPage(0)};
-$('dismiss').onclick=()=>$('help').close();
+$('manual').onclick=openAtlasGuide;
+$('dismiss').onclick=closeAtlasGuide;
 $('help').onclose=()=>{previous=performance.now();invalidate()};
 $('full').onclick=async()=>{
  try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{window.alert('当前窗口未能进入全屏，可在浏览器中按 F11。')}

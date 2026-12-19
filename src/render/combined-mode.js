@@ -120,7 +120,11 @@ function comboFrame(f){
  const tracing=layers.electric&&(!id||who==='electric'||id===6);
  const scope=who==='tree'?1:who==='nerve'?3:tracing?2:0;
  senseU.value.set(scope,f.tm.qr,f.tm.stress,scope===2?f.tm.septMs:state.vagus);
- comboU.value.set(1,tracing?1:0,clamp(f.p.lcor/115),clamp(f.p.rcor/105));
+ // combined.x stays positive for all Combined modes. Only the isolated
+ // great-vessel Surface should not inherit ghosting for other overlays.
+ const isolatedGreat=layers.great&&!layers.wall&&!layers.valve&&!layers.flow&&
+                     !layers.tree&&!layers.perfusion&&!layers.electric&&!layers.nerve;
+ comboU.value.set(isolatedGreat?2:1,tracing?1:0,clamp(f.p.lcor/115),clamp(f.p.rcor/105));
  const local=who==='electric'||id===6;
  if(elect.visible){
    for(const [m,run,r] of netSegments){

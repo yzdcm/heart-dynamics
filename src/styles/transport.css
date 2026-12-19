@@ -330,3 +330,10 @@ html:lang(en) #echoFailure [lang="en"]{display:inline}
 @media(max-width:690px){#prepBar{padding:8px 14px;gap:8px;flex-wrap:wrap}
  #prepBar>div{min-width:0;flex:1 1 163px}#prepBar output{margin-left:6px}#prepBar select{min-width:88px;max-width:45%}}
 @media(max-height:470px){#prepBar{padding-block:4px}#prepAbout{display:none}}
+
+/* Optional atlas practice controls; no canvas sizing or render changes. */
+#pages:focus-visible{outline-offset:-3px}
+#pages .guideJump{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 10px}
+#pages .guideJump button{padding:6px 9px;border:1px solid #356060;border-radius:7px;color:#a8f4e0;background:#153538;white-space:normal;font-size:13px;min-height:32px}
+#pages .guideJump button:hover{background:#215351}
+#pages .guidePractice [role=status]:empty{display:none}

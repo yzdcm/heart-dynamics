@@ -4,13 +4,13 @@
  <div id="usTools">
   <div class="windowBar">
    <div id="favorites" role="group" aria-label="常用切面"></div>
-   <button id="openAtlas" title="浏览所有切面"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="11" y="2" width="5" height="5" rx="1"/><rect x="2" y="11" width="5" height="5" rx="1"/><rect x="11" y="11" width="5" height="5" rx="1"/></svg>更多切面 <b id="totalPlanes"></b></button>
+   <button id="openAtlas" aria-haspopup="dialog" aria-controls="gallery" title="浏览所有切面"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="11" y="2" width="5" height="5" rx="1"/><rect x="2" y="11" width="5" height="5" rx="1"/><rect x="11" y="11" width="5" height="5" rx="1"/></svg>更多切面 <b id="totalPlanes"></b></button>
    </div>
  </div>
  <div id="twins">
    <div id="space">
     <div class="miniHead"><strong><i></i>三维定位</strong><div class="miniActions">
-       <button id="clipModel" aria-pressed="false" title="沿探头平面切开心脏，露出远侧半部">切开</button><button id="flipClip" title="显示切面的另一半，不改变探头" aria-label="显示切面的另一半，不改变探头" hidden>翻侧</button><select id="faceCam"><option value="oblique">预设斜视</option><option value="front">患者正面</option><option value="plane">正对切面</option><option value="custom" disabled>自由视角</option></select><button id="fitLinked" title="将心脏和当前扇面纳入画面，不改变观察角度" aria-label="将心脏和当前扇面纳入画面，不改变观察角度">适配</button><button id="resetCam" title="恢复三维观察角度和缩放" aria-label="恢复三维观察角度"><svg><use href="#i-reset"/></svg></button>
+       <button id="clipModel" aria-pressed="false" title="沿探头平面切开心脏，露出远侧半部">切开</button><button id="flipClip" title="显示切面的另一半，不改变探头" aria-label="显示切面的另一半，不改变探头" hidden>翻侧</button><select id="faceCam" aria-label="三维定位观察角度"><option value="oblique">预设斜视</option><option value="front">患者正面</option><option value="plane">正对切面</option><option value="custom" disabled>自由视角</option></select><button id="fitLinked" title="将心脏和当前扇面纳入画面，不改变观察角度" aria-label="将心脏和当前扇面纳入画面，不改变观察角度">适配</button><button id="resetCam" title="恢复三维观察角度和缩放" aria-label="恢复三维观察角度"><svg><use href="#i-reset"/></svg></button>
     </div></div>
     <div id="modelMount"></div>
     <p id="locatorVesselNote">超声定位模型也显示与扫查相关的分支血管。</p>
@@ -57,7 +57,7 @@
    </div>
    <div id="viewport">
     <div class="compass" aria-hidden="true"><div></div></div>
-    <canvas id="heart" aria-label="可拖动旋转、滚轮缩放的心脏三维模型" tabindex="0"></canvas>
+    <canvas id="heart" aria-label="心脏三维模型。拖动或按 Shift 加方向键旋转，滚轮可缩放。" aria-keyshortcuts="Shift+ArrowLeft Shift+ArrowRight Shift+ArrowUp Shift+ArrowDown" tabindex="0"></canvas>
     <svg id="lines" aria-hidden="true"></svg><div id="annotations"></div><div id="flashLabels" aria-hidden="true"></div><div id="apPins" aria-hidden="true" hidden></div>
     <div id="noGL" role="alert" hidden>浏览器未能启动 WebGL。请使用已启用图形加速的新版 Edge 或 Chrome 打开图谱。</div>
    </div>
@@ -143,7 +143,7 @@
  </div>
 </div>
 <div id="metricPanel" class="page" hidden>
- <div class="cardline"><strong>左心输出</strong><span id="beatCount"></span><button id="measures">测量与明细 ↗</button></div>
+ <div class="cardline"><strong>左心输出</strong><span id="beatCount"></span><button id="measures" aria-haspopup="dialog" aria-controls="settings">测量与明细 ↗</button></div>
  <div class="metricGrid" id="metricGrid"></div>
  <div class="footline"><span id="liveFlow">主动脉流量</span><span id="liveFlowVal"></span></div>
  <div class="flowwrap"><canvas id="flowplot" aria-label="本搏血流曲线"></canvas></div>
@@ -181,7 +181,7 @@
     <div id="nervePanel" class="page" hidden>
      <div class="responseTabs" role="group" aria-label="全身反应">
       <button data-response="0">逐搏趋势</button><button data-response="1">反馈路径</button><button data-response="2">神经效应</button>
-      <button id="advanceBody" title="按当前条件逐搏推演约十秒">+10 s</button>
+      <button id="advanceBody" title="按当前条件逐搏快进约 10 秒模拟时间，不表示生理瞬变">模拟 +10 s</button>
      </div>
      <div id="historyPane">
       <div id="trendHead"><select id="trendSet" aria-label="趋势指标"><option value="0">泵血与血压</option><option value="1">充盈与负荷</option><option value="2">反射与心率</option><option value="3">动脉压力</option><option value="4">左右心输出</option></select>

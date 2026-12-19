@@ -44,6 +44,13 @@ Object.assign(exactEnglish,{
  '两组增强均使用满量程输入。末列使用本搏的神经驱动。此表关闭呼吸和反馈，保持其他参数为静息值，比较相同心率下的稳态结果。':'Both stimulation groups use full input. The last column uses current neural drive. Breathing and reflexes are off. All other inputs are held at rest for comparison at a matched rate.'
 });
 Object.assign(exactEnglish,{'翻侧':'Flip','适配':'Fit','显示切面的另一半，不改变探头':'Show the other half without moving the probe','将心脏和当前扇面纳入画面，不改变观察角度':'Fit the heart and current sector without changing the viewing angle'});
+Object.assign(exactEnglish,{
+ '三维定位观察角度':'3D locator viewpoint',
+ '心脏三维模型。拖动或按 Shift 加方向键旋转，滚轮可缩放。':'3D heart. Drag or press Shift plus an arrow key to rotate. Use the wheel to zoom.',
+ '图谱章节':'Atlas chapters',
+ '模拟 +10 s':'Sim +10 s',
+ '按当前条件逐搏快进约 10 秒模拟时间，不表示生理瞬变':'Simulate about 10 seconds beat by beat. This is not an instant physiological change.'
+});
 exactEnglish['心动时序']='Events';
 exactEnglish['超声定位模型也显示与扫查相关的分支血管。']='The 3D locator also shows vessel branches relevant to the scan.';
 function englishText(s){
