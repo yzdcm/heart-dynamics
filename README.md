@@ -1,5 +1,7 @@
 # 心脏动力学 V1.1
 
+**[在线体验 · Launch the interactive demo](https://yzdcm.github.io/heart-dynamics/)**，浏览器打开即用，无需下载、安装或登录。
+
 **直接打开根目录的 [心脏动力学-V1.1.html](心脏动力学-V1.1.html)。** 下载并解压后，在桌面 Chrome 或 Edge 中双击这个文件即可使用；不必安装 Python、登录或联网下载模型。GitHub 的文件预览不是运行页面。成品大小为 **5,291,305 字节**，其 SHA-256 见 [release.sha256](release.sha256)。
 
 校验方法：在本目录运行 `sha256sum -c release.sha256`。Windows PowerShell 可运行 `Get-FileHash -Algorithm SHA256 ".\心脏动力学-V1.1.html"`，与清单中的值对照。
