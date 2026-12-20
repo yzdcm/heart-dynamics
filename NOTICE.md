@@ -1,5 +1,7 @@
 # 素材来源与第三方声明
 
+**简体中文** | [English](#english)
+
 心脏网格、接合与剖面修形、36 张超声图谱预设缩略图均由本项目制作。缩略图作为一张图嵌在样式中，用于选窗；右侧活动超声画面由当前模型实时计算。心音由程序合成。界面使用系统字体，不分发字体文件。图谱中的外部医学文献是参考资料，不代表有关机构为软件背书。
 
 | 随包代码 | 来源与许可 |
@@ -10,3 +12,17 @@
 本项目原创部分（包括自制模型、图谱缩略图、教学说明和原创代码）采用 [MIT 许可证](LICENSE)，版权署名为 yzdcm。上表的第三方代码仍按各自的原许可分发；文献链接不赋予对第三方文章、图表或其他外部内容的使用许可。
 
 单人本地运行只需 HTML。分发本项目或包含上述代码的成品时，请同时保留根目录的 `LICENSE`、本说明及 `licenses/three-MIT.txt`、`licenses/earcut-ISC.txt`，让收件人也能看到项目和依赖的许可及署名。
+
+<a name="english"></a>
+## Assets and third-party notices
+
+The heart meshes, junction and cutaway refinements, and all 36 atlas thumbnails were made for this project. The thumbnails are embedded as one image in the stylesheet for choosing a window; the live ultrasound pane is computed from the current model. Heart sounds are synthesized in code. The UI uses system fonts and does not distribute font files. External medical references do not imply endorsement.
+
+| Bundled code | Source and license |
+|---|---|
+| Three.js r160 (0.160.0), locally modified | Copyright © 2010–2023 three.js authors. The embedded implementation is in `src/vendor/three-r160.js`; material-facing and shader submission changes mean unmodified upstream Three.js is not a drop-in replacement. [Pinned upstream](https://github.com/mrdoob/three.js/tree/d04539a76736ff500cae883d6a38b3dd8643c548) · [MIT license text](licenses/three-MIT.txt) |
+| Mapbox Earcut 2.2.4 via the Three.js triangulation implementation | Copyright (c) 2016, Mapbox. [Pinned upstream](https://github.com/mapbox/earcut/tree/ae33a9fc9731c76519e66081995387e08d48eb65) · [Three.js port](https://github.com/mrdoob/three.js/blob/d04539a76736ff500cae883d6a38b3dd8643c548/src/extras/Earcut.js) · [ISC license text](licenses/earcut-ISC.txt) |
+
+The project’s original model, atlas thumbnails, teaching material and code are licensed under [MIT](LICENSE), copyright yzdcm. Bundled dependencies retain their own licenses. A link to an external publication grants no permission to reuse its text, figures or other content.
+
+The standalone HTML is sufficient for local use. When redistributing the project or an artifact containing the bundled code, keep the root `LICENSE`, this notice, `licenses/three-MIT.txt` and `licenses/earcut-ISC.txt` with the distribution.
