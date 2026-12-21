@@ -1,0 +1,195 @@
+</script>
+<script>
+// Render detail only. No solver calls, frame cap, sampling changes, UA detection or DPR changes.
+// Pure state machine; the browser supplies its own timestamp, measured frame interval and CPU draw time.
+function makeHDDetailController(initialPreference, startAt){
+  const WINDOW=1600, MIN_SAMPLES=7, MAX_SAMPLES=640;
+  const badWindow=m=>m.frame50>=29 || (m.frame75>=36 && m.draw75>=17 && m.over28>=.32);
+  const goodWindow=m=>m.frame75<=22 && m.draw75<=11 && m.over28<=.08;
+  const benefit=(h,l)=>l.frame50<=h.frame50-Math.max(1.6,h.frame50*.08) ||
+    (l.frame75<=h.frame75-Math.max(2,h.frame75*.11) && l.over28<=h.over28-.08) ||
+    (l.frame50<=h.frame50+1 && l.frame75<=h.frame75+2 && h.draw75>=17 && l.draw75<=h.draw75-Math.max(2,h.draw75*.18));
+  const modes=new Set(['auto','high','low']);
+  let preference=modes.has(initialPreference)?initialPreference:'auto', context=-1, eligible=false;
+  let slots=new Map(), slot=null, gate=startAt+3000, active=false, lastReason='startup';
+  let frames=[],costs=[],from=0,overrun=0,measure=null,decisions=0,missingLowMs=0;
+  function fresh(){return {level:'high',phase:'steady',bad:0,good:0,refs:[],trial:[],earliest:0,wait:60000,before:null}}
+  const level=()=>preference==='auto'?(slot?slot.level:'high'):preference;
+  function clearWindow(){frames.length=costs.length=0;from=overrun=0}
+  function clearEvidence(){clearWindow();missingLowMs=0;if(slot){slot.bad=slot.good=0;slot.refs=[];slot.trial=[]}}
+  function defer(t,ms){gate=Math.max(gate,t+ms);clearEvidence()}
+  function cancelProvisional(s){
+    if(!s)return;
+    if(s.phase==='try-low')s.level='high';
+    if(s.phase==='try-high')s.level='low';
+    s.phase='steady';s.before=null;s.trial=[];s.refs=[];s.bad=s.good=0
+  }
+  function enter(key,t){
+    if(key===context)return false;
+    cancelProvisional(slot);context=key;eligible=false;measure=null;
+    if(!slots.has(key)){if(slots.size>=64)slots.delete(slots.keys().next().value);slots.set(key,fresh())}
+    slot=slots.get(key);defer(t,1450);lastReason='scene';return true
+  }
+  function run(on,t){
+    if(on!==active){active=on;defer(t,on?1000:0)}
+  }
+  function setPreference(value,t){
+    if(!modes.has(value))return false;
+    if(preference===value)return true;
+    preference=value;slots.clear();slot=fresh();slots.set(context,slot);
+    lastReason=value==='auto'?'auto-start':'manual-'+value;measure=null;defer(t,1700);return true
+  }
+  function change(levelNext,phase,reason,t,after){
+    slot.level=levelNext;slot.phase=phase;lastReason=reason;decisions++;
+    slot.earliest=t+after;clearEvidence();gate=t+1150;return true
+  }
+  function average(list){
+    const m={frame50:0,frame75:0,draw50:0,draw75:0,over28:0};
+    for(const x of list)for(const k in m)m[k]+=x[k]/list.length;
+    return m
+  }
+  function decide(m,t){
+    if(slot.phase==='try-low'){
+      slot.trial.push(m);if(slot.trial.length<2)return false;
+      const enough=benefit(slot.before,average(slot.trial));slot.before=null;
+      if(enough){slot.phase='steady';slot.wait=60000;slot.earliest=t+20000;lastReason='low-benefit';clearEvidence();return true}
+      const next=slot.wait;slot.wait=Math.min(300000,slot.wait*2);
+      return change('high','steady','no-repeatable-benefit',t,next)
+    }
+    if(slot.phase==='try-high'){
+      if(badWindow(m)){slot.bad++;slot.good=0}else{slot.good++;slot.bad=0}
+      if(slot.bad>=2){
+        const next=slot.wait;slot.wait=Math.min(300000,slot.wait*2);
+        return change('low','steady','high-probe-slow',t,next)
+      }
+      if(slot.good>=3){slot.phase='steady';slot.wait=60000;slot.earliest=t+12000;lastReason='high-recovered';clearEvidence();return true}
+      return false
+    }
+    if(t<slot.earliest)return false;
+    if(slot.level==='high'){
+      if(!badWindow(m)){slot.bad=0;slot.refs=[];return false}
+      slot.bad++;slot.refs.push(m);
+      if(slot.bad<2)return false;
+      slot.before=average(slot.refs);return change('low','try-low','sustained-slow',t,0)
+    }
+    slot.good=goodWindow(m)?slot.good+1:0;
+    if(slot.good<5)return false;
+    return change('high','try-high','headroom-probe',t,0)
+  }
+  function sample(t,delta,drawMs,canSimplify){
+    eligible=!!canSimplify;
+    if(!active||preference!=='auto'||!slot||t<gate)return false;
+    if(!eligible){
+      // A high-detail eligibility probe can overestimate a shape that has no valid lower index.
+      // Do not strand Automatic in a provisional low level; wait across brief beat-dependent visibility changes.
+      if(slot.phase==='try-low'&&delta>0&&delta<1000){
+        missingLowMs+=Math.min(delta,300);
+        if(missingLowMs>=2400){slot.before=null;return change('high','steady','no-lower-geometry',t,60000)}
+      }
+      return false
+    }
+    missingLowMs=0;
+    if(!(delta>0&&delta<1000&&drawMs>=0&&drawMs<1000)){defer(t,600);return false}
+    if(!frames.length)from=t;
+    if(frames.length<MAX_SAMPLES){frames.push(delta);costs.push(drawMs)}
+    else {const j=overrun++%MAX_SAMPLES;frames[j]=delta;costs[j]=drawMs}
+    if(t-from<WINDOW||frames.length<MIN_SAMPLES)return false;
+    const count=frames.length,span=t-from;frames.sort((a,b)=>a-b);costs.sort((a,b)=>a-b);
+    const q=(a,p)=>a[Math.round((count-1)*p)];
+    measure={frame50:q(frames,.5),frame75:q(frames,.75),draw50:q(costs,.5),draw75:q(costs,.75),
+      over28:frames.filter(x=>x>=28).length/count,samples:count,windowMs:span,at:t};
+    clearWindow();return decide(measure,t)
+  }
+  function get(){return {preference,level:level(),scene:context,eligible,active,phase:slot?slot.phase:'steady',lastReason,
+    measure:measure?{...measure}:null,decisions,quietUntil:gate,nextCheck:slot?slot.earliest:0}}
+  return {enter,run,defer,setPreference,sample,get,level};
+}
+const hdQualityRuntime=(()=>{
+  const el=document.getElementById('hdModelQualitySelect'),status=document.getElementById('hdModelQualityStatus');
+  const storageKey='hd.v1.modelDetail'; // The automatic decision is never persisted, only an explicit preference.
+  let saved='auto';try{saved=localStorage.getItem(storageKey)||saved}catch{}
+  const c=makeHDDetailController(saved,performance.now());
+  const names=['anatomy','coronary','conduction','autonomic','echo','integrated'],views=['exterior','section','transparent'];
+  const dragging=new Set();let redraw=()=>{},mode=-1,view=-1,lastContext=NaN,lastEligible=false,lastActual=false,sceneLabel='startup';
+  let automatic=c.get().preference==='auto',focused=document.hasFocus(),tour=null,awaitingDraw=false;
+  const meshStats=()=>typeof window.HDMeshQuality?.stats==='function'?window.HDMeshQuality.stats():null;
+  const en=()=>document.documentElement.lang.toLowerCase().startsWith('en');
+  const setText=(element,text)=>{if(element.textContent!==text)element.textContent=text};
+  function labels(){
+    const english=en(),s=c.get(),pick=(zh,eng)=>english?eng:zh;
+    setText(document.getElementById('hdModelQualityLabel'),pick('模型画质','Model detail'));
+    const guide=document.getElementById('manual'),guideHint=pick('图谱说明与参考资料','Atlas guide and references');
+    if(guide.title!==guideHint){guide.title=guideHint;guide.setAttribute('aria-label',guideHint)}
+    const options=english?['Automatic','Full detail','Lower detail']:['自动','高画质','低负载'];
+    for(let i=0;i<options.length;i++)setText(el.options[i],options[i]);
+    el.value=s.preference;
+    const description=pick('自动从原画质开始，持续卡顿才试用低模。有余量会再试原画质；超声、剖面切缘及生理计算保持原精度。',
+      'Automatic starts at full detail and only tries lower detail after sustained slow frames. It retries full detail as performance recovers. Echo, cut surfaces and physiology stay at full precision.');
+    setText(document.getElementById('hdModelQualityAbout'),description);
+    el.title=description;
+    const snapshot=dialog.open?meshStats():null;
+    const actualShown=snapshot?!!(snapshot.low&&snapshot.changedMeshes>0):(automatic?lastActual:(s.level==='low'&&lastEligible));
+    const actual=awaitingDraw?pick('正在应用…','Applying…'):actualShown&&s.level==='low'?pick('当前：部分结构使用低模','Now: some structures at lower detail'):
+      (s.level==='low'&&mode===4?pick('超声保留原画质','Echo: full detail'):
+       s.level==='low'&&mode!==-1?pick('此视图保持原画质','This view stays at full detail'):pick('当前：原画质','Now: full detail'));
+    setText(status,actual);
+  }
+  function scope(){
+    const mesh=window.HDMeshQuality;
+    if(typeof mesh?.eligible==='function')return mesh.eligible();
+    return mesh?.stats?.().eligible===true
+  }
+  function enter(m,v,context){
+    if(context===lastContext)return;
+    mode=m;view=v;lastContext=context;
+    if(c.enter(context,performance.now())){
+      sceneLabel=names[m]+':'+(m===4?'echo':views[v]);
+      lastEligible=false;lastActual=false;
+      if(dialog.open)labels();
+    }
+  }
+  function tick(stamp,delta,drawMs){
+    // Explicit locks never run the sampling/controller path in the ordinary drawing loop.
+    if(!automatic&&!dialog.open)return;
+    const possible=scope(),wasLow=c.level()==='low';
+    const actual=possible&&wasLow;
+    const scopeChanged=possible!==lastEligible||actual!==lastActual;
+    lastEligible=possible;lastActual=actual;
+    const changed=automatic&&dragging.size===0&&c.sample(stamp,delta,drawMs,possible);
+    if(changed)redraw();
+    if((scopeChanged||changed||awaitingDraw)&&dialog.open){awaitingDraw=false;labels()}else if(awaitingDraw){awaitingDraw=false}
+  }
+  function setPreference(p){
+    if(!['auto','high','low'].includes(p))return false;
+    c.setPreference(p,performance.now());automatic=p==='auto';if(automatic)focused=document.hasFocus();
+    try{localStorage.setItem(storageKey,p)}catch{}
+    awaitingDraw=dialog.open;labels();redraw();return true
+  }
+  function readState(){
+    const s=c.get(),mesh=meshStats();
+    const actual=!!(mesh?.low&&mesh?.changedMeshes>0);
+    return {preference:s.preference,effective:actual?'low':'high',level:s.level,scene:sceneLabel,sceneKey:s.scene,
+      eligible:mesh?.eligible===true,lastReason:s.lastReason,phase:s.phase,measure:s.measure,decisions:s.decisions,
+      currentDrawEligible:scope(),sampling:s.active&&focused&&!document.hidden&&s.preference==='auto'&&scope()&&!dragging.size&&performance.now()>=s.quietUntil,
+      quietUntil:s.quietUntil,nextCheck:s.nextCheck,mesh}
+  }
+  el.addEventListener('change',()=>setPreference(el.value));
+  const hold=(duration=950)=>c.defer(performance.now(),duration);
+  document.addEventListener('pointerdown',e=>{dragging.add(e.pointerId);hold()},{capture:true,passive:true});
+  const release=e=>{if(dragging.delete(e.pointerId))hold()};
+  for(const event of ['pointerup','pointercancel'])window.addEventListener(event,release,{capture:true,passive:true});
+  for(const event of ['wheel','keydown','change','input'])document.addEventListener(event,()=>hold(),{capture:true,passive:true});
+  for(const event of ['visibilitychange','fullscreenchange'])document.addEventListener(event,()=>{focused=document.hasFocus();if(document.hidden||!focused)c.run(false,performance.now());dragging.clear();hold(1500)});
+  for(const event of ['resize','blur','focus','pageshow'])window.addEventListener(event,()=>{focused=document.hasFocus();if(document.hidden||!focused)c.run(false,performance.now());dragging.clear();hold(1500)},{passive:true});
+  const dialog=el.closest('dialog');
+  new MutationObserver(()=>{if(dialog.open){lastEligible=scope();labels()}else{awaitingDraw=false}hold(1000)}).observe(dialog,{attributes:true,attributeFilter:['open']});
+  new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  labels();
+  window.HDModelQuality=Object.freeze({isLow:()=>c.level()==='low',isAutomatic:()=>automatic,getState:readState,setPreference});
+  function play(active,stamp){
+    if(!automatic)return;
+    if(!tour)tour=document.getElementById('walk');
+    c.run(active&&focused&&tour?.hidden!==false,stamp)
+  }
+  return {enter,tick,play,bind:f=>{redraw=f}};
+})();

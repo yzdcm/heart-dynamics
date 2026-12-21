@@ -14,12 +14,17 @@ def main():
     version=(ROOT/'VERSION').read_text('ascii').strip()
     require(re.fullmatch(r'V[1-9][0-9]*(?:\.[1-9][0-9]*)?',version),'invalid product version')
     name='心脏动力学-'+version+'.html'
-    line=(ROOT/'release.sha256').read_text('utf-8').rstrip('\n')
-    match=re.fullmatch(r'([0-9a-f]{64})  (.+)',line)
-    require(match and match[2]==name,'checksum file does not identify the canonical HTML')
-    require(sorted(p.name for p in ROOT.glob('*.html'))==[name],'expected exactly one root HTML')
+    entries={}
+    release_pattern=r'([0-9a-f]{64})  (心脏动力学-V[1-9][0-9]*(?:\.[1-9][0-9]*)?\.html)'
+    for line in (ROOT/'release.sha256').read_text(encoding='utf-8').splitlines():
+        match=re.fullmatch(release_pattern,line)
+        require(match and match[2] not in entries,'invalid or duplicate release checksum')
+        entries[match[2]]=match[1]
+    require(name in entries,'checksum file does not identify the canonical HTML')
+    require({p.name for p in ROOT.glob('*.html')}==set(entries),'unexpected or missing root HTML')
+    for file,expected in entries.items():
+        require(sha256((ROOT/file).read_bytes()).hexdigest()==expected,f'{file} does not match its SHA-256')
     data=(ROOT/name).read_bytes()
-    require(sha256(data).hexdigest()==match[1],'root HTML does not match its SHA-256')
     meta=json.loads((ROOT/'manifest.json').read_text('utf-8'))
     require(all(len(meta[k])==len(set(meta[k])) for k in ('parts','worker_parts')),'duplicate source entry')
     used=set(meta['parts'])|set(meta['worker_parts'])
@@ -31,5 +36,5 @@ def main():
         if args.syntax_check:cmd.append('--syntax-check')
         subprocess.run([*cmd,str(rebuilt)],check=True)
         require(rebuilt.read_bytes()==data,'source build differs from ready-to-open root HTML')
-    print(f'PASS {name}: {len(data)} bytes, {match[1]}, {len(used)} runtime source files, exact rebuild.')
+    print(f'PASS {name}: {len(data)} bytes, {entries[name]}, {len(used)} runtime source files, exact rebuild.')
 if __name__=='__main__':main()

@@ -1,2 +1,49 @@
 </script>
+<script id="hdPreferencesBindings">
+// No timer, extra render loop or independent preferences state. Existing buttons/selects keep their handlers.
+(()=>{
+ const id=x=>document.getElementById(x),d=id('hdPreferences'),open=id('hdOpenSettings'),guide=id('hdGuideSettings'),
+       close=id('hdCloseSettings'),reset=id('hdResetLayout'),sourceReset=id('paneReset'),expand=id('expand'),heading=id('hdPrefsTitle');
+ let origin=null,downOutside=false;
+ const english=()=>document.documentElement.lang.startsWith('en');
+ function name(el,zh,en){const text=english()?en:zh;el.title=text;el.setAttribute('aria-label',text)}
+ function layoutState(){
+   const changed=!!sourceReset&&(!sourceReset.hidden||expand?.getAttribute('aria-pressed')==='true');
+   reset.disabled=!changed;id('hdResetDefault').hidden=changed;id('hdResetAction').hidden=!changed
+ }
+ function locale(){
+   name(open,'设置','Settings');name(guide,'打开设置','Open settings');name(close,'关闭设置','Close settings');
+   name(id('langChoice'),'切换为英文','Switch to Chinese');
+   layoutState()
+ }
+ function show(e){
+   if(d.open)return;
+   origin=e.currentTarget;locale();id('hdPrefsBody').scrollTop=0;d.showModal();
+   open.setAttribute('aria-expanded','true');guide.setAttribute('aria-expanded','true');
+ }
+ open.addEventListener('click',show);guide.addEventListener('click',show);
+ close.addEventListener('click',()=>d.close());
+ d.addEventListener('close',()=>{
+   open.setAttribute('aria-expanded','false');guide.setAttribute('aria-expanded','false');
+   const el=origin;origin=null;downOutside=false;
+   if(el?.isConnected&&document.activeElement!==el&&!d.open&&(!document.querySelector('dialog[open]')||el.closest('dialog[open]')))el.focus({preventScroll:true})
+ });
+ d.addEventListener('keydown',e=>{
+   if(e.key==='Escape'){e.stopPropagation();return} // Native cancel: also works with an open select; don't clear the model selection.
+   if(e.key!=='Tab')return;
+   const controls=[...d.querySelectorAll('button:not(:disabled),select:not(:disabled)')].filter(x=>x.getClientRects().length);
+   if(controls.length&&((e.shiftKey&&document.activeElement===controls[0])||(!e.shiftKey&&document.activeElement===controls.at(-1)))){
+     e.preventDefault();controls[e.shiftKey?controls.length-1:0].focus()
+   }
+ });
+ const outside=e=>{if(e.target!==d)return false;const b=d.getBoundingClientRect();return e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom};
+ d.addEventListener('pointerdown',e=>{downOutside=e.isPrimary&&outside(e)});
+ d.addEventListener('pointercancel',()=>{downOutside=false});
+ d.addEventListener('click',e=>{if(downOutside&&outside(e))d.close();downOutside=false});
+ reset.addEventListener('click',()=>{sourceReset?.click();layoutState();if(reset.disabled)close.focus({preventScroll:true})});
+ if(sourceReset){const changes=new MutationObserver(()=>{if(d.open)layoutState()});changes.observe(sourceReset,{attributes:true,attributeFilter:['hidden']});if(expand)changes.observe(expand,{attributes:true,attributeFilter:['aria-pressed']})}
+ new MutationObserver(locale).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ locale()
+})();
+</script>
 </body></html>

@@ -821,6 +821,147 @@ function fade(m,x){
  }
  m.uniforms.alpha.value=x; m.visible=x>.001;
 }
+// Display-only LOD. Canonical geometry always remains available to picking,
+// sectioning, echo, deformation, the solvers, and interpolation of physiological signals.
+const hdqGroups=new Map(),hdqEntries=[],hdqProxyMap=new WeakMap();
+const hdqWallPackets={"back":[172131,1176,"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"],"front":[144186,1236,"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"]};
+const hdqSignals=[];let hdqSignalsLow=false,hdqSignalVisible=0,hdqFallbacks=0;
+const hdqLast={mode:-1,view:-1,eligible:false,low:false,changed:0};
+function hdqEnroll(o,key,owner,parcel,make){
+ const src=o.geometry;
+ let list=hdqGroups.get(owner);if(!list)hdqGroups.set(owner,list=[]);
+ const e={o,src,key,owner,parcel,make,lo:null};if(key==='signal')hdqSignals.push(e);else list.push(e);hdqEntries.push(e);return o
+}
+// A proxy has its own element buffer; attributes and the original bounds are
+// shared, not resampled. Updated EP/contact attributes retain their original IDs.
+function hdqIndexProxy(g,idx){
+ const v=new T.BufferGeometry();v.setIndex(new T.BufferAttribute(idx,1));v.attributes=g.attributes;
+ v.boundingBox=g.boundingBox;v.boundingSphere=g.boundingSphere;return v
+}
+function hdqSphereIndices(geo){
+ const w=geo.parameters.widthSegments,h=geo.parameters.heightSegments;
+ // For model node glyphs, take every other original meridian/parallel. The poles,
+ // centre, interpolation data, seam, and positions of retained vertices are exact.
+ if(w!==22||h!==14)throw Error('Node glyph topology changed');
+ const a=[],at=(y,x)=>y*(w+1)+x;
+ for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2){
+  const A=at(y,x+2),B=at(y,x),C=at(y+2,x),D=at(y+2,x+2);
+  if(y)a.push(A,B,D);if(y+2<h)a.push(B,C,D)
+ }
+ return hdqIndexProxy(geo,Uint16Array.from(a))
+}
+function hdqTubeProxy(g,n,w,rad){
+ const p=g.attributes.position,vm=g.attributes.vmorph?.array,am=g.attributes.amorph?.array;
+ if(p.count!==(n+1)*(w+1)||g.index.count!==n*w*6)return g;
+ const a=p.array,rings=[0],ix=[];
+ // Keep every radial vertex. Omit only alternate interior rings whose full ring
+ // (and both morph channels) is close to the corresponding chord. Preserve the
+ // centreline's endpoints, aperture, radius sampling and every route/branch.
+ for(let y=1;y<n;y++){
+  if((y&1)===0){rings.push(y);continue;}
+  let ok=true;
+  for(let j=0;j<=w&&ok;j++){
+   const i=3*(y*(w+1)+j),span=3*(w+1);
+   const bend=(b)=>{if(!b)return 0;
+    const x=b[i]-(b[i-span]+b[i+span])*.5,y=b[i+1]-(b[i+1-span]+b[i+1+span])*.5,z=b[i+2]-(b[i+2-span]+b[i+2+span])*.5;
+    return Math.hypot(x,y,z)
+   };
+   if(bend(a)+bend(vm)+bend(am)>Math.min(.0045,rad*.14))ok=false
+  }
+  if(!ok)rings.push(y)
+ }
+ rings.push(n);
+ for(let y=1;y<rings.length;y++)for(let j=0;j<w;j++){
+  const b=rings[y-1]*(w+1)+j,c=rings[y]*(w+1)+j;
+  ix.push(b,b+1,c,c,b+1,c+1)
+ }
+ return ix.length<g.index.count?hdqIndexProxy(g,Uint16Array.from(ix)):g
+}
+function hdqWallProxy(g,packet){
+ const [len,n,data]=packet,old=g.index.array;
+ if(old.length!==len)return g;
+ const pairs=decode(data,Uint16Array),replace=new Uint16Array(g.attributes.position.count);
+ if(pairs.length!==n*2)return g;
+ for(let k=0;k<pairs.length;k+=2)replace[pairs[k]]=pairs[k+1]+1;
+ const out=new Uint16Array(old.length-n*6);let end=0;
+ for(let k=0;k<old.length;k+=3){
+  const a=old[k],b=old[k+1],c=old[k+2],A=replace[a]?replace[a]-1:a,B=replace[b]?replace[b]-1:b,C=replace[c]?replace[c]-1:c;
+  if((a!==A||b!==B||c!==C)&&(A===B||B===C||C===A))continue;
+  if(end+3>out.length)return g;
+  out[end++]=A;out[end++]=B;out[end++]=C
+ }
+ return end===out.length?hdqIndexProxy(g,out):g
+}
+function hdqLowGeom(e){
+ if(e.lo)return e.lo;
+ let p=hdqProxyMap.get(e.src);if(!p){
+  // A proxy is optional: unsupported layouts or allocation errors affect only this
+  // display item. Do not catch or hide any error from the canonical renderer.
+  try{p=e.make(e.src)||e.src;}catch(err){p=e.src;hdqFallbacks++;}
+  hdqProxyMap.set(e.src,p);
+ }
+ return e.lo=p
+}
+function hdqSetSignals(on){
+ if(on===hdqSignalsLow)return;
+ for(let i=0;i<hdqSignals.length;i++){const e=hdqSignals[i];e.o.geometry=on?hdqLowGeom(e):e.src;}
+ hdqSignalsLow=on
+}
+function hdqWallGate(){
+ // Remain inside the certified shell-pose envelope; a close inspection or a new
+ // out-of-range physiological preset immediately uses the full native wall.
+ const a=shapeU.value,t=toneU.value;
+ if(state.zoom>1.35||a.x<-.27||a.x>1.27||a.y<-.27||a.y>1.27||t.x<0||t.x>2.5||t.y<0||t.y>2.5)return false;
+ return (state.mode===0||state.mode===5)&&state.view===0&&
+  !pickedU.value&&surface.visible&&frontG.visible&&!skin.transparent&&!anterior.transparent
+}
+function hdqFrozen(){return state.mode===4}
+function hdqActive(e,gate){
+ const o=e.o;return (state.view===0||e.key==='signal')&&(e.key!=='wall'||gate)&&!((e.parcel&&!e.parcel.visible)||!o.visible||
+  (o.layers.mask&camera.layers.mask)===0||!o.material.visible)
+}
+const hdqActivePass=[];
+function hdqRender(){
+ const fenced=hdqFrozen(),low=!fenced&&!!window.HDModelQuality?.isLow?.(),gate=!fenced&&hdqWallGate(),s=hdqLast;
+ hdqSetSignals(low);
+ s.view=state.view;s.mode=state.mode;s.eligible=!fenced&&(hdqSignalVisible>0||gate||state.view===0&&(elect.visible||nerves.visible));s.low=low;s.changed=low?hdqSignalVisible:0;
+ if(fenced)return webgl.render(scene,camera);
+ // The full-resolution path does not generate any lower geometry, swap indices or
+ // traverse invisible render groups. A boolean eligibility probe does not allocate.
+ if(!low)return webgl.render(scene,camera);
+ try{
+  for(const [owner,ls] of hdqGroups){
+   if(!owner.visible)continue;
+   for(let k=0;k<ls.length;k++){
+    const e=ls[k];if(e.o.geometry!==e.src||!hdqActive(e,gate))continue;
+    const p=hdqLowGeom(e);if(p===e.src)continue;
+    hdqActivePass.push(e);e.o.geometry=p;s.eligible=true;s.changed++
+   }
+  }
+  return webgl.render(scene,camera)
+ }finally{
+  for(let i=hdqActivePass.length-1;i>=0;i--){const e=hdqActivePass[i];e.o.geometry=e.src;}
+  hdqActivePass.length=0
+ }
+}
+function hdqStats(){
+ const fenced=hdqFrozen(),gate=!fenced&&hdqWallGate();
+ let changed=0,high=0,lo=0,targets=0;const byKind={};
+ if(!fenced)for(let n=0;n<hdqEntries.length;n++){
+   const e=hdqEntries[n];if(!e.owner.visible||!hdqActive(e,gate))continue;
+   const src=e.src,p=e.lo;const h=src.index.count/3,l=p?p.index.count/3:null;
+   const k=byKind[e.key]??={meshes:0,highTriangles:0,lowTriangles:0,unknown:0};
+   targets++;high+=h;k.meshes++;k.highTriangles+=h;
+   if(l!=null){lo+=l;k.lowTriangles+=l;if(l<h)changed++;}else{k.unknown++;}
+ }
+ const known=Object.values(byKind).every(k=>!k.unknown),last=hdqLast,low=!fenced&&last.mode===state.mode&&last.view===state.view&&last.low;
+ return {scene:state.mode,view:state.view,eligible:!fenced&&targets>0,low,changedMeshes:low?changed:0,fallbacks:hdqFallbacks,targetMeshes:targets,
+  highTriangles:high,lowTriangles:known?lo:null,savedTriangles:low&&known?high-lo:0,
+  byKind,scope:'visible whitelisted nodes before frustum culling; null means low buffers not built'}
+}
+window.HDMeshQuality=Object.freeze({eligible:()=>!hdqFrozen()&&hdqLast.view===state.view&&hdqLast.mode===state.mode&&hdqLast.eligible,
+ stats:hdqStats});
+
 function mesh(geo,m,parent,order=0){
  const o=fixedLocal(new T.Mesh(geo,m));if(meshTag)setTag(o,meshTag);o.renderOrder=order;parent.add(o);return o;
 }
@@ -923,6 +1064,8 @@ function tissueGeometry(key){
 }
 const skin=mat(0,1,.223),anterior=mat(0,1,.22),cutMat=mat(0,2,.07);
 const backWall=mesh(tissueGeometry("back"),skin,surface),frontWall=mesh(tissueGeometry("front"),anterior,frontG,5),cutWall=mesh(tissueGeometry("rim"),cutMat,cutG);
+hdqEnroll(backWall,'wall',surface,null,g=>hdqWallProxy(g,hdqWallPackets.back));
+hdqEnroll(frontWall,'wall',frontG,null,g=>hdqWallProxy(g,hdqWallPackets.front));
 // Stitch rest-space normals as well as positions along the common seam.
 // The two baked halves are otherwise independently smoothed.
 {
@@ -975,7 +1118,8 @@ function tube(pts,r,m,parent,opt={}){
 }
 function ball(center,scale,m,parent,order=0){
  const g=new T.SphereGeometry(1,22,14);g.scale(...scale);g.translate(...center);
- return mesh(bindGeo(g),m,parent,order)
+ const o=mesh(bindGeo(g),m,parent,order);
+ return parent===elect||parent===nerves?hdqEnroll(o,'node',parent,null,hdqSphereIndices):o
 }
 const artery=mat(0xd54442,6,.26), pulm=mat(0x4688b9,5,.24),vena=mat(0x476da5,5,.23),pvMat=mat(0xda5149,5,.23);
 const deepBlood=mat(0x520f1c,6,.04),blueBlood=mat(0x132b4c,5,.05);

@@ -2,6 +2,12 @@
 
 **简体中文** | [English](#english)
 
+## V1.2 · 2026-12-21
+
+- **新增设置面板**：六个模块共用齿轮入口，集中调整模型画质、资源准备、语言和窗格布局复位。
+- **新增自适应低负载**：默认自动，也可锁定高画质或低负载。仅在适合的视图简化部分绘制；自动／低负载下，远离屏幕的心脏和若干监护图表不再无谓地重绘。滚回时显示当前心搏。未降低分辨率，也未改动生理求解、心音或超声。
+- **验证范围**：Windows Edge 的实际 AMD 核显，390 × 760 CSS 窄屏、DPR 2。在综合联动中，滚到 Wiggers 图表时，回调间隔 p95 从 30.3 ms 降至 18.2 ms（与前一设置候选同档位对比）。宽屏不保证更快，未在手机实测。见 [V1.2 技术说明](docs/TECHNICAL_REPORT_V1.2.md)。
+
 ## V1.1 · 2026-12-19
 
 ### 显示与交互
@@ -24,6 +30,12 @@
 
 <a name="english"></a>
 ## English
+
+### V1.2 · 2026-12-21
+
+- **Settings panel:** One gear across all six modules brings together model quality, resource preparation, language and viewport-layout reset.
+- **Adaptive lower-load mode:** Auto by default, with manual High and Low. Only eligible rendering uses simplified meshes. Auto and Low skip unnecessary painting of the offscreen heart and selected charts, then show the current phase when they return. Canvas resolution, the solver, heart sounds and ultrasound are unchanged.
+- **Evidence:** On actual AMD integrated graphics in Windows Edge at a narrow 390 × 760 CSS viewport and DPR 2, scrolling to the Wiggers diagram in the integrated view changed p95 render-callback intervals from 30.3 to 18.2 ms against the prior Settings candidate at the same quality. Wide-screen gains are not guaranteed, and no physical phone was tested. See the [V1.2 technical notes](docs/TECHNICAL_REPORT_V1.2.md#english).
 
 ### V1.1 · 2026-12-19
 

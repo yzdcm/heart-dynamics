@@ -330,6 +330,7 @@ function queueA4LocatorLinks(){
  webgl.queueFrameLinks(objects,scene,camera)
 }
 function renderLinked(f){
+ hdqSetSignals(false);
  const c=us.gatePoint,visible=us.wave===0&&c;
  liveBeam.visible=!!visible||us.wave===2;
  liveBeam.rotation.z=us.wave===2?-scanAngle():visible?-Math.atan2(c[0],c[1]):0;

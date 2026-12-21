@@ -70,9 +70,10 @@ function chartFrame(f){
  if(!chart)return;
  const {w,h,cw,rh,amp,lab,xscale,bw,bh,cols,rows}=chart;
  let g=ecgCtx;
- if(w)g.drawImage(ecgGrid,0,0,w,h);
+ const paintECG=w&&!(hdViewportBudget?.mask&2);
+ if(paintECG)g.drawImage(ecgGrid,0,0,w,h);
  const {rr,pa,pr,qr,tw}=f.tm;
- for(let j=0;w&&j<12;j++){
+ for(let j=0;paintECG&&j<12;j++){
    const col=Math.floor(j/rows),Y=(j%rows)*rh,base=Y+rh*(j===3||j===6||j===7?.382:.601);
    let x0=col*cw+lab,x1=(col+1)*cw-7,xp=mix(x0,x1,.843),v=trace[j];
    let trail=g.createLinearGradient(x0,0,xp,0);
@@ -91,6 +92,7 @@ function chartFrame(f){
    line(g,xp,Y,xp,Y+rh,'#81ddc333',1);
    disk(g,xp,base-amp*sample(v,f.t,rr),2.09,'#b0ffec');
  }
+ if(hdViewportBudget?.mask&4)return;
  g=oneCtx;g.clearRect(0,0,bw,bh);
  const a=state.panel===7?33:6,b=bw-(state.panel===7?9:6),frac=(b-a)/rr,cursor=a+f.e*frac;
  const amp2=bh*(lead===6||lead===7?.407:lead===8?.34:.354),base2=bh*(lead===3||lead===6||lead===7?.403:lead===8?.56:.712);

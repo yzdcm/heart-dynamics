@@ -15,6 +15,7 @@
     "src/layout/dialogs.html",
     "src/layout/atlas-guide.html",
     "src/vendor/three-r160.js",
+    "src/layout/adaptive-rendering.html",
     "src/layout/open-app.html",
     "src/assets/chamber-surfaces.js",
     "src/assets/fixed-section-myo-finish.js",

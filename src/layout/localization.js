@@ -72,7 +72,7 @@ function localizeField(n,key){
 const transAttrs=['title','aria-label','placeholder','label','aria-valuetext'];
 function localizeTree(n){
  if(n.nodeType===3){localizeField(n,'');return}
- if(n.nodeType!==1||n.matches('script,style,#echoFailure,#pages,#langChoice,#help>.article:not(.enGuide),.apZh,#apSites,#apPairs,#apTable'))return;
+ if(n.nodeType!==1||n.matches('script,style,#echoFailure,#hdPreferences,#hdOpenSettings,#hdGuideSettings,#hdModelQualityBar,#pages,#langChoice,#help>.article:not(.enGuide),.apZh,#apSites,#apPairs,#apTable'))return;
  for(const k of transAttrs)if(n.hasAttribute(k))localizeField(n,k);
  for(const child of n.childNodes)localizeTree(child)
 }

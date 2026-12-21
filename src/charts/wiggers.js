@@ -20,7 +20,15 @@ function wigSound(m,j){
  if(!group.has(key))group.set(key,pcgSample(m,j,sound.site));
  return group.get(key)
 }
+function syncWigControls(beat,rr,t){
+ read('wigLead',leadNames[lead]+' 导联');
+ const evt=nextLeftEvent(beat,t);
+ $('wigStep').disabled=!evt;
+ $('wigStep').title=evt?epLang('跳至'+(evt.key==='mv'?'二尖瓣':'主动脉瓣')+(evt.open?'开放':'关闭'),'Go to '+(evt.key==='mv'?'MV':'AV')+(evt.open?' opening':' closure'))+' · '+Number(evt.local.toFixed(1))+' ms':epLang('本搏无瓣膜事件','No transitions this beat');
+ wig.setAttribute('aria-valuemax',Number(rr.toFixed(1)));wig.setAttribute('aria-valuenow',Number(t.toFixed(1)));
+}
 function drawWiggers(f){
+ if(hdViewportBudget?.mask&8){syncWigControls(f.h,f.tm.rr,f.t);return}
  const box=chartBox('wigChart');if(!box)return;
  const {g,w,h}=box,{tm:m,j,p,t,h:beat}=f,{L,R,top,base,y}=wigLayout(w,h);
  if(R-L<40||h<120)return;
@@ -107,11 +115,7 @@ function drawWiggers(f){
  vertical(now,'#fff4c0d9');disk(g,now,top,3,'#ffdf95');
  stamp(L,base+11,'0',muted,'center');stamp(R,base+11,String(Math.round(rr)),muted,'right');
  stamp(clamp(now,L+34,R-46),base+11,Number(t.toFixed(1))+' ms','#ffde9c','center',fs,600);
- read('wigLead',leadNames[lead]+' 导联');
- const evt=nextLeftEvent(beat,t);
- $('wigStep').disabled=!evt;
- $('wigStep').title=evt?epLang('跳至'+(evt.key==='mv'?'二尖瓣':'主动脉瓣')+(evt.open?'开放':'关闭'),'Go to '+(evt.key==='mv'?'MV':'AV')+(evt.open?' opening':' closure'))+' · '+Number(evt.local.toFixed(1))+' ms':epLang('本搏无瓣膜事件','No transitions this beat');
- wig.setAttribute('aria-valuemax',Number(rr.toFixed(1)));wig.setAttribute('aria-valuenow',Number(t.toFixed(1)));
+ syncWigControls(beat,rr,t);
 }
 function wigScrub(e){
  const b=wig.getBoundingClientRect(),{L,R}=wigLayout(b.width,b.height);

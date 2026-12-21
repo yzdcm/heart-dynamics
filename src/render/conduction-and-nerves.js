@@ -23,6 +23,7 @@ const saNode=bead(elect,SA,.098,gold),avNode=bead(elect,AV,.086,gold);
 function fiber(pts,kind,tag,clock,r=.029,pulse=true,right=0,left=0){
  const m=tracerMat(0xffbf51,r<.021?.74:.96,7),path=curve(pts);
  const obj=tube(path,r,m,elect,{w:7,n:32,end:r*.79,right,left,order:15});
+ hdqEnroll(obj,'pathway',elect,null,g=>hdqTubeProxy(g,32,7,r));
  const arc=path.getLengths(240);
  const knot=i=>arc[Math.round(i*240/(pts.length-1))]/arc[240];
  const seg={kind,tag,obj,path,right,left,clock,knot,pts};
@@ -202,7 +203,8 @@ function nodeFrame(node,t){
 const plex=[.178,2.086,1.05],gang=[-1.54,1.59,.263],gang2=[.713,.805,.323];
 function nerve(pts,sym,r=.031,pulsed=true){
  const col=sym?0xbb93ff:0x52edc3,m=tracerMat(col,.90);
- tube(pts,r,m,nerves,{end:r*.58,n:30,w:8,order:15});
+ const displayNerve=tube(pts,r,m,nerves,{end:r*.58,n:30,w:8,order:15});
+ hdqEnroll(displayNerve,'pathway',nerves,null,g=>hdqTubeProxy(g,30,8,r));
  nerveMats.push([m,sym]);
  if(pulsed)stream(nerves,pts,sym?3:4,'neural',2,.056,{bead:true})
 }

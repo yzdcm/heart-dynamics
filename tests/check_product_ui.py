@@ -21,7 +21,13 @@ def check_file(browser, filename, strict=False, desktop_only=False):
         return p
     def lang(p, code):
         if p.locator("html").get_attribute("lang") != code:
+            preferences = p.locator("#hdOpenSettings")
+            if preferences.count():
+                preferences.click()
+                p.locator("#hdPreferences[open]").wait_for()
             p.locator("#langChoice").click()
+            if preferences.count():
+                p.locator("#hdCloseSettings").click()
         assert p.locator("html").get_attribute("lang") == code
     def ax(p, s):
         return next(iter(p.locator(s).aria_snapshot().splitlines()),"").strip()
