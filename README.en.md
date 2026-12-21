@@ -59,3 +59,7 @@ All files under `src/` are used by the page or Worker build. The HTML in `src/la
 Original code, teaching material, meshes and atlas thumbnails are [MIT-licensed](LICENSE). Three.js and Earcut retain their MIT and ISC terms. Keep the original license texts and attribution when redistributing; see [Notices](NOTICE.md#english).
 
 Medical professionals, students, cardiologists and researchers are welcome to [report issues](https://github.com/yzdcm/heart-dynamics/issues), including anatomical or physiological corrections. Please include the version, module or view, settings, and a reference when available. Do not include patient-identifiable data.
+
+## Feedback and collaboration
+
+For public corrections or feature requests, use [GitHub Issues](https://github.com/yzdcm/heart-dynamics/issues). For private feedback, academic discussion, or collaboration, email [yzdcmdsb@gmail.com](mailto:yzdcmdsb@gmail.com).
