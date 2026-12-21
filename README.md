@@ -61,3 +61,7 @@ python tests/check_product_ui.py "心脏动力学-V1.2.html" --browser "/path/to
 本项目的原创代码、教学说明、心脏模型和图谱缩略图以 [MIT 许可证](LICENSE) 发布。内嵌的 Three.js 与 Earcut 分别沿用其 MIT、ISC 许可。第三方署名及随成品分发时应保留的文件见 [NOTICE.md](NOTICE.md)。
 
 欢迎医学工作者、医学生、心脏专科医生和研究人员[提交问题](https://github.com/yzdcm/heart-dynamics/issues)，包括解剖或生理方面的指正。建议附上版本、模块或视图、相关设置，以及可用的参考资料；请勿附上可识别患者身份的数据。
+
+## 反馈与合作
+
+公开纠错或功能建议欢迎提交 [GitHub Issues](https://github.com/yzdcm/heart-dynamics/issues)。如需私下反馈、学术交流或合作，请联系 [yzdcmdsb@gmail.com](mailto:yzdcmdsb@gmail.com)。
