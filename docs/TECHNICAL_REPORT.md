@@ -2,7 +2,7 @@
 
 **简体中文** | [English](TECHNICAL_REPORT.en.md)
 
-> **版本范围：** 正文及实测证据对应归档 V1。当前 V1.1 的变化和复验见 [V1.1 技术增补](TECHNICAL_REPORT_V1.1.md)及[更新日志](../CHANGELOG.md)。
+> **版本范围：** 正文及实测证据对应归档 V1。后续版本分别见 [V1.1 技术增补](TECHNICAL_REPORT_V1.1.md)、[V1.2 画质与设置](TECHNICAL_REPORT_V1.2.md)以及 [V2 药理实验：方法、比较与验证](TECHNICAL_REPORT_V2.md)。下文的 V1 数据不是 V2 的验证结果。
 
 **面向读者：** 用它讲授正常心脏生理的教师、希望读懂波形的医学生，以及维护模拟器的开发者。本文对应[公开 V1 源码快照 `bd2e2f5`][repo]。该快照根目录的 [心脏动力学-V1.html][product] 为可直接打开的离线成品，共 **5,282,108 字节**，[发行清单][hash]列出的 SHA-256 为 `efda0fcca3e4504d64a1c894892c38a0be4c790b23f4bf4aadc4948bd2c89a2a`。
 

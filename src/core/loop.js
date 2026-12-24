@@ -278,7 +278,7 @@ function draw(){
    updatePose(f);updateLeaflets(f);
    try{echoFrame(f);renderLinked(f)}
    catch(err){failEcho(err)}
-   if(state.mode===4){hud(f);dirty=false;return}
+   if(state.mode===4){hud(f);rxFrame(f);dirty=false;return}
  }
  updatePose(f);
  // Only presentation is culled. Current physiology, electrical fields, HUD and accessible controls stay live.
@@ -287,7 +287,7 @@ function draw(){
  systemFrame(f);if(comboOn())comboFrame(f);
  poseCamera();
  if(!skip3D)withTeachingSection(renderModel,f);else showLabels();
- hud(f);
+ hud(f);rxFrame(f);
  dirty=false;
 }
 function playloop(stamp){

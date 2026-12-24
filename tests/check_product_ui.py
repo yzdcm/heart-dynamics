@@ -186,7 +186,7 @@ def check_file(browser, filename, strict=False, desktop_only=False):
     report["requests"] = dict(req)
     assert not report["errors"], report["errors"]
     assert not ({"http","https","ws","wss"} & set(req)), req
-    assert d["chaptersEn"] == d["chaptersZh"] == 13
+    assert d["chaptersEn"] == d["chaptersZh"] == 14
     assert d["echoPresets"] == 36 and d["echoScan"] == [924,652,0]
     assert d["tourInitial"] and d["tourReplay"] and not d["tourAfterReload"]
     assert d["tourFirstFocus"] == "wtNext" and d["tourExitFocus"] == d["atlasReturnFocus"] == "manual"

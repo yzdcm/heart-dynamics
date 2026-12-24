@@ -29,10 +29,11 @@ function setHandBank(i){
  all('.handGroup').forEach((g,j)=>g.hidden=j!==i)
 }
 function selectResponse(page){
+ if(page===3&&state.panel===3&&bodySim.page!==3)rxUI.restore=[3,bodySim.page];
  bodySim.page=page;
  all('[data-response]').forEach((el,i)=>el.setAttribute('aria-pressed',i===page));
- ['historyPane','feedbackPane','neuralPane'].forEach((id,i)=>$(id).hidden=i!==page);
- invalidate()
+ ['historyPane','feedbackPane','neuralPane','rxPane'].forEach((id,i)=>$(id).hidden=i!==page);
+ rxVisibility();invalidate()
 }
 function openResponse(page){
  selectResponse(page);setPanel(3);invalidate();
@@ -47,16 +48,19 @@ function switchScenario(scene){
  inputBody()
 }
 function replayExperiment(){
- cancelRange();startExperiment();state.clock=0;recalc()
+ cancelRange();startExperiment();rxCleanUI();state.clock=0;recalc()
 }
 function changeBodyMode(auto){
  const a=bodySim;
  if(auto===a.auto)return;
- // Replay the same stimulus from rest so each controller has the same initial volumes.
+ // A drug-free mode switch replays the stimulus. Preserve active exposure and filling during pharmacology trials.
  const ghost=a.history.filter(row=>row.sec>=a.onset).map(row=>({...row,sec:row.sec-a.onset}));
  a.ghost=a.scene!=='sleep'&&ghost.length>=3?ghost:null;
  if(!auto&&a.scene==='sleep'){a.scene='rest';a.respRate=respRateForScene(a,'rest')}
- a.auto=auto;replayExperiment()
+ a.auto=auto;
+ if(a.start.rx?.length){
+  a.ghost=null;cancelRange();a.track=null;recalc()
+ }else replayExperiment()
 }
 function toggleVent(){
  const a=bodySim;
@@ -135,6 +139,8 @@ function syncDeck(){
 }
 function responseNote(m){
  const a=bodySim,c=m.control;
+ if(a.page===3)return rxNote();
+ if(m.rx&&a.page===2)return epLang('交感和迷走读数为神经驱动。下游结区传导、心率和收缩增益还受药物调节。','Drives show neural input. Conduction, heart rate and contractility also include drug action.');
  if(a.page===2)return state.lock?epLang('教学对照只固定心率，传导和心肌仍受神经影响。','Rate held for comparison. Nodal and myocardial effects remain active.'):epLang('正负号表示相对静息的驱动变化。交感增强收缩、加快舒张，迷走主要作用于结区与心房。','Signed drive relative to rest. Sympathetic activity accelerates contraction and relaxation. Vagal effects favor nodes and atria.');
  if(!a.auto)return epLang('反射和中枢指令已关闭。心脏神经与血管分别设置，机械和局部血流效应仍保留。','Reflexes off. Set cardiac drive and vessels separately. Mechanical and local effects persist.');
  if(a.scene==='strain')return c.t<12?epLang('胸压升高短暂推高动脉压，随后回流减少，压力反射开始代偿。','Raised chest pressure briefly lifts BP. Venous return then falls and baroreflex compensation builds.'):epLang('解除加压后动脉压短暂下降，回流恢复可使血压反跳，心率减慢。','Release briefly lowers BP. Restored return can cause a pressure overshoot and reflex slowing.');
@@ -155,6 +161,12 @@ function renderFeedback(m){
   [epLang('体循环阻力','Systemic R'),h.svr.toFixed(1)+' WU','Δ '+signed(h.svr-a.ref.svr,1)]
  ];
  const rows=captions.map(r=>'<div><span>'+r[0]+'</span><b>'+r[1]+'</b><span>'+r[2]+'</span></div>').join('');
+ if(m.rx){
+  const [b1,a1,b2,m2]=m.rx.sites;
+  const part=(tag,r)=>tag+' '+signed(r.delta*100,1)+' pp';
+  captions.splice(3,0,[epLang('受体净激活','Receptor Δ'),part('β₁',b1),part('M₂',m2)]);
+  captions[5][2]='×'+m.rx.resistance.toFixed(2)+epLang(' 药物效应',' drug effect')
+ }
  const reason=!a.auto?epLang('手动输入 · 保留心脏及血流联动','Manual inputs · mechanics retained'):
    epLang('动脉与心肺感受器 → 自主神经 → 心脏与血管','Arterial & cardiopulmonary input → autonomic output');
  const text=a.auto?epLang('压力偏差 ','MAP error ')+signed(c.set-u.map,1)+' mmHg · '+epLang('反射性静脉动员 ','Reflex venous shift ')+signed(c.vein)+' mL':epLang('动脉压和充盈不再反向改变神经驱动。','Pressure and filling no longer adjust neural drive.');
@@ -194,6 +206,17 @@ function drawResponse(f){
  if(a.scene==='strain'&&a.onset+12<=last&&a.onset+12>=first){
    const at=x(a.onset+12);
    line(g,at,0,at,h-17,'#ffcd78a8');txt(g,at-3,9,epLang('解除','Release'),goldColor,'right',10)
+ }
+ if(a.rxSession){
+    let prev=Infinity;
+    for(const e of a.rxSession.events.slice().reverse()){
+      if(e.sec<first||e.sec>last)continue;
+      const xx=x(e.sec),left=xx>R-44;
+      g.setLineDash([3,3]);line(g,xx,0,xx,h-17,'#dfbaffc0');g.setLineDash([]);
+      if(prev-xx<56)continue;
+      const name=e.kind==='limit'?'PK':rxNames[e.id][2]+(e.kind==='stop'?' ■':e.kind==='inject'?' ↑':' ▶');
+      txt(g,xx+(left?-4:4),9,name,'#e5ccff',left?'right':'left',10,650);prev=xx
+    }
  }
  if(inspect)line(g,x(point.sec),0,x(point.sec),h-17,'#ffdb86');
  fields.forEach(([k,label,unit,d,half,color],i)=>{

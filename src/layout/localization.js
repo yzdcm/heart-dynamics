@@ -72,7 +72,7 @@ function localizeField(n,key){
 const transAttrs=['title','aria-label','placeholder','label','aria-valuetext'];
 function localizeTree(n){
  if(n.nodeType===3){localizeField(n,'');return}
- if(n.nodeType!==1||n.matches('script,style,#echoFailure,#hdPreferences,#hdOpenSettings,#hdGuideSettings,#hdModelQualityBar,#pages,#langChoice,#help>.article:not(.enGuide),.apZh,#apSites,#apPairs,#apTable'))return;
+ if(n.nodeType!==1||n.matches('script,style,#rxOpen,#rxTab,.rxHead,#rxPane,#echoFailure,#hdPreferences,#hdOpenSettings,#hdGuideSettings,#hdModelQualityBar,#pages,#langChoice,#help>.article:not(.enGuide),.apZh,#apSites,#apPairs,#apTable'))return;
  for(const k of transAttrs)if(n.hasAttribute(k))localizeField(n,k);
  for(const child of n.childNodes)localizeTree(child)
 }
@@ -94,9 +94,9 @@ function changeLanguage(en){
  localeWatch.disconnect();
  us.spectral=null;us.metrics=null;lab.beat=-1;
  document.documentElement.lang=en?'en':'zh-CN';
- document.title=en?'Cardiac Dynamics · Linked 3D Echocardiography':'心脏动力学 · 三维联动超声';
+ document.title=en?'Cardiac Dynamics V2 · Pharmacology Lab':'心脏动力学 V2 · 药理实验';
  langBtn.textContent=en?'中文':'English';langBtn.lang=en?'zh-CN':'en';
- localizeTree(document.body);cameraLabels();
+ localizeTree(document.body);cameraLabels();rxLanguage();
  if(en)localeWatch.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:transAttrs});
  syncDeck();if($('settings').open)showAllParams();renderGuide();labelState='';lastPhase=lastElec=-1;resize();invalidate();draw();
  try{localStorage.setItem('cardiacLanguage',en?'en':'zh')}catch{}

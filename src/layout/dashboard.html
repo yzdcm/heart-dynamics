@@ -58,11 +58,11 @@
    <div id="viewport">
     <div class="compass" aria-hidden="true"><div></div></div>
     <canvas id="heart" aria-label="心脏三维模型。拖动或按 Shift 加方向键旋转，滚轮可缩放。" aria-keyshortcuts="Shift+ArrowLeft Shift+ArrowRight Shift+ArrowUp Shift+ArrowDown" tabindex="0"></canvas>
-    <svg id="lines" aria-hidden="true"></svg><div id="annotations"></div><div id="flashLabels" aria-hidden="true"></div><div id="apPins" aria-hidden="true" hidden></div>
+    <canvas id="rxOverlay" aria-hidden="true" hidden></canvas><svg id="lines" aria-hidden="true"></svg><div id="annotations"></div><div id="flashLabels" aria-hidden="true"></div><div id="apPins" aria-hidden="true" hidden></div>
     <div id="noGL" role="alert" hidden>浏览器未能启动 WebGL。请使用已启用图形加速的新版 Edge 或 Chrome 打开图谱。</div>
    </div>
    <div class="viewfoot">
-    <div class="legend" id="legend"></div>
+    <div class="legend" id="legend"></div><canvas id="rxVasc" aria-hidden="true" hidden></canvas>
     <label id="apTarget" hidden><b>A</b><select id="apFilter" aria-label="取样范围"><option value="auto">自动取样</option><option value="wall">仅心肌</option><option value="fiber">仅传导</option></select></label>
     <div id="septCue" hidden><span>室间隔早期除极</span><b>QRS +<span id="septTime"></span> ms</b></div>
     <div class="cameraTools"><button id="turn" class="icon" title="前后翻转" aria-label="前后翻转"><svg><use href="#i-turn"/></svg></button><button id="minus" class="icon" title="缩小" aria-label="缩小"><svg><use href="#i-minus"/></svg></button><button id="plus" class="icon" title="放大" aria-label="放大"><svg><use href="#i-plus"/></svg></button><button id="reset" class="icon" title="恢复正面视角" aria-label="恢复正面视角"><svg><use href="#i-reset"/></svg></button></div>
@@ -181,8 +181,10 @@
     <div id="nervePanel" class="page" hidden>
      <div class="responseTabs" role="group" aria-label="全身反应">
       <button data-response="0">逐搏趋势</button><button data-response="1">反馈路径</button><button data-response="2">神经效应</button>
+      <button data-response="3" id="rxTab"></button>
       <button id="advanceBody" title="按当前条件逐搏快进约 10 秒模拟时间，不表示生理瞬变">模拟 +10 s</button>
      </div>
+     <div id="rxPane" hidden></div>
      <div id="historyPane">
       <div id="trendHead"><select id="trendSet" aria-label="趋势指标"><option value="0">泵血与血压</option><option value="1">充盈与负荷</option><option value="2">反射与心率</option><option value="3">动脉压力</option><option value="4">左右心输出</option></select>
        <span id="elapsed"></span><span>Δ 静息</span></div>

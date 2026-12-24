@@ -1,0 +1,150 @@
+{
+  "schema": "heart-dynamics/release-verification-v1",
+  "date": "2026-12-24",
+  "product": "V2",
+  "environment": {
+    "os": "Windows",
+    "browser": "Microsoft Edge 159.0.4402.78",
+    "headless": true,
+    "python": "3.12",
+    "node": "24.22.3",
+    "playwright": "1.66.1"
+  },
+  "artifact": {
+    "file": "心脏动力学-V2.html",
+    "bytes": 5415362,
+    "sha256": "bea7349c7f398f5461f371807229a3e41c709d652f59bed0e0040e4425c0fbe7",
+    "runtimeFragments": 73,
+    "byteExactRebuild": true,
+    "rootHistoricalChecksumsVerified": [
+      "V1.1",
+      "V1.2"
+    ]
+  },
+  "unmedicated": {
+    "baselineCommit": "bed30063944a4e83ba0feadf89e941a6731676e7",
+    "baselineVersion": "V1.2",
+    "beats": 630,
+    "digestScope": "specified scalars and typed arrays in tests/compare_legacy.py",
+    "digestV12": "862a153e06257843a373a268e8567f8222f8ca32e3b20f3bffb10430592e87d6",
+    "digestV2": "862a153e06257843a373a268e8567f8222f8ca32e3b20f3bffb10430592e87d6"
+  },
+  "v8Kernel": {
+    "completeBeats": 288,
+    "comparableBeats": 288,
+    "maxLvStrokeVolumeErrorMl": 3.694822225952521e-13,
+    "transferableBufferCount": 18720
+  },
+  "pharmacology": {
+    "equalityChecks": 4460,
+    "directionalAssertions": "passed",
+    "medicatedStressBeats": 3240,
+    "allCheckedFieldsFinite": true,
+    "outsideExampleRange": 372
+  },
+  "offlineEntry": {
+    "browser": "159.0.4402.78",
+    "modes": [
+      {
+        "mode": 0,
+        "calls": 136,
+        "valid": true,
+        "parallelShader": true
+      },
+      {
+        "mode": 1,
+        "calls": 145,
+        "valid": true,
+        "parallelShader": true
+      },
+      {
+        "mode": 2,
+        "calls": 126,
+        "valid": true,
+        "parallelShader": true
+      },
+      {
+        "mode": 3,
+        "calls": 160,
+        "valid": true,
+        "parallelShader": true
+      },
+      {
+        "mode": 5,
+        "calls": 181,
+        "valid": true,
+        "parallelShader": true
+      },
+      {
+        "mode": 4,
+        "calls": 130,
+        "valid": true,
+        "parallelShader": true,
+        "echo": {
+          "width": 924,
+          "height": 652,
+          "presets": 36,
+          "beamHit": true
+        }
+      },
+      {
+        "mode": 0,
+        "calls": 136,
+        "valid": true,
+        "parallelShader": true
+      }
+    ],
+    "requestsByScheme": {
+      "file": 1,
+      "blob": 1
+    },
+    "pageErrors": 0
+  },
+  "strictUI": {
+    "chapters": {
+      "en": 14,
+      "zh": 14
+    },
+    "narrowWidthsCSS": [
+      320,
+      390
+    ],
+    "echoPresetEntries": 36,
+    "echoScan": [
+      924,
+      652,
+      0
+    ],
+    "requestsByScheme": {
+      "file": 3,
+      "blob": 3
+    },
+    "pageErrors": []
+  },
+  "drugUI": {
+    "entry": "file://",
+    "offline": true,
+    "controls": "passed",
+    "emulatedCssWidths": [
+      360,
+      390,
+      620,
+      820,
+      934,
+      1024,
+      1280,
+      1366,
+      1536,
+      1920
+    ],
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "overflowChecks": "passed"
+  },
+  "scope": {
+    "zh": "仅针对列出的模拟条件、软件回归和真实 HTML 入口；不验证人体药效、手机性能或临床剂量。",
+    "en": "Specified simulation and software regression checks on the shipped HTML only. No validation of human effects, real-phone performance or clinical dose."
+  }
+}

@@ -407,9 +407,10 @@ function adjustTable(){
 function compareTable(){
  const hr=tm.hr;
  const get=(sym,vagus,bias=0)=>timing({...state,bpm:hr,sym,vagus,bias,lock:true,breath:false});
- const ms0=[get(0,0),get(1,0),get(0,1),get(state.sym,state.vagus,state.bias)];
+ const ms0=[get(0,0),get(1,0),get(0,1),get(tm.rx?.sympathetic??state.sym,tm.rx?.vagal??state.vagus,state.bias)];
  const row=(title,fn)=>[title,...ms0.map(m=>fn(m,m.beats[0]))];
  $('compareTitle').textContent=epLang('各组固定在 '+hr+' 次/分，统一使用静息负荷。心肌增益以基准为 100%。','All groups use '+hr+' bpm and resting loads. Reference myocardial gain is 100%.');
+ if(tm.rx)$('compareTitle').textContent+=epLang(' 当前列含心脏受体效应，不含药物的血管负荷变化。',' Current includes cardiac receptor effects at fixed vascular load.');
  $('comparisonTable').innerHTML=htmlTable(['参数','基准','交感增强','迷走增强','当前设定'],[
    row('PR 间期',m=>ms(m.pr)),row('房室结传导时间',m=>ms(m.nodal)),row('房室结有效不应期',m=>ms(m.erp)),
    row('心房主动弹性增益',m=>ratefmt(m.atrStrength)),row('左室主动弹性增益',m=>ratefmt(m.lvStrength)),row('右室主动弹性增益',m=>ratefmt(m.rvStrength)),
@@ -436,7 +437,7 @@ function neuroSettings(m){
 
 function setPanel(p){
  const lastPanel=state.panel;
- state.panel=p;apPanelMode(p);comboMonitor();
+ state.panel=p;apPanelMode(p);comboMonitor();rxVisibility();
  if(p===6&&lastPanel===7&&apState.memoPanel===6)priorMonitor=0;
  ['signals','timingPanel','pressurePanel','nervePanel','metricPanel','perfPanel','wigPanel','apPanel'].forEach((id,i)=>$(id).hidden=i!==p);
  if(p!==1&&state.loop<4)cancelRange();

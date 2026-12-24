@@ -2,6 +2,17 @@
 
 **简体中文** | [English](#english)
 
+## V2 · 2026-12-24
+
+**新增功能**
+- **药理实验**：在既有六模块旁加入一套共享时钟的实验面板，而不是新增成像模块。六种药支持归一化单次注射、持续输注、调速、停泵、洗脱；每轮至多一种激动剂与一种阻断剂。浓度图区分血浆/效应室及历史/预测。
+- **受体与反馈**：对照 β₁、α₁、β₂、M₂ 的内源/外源占有、总激活和竞争阻断。观察直接心脏/血管作用与下一搏反射如何共同影响心率、PR、MAP、CO、SVR；定位环和外周管径为示意。
+- **同状态 A/B 与图谱**：将无药、单药或两种在泵成分放入独立稳态对照。读数为末段时间加权均值，不改动主实验的时钟或泵速。双语图谱由 13 章增至 14 章，补入实验步骤、参考资料与边界。
+
+**集成与兼容**：主线程和 Worker 共用药代/受体内核，并把干预修订号纳入预计算检查。保持单文件离线运行，原 V1、V1.1、V1.2 版本身份不变。**性能与修复**：不把原 V1.2 的性能成果算作 V2 新功能；本次没有独立确认的旧版缺陷修复清单，也没有测得可宣传的 V2 帧率提升。
+
+**复验与边界**：73 个源片段重建成品逐字节一致；630 搏无药对照、288 搏既有内核、4,460 项药代/受体等式检查及方向性对照通过。3,240 个带药心搏所查值均有限，372 搏被模型标为外推。Windows Edge 离线验证六模块及 A4、双语药理操作和仿真窄屏。教学模型，不提供临床剂量换算。见 [V2 技术报告](docs/TECHNICAL_REPORT_V2.md)及[复验记录](docs/VALIDATION_V2.md)。
+
 ## V1.2 · 2026-12-21
 
 - **新增设置面板**：六个模块共用齿轮入口，集中调整模型画质、资源准备、语言和窗格布局复位。
@@ -30,6 +41,17 @@
 
 <a name="english"></a>
 ## English
+
+### V2 · 2026-12-24
+
+**New functionality**
+- **Drug lab:** A shared-clock experiment pane alongside the six existing modes, not a seventh imaging mode. Six agents support a normalized bolus, continuous infusion, rate changes, stopping the pump and washout. Each trial supports at most one agonist and one antagonist. The plot distinguishes plasma from effect-site concentration and history from prediction.
+- **Receptors and feedback:** Inspect endogenous and external occupancy, total activation and competitive block at β₁, α₁, β₂ and M₂. Direct cardiac/vascular action and next-beat feedback affect HR, PR, MAP, CO and SVR together; the site rings and peripheral lumen are schematic.
+- **Matched-state A/B and atlas:** Compare no drug, one infusion or both running components in independent steady-state arms. Late time-weighted means do not advance the live clock or change its pumps. The bilingual atlas grows from 13 to 14 chapters, adding the experiment, references and limits.
+
+**Integration and compatibility:** The main thread and Worker share kinetics and binding code; prefetch accounts for intervention revisions. Offline single-file use and the identities of V1, V1.1 and V1.2 are retained. **Performance and fixes:** V1.2 optimizations are not counted as new V2 features. No separate confirmed legacy bug fix or measured V2 frame-rate gain is claimed.
+
+**Verification and limits:** 73 runtime fragments rebuild the exact artifact; the 630-beat unmedicated comparison, 288-beat existing kernel, 4,460 kinetic/receptor equalities and directional assertions passed. Selected values were finite in 3,240 medicated beats, 372 flagged outside the example range. Offline Windows Edge checks covered all six modes, A4, the bilingual drug workflow and emulated narrow layouts. Teaching model only, with no clinical dose conversion. See the [V2 technical report](docs/TECHNICAL_REPORT_V2.md#english) and [verification record](docs/VALIDATION_V2.md#english).
 
 ### V1.2 · 2026-12-21
 

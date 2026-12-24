@@ -1,11 +1,14 @@
 <dialog id="steadyDialog" aria-labelledby="steadyTitle"><header><h2 id="steadyTitle"></h2><button class="icon" data-dismiss="steadyDialog" aria-label="关闭"><svg><use href="#i-cross"/></svg></button></header>
 <div class="article"><p id="steadyContext"></p><div class="steadyPair"><label>A<select id="steadyA"></select></label><label>B<select id="steadyB"></select></label></div>
+<div id="rxArms" hidden><div class="steadyPair"><label>A<select id="rxArmA"></select></label><label>B<select id="rxArmB"></select></label></div>
+<div class="rxArmActions"><button id="rxMatched" type="button"></button><button id="rxPaired" type="button" hidden></button></div></div>
 <div id="steadyRows"></div><div id="steadyMissing"></div><p id="steadyAbout"></p><details><summary id="steadyHow"></summary><p id="steadyRules"></p></details></div></dialog>
 <section id="deck" aria-label="模拟调节">
  <div class="deckTabs" role="group" aria-label="调节模式">
   <button id="autoMode" aria-pressed="true" title="按上一搏的动脉压和充盈逐搏反馈">自动调节</button>
   <button id="handMode" aria-pressed="false" title="锁定控制输入，保留机械和血流联动">手动实验</button>
   <select id="scenario" aria-label="全身状态"></select>
+  <button type="button" id="rxOpen" aria-controls="rxPane" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3l7 7M16 5l-3 3M19 8l-3 3M10 6l8 8M11 7l-7 7v6h6l7-7M3 21l3-3M8 11l2 2m1-5 2 2"/></svg><span id="rxOpenName"></span><i></i></button>
  </div>
  <div class="deckInputs" id="bodyAuto">
   <label id="exerciseDose" hidden><b>运动负荷</b><input type="range" min="15" max="100" step="5" value="65" id="effort"><output id="effortVal" for="effort"></output></label>

@@ -26,7 +26,7 @@ function conduction(opts){
  // Only the baseline slider is bounded by 40–160. The model's permitted
  // inputs give positive rates even with maximal vagal stimulation.
  const baseHr=bpm,modulatedHr=Math.round(intrinsic);
- const hr=lock?baseHr:modulatedHr,rr=60000/hr;
+ const hr=lock?baseHr:opts.rxBounds?clamp(modulatedHr,32,180):modulatedHr,rr=60000/hr;
  const rate=(hr-72)/88,stress=s*(1-.21*v);
  const erp=clamp(255-36*rate-32*s+49*node,174,342);
  const avIn=53-6*rate,hisTime=41-2*rate;

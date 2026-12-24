@@ -5,6 +5,7 @@ function startExperiment(reset=false,a=bodySim){
  a.ref=bodyValues(ref);a.rest=ref;a.pv??=0;
  a.start={z:ref.endZ,prev:keepBeat(ref,true),seq:0,sec:0,phase:0,hemo:a.ref,s:0,v:0,vaso:0,vein:0,pool:0,
    work:0,muscle:0,sleep:0,ca:1};
+ a.rxSession=null;
  a.history=[{...a.ref,sec:0,s:0,v:0}];a.ecg=[];a.onset=0;a.pointer=null;a.track=null;
 }
 function respPhase(f){

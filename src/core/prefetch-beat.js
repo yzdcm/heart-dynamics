@@ -8,7 +8,7 @@ const beatPreparation=(()=>{
  let worker=null,workerURL=null,blocked=!supported,active=null,ready=null,last=null,stamp=0;
  let requested=0,accepted=0,stale=0,sync=0;
  const handKeys=['bpm','lock','sym','vagus','recruit','svr','pvr','ca','cd','inotropy','relax'];
- const signature=a=>JSON.stringify([state.dominance,a.auto,a.scene,a.effort,a.vent,a.respRate,a.onset,a.ref.map,a.ref.tmRA,
+ const signature=a=>JSON.stringify([state.dominance,a.auto,a.scene,a.effort,a.vent,a.respRate,a.onset,a.rxSession?.revision||0,a.ref.map,a.ref.tmRA,
     a.auto?null:handKeys.map(key=>a.hand[key])]);
  const want=()=>setting.value!=='demand'&&state.run&&state.loop<0&&!document.hidden&&!document.querySelector('dialog[open]');
  function cleanup(){

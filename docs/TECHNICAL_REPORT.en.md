@@ -2,7 +2,7 @@
 
 [简体中文](TECHNICAL_REPORT.md) | **English**
 
-> **Version scope:** The main report describes the archived V1 implementation and V1 evidence. See the [V1.1 addendum](TECHNICAL_REPORT_V1.1.md#english) and [changelog](../CHANGELOG.md#english) for what changed and what was tested in V1.1.
+> **Version scope:** The main report describes the archived V1 implementation and V1 evidence. For subsequent changes see the [V1.1 addendum](TECHNICAL_REPORT_V1.1.md#english), [V1.2 settings and rendering notes](TECHNICAL_REPORT_V1.2.md#english) and [V2 drug lab: methods, comparisons and verification](TECHNICAL_REPORT_V2.md#english). The V1 results below are not V2 validation.
 
 **Audience:** Instructors teaching normal cardiac physiology, medical students learning to interpret waveforms, and developers maintaining the simulator. This report corresponds to the [public V1 source snapshot at bd2e2f5][repo]. Its standalone [offline HTML][product] is **5,282,108 bytes**. The [release manifest][hash] records SHA-256 efda0fcca3e4504d64a1c894892c38a0be4c790b23f4bf4aadc4948bd2c89a2a.
 

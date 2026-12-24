@@ -4,6 +4,8 @@
 
 心脏网格、接合与剖面修形、36 张超声图谱预设缩略图均由本项目制作。缩略图作为一张图嵌在样式中，用于选窗；右侧活动超声画面由当前模型实时计算。心音由程序合成。界面使用系统字体，不分发字体文件。图谱中的外部医学文献是参考资料，不代表有关机构为软件背书。
 
+V2 的药理参数、受体示意和教学读数属于本项目的合成模型。本版随附截图从该模型离线生成，不含患者数据。界面所引产品资料和文献均为外部链接；没有随包分发药品说明书或第三方临床图像。
+
 | 随包代码 | 来源与许可 |
 |---|---|
 | Three.js r160（0.160.0），本地有修改 | Copyright © 2010–2023 three.js authors。实际内嵌代码在 `src/vendor/three-r160.js`；项目对材质面向和着色器提交作了适配，不可用未修改的上游文件直接替换。[固定上游版本](https://github.com/mrdoob/three.js/tree/d04539a76736ff500cae883d6a38b3dd8643c548) · [MIT 许可原文](licenses/three-MIT.txt) |
@@ -17,6 +19,8 @@
 ## Assets and third-party notices
 
 The heart meshes, junction and cutaway refinements, and all 36 atlas thumbnails were made for this project. The thumbnails are embedded as one image in the stylesheet for choosing a window; the live ultrasound pane is computed from the current model. Heart sounds are synthesized in code. The UI uses system fonts and does not distribute font files. External medical references do not imply endorsement.
+
+V2 pharmacology parameters, receptor diagrams and teaching readouts belong to the synthetic project model. The supplied screenshots were rendered offline from that model and contain no patient data. Product information and literature in the interface are external links; no third-party product labels or clinical images are distributed.
 
 | Bundled code | Source and license |
 |---|---|
