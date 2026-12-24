@@ -214,10 +214,63 @@ function withTeachingSection(work,arg){
  try{return work(arg)}
  finally{backWall.geometry=back;cutWall.geometry=rim}
 }
+/* Offscreen-only presentation budget for vertically stacked/narrow screens. No time
+   quantisation; the drawing of a visible monitor, sample or 3-D object is unchanged. */
+var hdViewportBudget=(()=>{
+ const targets=['viewport','ecg','beat','wigChart'].map(id=>document.getElementById(id));
+ const budget={mask:0,refresh};
+ if(!targets.every(Boolean)||!window.IntersectionObserver||!window.ResizeObserver)return {mask:0,refresh(){}};
+ let stale=true,mode=-1,panel=-1,printed=false,active=false,language='';
+ const allowed=()=>{
+   const q=window.HDModelQuality,v=window.visualViewport;
+   return !!q&&(q.isLow()||q.isAutomatic())&&!printed&&state.mode!==4&&
+     (!v||Math.abs(v.scale-1)<1e-4)
+ };
+ // Scroll/layout callbacks do not schedule an extra high-quality or echo frame.
+ // A transition into/out of pinch zoom still immediately repaints a stale canvas.
+ const dirtyView=()=>{stale=true;if(active||allowed())invalidate()};
+ const io=new IntersectionObserver(dirtyView,{rootMargin:'144px',threshold:0});
+ const ro=new ResizeObserver(dirtyView);
+ targets.forEach(el=>{io.observe(el);ro.observe(el)});ro.observe(document.documentElement);
+ // CSS shifts/scrolls, including pinch-zoom on mobile, recheck against the actual
+ // current rectangle before the next draw. IO alone can deliver one frame late.
+ document.addEventListener('scroll',dirtyView,{capture:true,passive:true});
+ for(const e of ['resize','orientationchange','pageshow'])window.addEventListener(e,dirtyView,{passive:true});
+ for(const e of ['scroll','resize'])window.visualViewport?.addEventListener(e,dirtyView,{passive:true});
+ document.addEventListener('fullscreenchange',dirtyView);
+ window.addEventListener('beforeprint',()=>{const reveal=!!budget.mask;printed=true;stale=true;if(reveal&&typeof lastF!=='undefined'&&lastF){invalidate();draw()}});
+ window.addEventListener('afterprint',()=>{printed=false;dirtyView()});
+ function refresh(){
+   // Explicit high is 100% uncapped. Echo is left intact, even offscreen.
+   const can=allowed();
+   if(!can){budget.mask=0;active=false;return}
+   const lang=document.documentElement.lang;
+   if(active&&mode===state.mode&&panel===state.panel&&lang===language&&!stale)return;
+   active=true;mode=state.mode;panel=state.panel;language=lang;stale=false;
+   const v=window.visualViewport,left=v?.offsetLeft||0,top=v?.offsetTop||0;
+   const right=left+(v?.width||document.documentElement.clientWidth),bottom=top+(v?.height||document.documentElement.clientHeight);
+   let mask=0;
+   for(let i=0;i<targets.length;i++){
+     const r=targets[i].getBoundingClientRect();
+     // Never infer culling from zero-sized boxes: a hidden panel can immediately
+     // become selected through keyboard/focus, independent of the observer.
+     if(r.width>0&&r.height>0&&(r.bottom<top-144||r.top>bottom+144||r.right<left-144||r.left>right+144))mask|=(1<<i);
+   }
+   budget.mask=mask
+ }
+ return budget
+})();
+
 function renderModel(f){
- showStreams(f);showLabels();syncPairVessel(true);webgl.render(scene,camera)
+ showStreams(f);showLabels();syncPairVessel(true);hdqRender()
 }
 function draw(){
+ hdViewportBudget.refresh();
+ // Invalidate comparison windows when the actual view, panel or integrated layer mix changes.
+ let hdBits=0;
+ if(state.mode===5)hdBits=(layers.wall?1:0)|(layers.great?2:0)|(layers.valve?4:0)|(layers.flow?8:0)|(layers.tree?16:0)|(layers.perfusion?32:0)|(layers.electric?64:0)|(layers.nerve?128:0);
+ const hdContext=(state.mode&7)|((state.view&3)<<3)|((state.panel&15)<<5)|((state.dominance&3)<<9)|(hdBits<<11)|((state.flow?1:0)<<19);
+ hdQualityRuntime.enter(state.mode,state.view,hdContext);
  syncSeparatedPulmonaryRoot();syncPairVessel();
  atlasLayers.value.set(coron.visible?1:0,major.visible?1:0,surface.visible?1:0,sub.visible?1:0);
  const f=lastF=frame(state.clock,tm);axisNotes();breathLamp(f);adjustRespiration(f);
@@ -225,16 +278,24 @@ function draw(){
    updatePose(f);updateLeaflets(f);
    try{echoFrame(f);renderLinked(f)}
    catch(err){failEcho(err)}
-   if(state.mode===4){hud(f);dirty=false;return}
+   if(state.mode===4){hud(f);rxFrame(f);dirty=false;return}
  }
  updatePose(f);
- updateLeaflets(f);systemFrame(f);if(comboOn())comboFrame(f);
- poseCamera();withTeachingSection(renderModel,f);hud(f);
+ // Only presentation is culled. Current physiology, electrical fields, HUD and accessible controls stay live.
+ const skip3D=!!(hdViewportBudget.mask&1);
+ if(!skip3D)updateLeaflets(f);
+ systemFrame(f);if(comboOn())comboFrame(f);
+ poseCamera();
+ if(!skip3D)withTeachingSection(renderModel,f);else showLabels();
+ hud(f);rxFrame(f);
  dirty=false;
 }
 function playloop(stamp){
  let delta=stamp-previous;previous=stamp;
- if(state.run&&!document.hidden&&!document.querySelector('dialog[open]')){
+ const hdPlaying=state.run&&!document.hidden&&!document.querySelector('dialog[open]');
+ hdViewportBudget.refresh();
+ hdQualityRuntime.play(hdPlaying&&!(hdViewportBudget.mask&1),stamp);
+ if(hdPlaying){
     const deltaMs=pacingMs(delta)*state.speed;
     if(state.loop>=0){
       let {a,b}=windowFor(tm,tm.beats[mod(Math.floor(state.clock),tm.cycles)],state.loop);
@@ -262,7 +323,9 @@ function playloop(stamp){
  if(dirty){
    const started=performance.now();
    draw();
-   backgroundPrep.sample(delta,performance.now()-started)
+   const hdSubmitMs=performance.now()-started;
+   backgroundPrep.sample(delta,hdSubmitMs);
+   hdQualityRuntime.tick(stamp,delta,hdSubmitMs)
  }
  beatPreparation.schedule(tm);
  requestAnimationFrame(playloop)

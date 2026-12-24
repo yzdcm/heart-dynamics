@@ -68,7 +68,10 @@ function solveBeat(a,dominance,inspectOnly=false){
  const s=sim?lag(u.s,sTarget,2.4,guess):h.sym;
  const v=sim?lag(u.v,vTarget,.62,guess):h.vagus;
  const drive={...restDrive,bpm:sim?80:h.bpm,lock:!sim&&h.lock,sym:s,vagus:v,breath:activeBreath};
- const m=conduction(drive),dt=m.rr/1000;
+ const binding=u.rx?.length?rxPD(u.rx,s,v):null;
+ const effective=binding?{...drive,sym:binding.sympathetic,vagus:binding.vagal,rxBounds:true}:drive;
+ const m=conduction(effective),dt=m.rr/1000;
+ if(binding)m.rx=binding;
  const pool=lag(u.pool,posture,stand?4.2:2.4,dt);
  const exercise=lag(u.work,work,4.2,dt),muscle=lag(u.muscle,work,10,dt);
  const sleep=lag(u.sleep,+(k==='sleep'),4,dt);
@@ -80,6 +83,7 @@ function solveBeat(a,dominance,inspectOnly=false){
  const load={work:exercise,recruit:pool+pump+exercise*217+vein+(sim?0:h.recruit),
     svr:(sim?1:h.svr)*(1+vaso)*(1-.31*dilation)/(1+1.32*exercise),
     pvr:(sim?1:h.pvr)/(1+.27*exercise),ca,cd:sim?1:h.cd};
+ if(binding){load.svr*=binding.resistance;load.recruit+=binding.recruit}
  const inotropy=sim?1:h.inotropy,relax=sim?1:h.relax;
  m.lvStrength*=inotropy;m.rvStrength*=inotropy;m.lus/=relax;
  // Deviations of preceding filling from the local mean modulate tension duration.
@@ -89,9 +93,10 @@ function solveBeat(a,dominance,inspectOnly=false){
  Object.assign(m,{load,resp,cycles:1,prev:u.prev,seq:u.seq,startMs:u.sec*1000,driveInput:drive});
  processSolution(simulate(m,u.z),dominance,inspectOnly);
  const hemo=bodyValues(m);
- m.extrapolated=!m.beats[0].comparable||!sim&&(m.hr<40||m.hr>160||hemo.map<60||hemo.map>130||hemo.sbp>190);
+ m.extrapolated=!m.beats[0].comparable||(!sim||!!binding)&&(m.hr<40||m.hr>160||hemo.map<60||hemo.map>130||hemo.sbp>190);
  m.hemo=hemo;m.control={arterial,filling,set,work,command,rsa,early,t,sim,s,v,vaso,vein,pool,exercise};
  m.nextBody={z:m.endZ,prev:keepBeat(m),seq:u.seq+1,sec:u.sec+dt,hemo,s,v,vaso,vein,pool,work:exercise,muscle,sleep,ca,fillMean:lag(base,fill,3,dt),
    phase:activeBreath?(resp.steps?respiratoryPhaseAt(resp,dt):mod(u.phase+dt*resp.hz)):0};
+ if(binding)m.nextBody.rx=u.rx.map(x=>rxAdvance(x,dt));
  return m
 }

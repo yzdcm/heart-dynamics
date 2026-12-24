@@ -70,9 +70,10 @@ function chartFrame(f){
  if(!chart)return;
  const {w,h,cw,rh,amp,lab,xscale,bw,bh,cols,rows}=chart;
  let g=ecgCtx;
- if(w)g.drawImage(ecgGrid,0,0,w,h);
+ const paintECG=w&&!(hdViewportBudget?.mask&2);
+ if(paintECG)g.drawImage(ecgGrid,0,0,w,h);
  const {rr,pa,pr,qr,tw}=f.tm;
- for(let j=0;w&&j<12;j++){
+ for(let j=0;paintECG&&j<12;j++){
    const col=Math.floor(j/rows),Y=(j%rows)*rh,base=Y+rh*(j===3||j===6||j===7?.382:.601);
    let x0=col*cw+lab,x1=(col+1)*cw-7,xp=mix(x0,x1,.843),v=trace[j];
    let trail=g.createLinearGradient(x0,0,xp,0);
@@ -91,6 +92,7 @@ function chartFrame(f){
    line(g,xp,Y,xp,Y+rh,'#81ddc333',1);
    disk(g,xp,base-amp*sample(v,f.t,rr),2.09,'#b0ffec');
  }
+ if(hdViewportBudget?.mask&4)return;
  g=oneCtx;g.clearRect(0,0,bw,bh);
  const a=state.panel===7?33:6,b=bw-(state.panel===7?9:6),frac=(b-a)/rr,cursor=a+f.e*frac;
  const amp2=bh*(lead===6||lead===7?.407:lead===8?.34:.354),base2=bh*(lead===3||lead===6||lead===7?.403:lead===8?.56:.712);
@@ -405,9 +407,10 @@ function adjustTable(){
 function compareTable(){
  const hr=tm.hr;
  const get=(sym,vagus,bias=0)=>timing({...state,bpm:hr,sym,vagus,bias,lock:true,breath:false});
- const ms0=[get(0,0),get(1,0),get(0,1),get(state.sym,state.vagus,state.bias)];
+ const ms0=[get(0,0),get(1,0),get(0,1),get(tm.rx?.sympathetic??state.sym,tm.rx?.vagal??state.vagus,state.bias)];
  const row=(title,fn)=>[title,...ms0.map(m=>fn(m,m.beats[0]))];
  $('compareTitle').textContent=epLang('各组固定在 '+hr+' 次/分，统一使用静息负荷。心肌增益以基准为 100%。','All groups use '+hr+' bpm and resting loads. Reference myocardial gain is 100%.');
+ if(tm.rx)$('compareTitle').textContent+=epLang(' 当前列含心脏受体效应，不含药物的血管负荷变化。',' Current includes cardiac receptor effects at fixed vascular load.');
  $('comparisonTable').innerHTML=htmlTable(['参数','基准','交感增强','迷走增强','当前设定'],[
    row('PR 间期',m=>ms(m.pr)),row('房室结传导时间',m=>ms(m.nodal)),row('房室结有效不应期',m=>ms(m.erp)),
    row('心房主动弹性增益',m=>ratefmt(m.atrStrength)),row('左室主动弹性增益',m=>ratefmt(m.lvStrength)),row('右室主动弹性增益',m=>ratefmt(m.rvStrength)),
@@ -434,7 +437,7 @@ function neuroSettings(m){
 
 function setPanel(p){
  const lastPanel=state.panel;
- state.panel=p;apPanelMode(p);comboMonitor();
+ state.panel=p;apPanelMode(p);comboMonitor();rxVisibility();
  if(p===6&&lastPanel===7&&apState.memoPanel===6)priorMonitor=0;
  ['signals','timingPanel','pressurePanel','nervePanel','metricPanel','perfPanel','wigPanel','apPanel'].forEach((id,i)=>$(id).hidden=i!==p);
  if(p!==1&&state.loop<4)cancelRange();

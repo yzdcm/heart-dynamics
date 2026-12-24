@@ -2,6 +2,7 @@
 const pulseColor=[0x6be3ff,0xff8a7a,0xffd675,0xaa95ff,0x5cffd6],glintColor=[0xd5f9ff,0xffe4bd,0xfffce4,0xffd8ff,0xcaffec];
 const streams=[];
 const cone=new T.ConeGeometry(1,2,12),dotGeo=new T.SphereGeometry(1,10,8),stemGeo=new T.CylinderGeometry(.48,.76,1,8);
+function hdqGlyph(g){return g===cone?new T.ConeGeometry(1,2,8):g===stemGeo?new T.CylinderGeometry(.48,.76,1,6):new T.SphereGeometry(1,8,6)}
 const streamMats=pulseColor.map(hex=>new T.MeshBasicMaterial({color:hex,depthTest:false,depthWrite:false,transparent:true}));
 const gleams=glintColor.map(hex=>new T.MeshBasicMaterial({color:hex,depthTest:false,depthWrite:false,transparent:true}));
 function stream(parent,pts,type,route,count,size,opt={}){
@@ -15,6 +16,7 @@ function stream(parent,pts,type,route,count,size,opt={}){
   let m=mesh(small?dotGeo:cone,core,parcel,22);
   if(!small){m.position.y=.68;m.scale.set(1.01,1.23,1.01);m.updateMatrix();let shaft=mesh(stemGeo,light,parcel,23);shaft.position.y=-1.19;shaft.scale.set(.69,1.84,.69);shaft.updateMatrix()}
   else {let center=mesh(dotGeo,gleams[type],parcel,23);center.scale.setScalar(.55);center.updateMatrix()}
+  for(const o of parcel.children)hdqEnroll(o,'signal',parent,parcel,hdqGlyph);
   parts.push(parcel);
  }
  streams.push({parent,path,type,route,count,size,parts,opt});
@@ -207,6 +209,7 @@ function screenFlow(p){
  return !(blockedFlowRay(backWall,limit)||blockedFlowRay(frontWall,limit)||blockedFlowRay(cutWall,limit))
 }
 function showStreams(f){
+ hdqSignalVisible=0;
  if(flow.visible){flowStamp=(flowStamp+1)|0;organ.worldToLocal(flowCamera.copy(camera.position))}
 
  for(const {parent,path:signalPath,type,route,count,size,parts,opt} of streams){
@@ -269,6 +272,7 @@ function showStreams(f){
      parcel.quaternion.setFromUnitVectors(pDir,path.getTangentAt(u).multiplyScalar(dir));
      const gate=route==='impulse'?1:.24+.76*smooth(Math.min(u,1-u)*10);
      parcel.scale.setScalar(growth*size*gate*(comboOn()?.84:1));
+      hdqSignalVisible+=2;
    }
  }
 }

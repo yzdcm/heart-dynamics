@@ -21,7 +21,13 @@ def check_file(browser, filename, strict=False, desktop_only=False):
         return p
     def lang(p, code):
         if p.locator("html").get_attribute("lang") != code:
+            preferences = p.locator("#hdOpenSettings")
+            if preferences.count():
+                preferences.click()
+                p.locator("#hdPreferences[open]").wait_for()
             p.locator("#langChoice").click()
+            if preferences.count():
+                p.locator("#hdCloseSettings").click()
         assert p.locator("html").get_attribute("lang") == code
     def ax(p, s):
         return next(iter(p.locator(s).aria_snapshot().splitlines()),"").strip()
@@ -180,7 +186,7 @@ def check_file(browser, filename, strict=False, desktop_only=False):
     report["requests"] = dict(req)
     assert not report["errors"], report["errors"]
     assert not ({"http","https","ws","wss"} & set(req)), req
-    assert d["chaptersEn"] == d["chaptersZh"] == 13
+    assert d["chaptersEn"] == d["chaptersZh"] == 14
     assert d["echoPresets"] == 36 and d["echoScan"] == [924,652,0]
     assert d["tourInitial"] and d["tourReplay"] and not d["tourAfterReload"]
     assert d["tourFirstFocus"] == "wtNext" and d["tourExitFocus"] == d["atlasReturnFocus"] == "manual"

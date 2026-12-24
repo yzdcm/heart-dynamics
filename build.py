@@ -40,7 +40,7 @@ def main():
         p.error('output must be an HTML file outside src/')
     src=source_text()
     if args.syntax_check:
-        for script in re.findall(r'<script>\n([\s\S]+?)</script>',src):
+        for script in re.findall(r'<script(?:\s+[^>]*)?>\n([\s\S]+?)</script>',src):
             subprocess.run(['node','--check','-'],input=script.encode(),check=True)
         if 'const beatWorkerSource=' in src:
             from pack_worker import render_worker

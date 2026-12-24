@@ -1,13 +1,13 @@
 // Separate experimental clock. Compare three non-overlapping time-weighted blocks.
 const steadLimits={hr:2,map:2,sv:2,co:.18,svr:.45,cvp:.45};
 const steadKeys=['hr','sbp','dbp','map','sv','co','ef','edv','cvp','svr','pap','pr'];
-function steadyKey(a){return JSON.stringify([a.scene,a.auto,a.onset,a.vent,a.respRate,a.effort,a.auto?null:a.hand])}
+function steadyKey(a){return JSON.stringify([a.rxSession?.revision||0,a.scene,a.auto,a.onset,a.vent,a.respRate,a.effort,a.auto?null:a.hand])}
 function steadyReset(a){
  a.track={key:steadyKey(a),rows:[],phase:0,born:a.start.sec,ready:false};
 }
 function steadyAdd(a,m){
  // A beat spanning two respiratory rates is a transition, not steady data.
- if(m.resp.steps){steadyReset(a);return}
+ if(m.resp.steps||!rxEquilibrated(a.start.rx)||(a.start.rx?.length&&m.extrapolated)){steadyReset(a);return}
  if(!a.track||a.track.key!==steadyKey(a))steadyReset(a);
  const b=a.track,dt=m.rr/1000,rate=m.breath?m.resp.hz:0;
  b.phase+=dt*rate;
@@ -37,7 +37,7 @@ function steadyAdd(a,m){
 function steadyLabel(){
  const a=bodySim;
  if(!a.track||a.track.key!==steadyKey(a))steadyReset(a);
- const rest=a.scene==='rest'&&a.auto&&!a.vent&&a.onset===0&&a.track.born===0&&a.start.sec<18;
+ const rest=!a.start.rx?.length&&a.scene==='rest'&&a.auto&&!a.vent&&a.onset===0&&a.track.born===0&&a.start.sec<18;
  const ok=(rest||a.track.ready)&&!tm.extrapolated;
  const label=tm.extrapolated?epLang('外推','Outside range'):ok?(tm.breath?epLang('周期稳态','Periodic'):epLang('已达稳态','Steady')):a.scene==='strain'?epLang('瞬态 / 恢复','Transient'):epLang('调节中','Settling');
  const btn=$('steadyBtn');btn.classList.toggle('settled',ok);
@@ -45,7 +45,9 @@ function steadyLabel(){
  btn.title=epLang('查看稳态判据与不同状态的对照。暂停时判定也暂停。','Compare states and review criteria. Pausing also holds the assessment.')
 }
 function steadyTrial(a){
+ const sustained=a.start.rx?.filter(x=>x.rate>0).map(rxPlateau);
  startExperiment(false,a);
+ if(sustained?.length)a.start.rx=sustained;
  while(a.start.sec<100){
   const m=solveBody(a,true);commitBody(m,null,a);
   if(a.track.ready&&a.start.sec>=30)return a.track.avg
@@ -56,6 +58,20 @@ function steadyCompare(){
  const a=bodySim,d=$('steadyDialog'),lang=epLang;
  const scenes=Object.keys(bodyScenes).filter(k=>k!=='strain'&&(a.auto||k!=='sleep'));
  const cache={};
+ // Each arm starts from the same drug-free reference. Solve independent copies at
+ // the selected limiting exposures without advancing the live patient or pump.
+ const pumps=(a.start.rx||[]).filter(x=>x.rate>0),ids=pumps.map(x=>x.id);
+ const allPumps=ids.join(','),arms=[$('rxArmA'),$('rxArmB')];
+ const armLabel=key=>key?key.split(',').map(id=>rxNames[id][2]).join(' + '):lang('无药','No drug');
+ $('rxArms').hidden=!pumps.length;
+ $('rxPaired').hidden=pumps.length<2;
+ read('rxMatched',lang('同状态 · 无药对照','Match state · no-drug control'));
+ read('rxPaired',lang('同状态 · 单药与合用','Match state · single vs pair'));
+ const options=Array.from(new Set(['',...ids,allPumps]));
+ for(const [i,el] of arms.entries()){
+   el.replaceChildren(...options.map(k=>new Option(armLabel(k),k)));
+   el.value=allPumps;el.setAttribute('aria-label',(i?'B':'A')+lang(' 组药物平台',' drug plateau'))
+ }
  const names=k=>lang(...bodyScenes[k]);
  const respSetting=k=>respRateForScene(a,k);
  const settings=Object.keys(a.respRateByScene).length
@@ -66,7 +82,7 @@ function steadyCompare(){
  pick.forEach(el=>el.innerHTML=opts);
  pick[0].value='rest';pick[1].value=['rest','strain'].includes(a.scene)?'stand':a.scene;
  read('steadyTitle',lang('生理状态的稳态对比','Steady-state comparison'));
- read('steadyContext',(a.auto?lang('自动调节','Auto'):lang('当前手动设定','Current manual settings'))+'  ·  '+lang('运动负荷 ','Effort ')+a.effort+'%  ·  '+lang('呼吸联动','Breathing')+' '+(a.vent?lang('开','on'):lang('关','off'))+' · '+settings);
+ read('steadyContext',(a.auto?lang('自动调节','Auto'):lang('当前手动设定','Current manual settings'))+'  ·  '+lang('运动负荷 ','Effort ')+a.effort+'%  ·  '+lang('呼吸联动','Breathing')+' '+(a.vent?lang('开','on'):lang('关','off'))+' · '+settings+rxCompareCaption(a));
  read('steadyAbout',lang('两组从相同静息条件独立推演，沿用当前调节模式和设置。显示末段时间加权均值，差值为 B − A。深呼吸始终开启呼吸联动。Valsalva 属于短暂刺激，仅观察恢复过程。','Both runs start from the same resting circulation with current controls. Final time-weighted means and B − A are shown. Deep breathing always cycles. Valsalva is transient and excluded.'));
  read('steadyHow',lang('如何判断稳态','How stability is assessed'));
  read('steadyRules',lang('连续比较 3 段均值，每段 6 秒。开启呼吸时每段取 2 个完整呼吸周期，呼吸频率 ≤ 9 次/分时取 1 个。三段间 HR、MAP、SV 的极差分别不超过 2 bpm、2 mmHg、2 mL，CO、SVR、CVP 分别不超过 0.18 L/min、0.45 WU、0.45 mmHg。初始静息由预先收敛的循环给出。对比推演至少 30 秒，100 秒仍未收敛或超出范围则不报告。以上为教学模型的数值判据。','Compare three consecutive 6 s means, or two full breaths per block (one at ≤9 breaths/min). Max ranges for HR, MAP and SV are 2 bpm, 2 mmHg and 2 mL. CO, SVR and CVP limits are 0.18 L/min, 0.45 WU and 0.45 mmHg. Initial rest is pre-equilibrated. Trials run for 30–100 s. Unsettled or extrapolated results are withheld. These are numerical teaching criteria.'));
@@ -74,20 +90,35 @@ function steadyCompare(){
  const labels=['HR','SBP','DBP','MAP','SV','CO','LVEF','LVEDV','CVP','SVR','mPAP','PR'];
  function render(){
    const [x,y]=pick.map(el=>el.value);
-   const get=k=>Object.hasOwn(cache,k)?cache[k]:cache[k]=steadyTrial({...a,scene:k,respRate:respSetting(k),track:null});
-   const p=get(x),q=get(y);
-   $('steadyRows').innerHTML=htmlTable([lang('指标','Metric'),names(x),names(y),'Δ B − A'],steadKeys.map((k,i)=>{
+   const get=(k,arm)=>{
+     const key=k+'/'+arm.value;
+     if(!Object.hasOwn(cache,key)){
+       const drugSet=arm.value.split(','),rx=pumps.filter(x=>drugSet.includes(x.id));
+       cache[key]=steadyTrial({...a,start:{...a.start,rx},scene:k,respRate:respSetting(k),track:null})
+     }
+     return cache[key]
+   };
+   const p=get(x,arms[0]),q=get(y,arms[1]);
+   const header=(k,arm)=>names(k)+(pumps.length?'<br><small>'+armLabel(arm.value)+'</small>':'');
+   $('steadyRows').innerHTML=htmlTable([lang('指标','Metric'),header(x,arms[0]),header(y,arms[1]),'Δ B − A'],steadKeys.map((k,i)=>{
     const n=k==='co'?2:1;
     return [labels[i]+' <small>'+units[i]+'</small>',p?p[k].toFixed(n):'—',q?q[k].toFixed(n):'—',p&&q?signed(Number(q[k].toFixed(n))-Number(p[k].toFixed(n)),n):'—']
    }));
    read('steadyMissing',p&&q?'':lang('— 未达到稳态或超出模型范围','— Unsettled or outside model range'))
  }
- pick.forEach(el=>el.onchange=render);d.showModal();render()
+ function pair(first){
+   const k=a.scene==='strain'?'rest':a.scene;
+   pick[0].value=pick[1].value=k;arms[0].value=first;arms[1].value=allPumps;render()
+ }
+ $('rxMatched').onclick=()=>pair('');
+ $('rxPaired').onclick=()=>pair(ids.find(id=>!rxAgents[id].block)||ids[0]);
+ [...pick,...arms].forEach(el=>el.onchange=render);d.showModal();render()
 }
 
 
 function jumpSteady(){
  const a=bodySim;
+ if(a.start.rx?.length&&!rxEquilibrated(a.start.rx)){rxSettle();return}
  if(tm.extrapolated||a.track?.ready)return;
  cancelRange();stopSounds();
  const end=a.start.sec+100;
@@ -105,9 +136,9 @@ function intervalLabels(m){
  const delta=m.hr-m.baseHr;
  if(!m.extrapolated)read('effect',state.lock?epLang('已固定至基准','Locked'):delta?'Δ '+(delta>0?'+':'')+delta+' bpm':m.breath?epLang('呼吸','Resp.'):'' );
  const ready=bodySim.track?.ready;
- $('jumpSteady').disabled=!!ready||!!m.extrapolated;
- read('jumpSteady',epLang('直达稳态','Settle now'));
- $('jumpSteady').title=epLang('保持当前输入，逐搏快进至稳态，最多推演 100 秒。','Advance up to 100 simulated seconds with current inputs until stable.');
+ $('jumpSteady').disabled=!!ready||!!m.extrapolated&&!bodySim.start.rx?.length;
+ read('jumpSteady',bodySim.start.rx?.length?rxLimitLabel():epLang('直达稳态','Settle now'));
+ $('jumpSteady').title=bodySim.start.rx?.length?rxJumpHint():epLang('保持当前输入，逐搏快进至稳态，最多推演 100 秒。','Advance up to 100 simulated seconds with current inputs until stable.');
 }
 // The axes depend on panel settings, not playback time.
 let axisSignature;

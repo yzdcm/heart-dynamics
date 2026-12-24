@@ -335,7 +335,7 @@ const initialScan={prefColor:us.prefColor,prefWave:us.prefWave,labels:us.labels,
 $('resetAll').onclick=()=>{
  closeRespControl();viewSplits.reset();
  $('echoFailure').hidden=true;
- apReset();startExperiment(true);$('trendSet').value='0';
+ apReset();startExperiment(true);rxCleanUI(true);$('trendSet').value='0';
  stopSounds();sound.revision=(sound.revision||0)+1;
  Object.assign(sound,initialAudio);
  if(sound.master){

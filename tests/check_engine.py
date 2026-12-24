@@ -46,8 +46,8 @@ def main():
                 capture_output=True,check=True)
             return p.stdout.decode().strip()
     h=source_text()
-    code=re.findall(r'<script>\n([\s\S]+?)</script>',h)
-    assert len(code)==2,len(code)
+    code=re.findall(r'<script(?:\s+[^>]*)?>\n([\s\S]+?)</script>',h)
+    assert len(code)==4,len(code)
     for script in code:
         assert run('new Function('+json.dumps(script)+');"parse OK"')=='parse OK'
     src='const self={};\n'+render_worker()+'\n'+(ROOT/'tests/numerical_kernel.js').read_text(encoding='utf-8')

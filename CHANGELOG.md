@@ -1,11 +1,30 @@
 # 心脏动力学更新日志
 
+**简体中文** | [English](#english)
+
+## V2 · 2026-12-24
+
+**新增功能**
+- **药理实验**：在既有六模块旁加入一套共享时钟的实验面板，而不是新增成像模块。六种药支持归一化单次注射、持续输注、调速、停泵、洗脱；每轮至多一种激动剂与一种阻断剂。浓度图区分血浆/效应室及历史/预测。
+- **受体与反馈**：对照 β₁、α₁、β₂、M₂ 的内源/外源占有、总激活和竞争阻断。观察直接心脏/血管作用与下一搏反射如何共同影响心率、PR、MAP、CO、SVR；定位环和外周管径为示意。
+- **同状态 A/B 与图谱**：将无药、单药或两种在泵成分放入独立稳态对照。读数为末段时间加权均值，不改动主实验的时钟或泵速。双语图谱由 13 章增至 14 章，补入实验步骤、参考资料与边界。
+
+**集成与兼容**：主线程和 Worker 共用药代/受体内核，并把干预修订号纳入预计算检查。保持单文件离线运行，原 V1、V1.1、V1.2 版本身份不变。**性能与修复**：不把原 V1.2 的性能成果算作 V2 新功能；本次没有独立确认的旧版缺陷修复清单，也没有测得可宣传的 V2 帧率提升。
+
+**复验与边界**：73 个源片段重建成品逐字节一致；630 搏无药对照、288 搏既有内核、4,460 项药代/受体等式检查及方向性对照通过。3,240 个带药心搏所查值均有限，372 搏被模型标为外推。Windows Edge 离线验证六模块及 A4、双语药理操作和仿真窄屏。教学模型，不提供临床剂量换算。见 [V2 技术报告](docs/TECHNICAL_REPORT_V2.md)及[复验记录](docs/VALIDATION_V2.md)。
+
+## V1.2 · 2026-12-21
+
+- **新增设置面板**：六个模块共用齿轮入口，集中调整模型画质、资源准备、语言和窗格布局复位。
+- **新增自适应低负载**：默认自动，也可锁定高画质或低负载。仅在适合的视图简化部分绘制；自动／低负载下，远离屏幕的心脏和若干监护图表不再无谓地重绘。滚回时显示当前心搏。未降低分辨率，也未改动生理求解、心音或超声。
+- **验证范围**：Windows Edge 的实际 AMD 核显，390 × 760 CSS 窄屏、DPR 2。在综合联动中，滚到 Wiggers 图表时，回调间隔 p95 从 30.3 ms 降至 18.2 ms（与前一设置候选同档位对比）。宽屏不保证更快，未在手机实测。见 [V1.2 技术说明](docs/TECHNICAL_REPORT_V1.2.md)。
+
 ## V1.1 · 2026-12-19
 
 ### 显示与交互
 - **综合联动**：仅显示大血管的外观视图不再误用冠脉视图的淡化规则，降主动脉和下腔静脉不再被错误地渲染为半透明。没有改动网格，也没有封闭正常管腔。
 - **结构与血流**：在外观、剖面和透视间切换时保留当前转角、平移和缩放，方便用同一角度比较；仍可手动回到正面。
-- **超声 M 型**：离开模式或页面后不再用回返时的一帧补画空档，未采样区保留空白。
+- **超声 M 型**：退出 M 型或超声视图后不再用回返时的一帧补画空档，未采样区保留空白。
 - **图谱与教学**：再次打开图谱时保留章节和滚动位置；压力–容积环和 Wiggers 图的等容期说明对照同一搏，并改善部分控件的键盘操作和可访问标签。
 
 ### 读数解释
@@ -19,3 +38,46 @@
 ## V1
 
 首次公开发布。原版可从 [V1 固定归档](https://github.com/yzdcm/heart-dynamics/tree/a2b9ac1d19fbc167366ee656328aa7775042609e) 取得；原 HTML 保持不变。
+
+<a name="english"></a>
+## English
+
+### V2 · 2026-12-24
+
+**New functionality**
+- **Drug lab:** A shared-clock experiment pane alongside the six existing modes, not a seventh imaging mode. Six agents support a normalized bolus, continuous infusion, rate changes, stopping the pump and washout. Each trial supports at most one agonist and one antagonist. The plot distinguishes plasma from effect-site concentration and history from prediction.
+- **Receptors and feedback:** Inspect endogenous and external occupancy, total activation and competitive block at β₁, α₁, β₂ and M₂. Direct cardiac/vascular action and next-beat feedback affect HR, PR, MAP, CO and SVR together; the site rings and peripheral lumen are schematic.
+- **Matched-state A/B and atlas:** Compare no drug, one infusion or both running components in independent steady-state arms. Late time-weighted means do not advance the live clock or change its pumps. The bilingual atlas grows from 13 to 14 chapters, adding the experiment, references and limits.
+
+**Integration and compatibility:** The main thread and Worker share kinetics and binding code; prefetch accounts for intervention revisions. Offline single-file use and the identities of V1, V1.1 and V1.2 are retained. **Performance and fixes:** V1.2 optimizations are not counted as new V2 features. No separate confirmed legacy bug fix or measured V2 frame-rate gain is claimed.
+
+**Verification and limits:** 73 runtime fragments rebuild the exact artifact; the 630-beat unmedicated comparison, 288-beat existing kernel, 4,460 kinetic/receptor equalities and directional assertions passed. Selected values were finite in 3,240 medicated beats, 372 flagged outside the example range. Offline Windows Edge checks covered all six modes, A4, the bilingual drug workflow and emulated narrow layouts. Teaching model only, with no clinical dose conversion. See the [V2 technical report](docs/TECHNICAL_REPORT_V2.md#english) and [verification record](docs/VALIDATION_V2.md#english).
+
+### V1.2 · 2026-12-21
+
+- **Settings panel:** One gear across all six modules brings together model quality, resource preparation, language and viewport-layout reset.
+- **Adaptive lower-load mode:** Auto by default, with manual High and Low. Only eligible rendering uses simplified meshes. Auto and Low skip unnecessary painting of the offscreen heart and selected charts, then show the current phase when they return. Canvas resolution, the solver, heart sounds and ultrasound are unchanged.
+- **Evidence:** On actual AMD integrated graphics in Windows Edge at a narrow 390 × 760 CSS viewport and DPR 2, scrolling to the Wiggers diagram in the integrated view changed p95 render-callback intervals from 30.3 to 18.2 ms against the prior Settings candidate at the same quality. Wide-screen gains are not guaranteed, and no physical phone was tested. See the [V1.2 technical notes](docs/TECHNICAL_REPORT_V1.2.md#english).
+
+### V1.1 · 2026-12-19
+
+#### Display and interaction
+
+- **Integrated view:** The great-vessels-only Surface view no longer inherits the coronary overlay’s fading rules. The descending aorta and inferior vena cava are no longer erroneously translucent. Neither the meshes nor normal vessel lumens were changed.
+- **Structure & Flow:** Switching between Surface, Section and Transparency preserves rotation, pan and zoom for comparison at the same angle. The explicit front-view reset is still available.
+- **Ultrasound M-mode:** Returning to M-mode after leaving it or the ultrasound view no longer backfills gaps using the first frame after return. Unsampled intervals stay blank.
+- **Atlas and teaching:** Reopening the atlas retains the chapter and scroll position. The isovolumetric exercises in the pressure–volume loop and Wiggers diagram use the same beat. Selected keyboard interactions and accessible labels were improved.
+
+#### Interpreting values
+
+- If the tricuspid and pulmonary valves show simultaneous forward flow during ejection and the existing rule marks RV stroke volume as noncomparable, the explanation remains visible after moving the cursor away. Do not substitute the drop in RV volume for pulmonary outflow. This changes the explanation, not the solver or calibration of extreme scenarios.
+
+#### Verification and limits
+
+- The V1.1 HTML matches the retested R4 artifact byte for byte. Windows Edge with RTX 3060 Laptop GPU (D3D11) covered all six modes, pose retention and selected A4/IVC comparisons. Median CPU submission time was 4.50 → 4.50 ms (R3 → V1.1); this is not display frame rate or evidence of a cross-device speedup.
+- Results across 288 beats each in V8 and JavaScriptCore matched R3. Selected matched-settings, matched-phase grayscale and color ultrasound comparisons agreed. This is not all-device, all-angle or clinical validation.
+- A suspected see-through area near the aorta in an older screenshot could not be reproduced at the exact original camera pose and phase. It is not listed as fixed.
+
+### V1
+
+Initial public release. The original HTML remains unchanged in the [pinned V1 archive](https://github.com/yzdcm/heart-dynamics/tree/a2b9ac1d19fbc167366ee656328aa7775042609e).
