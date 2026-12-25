@@ -1,0 +1,82 @@
+{
+  "engine": "v8",
+  "completeBeats": 288,
+  "comparableBeats": 288,
+  "rvComparableBeats": 262,
+  "rvPairedWindows": 288,
+  "maxLvStrokeVolumeErrorMl": 3.694822225952521e-13,
+  "maxRvStrokeVolumeErrorMl": 2.8421709430404007e-13,
+  "transferableBufferCount": 18720,
+  "finiteEndStates": 3456,
+  "ledger": {
+    "perCompartmentMaxMl": [
+      7.112366251504909e-15,
+      1.4210854715202004e-14,
+      6.37927211055711e-14,
+      1.2758110540245227e-13,
+      7.105427357601002e-15,
+      1.4210854715202004e-14,
+      7.09432512735475e-14,
+      3.9371804427812407e-13
+    ],
+    "maxTotalDriftMl": 4.320099833421409e-12,
+    "maxBeatExchangeErrorMl": 3.907985046680551e-12,
+    "transitions": 441860,
+    "totalTransitions": 441860,
+    "maxTransientLrDifferenceMl": 49.749870720578606
+  },
+  "stepRefinement": [
+    {
+      "bpm": 55,
+      "stepMs": [
+        0.49995833680526625,
+        0.24997916840263312,
+        0.12498958420131656
+      ],
+      "maxEndVolumeDeltaMl": [
+        0.009676862961867982,
+        0.004964850326160786
+      ],
+      "meanAoPressureDeltaMmHg": [
+        0.0011878824511057928,
+        0.0006914559326105518
+      ]
+    },
+    {
+      "bpm": 80,
+      "stepMs": [
+        0.5,
+        0.25,
+        0.125
+      ],
+      "maxEndVolumeDeltaMl": [
+        0.017543980878883758,
+        0.008813888134469039
+      ],
+      "meanAoPressureDeltaMmHg": [
+        0.0026822952640088715,
+        0.0014207535569710217
+      ]
+    },
+    {
+      "bpm": 125,
+      "stepMs": [
+        0.5,
+        0.25,
+        0.125
+      ],
+      "maxEndVolumeDeltaMl": [
+        0.022311998988755022,
+        0.01096413455410783
+      ],
+      "meanAoPressureDeltaMmHg": [
+        0.005311797970705356,
+        0.0026872952604861666
+      ]
+    }
+  ],
+  "missingObservedAsNull": 8,
+  "negativeControls": 4,
+  "html": "心脏动力学-V2-药理扩展候选.html",
+  "htmlSha256": "6c00d91919378a6ba899ec84b023b178d4b259713ef9cc8a1eee9a569ac7b6e1"
+}

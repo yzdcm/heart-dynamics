@@ -1,0 +1,68 @@
+{
+  "html": "心脏动力学-V2-药理扩展候选.html",
+  "sha256": "6c00d91919378a6ba899ec84b023b178d4b259713ef9cc8a1eee9a569ac7b6e1",
+  "beats": 432,
+  "withCoronary": 288,
+  "withMechanical": 324,
+  "withDrugs": 360,
+  "withAllThree": 180,
+  "scenarios": [
+    "rest",
+    "deep",
+    "stand",
+    "raise",
+    "exercise",
+    "strain"
+  ],
+  "drugIds": [
+    "atr",
+    "epi",
+    "iso",
+    "ne",
+    "phe",
+    "pro"
+  ],
+  "dominance": [
+    0,
+    1,
+    2
+  ],
+  "enableTransitions": 72,
+  "disableTransitions": 72,
+  "timeSteps": 597200,
+  "timeStepsWithTwoExtraReservoirs": 402958,
+  "extrapolationFlags": 0,
+  "maxLocalExchangeErrorMl": [
+    1.4141465776162931e-14,
+    1.4210854715202004e-14,
+    6.369904603786836e-14,
+    1.261647036843172e-13,
+    7.098488463697095e-15,
+    1.4210854715202004e-14,
+    8.291978215169138e-14,
+    3.972005016561475e-13,
+    2.7755575615628914e-17,
+    1.3877787807814457e-17
+  ],
+  "maxIntegratedExchangeErrorMl": [
+    3.161915174132446e-13,
+    6.833977828080151e-13,
+    3.788080960021034e-13,
+    1.3322676295501878e-12,
+    2.5712765250318625e-13,
+    6.217248937900877e-13,
+    1.1803891197814664e-12,
+    3.296918293926865e-12,
+    1.285430095698814e-15,
+    5.86770215749155e-16
+  ],
+  "maxTotalDriftMl": 4.320099833421409e-12,
+  "maxSwitchMassErrorMl": 4.547473508864641e-13,
+  "minCoronaryStorageMl": -1.321415421418115e-18,
+  "maxRightAtrialTransmuralErrorMmHg": 1.3566925360919413e-13,
+  "maxExternalWorkDifferenceJ": 5.329070518200751e-15,
+  "maxSignedFlowSummaryErrorMlMin": 0,
+  "matchedReserveChecks": 3,
+  "autoToneSignChecks": 144,
+  "status": "passed"
+}

@@ -1,17 +1,18 @@
-# 心脏动力学 V2.1
+# 心脏动力学 V2.2
 
 **简体中文** | [English](README.en.md)
 
 **[在线体验 / Launch interactive demo](https://yzdcm.github.io/heart-dynamics/)**
 
-直接打开 [心脏动力学-V2.1.html](心脏动力学-V2.1.html)，无需安装、登录或联网下载模型。
+直接打开 [心脏动力学-V2.2.html](心脏动力学-V2.2.html)，无需安装、登录或联网下载模型。
 
-增加定量闭环冠脉流量、需求调节与储备、双室压力–容积外功与相对耗氧需求；双室心包约束和室间隔耦合可选；呼吸性第二心音、PW/彩流 PRF 混叠、CW 与瓣环 TDI。定量为教学模型，非临床测量。
+扩展归一化剂量范围、竞争占有与内在效能（包括部分激动）、12种教学药物选项（含非临床 β2 研究工具）。模型单位不可换算临床剂量。
 
 ## 版本记录 / Version history
 
 | 版本 / Version | 变化 / Changes | SHA-256 |
 |---|---|---|
+| [心脏动力学-V2.2.html](心脏动力学-V2.2.html) | 药理学实验扩展 | `6c00d91919378a6ba899ec84b023b178d4b259713ef9cc8a1eee9a569ac7b6e1` |
 | [心脏动力学-V2.1.html](心脏动力学-V2.1.html) | 冠脉与生理、超声扩展 | `5ae416fcda84d28b6bcf36f8170e91b8a6bcc8111b8d90a13a6c5e3e6cb9112c` |
 | [V2](心脏动力学-V2.html) | 原始药理版 | `bea7349c7f398f5461f371807229a3e41c709d652f59bed0e0040e4425c0fbe7` |
 | [V1.2](心脏动力学-V1.2.html) / [V1.1](心脏动力学-V1.1.html) | 原历史版本 | [release.sha256](release.sha256) |
@@ -20,6 +21,7 @@
 ## 技术报告与验证 / Technical reports and verification
 
 - [V2.1 冠脉与生理、超声扩展](docs/V2_IMPROVEMENT_CANDIDATE.md)
+- [V2.2 药理学实验扩展](docs/V2_PHARMACOLOGY_CANDIDATE.md)
 - [V2 技术报告 / Technical report](docs/TECHNICAL_REPORT_V2.md)
 - [V2 验证 / Verification](docs/VALIDATION_V2.md)
 - [V1.2](docs/TECHNICAL_REPORT_V1.2.md) / [V1.1](docs/TECHNICAL_REPORT_V1.1.md) / [V1](docs/TECHNICAL_REPORT.md)

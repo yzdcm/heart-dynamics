@@ -31,7 +31,8 @@
 #rxPane .rxSegment button[aria-pressed=true]{background:#2b4157;color:#edf6ff;border-color:#425873}
 #rxIntensity{color:#c2d4e4}
 #rxPane #rxLevel{flex:1;width:0;min-width:25px;--accent:#c69cff;accent-color:#c69cff;margin:0}
-#rxPane #rxDose{color:#ebd9ff;font-weight:600;text-align:right;white-space:nowrap}
+#rxPane #rxDose{color:#ebd9ff;font-weight:600;text-align:right;white-space:nowrap;padding:2px 4px;min-height:22px;border-style:dashed;background:#241e35;flex-shrink:0}
+#rxExactDialog input{width:100%;color:#e5f0fa;background:#101b2a;border:1px solid #53647b;border-radius:6px;padding:8px;font:inherit;box-sizing:border-box}
 #rxPane #rxGive{background:#ddc5ff;color:#221532;border-color:#dac4ff;min-width:58px;font-weight:650}
 #rxPane #rxLimit{border-color:#305956;background:#193734;color:#95eed9}
 #rxPane .rxTools{gap:5px}

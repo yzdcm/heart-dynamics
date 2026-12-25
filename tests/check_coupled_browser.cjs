@@ -54,7 +54,7 @@ const [file,exe]=process.argv.slice(2);if(!file||!fs.existsSync(file)||!exe||!fs
   }
   const snap=()=>p.evaluate(()=>({seq:tm.seq,t:state.clock,hr:tm.hr,mechanics:tm.mechanicsMode??0,cor:tm.coronaryMode||'relative',z:tm.endZ,rx:bodySim.start.rx??[],hemo:tm.hemo}));
   const first=await snap();assert.equal(first.mechanics,0);assert.equal(first.cor,'relative');
-  assert.equal(await p.title(),'Cardiac Dynamics V2 · Improvement candidate');
+  assert.match(await p.title(),/^Cardiac Dynamics V2 · (Improvement|Pharmacology) candidate$/);
   assert.match(await p.locator('.eyebrow').first().innerText(),/CANDIDATE/i);
   await mechanics();await click('#periToggle');await click('#septalToggle');await p.keyboard.press('Escape');
   await click('[data-mode="1"]');await select('#corMode','auto');

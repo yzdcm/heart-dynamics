@@ -26,19 +26,21 @@ for(const id in rxAgents){
      const mixed={...initial,ce:.73,rate:cl*.42},split=rxAdvance(rxAdvance(mixed,dt*.73),dt*.27),exact=rxAdvance(mixed,dt);
      for(let k of ['fast','slow','ce'])near(split[k],exact[k]);
      const d=rxPD([y],.4,.7);
-     for(const site of d.sites){
+     for(const [j,site] of d.sites.entries()){
+      const e=rxEfficacy(id,j),theta=site.share[id];
+      strict.ok(e>=0&&e<=1);
       near(site.endo+site.stim+site.block+site.free,1);
-      near(site.endo+site.stim,site.active);near(site.stim+site.block,site.share[id]);
-      if(rxAgents[id].block)strict.ok(site.delta<=1e-10);else strict.ok(site.delta>=-1e-10)
+      near(site.endo+site.external,site.active);near(site.stim+site.block,theta);
+      near(site.activation[id],theta*e);near(site.delta,theta*(e-site.rest));
      }
    }
  }
 }
 for(const s of [-.35,0,.6,1.2])for(const v of [-.8,0,.4,.85]){
  let x=rxPD([],s,v);near(x.sympathetic,s);near(x.vagal,v);near(x.resistance,1);near(x.recruit,0);
- for(const a of ['epi','ne','iso','phe'])for(const b of ['atr','pro']){
+ for(const a of Object.keys(rxAgents).filter(id=>!rxAgents[id].block))for(const b of Object.keys(rxAgents).filter(id=>rxAgents[id].block)){
   const d=rxPD([steadyInfusion(a),steadyInfusion(b)],s,v);
-  for(const r of d.sites){near(r.free+r.endo+r.share[a]+r.share[b],1);near(r.active+r.block+r.free,1)}
+  for(const r of d.sites){near(r.free+r.endo+r.share[a]+r.share[b],1);near(r.active,r.endo+r.activation[a]+r.activation[b]);near(r.active+r.free+r.share[a]-r.activation[a]+r.share[b]-r.activation[b],1)}
  }
 }
 for(const j of [0,2]){

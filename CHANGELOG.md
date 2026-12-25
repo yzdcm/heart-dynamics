@@ -1,5 +1,13 @@
 # 心脏动力学更新日志 / Heart Dynamics changelog
 
+## V2.2 · 2026-12-25
+
+扩展归一化剂量范围、竞争占有与内在效能（包括部分激动）、12种教学药物选项（含非临床 β2 研究工具）。模型单位不可换算临床剂量。
+
+Extends normalized exposure ranges, competitive occupancy and intrinsic efficacy (including partial agonism), and 12 educational drug options (including a non-clinical beta-2 research tool). Model units cannot be converted to clinical doses.
+
+[技术报告 / Technical report](docs/V2_PHARMACOLOGY_CANDIDATE.md) · SHA-256: `6c00d91919378a6ba899ec84b023b178d4b259713ef9cc8a1eee9a569ac7b6e1`
+
 ## V2.1 · 2026-12-25
 
 增加定量闭环冠脉流量、需求调节与储备、双室压力–容积外功与相对耗氧需求；双室心包约束和室间隔耦合可选；呼吸性第二心音、PW/彩流 PRF 混叠、CW 与瓣环 TDI。定量为教学模型，非临床测量。

@@ -23,7 +23,7 @@ def run():
     p.set_default_timeout(25000)
     if stateof('state.run'):click('play')
     check("tm.baseHr===80 && bodySim.auto && bodySim.vent && !bodySim.rxSession && state.mode===0")
-    click('rxOpen');check("rxShown() && $('rxDrug').options.length===6 && $('rxGive').disabled===false")
+    click('rxOpen');check("rxShown() && $('rxDrug').options.length===12 && $('rxGive').disabled===false")
     click('rxHelp');check("$('help').open && !$('rxChapter').hidden && $('contents').children.length===14")
     shot('guide','#help');p.keyboard.press('Escape')
     check("rxUI.level===.5")
