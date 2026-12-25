@@ -2,7 +2,20 @@
 // Human filling-pressure/volume studies support the direction of the contrast;
 // the multiplier 1.4 is an explicitly illustrative model parameter, not one
 // of the published exponential stiffness constants or measured patient values.
-const adultVariantProfiles=Object.freeze({reference:1,olderSedentary:1.4,olderEndurance:1});
+// Synthetic resting subjects. Published group measurements bound the examples;
+// these are not sex-specific centiles, individual reconstructions or dosing inputs.
+// k = BSA ratio; p = illustrative resting pressure scale (not a cuff conversion).
+const populationExamples=Object.freeze(Object.fromEntries([
+ ['schoolChild',10,142,34,84,18,.84],['adolescent',15,165,53,73,14,.92],
+ ['smallerAdult',null,160,52,80,14,1],['tallerAdult',null,185,80,80,14,1]
+].map(([key,age,stature,weight,bpm,breaths,pressure])=>{
+ const volume=Math.sqrt(stature*weight/(170*65)),length=Math.cbrt(volume);
+ return [key,Object.freeze({age,stature,weight,bpm,breaths,pressure,volume,length,diam:Math.round(22*length)})]
+})));
+const populationExample=k=>Object.hasOwn(populationExamples,k)?populationExamples[k]:null;
+const pediatricPopulation=k=>populationExample(k)?.age!=null;
+const adultVariantProfiles=Object.freeze({reference:1,olderSedentary:1.4,olderEndurance:1,
+ ...Object.fromEntries(Object.keys(populationExamples).map(k=>[k,1]))});
 function adultVariantKey(key){
  return Object.hasOwn(adultVariantProfiles,key)?key:'reference'
 }

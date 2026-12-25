@@ -1,3 +1,4 @@
+from monitor_controls import click_control
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from PIL import Image
@@ -27,7 +28,7 @@ def ss(key,selector=None):
     if selector:p.locator(selector).screenshot(path=path)
     else:p.screenshot(path=path)
     im=Image.open(path);im.thumbnail((1120,750));im.save(qa/(key+'-sm.png'))
-def click(id):p.locator(id if id.startswith('[') else '#'+id).click()
+def click(id):click_control(p, id if id.startswith('[') else '#'+id)
 if __name__=='__main__':
     with sync_playwright() as pw:
         start(pw)

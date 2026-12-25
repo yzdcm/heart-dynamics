@@ -1,0 +1,209 @@
+{
+  "purpose": "Independent, descriptive similarity and numerical integrity; not a pediatric calibration or clinical validation. 预先冻结外部锚点，不硬夹持。",
+  "source_of_inputs": "10/15 year synthetic examples and adult body-size contrast proposed by the implementation team; these are examples, not participants.",
+  "profiles": {
+    "schoolChild": [
+      10,
+      142,
+      34,
+      84,
+      18
+    ],
+    "adolescent": [
+      15,
+      165,
+      53,
+      73,
+      14
+    ],
+    "smallerAdult": [
+      null,
+      160,
+      52,
+      80,
+      14
+    ],
+    "tallerAdult": [
+      null,
+      185,
+      80,
+      80,
+      14
+    ],
+    "reference": [
+      null,
+      170,
+      65,
+      80,
+      14
+    ]
+  },
+  "methods": {
+    "CMR": "Xu et al., JCMR 2025, doi:10.1016/j.jocmr.2025.101885, Tables 4–6, n=191 healthy Chinese children aged 4–18 years. LVEDV/LVESV/SV in mL. Triplets = [5th,50th,95th] per reported sex, not a joint or pooled interval. Only these published BSA strata interpolated linearly to matched Du Bois BSA for descriptive checking; journal tables are at 0.1 m², interpolation is ours, not an original percentile or a clinical nomogram. Smooth-contour primary analysis includes papillary/trabecular tissue in blood pool; published sex-specific medians are not co-measured in a single child.",
+    "cSBP": "Diaz et al., 2018, DOI 10.1155/2018/1469651, Table 4; n=1038, Argentina, supine, ≥10min rest, upper-arm Arteriograph reconstruction, not catheter or seated brachial. Report [5,50,95] mmHg descriptively; no fixed conversion and no medication implication.",
+    "adult": "Petersen et al., JCMR 2017, DOI 10.1186/s12968-017-0327-9; Tables 6, 7. Healthy 45–54y subset: 110 men, 130 women; age of simulator adult unspecified. Use as contextual comparison only. Separate 95% prediction limits and group mean, with LV papillary muscles in blood pool."
+  },
+  "children": {
+    "schoolChild": {
+      "matched_BSA_DuBois": 1.168567794531683,
+      "context": "BSA-stratified age eligible CMR; model includes shared teaching anatomy, segmentation differs",
+      "LVEDV": {
+        "boys": [
+          70.2,
+          86.8,
+          105.7
+        ],
+        "girls": [
+          69.6,
+          85.4,
+          99.5
+        ]
+      },
+      "LVESV": {
+        "boys": [
+          25.2,
+          33,
+          41
+        ],
+        "girls": [
+          25.5,
+          33.4,
+          40.1
+        ]
+      },
+      "SV": {
+        "boys": [
+          43.8,
+          53.7,
+          65.9
+        ],
+        "girls": [
+          42.8,
+          52.2,
+          61
+        ]
+      }
+    },
+    "adolescent": {
+      "matched_BSA_DuBois": 1.5734734809784625,
+      "context": "BSA-stratified age eligible CMR; model includes shared teaching anatomy, segmentation differs",
+      "LVEDV": {
+        "boys": [
+          102,
+          126.1,
+          153.5
+        ],
+        "girls": [
+          92.5,
+          113.5,
+          132.3
+        ]
+      },
+      "LVESV": {
+        "boys": [
+          38.3,
+          50.2,
+          62.4
+        ],
+        "girls": [
+          34.4,
+          44.9,
+          54.1
+        ]
+      },
+      "SV": {
+        "boys": [
+          62,
+          75.8,
+          93.2
+        ],
+        "girls": [
+          56.3,
+          68.6,
+          80.2
+        ]
+      }
+    }
+  },
+  "cSBP": {
+    "schoolChild": [
+      82.9,
+      94.9,
+      108.2
+    ],
+    "adolescent": [
+      85.6,
+      98.7,
+      113.2
+    ]
+  },
+  "adult45to54": {
+    "LVEDVi": {
+      "men": [
+        60,
+        86,
+        112
+      ],
+      "women": [
+        54,
+        78,
+        101
+      ]
+    },
+    "LVESVi": {
+      "men": [
+        21,
+        36,
+        51
+      ],
+      "women": [
+        19,
+        31,
+        43
+      ]
+    },
+    "SVi": {
+      "men": [
+        32,
+        50,
+        68
+      ],
+      "women": [
+        30,
+        47,
+        63
+      ]
+    },
+    "RVEDVi": {
+      "men": [
+        68,
+        97,
+        126
+      ],
+      "women": [
+        53,
+        81,
+        110
+      ]
+    },
+    "RVESVi": {
+      "men": [
+        25,
+        46,
+        67
+      ],
+      "women": [
+        17,
+        36,
+        55
+      ]
+    }
+  },
+  "rules": [
+    "Report quiet baseline on the product selection path (automatic; breath on and isolated reference). Reject quiescent values as comparable if convergence false or one-beat closure pair unresolved. Mark respiratory aggregate coupled nonperiodic. No clinical conclusions.",
+    "Recompute flows, LV/RV EDV, ESV, SV, central SBP/DBP/time-average MAP and CC/CI from time samples rather than UI cards. Record within-both/one/neither of separate sex-specific ranges where applicable without inferring a pooled range. A value outside a centile is a prompt to explain, not evidence of disease or necessarily a bug.",
+    "In matched-size adult comparison: smaller absolute volumes, SV and output at matched state/HR; comparable BSA-normalized values/EF/BP; exact equality only if present, not an empirical expectation.",
+    "Check per-step chamber balance and total stressed-coordinate inventory to ≤1e-7 mL for engineering sanity, not whole-body total blood volume or human measurement; check SV/CO from aortic flow and LV–RV balance only after a closed comparable beat, using means across breathing over a minute. Report nonconvergence or unsupported extrapolation explicitly.",
+    "Shared-shape scaling is not age-specific anatomy, and educational PK/PD, coronary reserve, ECG/E–C and invasive or Doppler measurements remain uncalibrated. Do not compare heart size at camera framing as if an anatomical measurement."
+  ]
+}

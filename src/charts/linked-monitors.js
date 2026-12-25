@@ -447,10 +447,8 @@ function neuroSettings(m){
 }
 
 function setPanel(p){
- const lastPanel=state.panel;
  state.panel=p;apPanelMode(p);comboMonitor();rxVisibility();
  $('monitor').classList.toggle('isEC',p===8);ecLanguage();
- if(p===6&&lastPanel===7&&apState.memoPanel===6)priorMonitor=0;
  ['signals','timingPanel','pressurePanel','nervePanel','metricPanel','perfPanel','wigPanel','apPanel','ecLab'].forEach((id,i)=>$(id).hidden=i!==p);
  if(p!==1&&state.loop<4)cancelRange();
  choose('[data-panel]','panel',p);syncPanels();resize()
@@ -864,18 +862,18 @@ const corModeText=[
 function corUILabel(id,zh,en){const el=$(id),v=epLang(zh,en);if(el.textContent!==v)el.textContent=v}
 function syncCorUI(m){
  const mode=bodySim.coronaryMode||'relative',on=!!m.coronarySummary;
- const key=mode+'|'+document.documentElement.lang;
+ const child=pediatricPopulation(bodySim.adultVariant),key=mode+'|'+document.documentElement.lang+'|'+child;
  if(corUIKey!==key){
    corUIKey=key;
    $('corMode').value=mode;corUILabel('corModeName','冠脉实验','Coronary lab');
-   Array.from($('corMode').options).forEach((opt,i)=>{opt.textContent=epLang(...corModeText[i])});
+   Array.from($('corMode').options).forEach((opt,i)=>{opt.textContent=epLang(...corModeText[i]);opt.disabled=child&&i!==0});
    corUILabel('corReserveBtn','定量明细','Details');
    corUILabel('corDetailTitle','同压冠脉储备与外功','Matched-pressure reserve & work');
    corUILabel('corDetailClose','关闭','Close');
    $('corReserveBtn').title=epLang('冻结本搏压力，独立重放基础阻力与最大舒张两个冠床；不改当前循环，不是临床 CFR。','Replay this beat’s pressures with basal and maximum-dilation beds independently; no live state change and not clinical CFR.');
    $('perfCanvas').setAttribute('aria-label',on?epLang('模型冠脉带符号流量，毫升每分钟。','Signed model coronary port flow, mL/min.'):epLang('左冠、右冠及心静脉相对血流。','Relative left, right and coronary venous flow.'));
    $('corReserveBtn').hidden=!on;
-   read('corAxisNote',on?epLang('净流量 · mL/min','Net flow · mL/min'):epLang('虚线为均值 1×','Dashed = mean 1×'));
+   read('corAxisNote',child?epLang('仅相对相位 · 儿童绝对流量未校准','Relative phase only · pediatric flow not calibrated'):on?epLang('净流量 · mL/min','Net flow · mL/min'):epLang('虚线为均值 1×','Dashed = mean 1×'));
  }
  if(!on)return;
  const s=m.coronarySummary,fmt=x=>Number.isFinite(x)?x.toFixed(1):'—';
@@ -924,7 +922,7 @@ function drawCorQuant(f,{g,w,h},L,R,top,bottom,small){
  for(let k=0;k<2;k++)read('perfPeak'+k,(k?epLang('右冠','RCA'):epLang('左冠','LCA'))+' '+epLang('峰值 ','Peak ')+ms(rows[k].peak));
 }
 $('corMode').onchange=()=>{
- const mode=$('corMode').value;if(mode===(bodySim.coronaryMode||'relative'))return;
+ const mode=$('corMode').value;if(pediatricPopulation(bodySim.adultVariant)&&mode!=='relative'){$('corMode').value='relative';return}if(mode===(bodySim.coronaryMode||'relative'))return;
  bodySim.coronaryMode=mode;bodySim.track=null;bodySim.ghost=null;
  corReserveModel=null;corReserveData=null;
  if(state.loop>=0)cancelRange();

@@ -149,7 +149,6 @@
  #monitor.rxOn>header .rxHead{gap:6px}
 }
 @container(max-width:400px){
- #monitor.rxOn #wigToggle,#monitor.rxOn #apToggle{display:none}
  #monitor.rxOn #rxHeadline{font-size:13px}
  #monitor.rxOn #rxTime{font-size:10px}
  #monitor.rxOn .rxHead label{gap:5px}
@@ -213,3 +212,6 @@
 .rxArmActions button:hover{background:#443758}
 #steadyRows th small{color:#cbb0ff}
 
+
+/* Never preview adult concentrations or doses under a pediatric subject. */
+#rxPane.populationDrugUnavailable > :not(#rxStatus){display:none!important}

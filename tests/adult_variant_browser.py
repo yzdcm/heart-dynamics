@@ -29,7 +29,7 @@ def main():
             if js('state.run'):click('#play')
             assert js("adultVariantKey(bodySim.adultVariant)==='reference' && bodySim.mechanicsMode===3 && tm.mechanicsMode===3")
             settings()
-            assert js("Array.from($('adultVariantSelect').options,o=>o.value).join(',')==='reference,olderSedentary,olderEndurance'")
+            assert js("Array.from($('adultVariantSelect').options,o=>o.value).join(',')==='reference,olderSedentary,olderEndurance,schoolChild,adolescent,smallerAdult,tallerAdult'")
             assert '参考曲线' in page.locator('#adultVariantStatus').inner_text()
             close()
             # Active exposure must survive live switching, as must physical volume and time.

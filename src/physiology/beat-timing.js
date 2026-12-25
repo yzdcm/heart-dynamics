@@ -133,7 +133,7 @@ function activation(m){
 function keepBeat(m,seed=false){
  const {rr,n,dt,contract,aDur,syst,splitLoad,atrStrength,lvStrength,rvStrength,
    data,drives,tension,beats,q,cycles,region,recovery,ta}=m;
- return {ecCarry:m.ecCarry,rr,n,dt,contract,aDur,syst,splitLoad,atrStrength,lvStrength,rvStrength,
+ return {...(populationExample(m.adultVariant)?{adultVariant:m.adultVariant}:{}),ecCarry:m.ecCarry,rr,n,dt,contract,aDur,syst,splitLoad,atrStrength,lvStrength,rvStrength,
    data,drives,tension,beats,q,cycles,region,recovery,ta,seed,startMs:seed?-rr:m.startMs,seq:seed?-1:m.seq}
 }
 

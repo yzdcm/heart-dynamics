@@ -3,7 +3,32 @@ function passivePressure(V,right,compliance){
 }
 // Closed circuit. Volumes in mL (vascular volumes relative to unstressed volume).
 // Each flow is exchanged once between adjoining compartments. No prescribed stroke volume.
+const popExtensiveFields=new Set('tv pv mv av rs rp vra vrv vla vlv septalShift cArtL cArtR cVein cVeinL cVeinR cSystemic cStoreL cStoreR'.split(' '));
+// The circuit is integrated in reference coordinates; publish actual volume,
+// flow and pressure samples BEFORE beat windows, work, conservation or display.
+// V=k V*, Q=k Q*, P=p P*, R=(p/k)R*, C=(k/p)C*. Time is NOT rescaled:
+// subject-specific pacing, force-frequency memory and breathing still evolve.
 function simulate(m,seed=null){
+ const pop=populationExample(m.adultVariant);
+ if(!pop)return simulateCircuit(m,seed);
+ const {volume:k,pressure:p}=pop;
+ const out=simulateCircuit(m,seed?seed.map(x=>x/k):null);
+ for(const [name,trace] of Object.entries(out.data)){
+   const gain=popExtensiveFields.has(name)?k:p;
+   if(gain!==1)for(let i=0;i<trace.length;i++)trace[i]*=gain
+ }
+ out.endZ=out.endZ.map(x=>x*k);
+ out.resistance.systemic*=p/k;out.resistance.pulmonary*=p/k;
+ if(out.coronarySummary){
+   const c=out.coronarySummary;
+   for(const key of ['left','right','venous','target'])c[key]*=k;
+   for(const key of ['lvWork','rvWork'])c[key]*=k*p
+ }
+ // Residual is the solver's difference in its reference coordinates; the
+ // unchanged normalized convergence test is independent of subject size.
+ return out
+}
+function simulateCircuit(m,seed=null){
  const {n,dt,cycles,rr}=m, count=n*cycles,h=dt*.001;
  const drive=activation(m),[aR,aL]=drive;
  const [left,right]=ecAttach(m),vL=new Float64Array(count),vR=new Float64Array(count);
@@ -255,7 +280,7 @@ function processSolution(m,dominance,inspectOnly=false){
 // separately derived rendering/plot data. Circuit integration and
 // beat inspection above are always authoritative.
 function finishSolution(m,dominance){
- const N=m.n*m.cycles,b=m.data;
+ const N=m.n*m.cycles,b=m.data,kV=populationExample(m.adultVariant)?.volume??1;
  m.progress={};m.aperture={};
  for(let key of keys){
     const inlet=key==='mv'||key==='tv';
@@ -272,7 +297,7 @@ function finishSolution(m,dominance){
        const span=inlet?18:15;
        const future=flowAt(i+Math.round(span/m.dt)),past=flowAt(i-Math.round(span/m.dt));
        const opening=(to>from&&past===0),closing=(to<=from&&future===0);
-       let target=(inlet?.19:.29)+(inlet?.81:.71)*smooth(Math.sqrt(clamp(q[i]/(inlet?258:340))));
+       let target=(inlet?.19:.29)+(inlet?.81:.71)*smooth(Math.sqrt(clamp(q[i]/((inlet?258:340)*kV))));
        if(opening||closing){
           let elapsed=1;
           while(elapsed*m.dt<span&&flowAt(i+elapsed*(opening?-1:1))>0)elapsed++;

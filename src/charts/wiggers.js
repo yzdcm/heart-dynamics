@@ -88,15 +88,19 @@ function drawWiggers(f){
     label(63.5+6.6*i,i?'右冠':'左冠',(p[key]/mean).toFixed(2)+'×',C[key]);
     track(59,74,0,qmax,u=>fn(u)/mean,C[key],1.55,i?[4,2]:[])
  }
- const wave=wigSound(m,j);
- label(80,'心音',null,C.sound);
+ const wave=wigSound(m,j),third=s3Event(beat);
+ // Reserve the time axis for actual events. The quiet status stays in the left-hand legend.
+ if(!third&&y(86)-y(74)>=23){
+   label(77.5,'心音',null,C.sound);
+   stamp(5,y(83),s3MissingLabel(beat),muted,'left',Math.min(10,fs-1))
+ }else if(!third)label(80,s3MissingLabel(beat),null,C.sound);
+ else label(80,'心音',null,C.sound);
  const amp=(y(86)-y(74))*.53;
  g.strokeStyle=C.sound;g.lineWidth=1;g.beginPath();
  g.stroke(paths(wave,path=>{
    for(let i=0;i<wave.length;i++)path.lineTo(X(i*.5),y(80)-amp*clamp(wave[i],-.99,.99))
  }));
  for(const [s,k] of [['S₁','mv'],['S₂','av']])if(beat[k].hasClose)stamp(X(beat[k].off)-3,y(77.5),s,C.sound,'right',fs,600);
- const third=s3Event(beat);
  if(third){
    line(g,X(third.off),y(74),X(third.off),y(86),'#71edcf8a');
    stamp(X(third.off)-3,y(77.5),'S₃','#85edcf','right',fs,620)

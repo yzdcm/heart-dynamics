@@ -82,12 +82,17 @@ function initDeck(){
  $('jumpSteady').onclick=jumpSteady;
  $('steadyBtn').onclick=steadyCompare;
  for(const [k,names] of Object.entries(bodyScenes))$('scenario').add(new Option(names[0],k));
+ syncPopulationShortcuts();
  for(const [box,k,cn,en,min,max,step,hint] of handRanges){
    $(box).insertAdjacentHTML('beforeend','<label title="'+hint+'"><b>'+cn+'</b><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+(k==='recruit'?0:100)+'" id="hand_'+k+'"><output for="hand_'+k+'" id="hand_'+k+'Val"></output></label>');
    $('hand_'+k).oninput=e=>{bodySim.hand[k]=+e.target.value/(k==='recruit'?1:100);inputBody()}
  }
  $('autoMode').onclick=()=>changeBodyMode(true);$('handMode').onclick=()=>changeBodyMode(false);
- $('scenario').onchange=e=>switchScenario(e.target.value);
+ $('scenario').onchange=e=>{
+   const value=e.target.value;
+   if(value.startsWith('pop:')){$('scenario').value=bodySim.scene;changePopulationFromUI(value.slice(4))}
+   else switchScenario(value)
+ };
  $('pvGuide').onclick=()=>{bodySim.pv=(bodySim.pv+1)%3;setPVGuide();invalidate()};
  $('outputView').onclick=()=>selectMeasures(0);$('loadView').onclick=()=>selectMeasures(1);
  $('workEffort').oninput=$('effort').oninput=e=>{bodySim.effort=+e.target.value;bodySim.ghost=null;inputBody()};
@@ -139,7 +144,7 @@ function syncDeck(){
 }
 function responseNote(m){
  const a=bodySim,c=m.control;
- if(a.page===3)return rxNote();
+ if(a.page===3)return pediatricPopulation(a.adultVariant)?epLang('此人群未建立儿童药理模型。','Pediatric pharmacology is not modeled.'):rxNote();
  if(m.rx&&a.page===2)return epLang('交感和迷走读数为神经驱动。下游结区传导、心率和收缩增益还受药物调节。','Drives show neural input. Conduction, heart rate and contractility also include drug action.');
  if(a.page===2)return state.lock?epLang('教学对照只固定心率，传导和心肌仍受神经影响。','Rate held for comparison. Nodal and myocardial effects remain active.'):epLang('正负号表示相对静息的驱动变化。交感增强收缩、加快舒张，迷走主要作用于结区与心房。','Signed drive relative to rest. Sympathetic activity accelerates contraction and relaxation. Vagal effects favor nodes and atria.');
  if(!a.auto)return epLang('反射和中枢指令已关闭。心脏神经与血管分别设置，机械和局部血流效应仍保留。','Reflexes off. Set cardiac drive and vessels separately. Mechanical and local effects persist.');
@@ -259,7 +264,7 @@ function showLoads(m){
   ['CVP',b.cvp,unit,'mPAP',b.pap,unit],
   ['LVEDP',b.edp,unit,'LAP',b.lap,unit],
   ['SVR',b.svr,'WU','PVR',b.pvr,'WU'],
-  [epLang('动脉顺应性','Arterial C'),m.load.ca*1.29,'mL/mmHg','RVSV',b.rvsv,'mL'],
+  [epLang('动脉顺应性','Arterial C'),m.load.ca*1.29*(populationExample(m.adultVariant)?.volume??1)/(populationExample(m.adultVariant)?.pressure??1),'mL/mmHg','RVSV',b.rvsv,'mL'],
   ['LV +dP/dt',b.rise,'mmHg/s','LV −dP/dt',-b.fall,'mmHg/s'],
   ['IVRT',b.ivrt,'ms',epLang('静脉回流','Venous return'),b.vr,'L/min']
  ];
@@ -287,7 +292,8 @@ function conditionalPVGuides(m,side){
  let pair=conditionalGuideMemo.get(m);
  if(!pair){pair=[];conditionalGuideMemo.set(m,pair)}
  if(pair[side])return pair[side];
- const b=m.data,mean=k=>b[k].reduce((x,y)=>x+y,0)/b[k].length,cd=m.load.cd,thor=m.hemo.thor,lvPassiveScale=m.load.lvPassiveScale??1;
+ const pop=populationExample(m.adultVariant),kV=pop?.volume??1,kP=pop?.pressure??1;
+ const b=m.data,mean=k=>b[k].reduce((x,y)=>x+y,0)/b[k].length/kV,cd=m.load.cd,thor=m.hemo.thor/kP,lvPassiveScale=m.load.lvPassiveScale??1;
  const ra=mean('vra'),la=mean('vla'),other=mean(side?'vlv':'vrv'),out=new Float64Array(4);
  // Conditional pressure-volume relation, not a fitted independent chamber
  // elastance curve. Keep other chambers at their beat-mean volume and the
@@ -311,12 +317,13 @@ function drawPVGuide(g,m,side,v,x,y,L,R,top,bot){
    for(let j=0;j<r[v].length;j+=3)g.lineTo(x(r['v'+v][j]),y(r[v][j]));
    g.closePath();g.stroke()
  }else{
+   const pop=populationExample(m.adultVariant),kV=pop?.volume??1,kP=pop?.pressure??1;
    for(const active of [0,1]){
      g.strokeStyle=active?'#ffcb78':'#7be5c2';g.beginPath();
      for(let V=7;V<=300;V++){
        const P=m.mechanicsMode?conditionalPVGuides(m,side)[active][V-7]:
-          passivePressure(V,side,m.load.cd)*(side?1:(m.load.lvPassiveScale??1))+active*(side?.407*m.rvStrength:2.45*m.lvStrength)*(V-7)+m.hemo.thor;
-       g.lineTo(x(V),y(P))
+          passivePressure(V,side,m.load.cd)*(side?1:(m.load.lvPassiveScale??1))+active*(side?.407*m.rvStrength:2.45*m.lvStrength)*(V-7)+m.hemo.thor/kP;
+       g.lineTo(x(V*kV),y(P*kP))
      }
      g.stroke()
    }

@@ -22,9 +22,13 @@ def main():
    if page.locator('#wtSkip').is_visible():page.locator('#wtSkip').click()
    if page.evaluate('state.run'):page.locator('#play').click()
    page.wait_for_function("us.ready && beam.hit && state.mode===4")
-   def open_lab():page.locator('#dopplerLabOpen').click();page.locator('#dopplerLab[open]').wait_for()
-   def close_lab():page.locator('#dopplerLabClose').click()
-   def choose_wave(w):open_lab();page.locator(f'[data-dlab="{w}"]').click();page.wait_for_function(f'us.wave==={w}')
+   def open_lab():
+    if page.locator('#hdEchoShortcut').count():page.locator('#hdEchoShortcut').click()
+    page.locator('#dopplerLabOpen').click();page.locator('#dopplerLab[open]').wait_for()
+   def back_to_scan():
+    if page.locator('#hdPreferences[open]').count():page.locator('#hdCloseSettings').click()
+   def close_lab():page.locator('#dopplerLabClose').click();back_to_scan()
+   def choose_wave(w):open_lab();page.locator(f'[data-dlab="{w}"]').click();page.wait_for_function(f'us.wave==={w}');back_to_scan()
    def drawframes():page.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
    unchanged=page.evaluate('frame(state.clock,tm).p')
    # Nyquist mathematics, depth cap, negative folding, missing data.
@@ -79,7 +83,7 @@ def main():
    assert missed==0,missed
    page.locator('#resetProbe').click()
    # Restore original defaults and verify physical echo resolution and other paths.
-   open_lab();page.locator('#pwPRF').select_option('0');page.locator('#colorPRF').select_option('0');page.locator('[data-dlab="0"]').click();drawframes()
+   open_lab();page.locator('#pwPRF').select_option('0');page.locator('#colorPRF').select_option('0');page.locator('[data-dlab="0"]').click();back_to_scan();drawframes()
    assert page.evaluate('us.wave===0 && !pwNyquistLimit() && !colorNyquistLimit()')
    assert page.evaluate("document.querySelector('#scan').width===924 && document.querySelector('#scan').height===652")
    assert not errors,errors

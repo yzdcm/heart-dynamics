@@ -75,9 +75,9 @@ function acousticWindowUniforms(u){
 function acousticWindowUI(){
  const a=acousticWindow,tag=$('windowLessonTag'),open=$('windowLessonOpen'),on=a.enabled;
  const lang=document.documentElement.lang;
- if(open.dataset.lang!==lang){open.dataset.lang=lang;read('windowLessonOpen',epLang('声窗','Window'));acousticWindowLabels()}
+ if(open.dataset.lang!==lang){open.dataset.lang=lang;acousticWindowLabels()}
  if(a.uiOn!==on){
-   a.uiOn=on;open.setAttribute('aria-pressed',String(on));tag.hidden=!on;
+   a.uiOn=on;tag.hidden=!on;
    if(on){
      a.controls=[...all('[data-color]'),$('echoLabel')].map(el=>[el,el.disabled]);
    }else if(a.controls){
@@ -104,8 +104,8 @@ function acousticWindowLabels(){
  read('windowFreqName',epLang('示教发射频率','Illustrative frequency'));
  read('windowLessonNote',epLang('肋骨和含气肺可遮挡深部；增益可提高剩余回声亮度，不能恢复被挡住的信号。每个预设有一块固定的合成胸壁/肺界面；移动或旋转探头可改变声束交点。不同声窗用不同界面。改变深度比较远场，频率越高额外衰减越大。仅灰阶示教；彩流、PW、CW、TDI 和 M 型暂停，不提供受遮挡的谱图或测值。Q 仍为循环求解器流量。不是完整胸壁、肺的三维结构或真实 RF/IQ。',
    'Rib and air interfaces can conceal deep structures. Gain brightens remaining echoes, not blocked signal. Each preset has a fixed synthetic wall/lung patch; moving or rotating the probe changes ray intersections. Different windows use different patches. Compare far-field depth and larger loss at higher frequency. B-mode only; color, PW, CW, TDI and M-mode are suspended, not measured through a shadow. Q remains solver flow. No whole-chest 3D anatomy or RF/IQ.'));
- read('windowLessonClose',epLang('返回扫描','Back to scan'));
- $('windowLessonOpen').title=epLang('声窗遮挡与衰减','Acoustic window & attenuation');$('windowLessonOpen').setAttribute('aria-label',$('windowLessonOpen').title)
+ read('windowLessonClose',epLang('返回心超设置','Back to echo settings'));
+
 }
 function setAcousticWindow(on){
  const a=acousticWindow;

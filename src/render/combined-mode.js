@@ -53,6 +53,7 @@ function pickCombined(id){
  openInfo({name:title+(code?' · '+code:''),text,i,val:valves[i]})
 }
 function comboControls(){
+ arrangeMonitorNavigation();
  const use=comboOn();
  if(!use){corA.depthTest=corV.depthTest=true}
  document.querySelector('.stage').classList.toggle('comboView',use);
@@ -166,23 +167,53 @@ function initCombo(){
  $('layerDefaults').onclick=()=>{resetLayers();closeInfo();updateCombination()};
  $('comboLabel').onchange=e=>{labelGroup=e.target.value;updateCombination()};
  $('focusPick').onchange=e=>pickCombined(+e.target.value);
- $('wigToggle').onclick=()=>{
-   if(state.panel===7){setPanel(6);return}
-   if(state.panel===6&&priorMonitor===7){setPanel(7);return}
-   setPanel(state.panel===6?(priorMonitor===8?8:comboOn()?0:priorMonitor):6)
- };
+ $('wigToggle').onclick=()=>setPanel(state.panel===6?priorMonitor:6);
+ initMonitorDisclosure();
 }
-let priorMonitor=0;
-function comboMonitor(){
- const on=state.panel===6;
- const enabled=comboOn()||state.mode===2||state.mode===3;
- $('apToggle').hidden=!enabled;
+let priorMonitor=0,monitorNavMode=-1;
+const monitorSpotlight=[-1,5,1,3,4,-1];
+const monitorNames=['12 导联','心动时序','压力容积','全身反应','血流参数','冠脉血流'];
+// One actual button per view. Promote the module's teaching view by moving its
+// original control; never mirror its handler, physiological state or selection.
+function arrangeMonitorNavigation(){
+ if(monitorNavMode===state.mode)return;
+ monitorNavMode=state.mode;
+ const nav=$('monitorNav'),more=$('moreMonitors'),choices=$('monitorChoices'),spot=monitorSpotlight[state.mode],ap=$('apToggle');
+ more.open=false;
+ for(const p of [1,3,4,5]){
+   const b=nav.querySelector('[data-panel="'+p+'"]');
+   if(p===spot){if(b.parentElement!==nav)nav.insertBefore(b,more)}
+   else if(b.parentElement!==choices){
+     const next=Array.from(choices.querySelectorAll('[data-panel]')).find(x=>+x.dataset.panel>p);
+     choices.insertBefore(b,next||ap)
+   }
+ }
+ const enabled=[2,3,5].includes(state.mode);ap.hidden=!enabled;
  $('monitor').classList.toggle('hasAP',enabled);
- if(on&&!enabled&&priorMonitor!==8)priorMonitor=0;
+}
+function initMonitorDisclosure(){
+ const box=$('moreMonitors'),toggle=$('monitorMoreToggle');
+ const close=focus=>{
+   if(!box.open)return;
+   box.open=false;if(focus)toggle.focus({preventScroll:true})
+ };
+ box.addEventListener('click',e=>{if(e.target.closest('#monitorChoices button'))close(true)});
+ box.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&box.open){e.preventDefault();e.stopPropagation();close(true)}
+ });
+ document.addEventListener('pointerdown',e=>{if(box.open&&!box.contains(e.target))close(false)},true);
+ document.addEventListener('focusin',e=>{if(box.open&&!box.contains(e.target))close(false)});
+}
+function comboMonitor(){
+ arrangeMonitorNavigation();
+ const p=state.panel,on=p===6,secondary=p===7||p===8||([1,3,4,5].includes(p)&&p!==monitorSpotlight[state.mode]);
+ if(!on)priorMonitor=p;
+ else if(priorMonitor===7&&!([2,3,5].includes(state.mode)))priorMonitor=0;
  $('monitor').classList.toggle('isWig',on);
- $('wigToggle').hidden=false; if(!on) priorMonitor=state.panel;
- read('wigToggle',on?'其他监测':'Wiggers 图');
- read('monitorTitle',on?'Wiggers 心动周期图':state.panel===7?(ionUI.on?'电位与通道':'动作电位'):'同步监测');
+ $('moreMonitors').classList.toggle('hasSelection',secondary);
+ $('wigToggle').setAttribute('aria-pressed',on);
+ $('wigToggle').title=on?'返回刚才的监测':'查看 Wiggers 心动周期图';
+ read('monitorTitle',on?'Wiggers 心动周期图':p===7?(ionUI.on?'电位与通道':'动作电位'):secondary&&p<6?monitorNames[p]:'同步监测');
 }
 
 

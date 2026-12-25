@@ -1,0 +1,84 @@
+{
+  "browser": "159.0.4402.78",
+  "cases": [
+    {
+      "width": 1366,
+      "height": 864,
+      "lang": "zh",
+      "visited": [
+        "先转动心脏",
+        "放慢一搏",
+        "对照同一时刻的信号",
+        "尝试改变身体状态",
+        "选择下一个观察主题",
+        "新版设置，从这里打开",
+        "Return to the starting view",
+        "Find help as you explore"
+      ],
+      "header": [
+        1004.375,
+        8.953125,
+        1090.375,
+        54.953125,
+        86,
+        46
+      ],
+      "range": 32
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "lang": "en",
+      "visited": [
+        "Explore the heart",
+        "Slow down a beat",
+        "Connect motion to signals",
+        "Try a different scenario",
+        "Choose a different view",
+        "Settings, all in one place",
+        "随时回到起点",
+        "需要帮助时，打开图谱说明"
+      ],
+      "header": [
+        130.46875,
+        5.5,
+        188.578125,
+        51.5,
+        58.109375,
+        46
+      ],
+      "range": 2
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "lang": "zh",
+      "visited": [
+        "先转动心脏",
+        "放慢一搏",
+        "对照同一时刻的信号",
+        "尝试改变身体状态",
+        "选择下一个观察主题",
+        "新版设置，从这里打开",
+        "Return to the starting view",
+        "Find help as you explore"
+      ],
+      "header": [
+        125,
+        5.5,
+        179,
+        51.5,
+        54,
+        46
+      ],
+      "range": 2
+    }
+  ],
+  "legacySeen": true,
+  "replay": true,
+  "skip": true,
+  "errors": [],
+  "protocols": [
+    "file:"
+  ]
+}

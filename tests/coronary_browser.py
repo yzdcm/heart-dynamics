@@ -1,5 +1,6 @@
 
 """Offline browser entry, visible coronary controls and pressure replay."""
+from monitor_controls import click_control
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from argparse import ArgumentParser
@@ -22,7 +23,7 @@ with sync_playwright() as pw:
   if page.locator('#walk').is_visible():page.keyboard.press('Escape')
   if page.evaluate('state.run'):page.locator('#play').click()
   # Select via actual button, not mutating state.
-  page.locator('[data-panel="5"]').first.click()
+  click_control(page, '[data-panel="5"]')
   page.locator('#corMode').wait_for(state='visible')
   assert page.locator('#corMode').input_value()=='relative'
   assert page.evaluate('tm.endZ.length===12')

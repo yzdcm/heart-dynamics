@@ -13,10 +13,6 @@ function colorNyquistLimit(){return nyquistLimit(+$('colorPRF').value,beam.depth
 function dopplerLabUI(){
  const limit=colorNyquistLimit(),pw=pwNyquistLimit(),tag=$('colorNyquist');
  tag.hidden=!limit;tag.textContent=limit?'±'+limit.toFixed(1)+' cm/s':'';
- const open=$('dopplerLabOpen');
- open.textContent=us.wave===3?'CW':us.wave===4?'TDI':'D+';
- open.classList.toggle('active',us.wave>=3||!!limit||!!pw);
- open.setAttribute('aria-pressed',us.wave>=3||!!limit||!!pw);
  choose('[data-dlab]','dlab',us.wave);
  read('mLineLabel',us.wave===3?epLang('声束线','Beam line'):epLang('取样线','Sample line'));
  const f=x=>x?'±'+x.toFixed(1)+' cm/s':'—';
@@ -38,8 +34,9 @@ function initDopplerLab(){
 // hinge, even at prior-beat samples. Distances use the existing model scale.
 function dopplerPose(m,i){
  const d=m.data,u=m.tension;
- return [{x:clamp((137-d.vrv[i])/77,-.26,1.26),y:clamp((134-d.vlv[i])/78,-.26,1.26),
-  z:.74*u[0][i]+.26*clamp((55-d.vra[i])/28,-.42,1.4),w:.74*u[1][i]+.26*clamp((59-d.vla[i])/30,-.42,1.4)},
+ const kV=populationExample(m.adultVariant)?.volume??1;
+ return [{x:clamp((137-d.vrv[i]/kV)/77,-.26,1.26),y:clamp((134-d.vlv[i]/kV)/78,-.26,1.26),
+  z:.74*u[0][i]+.26*clamp((55-d.vra[i]/kV)/28,-.42,1.4),w:.74*u[1][i]+.26*clamp((59-d.vla[i]/kV)/30,-.42,1.4)},
   {x:u[3][i],y:u[2][i]}]
 }
 function cwRay(){const a=dopplerLab.angle*radian;return beam.d.clone().multiplyScalar(Math.cos(a)).addScaledVector(beam.u,Math.sin(a))}

@@ -78,17 +78,18 @@ function corNext(m){
 function corReserve(m){
  if(!m.coronarySummary)return null;
  const {data:b,n,dt}=m,h=dt*.001,dom=m.coronaryDominance,beds=corConfig(dom);
+ const pop=populationExample(m.adultVariant),kP=pop?.pressure??1,kV=pop?.volume??1;
  function replay(tone){
    let v=beds.map(c=>.005*c.share*55),sum=[0,0],stable=false;
    for(let k=0;k<80;k++){
      const prev=v.slice();sum=[0,0];
      for(let i=0;i<n;i++)for(let j=0;j<2;j++){
-       const [q,r]=corFlowAt(v[j],beds[j],tone,b.cDriveAo[i],b.ra[i],b.lv[i],b.rv[i],b.cExternal?.[i]??b.thor[i],h);
+       const [q,r]=corFlowAt(v[j],beds[j],tone,b.cDriveAo[i]/kP,b.ra[i]/kP,b.lv[i]/kP,b.rv[i]/kP,(b.cExternal?.[i]??b.thor[i])/kP,h);
        v[j]=Math.max(0,v[j]+h*(q-r));sum[j]+=q
      }
      if(Math.max(...v.map((x,j)=>Math.abs(x-prev[j])))<1e-6){stable=true;break}
    }
-   return stable?sum.map(q=>q/n*60):null
+   return stable?sum.map(q=>q/n*60*kV):null
  }
  const basal=replay(1),max=replay(corMinTone);
  return basal&&max&&basal.every(q=>q>1)?{basal,max,left:max[0]/basal[0],right:max[1]/basal[1],total:(max[0]+max[1])/(basal[0]+basal[1])}:null

@@ -22,7 +22,7 @@ const plan=pairOrders.map(order=>({order,modes:[...shuffle(modes.slice(0,-1)),0]
 const viewport={width:Number(flags['--width']||1280),height:Number(flags['--height']||850)},dpr=Number(flags['--dpr']||1);
 const report={schema:1,utc:new Date().toISOString(),os:os.release(),cpu:os.cpus()[0]?.model,
   viewport,dpr,seed,pairs,frames,gpu,plan,runs:[],errors:[],signals:[],
-  protocol:'Fresh headless Edge process/profile for each arm, no disk/driver flush; offline file://. Pair positions balanced and randomized; identical module/RAF order within each pair. Detail high, preparation demand for cold/first/frame phases. Natural playback 1x at healthy rest, phase initially .375, no audio. Callback timing (not actual display-present FPS). Browser Worker round trips include transfer/queue time; main kernel calls from identical controls within each arm. Renderer identity must match across arms. Heap estimates are JS only, not GPU/process RSS. Nonidentical corrected physics are expected; finite data and actual playback/safe model-state progression required, not pixel equality.'};
+  protocol:'Fresh headless Edge process/profile for each arm, no disk/driver flush; offline file://. Pair positions balanced and randomized; identical module/RAF order within each pair. Detail high, preparation demand for cold/first/frame phases. Natural playback 1x at healthy rest, phase initially .375, no audio. Callback timing (not actual display-present FPS). first.ec is the trusted E–C selection click through the first completed application draw. first.ecMenu is the separate trusted More click through the first verified menu paint opportunity (second rAF); null on builds with a direct E–C button. Not a human reaction-time measure. Browser Worker round trips include transfer/queue time; main kernel calls from identical controls within each arm. Renderer identity must match across arms. Heap estimates are JS only, not GPU/process RSS. Nonidentical corrected physics are expected; finite data and actual playback/safe model-state progression required, not pixel equality.'};
 for(const [tag,file] of Object.entries(arms)){
  const data=fs.readFileSync(file);report[tag]={file:path.basename(file),bytes:data.length,sha256:createHash('sha256').update(data).digest('hex')}
 }
@@ -119,6 +119,24 @@ async function run(tag,pair,index){
    row.first['mode'+mode]=await first('[data-mode="'+mode+'"]',mode);
    row.first['check'+mode]=await integrity()
   }
+  row.first.ecMenu=null;
+  const more=page.locator('#monitorMoreToggle');
+  if(await more.count() && !(await page.locator('#ecToggle').isVisible())){
+   await more.evaluate(el=>{
+    __repairPerf.menuHit=null;
+    el.addEventListener('click',e=>{
+     if(!e.isTrusted)return;
+     const at=performance.now();
+     requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(document.querySelector('#moreMonitors').open && document.querySelector('#ecToggle').getBoundingClientRect().height>0)
+       __repairPerf.menuHit=performance.now()-at;
+     }));
+    },{capture:true,once:true});
+   });
+   await more.click();
+   await page.waitForFunction(()=>Number.isFinite(__repairPerf.menuHit));
+   row.first.ecMenu=await page.evaluate(()=>__repairPerf.menuHit);
+  }
   row.first.ec=await first('#ecToggle',0,8);
   row.first.ecCheck=await integrity();
   async function setup(name){
@@ -201,6 +219,12 @@ function makeSummary(){
   for(const k of ['p50','p95','submitP95','slow33','slow50','slow100','simulationRatio'])metrics[name+'.'+k]=r=>r.raf[name][k];
  }
  for(let i=0;i<3;i++)metrics['ref'+[61,79,103][i]+'Ms']=r=>r.kernel.refs[i].ms;
+ // An absent disclosure is not a zero-time interaction. Keep separate per-arm samples.
+ report.menuOpenMs={};
+ for(const tag of ['A','B']){
+  const vals=report.runs.filter(r=>r.tag===tag).map(r=>r.first.ecMenu).filter(Number.isFinite);
+  report.menuOpenMs[tag]=vals.length?summary(vals):null;
+ }
  report.summary={};
  for(const [k,get] of Object.entries(metrics)){
   const A=report.runs.filter(r=>r.tag==='A').map(get),B=report.runs.filter(r=>r.tag==='B').map(get);

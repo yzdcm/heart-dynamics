@@ -1,0 +1,517 @@
+{
+  "entry": "心脏动力学-V2.7-引导图谱终版.html",
+  "cases": [
+    {
+      "lang": "zh",
+      "width": 1366,
+      "all": [
+        {
+          "id": "startChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "experimentChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "monitorChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "anatomyChapter",
+          "links": 2,
+          "over": 0
+        },
+        {
+          "id": "integratedChapter",
+          "links": 1,
+          "over": 0
+        },
+        {
+          "id": "conductionChapter",
+          "links": 3,
+          "over": 0
+        },
+        {
+          "id": "apChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "ecChapter",
+          "links": 5,
+          "over": 0
+        },
+        {
+          "id": "loadChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "coronaryChapter",
+          "links": 1,
+          "over": 0
+        },
+        {
+          "id": "autonomicChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "reflexChapter",
+          "links": 4,
+          "over": 0
+        },
+        {
+          "id": "echoChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "rxChapter",
+          "links": 15,
+          "over": 0
+        },
+        {
+          "id": "limitsChapter",
+          "links": 38,
+          "over": 0
+        }
+      ],
+      "practice": true,
+      "rxHelp": true,
+      "ecHelp": true
+    },
+    {
+      "lang": "zh",
+      "width": 390,
+      "all": [
+        {
+          "id": "startChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "experimentChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "monitorChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "anatomyChapter",
+          "links": 2,
+          "over": 0
+        },
+        {
+          "id": "integratedChapter",
+          "links": 1,
+          "over": 0
+        },
+        {
+          "id": "conductionChapter",
+          "links": 3,
+          "over": 0
+        },
+        {
+          "id": "apChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "ecChapter",
+          "links": 5,
+          "over": 0
+        },
+        {
+          "id": "loadChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "coronaryChapter",
+          "links": 1,
+          "over": 0
+        },
+        {
+          "id": "autonomicChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "reflexChapter",
+          "links": 4,
+          "over": 0
+        },
+        {
+          "id": "echoChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "rxChapter",
+          "links": 15,
+          "over": 0
+        },
+        {
+          "id": "limitsChapter",
+          "links": 38,
+          "over": 0
+        }
+      ],
+      "practice": true,
+      "rxHelp": true,
+      "ecHelp": true
+    },
+    {
+      "lang": "zh",
+      "width": 320,
+      "all": [
+        {
+          "id": "startChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "experimentChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "monitorChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "anatomyChapter",
+          "links": 2,
+          "over": 0
+        },
+        {
+          "id": "integratedChapter",
+          "links": 1,
+          "over": 0
+        },
+        {
+          "id": "conductionChapter",
+          "links": 3,
+          "over": 0
+        },
+        {
+          "id": "apChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "ecChapter",
+          "links": 5,
+          "over": 0
+        },
+        {
+          "id": "loadChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "coronaryChapter",
+          "links": 1,
+          "over": 0
+        },
+        {
+          "id": "autonomicChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "reflexChapter",
+          "links": 4,
+          "over": 0
+        },
+        {
+          "id": "echoChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "rxChapter",
+          "links": 15,
+          "over": 0
+        },
+        {
+          "id": "limitsChapter",
+          "links": 38,
+          "over": 0
+        }
+      ],
+      "practice": true,
+      "rxHelp": true,
+      "ecHelp": true
+    },
+    {
+      "lang": "en",
+      "width": 1366,
+      "all": [
+        {
+          "id": "startChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "experimentChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "monitorChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "anatomyChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "integratedChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "conductionChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "apChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "ecChapter",
+          "links": 5,
+          "over": 0
+        },
+        {
+          "id": "loadChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "coronaryChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "autonomicChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "reflexChapter",
+          "links": 4,
+          "over": 0
+        },
+        {
+          "id": "echoChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "rxChapter",
+          "links": 15,
+          "over": 0
+        },
+        {
+          "id": "limitsChapter",
+          "links": 38,
+          "over": 0
+        }
+      ],
+      "practice": true,
+      "rxHelp": true,
+      "ecHelp": true
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "all": [
+        {
+          "id": "startChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "experimentChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "monitorChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "anatomyChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "integratedChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "conductionChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "apChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "ecChapter",
+          "links": 5,
+          "over": 0
+        },
+        {
+          "id": "loadChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "coronaryChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "autonomicChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "reflexChapter",
+          "links": 4,
+          "over": 0
+        },
+        {
+          "id": "echoChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "rxChapter",
+          "links": 15,
+          "over": 0
+        },
+        {
+          "id": "limitsChapter",
+          "links": 38,
+          "over": 0
+        }
+      ],
+      "practice": true,
+      "rxHelp": true,
+      "ecHelp": true
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "all": [
+        {
+          "id": "startChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "experimentChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "monitorChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "anatomyChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "integratedChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "conductionChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "apChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "ecChapter",
+          "links": 5,
+          "over": 0
+        },
+        {
+          "id": "loadChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "coronaryChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "autonomicChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "reflexChapter",
+          "links": 4,
+          "over": 0
+        },
+        {
+          "id": "echoChapter",
+          "links": 0,
+          "over": 0
+        },
+        {
+          "id": "rxChapter",
+          "links": 15,
+          "over": 0
+        },
+        {
+          "id": "limitsChapter",
+          "links": 38,
+          "over": 0
+        }
+      ],
+      "practice": true,
+      "rxHelp": true,
+      "ecHelp": true
+    }
+  ],
+  "pageErrors": [],
+  "requests": [
+    "file:",
+    "file:"
+  ],
+  "browser": "159.0.4402.78",
+  "languageTransitions": 2,
+  "status": "pass"
+}

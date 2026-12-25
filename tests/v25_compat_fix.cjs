@@ -24,7 +24,11 @@ const report={input,preHash,final,pcm:'disabled, no sound generation or playback
  q.on('pageerror',e=>errors.push(e.stack));q.on('request',r=>schemes.add(new URL(r.url()).protocol));q.setDefaultTimeout(10000);
  await q.addInitScript(()=>{window.AudioContext=window.webkitAudioContext=undefined;localStorage.cardiacLanguage='en';localStorage.cardiacQuickTourSeen='1';localStorage.cardiacPrepPolicy='demand'});
  await q.goto(pathToFileURL(temp).href,{waitUntil:'load',timeout:90000});
- const v=s=>q.evaluate(s),click=s=>q.locator(s.startsWith('#')||s.startsWith('[')?s:'#'+s).first().click(),stop=()=>v('setRunning(false);draw()');
+ const v=s=>q.evaluate(s),click=async s=>{
+  const el=q.locator(s.startsWith('#')||s.startsWith('[')?s:'#'+s).first();
+  if(await el.evaluate(e=>!!e.closest('#moreMonitors:not([open]) #monitorChoices')))await q.locator('#monitorMoreToggle').click();
+  await el.click();
+ },stop=()=>v('setRunning(false);draw()');
  const reset=()=>v("$('resetAll').click();setRunning(false);draw()");
  const check=(name,x)=>{report.checks[name]=x;console.log(name,JSON.stringify(x));};
  await stop();check('browser',{browser:b.version(),source:preHash,fileScheme:q.url().startsWith('file:'),navigator:await v('navigator.userAgent')});

@@ -1,0 +1,71 @@
+{
+  "rows": [
+    {
+      "population": "schoolChild",
+      "language": "zh-CN",
+      "drugCount": 0,
+      "status": "此人群未建立儿童药代与受体反应模型，不能用成人参数推算。给药和预演均已停用；切回成人可继续药理实验。",
+      "scope": "儿童药理未建模；仅展示范围说明",
+      "locked": true,
+      "hiddenOverlay": true,
+      "cp": "0",
+      "ce": "0",
+      "label": "教学单位",
+      "sound": false
+    },
+    {
+      "population": "schoolChild",
+      "language": "en",
+      "drugCount": 0,
+      "status": "Pediatric kinetics and receptor responses are not modeled. Adult parameters cannot be substituted. Administration and previews are off; switch to an adult for the drug lab.",
+      "scope": "Pediatric pharmacology is not modeled; view scope",
+      "locked": true,
+      "hiddenOverlay": true,
+      "cp": "0",
+      "ce": "0",
+      "label": "Model units",
+      "sound": false
+    },
+    {
+      "population": "adolescent",
+      "language": "zh-CN",
+      "drugCount": 0,
+      "status": "此人群未建立儿童药代与受体反应模型，不能用成人参数推算。给药和预演均已停用；切回成人可继续药理实验。",
+      "scope": "儿童药理未建模；仅展示范围说明",
+      "locked": true,
+      "hiddenOverlay": true,
+      "cp": "0",
+      "ce": "0",
+      "label": "教学单位",
+      "sound": false
+    },
+    {
+      "population": "adolescent",
+      "language": "en",
+      "drugCount": 0,
+      "status": "Pediatric kinetics and receptor responses are not modeled. Adult parameters cannot be substituted. Administration and previews are off; switch to an adult for the drug lab.",
+      "scope": "Pediatric pharmacology is not modeled; view scope",
+      "locked": true,
+      "hiddenOverlay": true,
+      "cp": "0",
+      "ce": "0",
+      "label": "Model units",
+      "sound": false
+    },
+    {
+      "population": "reference",
+      "language": "zh-CN",
+      "drugCount": 1,
+      "status": "已暂停。播放或点 +10 s 继续观察。",
+      "scope": "去甲肾上腺素 · 输注中",
+      "locked": false,
+      "hiddenOverlay": false,
+      "cp": "0",
+      "ce": "0",
+      "label": "目标 Cp∞ 0.5 U/L*",
+      "sound": false
+    }
+  ],
+  "errors": [],
+  "browser": "159.0.4402.78"
+}

@@ -1,21 +1,24 @@
-# 心脏动力学 V2.6
+# 心脏动力学 V2.7
 
 **简体中文** | [English](README.en.md)
 
 **[在线体验 / Launch interactive demo](https://yzdcm.github.io/heart-dynamics/)**
 
-直接打开 [心脏动力学-V2.6.html](心脏动力学-V2.6.html)，无需安装、登录或联网下载模型。
+直接打开 [心脏动力学-V2.7.html](心脏动力学-V2.7.html)，无需安装、登录或联网下载模型。
+
+V2.7 重整设置、监测和说明图谱：生理、心超、通用三类设置；常用监测直接切换，Wiggers 保留外显；八页新手引导新增设置介绍，15章图谱分四组。新增10岁学龄儿童、15岁青少年、较小体型和高大体型健康成人四个教学实例。澄清静脉输注目标浓度并修复手机 S₃ 定位，不改既有药代与心音事件算法。原成人预设54组数值指纹一致，152动态搏守恒验收通过；儿童药理、绝对冠脉和年龄特异解剖/电生理仍未标定。既有双GPU配对测试中 RTX 基本持平，AMD E–C p95 尾部延迟增加且复现，随后引导图谱增补未再做完整性能对照。仅供教学。
 
 V2.3 历史基线：心包与室间隔双室机械耦合默认启用，保留旧对照；增加成人变异与可选超声声窗。整合重复 DOM 更新优化和受严密门控的精确中性参考缓存。核显复验有慢帧改善信号，冷开未证实提速，最终优化未复测 RTX 或真实苹果设备。
 
 V2.6 是 V2.5 的修复发行版，修复15项确认问题（另有2项相邻程序问题），包括变频历史、力–频响应、参考搏收敛、药理基准、冠脉切换守恒、超声切面及心音事件调度。233组血流动力学场景、13,202搏、18,807,499采样点完成数值验收。双GPU配对实测三个主要界面 rAF p95 变化不超过0.10ms；103 bpm 冷参考因严格收敛检查增加约35–37ms。保留安静呼吸S2及极端组合右室瓣口时相的校准局限，不强行钳制生理极端值。仅教学用。
 
-V2.6 为正式编号；此前短暂使用的 V2.5.1 编号已废止，保留历史下载与校验记录。
+上一版 V2.6 为正式编号；此前短暂使用的 V2.5.1 编号已废止，保留历史下载与校验记录。
 
 ## 版本记录 / Version history
 
 | 版本 / Version | 变化 / Changes | SHA-256 |
 |---|---|---|
+| [心脏动力学-V2.7.html](心脏动力学-V2.7.html) | 设置、监测、图谱及健康人群 / Settings, monitors, atlas & healthy populations | `95abea1eb1c85b20b6e772b2100f7037dc0247a8eb1134d2ea963ada6d9a8330` |
 | [心脏动力学-V2.6.html](心脏动力学-V2.6.html) | V2.5 修复版 / Maintenance release | `75a20dfb8cb582c9812a03e7dc7e7e6a04f6aea85a6959f80538417919dd7b88` |
 | [心脏动力学-V2.5.html](心脏动力学-V2.5.html) | V2.5原始发行（历史基线） | `c1ac1694ff0ab47300d6090f9dce28a2013e175129851af331b3a9e6d93eb9ba` |
 | [心脏动力学-V2.3.html](心脏动力学-V2.3.html) | 双室机械、成人变异、声窗及性能优化 | `60e62fe262c4da95c084255d94be3aa4c2852bccb3a854e4cce9964474ab7732` |
@@ -26,6 +29,9 @@ V2.6 为正式编号；此前短暂使用的 V2.5.1 编号已废止，保留历�
 | [V1](https://github.com/yzdcm/heart-dynamics/tree/a2b9ac1d19fbc167366ee656328aa7775042609e) | 原始版本 | — |
 
 ## 技术报告与验证 / Technical reports and verification
+
+- [V2.7 技术报告与验证 / Technical report and verification](docs/V2.7_INTEGRATED_VERIFICATION.md)
+- [健康人群 / Healthy populations](docs/HEALTHY_POPULATIONS_V2.7.md) · [设置 / Settings](docs/V2.7_SETTINGS.md) · [新手引导 / Onboarding](docs/V2.7_ONBOARDING.md) · [说明图谱 / Atlas](docs/V2.7_ATLAS_GUIDE.md)
 
 - [V2.6 修复技术报告与验收 / Maintenance technical report and verification](docs/V2.5_REPAIR_VERIFICATION.md)
 - [V2.5 技术报告 / Technical report](docs/TECHNICAL_REPORT_V2.5.md)

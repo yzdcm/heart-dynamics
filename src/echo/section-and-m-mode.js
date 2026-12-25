@@ -641,9 +641,10 @@ function gateAt(i,shape=shapeU.value,tone=toneU.value){
 // every sample. Never reuse the current cursor's angle for an entire sweep.
 function recordedGate(m,i,gate){
  const d=m.data,u=m.tension;
- const shape={x:clamp((137-d.vrv[i])/77,-.26,1.26),y:clamp((134-d.vlv[i])/78,-.26,1.26),
-    z:.74*u[0][i]+.26*clamp((55-d.vra[i])/28,-.42,1.4),
-    w:.74*u[1][i]+.26*clamp((59-d.vla[i])/30,-.42,1.4)};
+ const kV=populationExample(m.adultVariant)?.volume??1;
+ const shape={x:clamp((137-d.vrv[i]/kV)/77,-.26,1.26),y:clamp((134-d.vlv[i]/kV)/78,-.26,1.26),
+    z:.74*u[0][i]+.26*clamp((55-d.vra[i]/kV)/28,-.42,1.4),
+    w:.74*u[1][i]+.26*clamp((59-d.vla[i]/kV)/30,-.42,1.4)};
  return gateAt(gate,shape,{x:u[3][i],y:u[2][i]})
 }
 function sampleProbes(){

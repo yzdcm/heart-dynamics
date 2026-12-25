@@ -21,8 +21,30 @@
 .comboView #annotations .anno:not(.active){border-left:2px solid var(--labelTint);border-radius:3px}
 .comboView #legend{max-width:calc(100% - 161px);flex-wrap:wrap}
 #wigToggle,#wigLead,#wigStep{color:#8ce7d3;background:#133238;border-color:#295553;padding:5px 8px}
-#wigToggle{font-size:12px}
-#monitor.isWig .single,#monitor.isWig .panelnav,#monitor.isWig #pcgBar,#monitor.isWig #prRead{display:none}
+/* Monitor navigation stays available even when Wiggers or a specialized
+   monitor is active. Native disclosure keeps normal tab order and needs no
+   modal layer, per-frame work or pause/resume operation. */
+#monitorNav{position:relative;z-index:3;flex:none;align-items:stretch}
+#monitorNav>button,#monitorMoreToggle{height:auto;min-height:28px;min-width:0;white-space:nowrap}
+#monitorNav>button{font-size:clamp(11px,2.4cqw,13px);padding-inline:3px}
+#monitorNav #wigToggle{background:transparent;border:0;color:#99b8c4}
+#monitorNav #wigToggle[aria-pressed=true],#moreMonitors.hasSelection>summary{color:#96f6dc;background:#233e48;box-shadow:inset 0 0 0 1px #89ffea22}
+#moreMonitors{position:relative;display:block;flex:1.1;min-width:0}
+#monitorMoreToggle{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:center;gap:4px;border-radius:7px;padding-inline:2px;color:#aec2cf;font-size:clamp(11px,2.4cqw,13px);line-height:1.25;height:100%}
+#monitorMoreToggle::-webkit-details-marker{display:none}
+#monitorMoreToggle::after{content:"";border:solid currentColor;border-width:0 1.5px 1.5px 0;width:5px;height:5px;transform:rotate(45deg);margin-top:-3px}
+#moreMonitors[open]>summary::after{transform:rotate(225deg);margin-top:3px}
+#monitorMoreToggle:focus-visible{outline:2px solid #9bead9;outline-offset:1px}
+#moreMonitors[open]>summary,#monitorMoreToggle:hover{color:#b4f9e9;background:#172e3c}
+#monitorChoices{position:absolute;z-index:2;top:calc(100% + 5px);right:0;display:grid;gap:3px;padding:5px;width:max-content;min-width:155px;max-width:calc(100vw - 40px);max-height:min(280px,55dvh);overflow:auto;overscroll-behavior:contain;border:1px solid #385468;border-radius:9px;background:#102231;box-shadow:0 6px 18px #0008}
+#moreMonitors:not([open])>#monitorChoices{display:none}
+#monitor #monitorChoices>button{box-sizing:border-box;justify-content:flex-start;height:auto;min-height:32px;padding:5px 9px;color:#cee2ee;background:transparent;border:0;text-align:left;border-radius:5px;font-size:12px}
+#monitor #monitorChoices>button:hover,#monitor #monitorChoices>button:focus-visible{color:#e7fff9;background:#233e48}
+#monitor #monitorChoices>button[aria-pressed=true]{color:#96f6dc;background:#1d3d43}
+@media(pointer:coarse){#monitor #monitorChoices>button{min-height:40px}#monitorNav>button,#monitorMoreToggle{min-height:32px}}
+#monitor:is(.isWig,.isAP)>header{height:clamp(34px,5.4vh,53px)}
+#monitor:is(.isWig,.isAP) #monitorNav{margin-bottom:5px}
+#monitor.isWig .single,#monitor.isWig #pcgBar,#monitor.isWig #prRead{display:none}
 #monitor.isWig .stageInfo{height:auto;min-height:74px;padding-block:9px}
 #monitor.isWig .stageInfo p{min-height:0;font-size:12px;line-height:1.55}
 #wigPlot{position:relative;min-height:0;flex:1}
@@ -126,7 +148,7 @@ html:lang(en) #monitor h2{font-size:14px}
 #apToggle{color:#d3c1ff;border-color:#514773;background:#221f39}
 #apToggle[aria-pressed=true],#apPanel button[aria-pressed=true]{background:#17413f;color:#abf6e3;border-color:#347b70}
 #apPanel button:hover,#apToggle:hover{border-color:#80dec8;color:white}
-#monitor.isAP .panelnav,#monitor.isAP #pcgBar,#monitor.hasAP #prRead{display:none}
+#monitor.isAP #pcgBar,#monitor.hasAP #prRead{display:none}
 #monitor.hasAP header .rightTools{gap:7px}
 #monitor.hasAP header h2{font-size:15px}
 #monitor.isAP .stageInfo p{font-size:12px;line-height:1.5}

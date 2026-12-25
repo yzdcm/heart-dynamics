@@ -1,0 +1,69 @@
+{
+  "browser": "159.0.4402.78",
+  "rows": [
+    {
+      "lang": "zh",
+      "width": 1366,
+      "label": "目标 Cp∞ 0.5 U/L*",
+      "tooltip": "Cp∞ 是维持所设泵速时预计的血浆平台，不是当前浓度。当前值见「血浆 Cp」和「效应室 Ce」。U 为任意教学单位，L* 为标准化容积，不能换算为临床剂量。",
+      "currentReadouts": [
+        "血浆 Cp",
+        "效应室 Ce"
+      ],
+      "exactDialog": "目标平台 Cp∞ · U/L*",
+      "rowWidth": 419.640625,
+      "badgeWidth": 89.15625,
+      "badgeShown": true,
+      "insideRow": true,
+      "soundEnabled": false
+    },
+    {
+      "lang": "zh",
+      "width": 390,
+      "label": "目标 Cp∞ 0.5 U/L*",
+      "tooltip": "Cp∞ 是维持所设泵速时预计的血浆平台，不是当前浓度。当前值见「血浆 Cp」和「效应室 Ce」。U 为任意教学单位，L* 为标准化容积，不能换算为临床剂量。",
+      "currentReadouts": [
+        "血浆 Cp",
+        "效应室 Ce"
+      ],
+      "exactDialog": "目标平台 Cp∞ · U/L*",
+      "rowWidth": 328,
+      "badgeWidth": 81.0625,
+      "badgeShown": true,
+      "insideRow": true,
+      "soundEnabled": false
+    },
+    {
+      "lang": "en",
+      "width": 1366,
+      "label": "Target Cp∞ 0.5 U/L*",
+      "tooltip": "Cp∞ is the plasma plateau expected if the selected pump rate is maintained, not the current concentration. See Plasma Cp and Effect Ce for current values. U is an arbitrary model unit; L* is a standardized volume. Do not convert to clinical doses.",
+      "currentReadouts": [
+        "Plasma Cp",
+        "Effect Ce"
+      ],
+      "exactDialog": "Target plateau Cp∞ · U/L*",
+      "rowWidth": 419.640625,
+      "badgeWidth": 97.0625,
+      "badgeShown": true,
+      "insideRow": true,
+      "soundEnabled": false
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "label": "Target Cp∞ 0.5 U/L*",
+      "tooltip": "Cp∞ is the plasma plateau expected if the selected pump rate is maintained, not the current concentration. See Plasma Cp and Effect Ce for current values. U is an arbitrary model unit; L* is a standardized volume. Do not convert to clinical doses.",
+      "currentReadouts": [
+        "Plasma Cp",
+        "Effect Ce"
+      ],
+      "exactDialog": "Target plateau Cp∞ · U/L*",
+      "rowWidth": 328,
+      "badgeWidth": 88.25,
+      "badgeShown": true,
+      "insideRow": true,
+      "soundEnabled": false
+    }
+  ]
+}

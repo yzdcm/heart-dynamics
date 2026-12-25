@@ -64,7 +64,8 @@ function rxVisibility(){
  const on=rxShown();$('monitor').classList.toggle('rxOn',on);
  $('rxOpen').setAttribute('aria-pressed',on);
  $('rxOverlay').hidden=!on||!rxUI.showMap||state.mode===4;
- if(!on||!rxUI.showMap||state.mode===4)$('rxVasc').hidden=true;
+ if(!on||!rxUI.showMap||state.mode===4||pediatricPopulation(bodySim.adultVariant))$('rxVasc').hidden=true;
+ if(pediatricPopulation(bodySim.adultVariant))$('rxOverlay').hidden=true;
  if($('rxDrug'))rxSync();
 }
 function rxCleanUI(full=false){
@@ -95,7 +96,7 @@ function rxSessionEvent(items,kind,id){
 }
 let rxActBusy=false;
 function rxAct(kind){
- if(rxActBusy)return;
+ if(rxActBusy||pediatricPopulation(bodySim.adultVariant))return;
  rxActBusy=true;
  try{
    const id=rxUI.key;
@@ -245,7 +246,7 @@ function rxLanguage(){
  $('rxPlot').setAttribute('aria-label',l('横轴为模拟时间，纵轴为归一化浓度。实线为给药记录，虚线为预测。','Simulated time versus normalized concentration. Solid lines show history, dashes show prediction.'));
  $('rxHelp').title=l('查看药理原理、实验步骤、模型参数与参考资料','See equations, assumptions, experimental steps and sources');
  $('rxClear').title=l('移除全部模拟药物，保留当前循环状态','Remove all drugs and keep the current circulation');
- $('rxUnits').title=l('U 为任意教学单位，L* 为标准化容积，Cp∞ 为拟设泵速下的目标平台浓度。不能换算为临床剂量。','U is arbitrary. L* is a standardized volume. Cp∞ is the target at the proposed infusion rate. Do not convert to clinical doses.');
+ $('rxUnits').title=l('Cp∞ 是维持所设泵速时预计的血浆平台，不是当前浓度。当前值见「血浆 Cp」和「效应室 Ce」。U 为任意教学单位，L* 为标准化容积，不能换算为临床剂量。','Cp∞ is the plasma plateau expected if the selected pump rate is maintained, not the current concentration. See Plasma Cp and Effect Ce for current values. U is an arbitrary model unit; L* is a standardized volume. Do not convert to clinical doses.');
  $('rxLimit').title=rxJumpHint();
  $('rxOccTitle').title=l('选中药物的受体占有比例。不论是完全激动、部分激动还是中性拮抗，均计入占有。','Fraction bound by the selected drug, whether full agonist, partial agonist, or neutral antagonist.');
  $('rxActTitle').title=l('总激活＝内源占位＋各药占位×内在效能 ε（0～1）。占有不等于激活。','Total activation = endogenous binding + sum of drug binding × efficacy ε (0–1). Occupancy is not activation.');
@@ -260,10 +261,17 @@ function rxSync(){
  const short=active.map(x=>rxNames[x.id][2]).join('+');
  $('rxOpen').classList.toggle('rxLive',!!active.length);
  read('rxOpenName',short&&!rxShown()?short:l('药理实验','Drug lab'));
- $('rxOpen').title=active.length?active.map(x=>rxName(x.id)+(x.rate?l(' · 输注中',' · Infusing'):l(' · 消除中',' · Clearing'))).join(' / '):l('在当前生理状态下给药','Test a drug in the current body state');
+ $('rxOpen').title=pediatricPopulation(a.adultVariant)?l('儿童药理未建模；仅展示范围说明','Pediatric pharmacology is not modeled; view scope'):active.length?active.map(x=>rxName(x.id)+(x.rate?l(' · 输注中',' · Infusing'):l(' · 消除中',' · Clearing'))).join(' / '):l('在当前生理状态下给药','Test a drug in the current body state');
  $('rxOpen').setAttribute('aria-label',l('药理实验','Drug lab')+(short?' · '+short:''));
  $('replayCase').title=l('保留体位与设置，从无药静息重新实验','Replay the scenario from drug-free rest');
  if(!rxShown())return;
+ const unavailable=pediatricPopulation(a.adultVariant);
+ $('rxPane').classList.toggle('populationDrugUnavailable',unavailable);
+ if(unavailable){
+   $('rxGive').disabled=true;$('rxStatus').classList.add('rxWarn');
+   read('rxStatus',l('此人群未建立儿童药代与受体反应模型，不能用成人参数推算。给药和预演均已停用；切回成人可继续药理实验。','Pediatric kinetics and receptor responses are not modeled. Adult parameters cannot be substituted. Administration and previews are off; switch to an adult for the drug lab.'));
+   read('rxTime',l('儿童药理未建模','Pediatric drugs not modeled'));return
+ }
  const x=list.find(item=>item.id===id);
  const pump=rxUI.way===1,rate=rxConstants(id).cl*rxUI.level;
  const blocked=active.some(t=>t.id!==id&&!!rxAgents[t.id].block===!!rxAgents[id].block);
@@ -275,7 +283,7 @@ function rxSync(){
  read('rxIntensity',pump?l('泵速','Rate'):l('注入量','Amount'));
  const fmtLevel=x=>x>=.1&&x<=4&&Math.abs(x*10-Math.round(x*10))<1e-9?x.toFixed(1):rxFmt(x);
  read('rxDose',(pump?top.toPrecision(3):fmtLevel(top))+(pump?' U/min':' U'));
- read('rxUnits',pump?'Cp∞ '+fmtLevel(rxUI.level)+' U/L*':l('教学单位','Model units'));
+ read('rxUnits',pump?l('目标 Cp∞ ','Target Cp∞ ')+fmtLevel(rxUI.level)+' U/L*':l('教学单位','Model units'));
  const txt=pump?l('目标平台 Cp ','Target Cp ')+fmtLevel(rxUI.level)+' U/L*':l('初始血浆浓度增量 ','Initial rise in Cp ')+fmtLevel(rxUI.level)+' U/L*';
  $('rxLevel').title=txt+' · '+l('两端为对数刻度；点击数值精确设置。','Log tails; click the value for exact input.');
  $('rxDose').title=txt+' · '+l('精确设置（教学单位）','Exact setting (model units)');
@@ -503,7 +511,7 @@ function rxDrawOverlay(f,signal){
  g.globalAlpha=1
 }
 function rxFrame(f){
- if(!rxShown())return;
+ if(!rxShown()||pediatricPopulation(bodySim.adultVariant))return;
  if(rxUI.running!==state.run){rxUI.running=state.run;rxSync()}
  const dt=f.t/1000,z=bodySim.rxSession,id=rxUI.key,now=bodySim.start.sec+dt;
  const time=z?Math.max(0,now-z.origin):0;

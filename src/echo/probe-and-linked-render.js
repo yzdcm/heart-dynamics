@@ -44,7 +44,7 @@ const beam={o:V(),d:V(),u:V(),n:V(),base:new T.Quaternion(),adj:[0,0,0,0,0,0],ta
  unit:2.4,depth:17,scale:1,rev:0,face:false,custom:false,angle:.792,live:null};
 const radian=Math.PI/180;
 function loadBeam(key){
- beam.windowKey=key;
+ beam.windowKey=key;beam.unit=2.4*(populationExample(bodySim.adultVariant)?.length??1);
  beam.clipSide=0; // A new landmark plane chooses the side facing the current view.
  const [origin,aim,right,depth]=atlasPoses[key];
  const d=vec(aim).sub(vec(origin)).normalize(),n=V().crossVectors(vec(right),d).normalize(),u=V().crossVectors(d,n).normalize();
@@ -79,7 +79,7 @@ function beamStatus(){
  read('planeTitle',beam.custom?'自由扫查':v.name);
  read('viewName',beam.custom?'自由 · '+v.code:v.code);
  read('viewWin',beam.custom?'起始于'+v.name:windowsTTE[v.win][1]);
- read('viewOrder','深度 '+beam.depth+' cm');
+ read('viewOrder',epLang('深度 ','Depth ')+beam.depth+' cm'+(pediatricPopulation(bodySim.adultVariant)?epLang(' · 示意几何，非儿科影像',' · schematic, not pediatric imaging'):''));
  $('resetProbe').classList.toggle('changed',beam.custom||beam.depth!==atlasPoses[us.slice][3])
 }
 // The fan and its transducer use local +Y for depth, +X for the marked side.

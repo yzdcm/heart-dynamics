@@ -190,7 +190,7 @@ function monitorFrame(f){
  if(third){
    const sx=x(third.off);line(g,sx,1,sx,h-1,'#73e3d397');
    txt(g,sx-3,8,'S₃',f.t>=third.off&&f.t<third.off+95?'#fff6ae':'#8ce4da','right',11,620)
- }
+ }else if(w>=205&&h>=27)txt(g,5,h-6,s3MissingLabel(f.h),muted,'left',9);
  const col=p=>p?'#ffda8f':'#aa946e';
  const n=pc.length,pos=f.t*2;
  for(const [a,b] of [[0,Math.floor(pos)],[Math.floor(pos),n-1]]){

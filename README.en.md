@@ -1,21 +1,24 @@
-# Heart Dynamics V2.6
+# Heart Dynamics V2.7
 
 [简体中文](README.md) | **English**
 
 **[在线体验 / Launch interactive demo](https://yzdcm.github.io/heart-dynamics/)**
 
-Open [心脏动力学-V2.6.html](心脏动力学-V2.6.html) in a supported browser. No installation, sign-in or model download needed.
+Open [心脏动力学-V2.7.html](心脏动力学-V2.7.html) in a supported browser. No installation, sign-in or model download needed.
+
+V2.7 reorganizes settings, monitoring and the atlas: Physiology, Echo and General settings; direct core monitors with Wiggers retained; eight onboarding steps including Settings; 15 atlas chapters in four groups. Adds four educational healthy-population examples (age 10, age 15, smaller adult, taller adult). Clarifies the infusion target and fixes narrow-screen S₃ navigation without changing existing PK or S₃ event algorithms. All 54 legacy adult numerical fingerprints matched; 152 dynamic beats passed conservation checks. Pediatric pharmacology, absolute coronary flow, age-specific anatomy and electrophysiology remain uncalibrated. Earlier paired GPU tests found near-stable RTX performance but a reproducible AMD E–C callback-tail increase; the later onboarding/atlas addendum was not independently rebenchmarked end to end. Educational only.
 
 V2.3 historical baseline: enables pericardial and septal coupling by default, retaining the legacy comparison; adds adult variants and optional acoustic windows. Reduces repeated DOM updates and adds a strictly guarded exact neutral-reference cache. Integrated GPU retesting suggests improved slow frames, not faster cold startup; final optimization not retested on RTX or real Apple devices.
 
 V2.6 is the V2.5 maintenance release, addressing 15 confirmed findings plus two adjacent software issues: pacing history, force–frequency response, periodic reference convergence, drug baselines, coronary-switch conservation, ultrasound plane selection and heart-sound event scheduling. Numerical checks cover 233 hemodynamic scenarios, 13,202 beats and 18,807,499 samples. Paired tests across two GPUs found changes of no more than 0.10 ms in rAF p95 for three main views; the stricter 103 bpm cold reference adds about 35–37 ms. Quiet-breathing S2 and extreme-combination RV valve timing remain calibration limitations; physiological extremes are not forcibly clamped. Educational use only.
 
-V2.6 is the official version. The brief V2.5.1 designation is superseded; its historical download and checksum remain available.
+V2.6 is the official historical designation. The brief V2.5.1 designation is superseded; its historical download and checksum remain available.
 
 ## 版本记录 / Version history
 
 | 版本 / Version | 变化 / Changes | SHA-256 |
 |---|---|---|
+| [心脏动力学-V2.7.html](心脏动力学-V2.7.html) | 设置、监测、图谱及健康人群 / Settings, monitors, atlas & healthy populations | `95abea1eb1c85b20b6e772b2100f7037dc0247a8eb1134d2ea963ada6d9a8330` |
 | [心脏动力学-V2.6.html](心脏动力学-V2.6.html) | V2.5 修复版 / Maintenance release | `75a20dfb8cb582c9812a03e7dc7e7e6a04f6aea85a6959f80538417919dd7b88` |
 | [心脏动力学-V2.5.html](心脏动力学-V2.5.html) | Original V2.5 (historical baseline) | `c1ac1694ff0ab47300d6090f9dce28a2013e175129851af331b3a9e6d93eb9ba` |
 | [心脏动力学-V2.3.html](心脏动力学-V2.3.html) | Default biventricular mechanics, adult variants, acoustic windows and performance | `60e62fe262c4da95c084255d94be3aa4c2852bccb3a854e4cce9964474ab7732` |
@@ -26,6 +29,9 @@ V2.6 is the official version. The brief V2.5.1 designation is superseded; its hi
 | [V1](https://github.com/yzdcm/heart-dynamics/tree/a2b9ac1d19fbc167366ee656328aa7775042609e) | Original release | — |
 
 ## 技术报告与验证 / Technical reports and verification
+
+- [V2.7 技术报告与验证 / Technical report and verification](docs/V2.7_INTEGRATED_VERIFICATION.md)
+- [健康人群 / Healthy populations](docs/HEALTHY_POPULATIONS_V2.7.md) · [设置 / Settings](docs/V2.7_SETTINGS.md) · [新手引导 / Onboarding](docs/V2.7_ONBOARDING.md) · [说明图谱 / Atlas](docs/V2.7_ATLAS_GUIDE.md)
 
 - [V2.6 修复技术报告与验收 / Maintenance technical report and verification](docs/V2.5_REPAIR_VERIFICATION.md)
 - [V2.5 技术报告 / Technical report](docs/TECHNICAL_REPORT_V2.5.md)

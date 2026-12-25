@@ -1,23 +1,41 @@
 let guidePage=0,guideScroll=0;
+const guideGroups={
+ start:['入门与操作','Getting started'],
+ beat:['沿一次心搏','One heartbeat'],
+ systems:['调节与测量','Regulation & measurement'],
+ lab:['药理与资料','Lab & sources']
+};
 function renderGuide(){
- const en=isEnglish(),nav=$('contents');
- nav.replaceChildren();
+ const en=isEnglish(),nav=$('contents'),picker=$('guideChapterPicker');
+ nav.replaceChildren();picker.replaceChildren();
+ $('guidePickerLabel').textContent=en?'Chapter':'章节';
+ let group=null,box=null,options=null;
  all('#pages>section').forEach((section,i)=>{
   for(const h of section.querySelectorAll('.article>h2'))
    h.id='atlasChapter'+i+(h.parentElement.lang==='en'?'En':'Zh');
-  const b=document.createElement('button'),n=document.createElement('span');
-  b.type='button';n.textContent=String(i+1).padStart(2,'0');n.setAttribute('aria-hidden','true');
-  b.append(n,section.dataset[en?'en':'zh']);
+  if(group!==section.dataset.group){
+   group=section.dataset.group;
+   const title=guideGroups[group][en?1:0],heading=document.createElement('div');
+   heading.className='guideGroupTitle';heading.textContent=title;
+   box=document.createElement('div');box.className='guideGroup';box.setAttribute('role','group');box.setAttribute('aria-label',title);
+   box.append(heading);nav.append(box);
+   options=document.createElement('optgroup');options.label=title;picker.append(options);
+  }
+  const b=document.createElement('button'),n=document.createElement('span'),label=section.dataset[en?'en':'zh'],number=String(i+1).padStart(2,'0');
+  b.type='button';b.dataset.chapter=section.id;
+  n.textContent=number;n.setAttribute('aria-hidden','true');
+  b.append(n,label);
   b.onclick=()=>{bookPage(i);$('pages').focus({preventScroll:true})};
-  nav.append(b)
+  box.append(b);options.append(new Option(number+'  '+label,String(i)))
  });
  $('bookPrev').textContent=en?'‹ Previous':'‹ 上一节';
  $('bookNext').textContent=en?'Next ›':'下一节 ›';
  bookPage(guidePage)
 }
+$('guideChapterPicker').onchange=e=>bookPage(Number(e.target.value));
 function revealGuideChapter(){
- const nav=$('contents'),b=nav.children[guidePage];
- if(!b||!$('help').open)return;
+ const nav=$('contents'),b=nav.querySelector('button[aria-pressed=true]');
+ if(!b||!$('help').open||!nav.getClientRects().length)return;
  const r=b.getBoundingClientRect(),n=nav.getBoundingClientRect();
  if(r.left<n.left)nav.scrollLeft+=r.left-n.left-6;
  else if(r.right>n.right)nav.scrollLeft+=r.right-n.right+6;
@@ -31,6 +49,7 @@ function bookPage(i){
  guidePage=i;
  pages.forEach((el,j)=>el.hidden=i!==j);
  all('#contents button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ $('guideChapterPicker').value=String(i);
  scroller.setAttribute('aria-labelledby','atlasChapter'+i+(isEnglish()?'En':'Zh'));
  if(changed){guideScroll=0;scroller.scrollTop=0}
  $('bookNumber').textContent=(i+1)+' / '+pages.length;

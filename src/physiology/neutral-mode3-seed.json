@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "workerSha256": "9fb548c711ea7d406e5109f10d3056924df7b87e0c7801cc24661f0a74df27e5",
+  "workerSha256": "e19eb93c828fd4fcbe8558186bc4064b6d3cd874f473412fae4d436f9145cd15",
   "referenceSha256": "38bc45534b79a10144b5f39721c893d8a6e1a35d7c6803a356a90ae970ad7e31",
   "engine": "edge",
   "engineVersion": "159.0.4402.78 | Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",

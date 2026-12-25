@@ -19,7 +19,7 @@
    <div id="soundField">
     <div class="miniHead"><strong id="planeTitle"></strong><div class="scanTools">
     <div class="seg"><button data-color="0">灰阶</button><button data-color="1">彩色血流</button></div>
-   <button id="echoLabel" aria-pressed="true">标注</button><button id="dopplerLabOpen" title="多普勒教学实验" aria-label="多普勒教学实验">D+</button><button id="windowLessonOpen" type="button" aria-haspopup="dialog" aria-controls="windowLessonDialog" aria-pressed="false"><span>声窗</span></button>
+   <button id="echoLabel" aria-pressed="true">标注</button><button id="hdEchoShortcut" type="button" aria-haspopup="dialog" aria-controls="hdPreferences" aria-expanded="false"><span class="hdPair"><span lang="zh-CN">心超设置</span><span lang="en">Echo settings</span></span></button>
   </div></div>
  <div id="sector">
     <canvas id="scan" aria-label="经胸超声动态模拟扫描与彩色多普勒"></canvas><div id="usLabels"></div>
@@ -93,10 +93,23 @@
    </div>
   </div>
  </section>
- <section class="monitor panel" id="monitor" aria-label="实时同步心电图">
-  <header><div class="sectionTitle"><svg><use href="#i-ecg"/></svg><h2 id="monitorTitle">同步监测</h2></div><div class="rightTools"><button type="button" id="ecToggle" aria-controls="ecLab"></button><button id="apToggle" hidden>动作电位</button><button id="wigToggle" hidden>其他监测</button><span id="prRead"></span><small class="live" id="sync"><i></i>同步</small><button class="icon" id="expand" title="扩大监测区" aria-label="展开或收起监测区" aria-pressed="false"><svg><use href="#i-big"/></svg></button></div></header>
-  <div class="panelnav" role="group" aria-label="同步监测项目">
-   <button data-panel="0">12 导联</button><button data-panel="1">心动时序</button><button data-panel="2">压力容积</button><button data-panel="3">全身反应</button><button data-panel="4">血流参数</button><button data-panel="5">冠脉血流</button>
+ <section class="monitor panel" id="monitor" aria-label="同步生理监测">
+  <header><div class="sectionTitle"><svg><use href="#i-ecg"/></svg><h2 id="monitorTitle">同步监测</h2></div><div class="rightTools"><span id="prRead"></span><small class="live" id="sync"><i></i>同步</small><button class="icon" id="expand" title="扩大监测区" aria-label="展开或收起监测区" aria-pressed="false"><svg><use href="#i-big"/></svg></button></div></header>
+  <div class="panelnav" id="monitorNav" role="group" aria-label="同步监测项目">
+   <button type="button" id="wigToggle" aria-controls="wigPanel" aria-pressed="false">Wiggers 图</button>
+   <button type="button" data-panel="0" aria-controls="signals">12 导联</button>
+   <button type="button" data-panel="2" aria-controls="pressurePanel">压力容积</button>
+   <details id="moreMonitors">
+    <summary id="monitorMoreToggle" aria-controls="monitorChoices" title="其他监测项目">其他监测</summary>
+    <div id="monitorChoices" role="group" aria-label="其他监测项目">
+     <button type="button" data-panel="1" aria-controls="timingPanel">心动时序</button>
+     <button type="button" data-panel="3" aria-controls="nervePanel">全身反应</button>
+     <button type="button" data-panel="4" aria-controls="metricPanel">血流参数</button>
+     <button type="button" data-panel="5" aria-controls="perfPanel">冠脉血流</button>
+     <button type="button" id="apToggle" aria-controls="apPanel" hidden>动作电位</button>
+     <button type="button" id="ecToggle" aria-controls="ecLab">兴奋–收缩</button>
+    </div>
+   </details>
   </div>
   <div class="display"><div class="page" hidden id="ecLab"></div><div id="apPanel" class="page" hidden>
  <div class="apPairs" id="apPairs"></div>

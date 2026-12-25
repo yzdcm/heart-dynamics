@@ -277,7 +277,7 @@ function apPanelMode(p){
  if(!active&&ionUI.on)ionMode(false);
  $('monitor').classList.toggle('isAP',active);
  $('apToggle').setAttribute('aria-pressed',active);
- read('apToggle',active?'返回':'动作电位');
+ read('apToggle',active?'动作电位 · 返回':'动作电位');
  $('apPins').hidden=$('apTarget').hidden=!active;
  if(!active&&apState.slow!=null){
    state.speed=apState.slow;apState.slow=null;choose('[data-speed]','speed',state.speed)
@@ -404,7 +404,7 @@ function ionMode(on){
  const parent=on?$('pairedAP'):$('apPanel'),anchor=on?$('pairedFoot'):document.querySelector('.apActions');
  if(!on&&apState.slow!=null){state.speed=apState.slow;apState.slow=null;choose('[data-speed]','speed',state.speed)}
  parent.insertBefore($('apTrace').parentElement,anchor);parent.insertBefore($('apTable'),anchor);
- read('apToggle','返回');
+ read('apToggle','动作电位 · 返回');
  read('monitorTitle',on?'电位与通道':'动作电位');
  $('apPanel').scrollTop=0;
  resize();invalidate()

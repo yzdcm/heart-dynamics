@@ -92,15 +92,35 @@ body[data-resizing=y],body[data-resizing=y] *{cursor:row-resize!important}
 @media(max-width:690px){#hdModelQualityBar{padding:7px 14px;gap:8px}#hdModelQualityBar>div{min-width:0}#hdModelQualitySelect{min-width:88px;max-width:41%}}
 @media(max-height:520px){#hdModelQualityBar{padding-block:3px}#hdModelQualityAbout{display:none}#hdModelQualitySelect{height:28px}}
 /* Global preferences use the same controls as the atlas. Scope all layout changes to this dialog. */
-#hdOpenSettings{color:#a8f1df;border:1px solid #346260;background:#112c32;border-radius:8px;min-width:38px;min-height:36px;padding:5px 8px;gap:6px;flex:none}
-#hdOpenSettings svg{width:18px;height:18px;flex:none}
-#hdOpenSettings:hover,#hdGuideSettings:hover{background:#1b3a40;color:#d4fff3}
+#hdOpenSettings{color:#082d2b;border:1px solid #a2f3e1;background:#75e5ca;border-radius:10px;min-width:86px;min-height:46px;padding:7px 12px;gap:7px;flex:none;font-weight:700;box-shadow:0 2px 10px #70ebcd29}
+#hdOpenSettings svg{width:21px;height:21px;flex:none;stroke-width:2}
+#hdOpenSettings:hover,#hdOpenSettings[aria-expanded=true]{background:#a5f6df;color:#082d2b;border-color:#ddfff5}
+#hdGuideSettings:hover{background:#1b3a40;color:#d4fff3}
 .hdPair>span[lang]{display:none}
 :root:lang(zh) .hdPair>span[lang="zh-CN"],:root:lang(en) .hdPair>span[lang="en"]{display:inline}
-#hdOpenSettings .hdPair{font-size:12px;white-space:nowrap}
-@media (min-width:711px) and (max-width:1360px){#hdOpenSettings{padding-inline:6px}#hdOpenSettings>.hdPair{display:none}}
-@media (max-width:710px){#hdOpenSettings{min-height:44px;min-width:44px;padding:3px 5px;gap:4px}}
-@media (max-width:390px){#hdOpenSettings{flex-direction:column;gap:1px}#hdOpenSettings .hdPair{font-size:10px;line-height:1.15}}
+#hdOpenSettings .hdPair{font-size:14px;white-space:nowrap}
+/* Let the brand, module navigation and enlarged Settings action negotiate
+   real space. The old centered/absolute nav could overlap header controls. */
+@media(min-width:1101px){.mast{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px}#modes{position:static;inset:auto;transform:none;min-width:0;justify-content:center;gap:clamp(4px,.48vw,10px)}#modes button{padding-inline:4px}}
+@media(max-width:1100px) and (min-width:711px){
+ .mast{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:52px 37px;gap:0}
+ #modes{position:static;inset:auto;transform:none;grid-column:1/-1;grid-row:2;justify-content:center;gap:clamp(6px,2vw,30px)}
+ #modes button[aria-pressed=true]:after{bottom:4px}
+ .mast>.head-actions{grid-column:2;grid-row:1}
+}
+@media(max-width:1100px) and (min-width:931px){.shell{grid-template-rows:89px minmax(0,1fr) clamp(108px,13.2vh,138px)}}
+@media(max-width:1100px) and (min-width:931px) and (max-height:760px){.shell{grid-template-rows:89px minmax(0,1fr) 96px}}
+@media(max-width:710px){#hdOpenSettings{min-height:46px;min-width:66px;padding:6px 8px;gap:4px}#hdOpenSettings .hdPair{font-size:12px}}
+@media(max-width:430px){#hdOpenSettings{flex-direction:column;gap:1px;padding:4px 7px;min-width:54px;min-height:46px}#hdOpenSettings svg{width:20px;height:20px}#hdOpenSettings .hdPair{font-size:11px;line-height:1.15}}
+@media(max-width:365px){
+ .mast{column-gap:4px}.mast .brand>svg{display:none}.mast .brand h1{font-size:15px;letter-spacing:.015em}
+ /* Six English module names cannot fit in a single 320px row without
+    clipping. Keep complete readable labels and independent hit targets. */
+ :root:lang(en) .mast{grid-template-rows:57px 76px}
+ :root:lang(en) #modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 3px}
+ :root:lang(en) #modes button{height:36px;min-width:0;font-size:12px;padding:2px 2px 8px;justify-content:center}
+ :root:lang(en) #modes button[aria-pressed=true]:after{bottom:3px}
+}
 #hdGuideSettings{align-self:flex-end;min-height:36px;margin:2px 16px;padding:5px 9px;gap:6px;color:#9ed9d3;background:transparent;font-size:12px;border-radius:6px}
 #hdGuideSettings svg{width:15px;height:15px}
 #hdPreferences{box-sizing:border-box;width:min(480px,calc(100vw - 20px));max-width:calc(100vw - 20px);max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);padding:0;border:1px solid #375264;border-radius:15px;color:#e7f1f7;background:#11202f;overflow:hidden;line-height:1.5;overscroll-behavior:contain}
@@ -144,10 +164,30 @@ body[data-resizing=y],body[data-resizing=y] *{cursor:row-resize!important}
 #s2BeatPhase{font-size:12px;color:#dbe9ee}
 #s2Plot{display:block;width:100%;max-width:280px;height:auto}
 #s2LessonNote{margin:5px 0 0;color:#afc3d0;font-size:11px;line-height:1.45}
-#windowLessonOpen{padding:5px 7px;font-size:11px;border:1px solid #334e60;border-radius:7px}
-#windowLessonOpen[aria-pressed=true]{background:#183f3b;border-color:#5fceb5;color:#aaf8e2}
 #windowLessonTag{font-size:10px;line-height:1.35;padding:3px 5px;color:#f2d6a0;background:#192f39;white-space:normal}
 #windowLessonDialog{max-width:min(480px,calc(100vw - 24px))}
 #windowLessonDialog .windowLessonField{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 8px;border-bottom:1px solid #36515e;font-size:14px}
 #windowLessonToggle{accent-color:#68dfc6;width:20px;height:20px}
 #windowLessonDialog .windowLessonField select,#windowLessonClose{background:#233a49;color:#bce4ef;border:1px solid #334f5d;padding:6px 10px;border-radius:7px}
+
+/* Settings navigation remains visible while a single panel scrolls. */
+#hdPrefsTabs{display:flex;flex:none;gap:3px;padding:5px 12px;border-bottom:1px solid #344957;background:#122534}
+#hdPrefsTabs [role=tab]{flex:1;min-width:0;padding:4px 7px;min-height:40px;border:1px solid transparent;border-radius:7px;background:transparent;color:#bbccd5;font-weight:600}
+#hdPrefsTabs [aria-selected=true]{background:#21423f;border-color:#4b807a;color:#c5f5e8}
+#hdPrefsBody>[hidden]{display:none!important}
+#hdPreferences header #langChoice{flex:none;min-width:0;width:auto;padding:4px 10px;min-height:38px}
+#hdPreferences .hdLabs .hdSwitchRow,#hdPreferences .hdLabs .hdSelectRow{box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 13px;min-height:44px;color:#e6f1f7;font:500 14px/1.4 system-ui,sans-serif}
+#hdPreferences .hdLabs .hdSwitchRow,#hdPreferences .hdLabs select{cursor:pointer}
+#hdPreferences .hdLabs .hdSwitchRow:has(:disabled){opacity:.7;cursor:default}
+#hdPreferences .hdLabs .hdSwitchRow+.hdSwitchRow,#hdPreferences .hdLabs .hdSelectRow+.hdSelectRow,#hdPreferences .hdLabs .hdSwitchRow+.hdSelectRow{border-top:1px solid #314553}
+#hdPreferences .hdLabs input[type=checkbox]{appearance:checkbox;flex:none;width:20px;height:20px;margin:0 3px;accent-color:#72d9b7}
+#hdPreferences .hdLabs select{box-sizing:border-box;max-width:100%;min-width:0;min-height:39px;margin:0;padding:4px 6px;border:1px solid #47696b;border-radius:6px;background:#163638;color:#c2f2e8;font:500 13px/1.3 system-ui,sans-serif}
+#hdPreferences .hdLabs .hdDetail{display:block;box-sizing:border-box;text-align:start;width:100%;min-height:42px;padding:7px 13px;margin:0;color:#a3dfcf;border:0;border-top:1px solid #314553;border-radius:0;background:transparent;font:500 13px/1.4 system-ui,sans-serif}
+#hdPreferences .hdLabs .hdDetail:hover{background:#1b3542}
+#hdPreferences .hdFoot{margin:0;padding:2px 13px 9px;color:#afc4d3;font:12px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+#hdPreferences .hdFoot.hdOutside{padding:10px 2px 0}
+#hdPreferences input:focus-visible,#hdPreferences a:focus-visible,#hdPreferences summary:focus-visible{outline:2px solid #8cf6da;outline-offset:2px}
+#hdPreferences .hdFoot[hidden]{display:none!important}
+#hdPreferences .hdFoot+.hdSelectRow{border-top:1px solid #314553}
+#hdEchoShortcut:focus-visible{outline:2px solid #8cf6da;outline-offset:2px}
+@media(max-width:440px){#hdPreferences .hdLabs .hdSelectRow{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding-block:8px}#hdPreferences .hdLabs .hdSelectRow select{width:100%}}

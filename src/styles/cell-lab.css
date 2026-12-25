@@ -18,7 +18,7 @@
 #ecToggle{border-color:#625038;background:#302a24;color:#ffcd87;padding:5px 8px}
 #ecToggle:hover,#ecLab button:hover{border-color:#6edeca}
 #ecToggle[aria-pressed=true],#ecLab button[aria-pressed=true]{color:#a4f2da;background:#194439;border-color:#376d65}
-#monitor.isEC :is(.single,.stageInfo,#axisRead,#prRead),#monitor.rxOn #ecToggle{display:none!important}
+#monitor.isEC :is(.single,.stageInfo,#axisRead,#prRead){display:none!important}
 #monitor.isEC .panelnav{margin-bottom:6px}
 #monitor.isEC .pcgBar{margin:0 0 5px}
 #monitor .rightTools{gap:6px}
@@ -59,7 +59,6 @@
  #monitor #sync{display:none}
  #monitor :is(#ecToggle,#wigToggle,#apToggle){font-size:10px;padding:4px}
  #monitor .sectionTitle h2{font-size:12px}
- #monitor.hasAP.isWig .sectionTitle{display:none}
  #ecLab .ecActions,#ecLab #ecNote{font-size:10.5px}
  #ecLab button{padding-inline:4px}
 }

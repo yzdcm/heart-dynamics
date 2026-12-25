@@ -66,11 +66,13 @@ def main():
         report['defaultPixelDiff']=image_diff(baseImage,original_image)
         before=page.evaluate("()=>[us.wave,us.color,us.prefWave,us.prefColor,tm.hemo,beam.adj.slice()]")
         def open_window():
+            if page.locator('#hdEchoShortcut').count():page.locator('#hdEchoShortcut').click()
             page.locator('#windowLessonOpen').click()
             page.wait_for_function("windowLessonDialog.open")
         def close_window():
             page.locator('#windowLessonClose').click()
             page.wait_for_function("!windowLessonDialog.open")
+            if page.locator('#hdPreferences[open]').count():page.locator('#hdCloseSettings').click()
         def toggle(on):
             open_window();page.locator('#windowLessonToggle').set_checked(on);close_window()
             page.wait_for_function("acousticWindow.enabled==="+str(on).lower())
@@ -171,7 +173,7 @@ def main():
         open_window();assert page.locator('#windowLessonTitle').inner_text()=='声窗遮挡与衰减'
         close_window()
         page.set_viewport_size({'width':390,'height':844})
-        page.locator('#windowLessonOpen').click();rect=page.locator('#windowLessonDialog').bounding_box()
+        open_window();rect=page.locator('#windowLessonDialog').bounding_box()
         assert rect['x']>=0 and rect['x']+rect['width']<=391,rect
         close_window()
         page.locator('#resetAll').click()

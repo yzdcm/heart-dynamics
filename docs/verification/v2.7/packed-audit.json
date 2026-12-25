@@ -1,0 +1,480 @@
+{
+  "profiles": {
+    "schoolChild": {
+      "age": 10,
+      "height": 142,
+      "weight": 34,
+      "bsaM": 1.158063517736014,
+      "bsaD": 1.168567794531683,
+      "periodicReferenceConverged": true,
+      "referenceStatus": {
+        "converged": true,
+        "cellConverged": true,
+        "cellResidual": 0.870079377879307,
+        "hemoConverged": true,
+        "hemoResidual": 0.0001332198736463397,
+        "beats": 83,
+        "reason": null
+      },
+      "reference": {
+        "sec": 0.7142857142857143,
+        "HR": 84,
+        "RR": 0,
+        "centralSBP": 102.2746443272033,
+        "centralDBP": 61.96688428360565,
+        "centralMAP": 82.47335921755256,
+        "LVEDV": 83.36043831529392,
+        "LVESV": 35.13135523916877,
+        "SV": 48.229083076125235,
+        "LVSV_from_extrema": 48.22908307612515,
+        "LVEF": 57.85608143482707,
+        "RVEDV": 79.5724620747647,
+        "RVESV": 31.343440057714812,
+        "RVSV": 48.229022017049964,
+        "RVEF": 60.61019196783799,
+        "CO": 4.051242978394519,
+        "CI": 3.498290824595357,
+        "SVI": 41.646319340420916,
+        "LVEDVi": 71.98261324928148,
+        "LVESVi": 30.336293908860643,
+        "RVEDVi": 68.7116560154895,
+        "RVESVi": 27.065389400220877
+      },
+      "breathingMeans": {
+        "sec": 0.7130837285809063,
+        "HR": 84.14159178671038,
+        "RR": 18,
+        "centralSBP": 101.96904646521659,
+        "centralDBP": 61.93572502432934,
+        "centralMAP": 82.3312980533727,
+        "LVEDV": 83.10115650485444,
+        "LVESV": 35.02296808286964,
+        "SV": 48.07818842198476,
+        "LVSV_from_extrema": 48.07818842198479,
+        "LVEF": 57.827149730318716,
+        "RVEDV": 79.26277162329689,
+        "RVESV": 31.200458149177702,
+        "RVSV": 48.06231347411923,
+        "RVEF": 60.5435133898122,
+        "CO": 4.0453753040471865,
+        "CI": 3.4932240262224967,
+        "SVI": 41.51602022311907,
+        "LVEDVi": 71.75872068512717,
+        "LVESVi": 30.24270046200807,
+        "RVEDVi": 68.44423506083128,
+        "RVESVi": 26.94192302178195
+      },
+      "observedSeconds": 60.61211692937704,
+      "beats": 85,
+      "LVminusRVMeanSV": 0.015874947865533784,
+      "numerical": {
+        "m0": 706.3396688022617,
+        "worstChamberFluxError": 2.1968538099770285e-14,
+        "worstInventoryDrift": 7.958078640513122e-12,
+        "worstUIvsRaw": 1.2789769243681803e-13,
+        "droppedPairs": 0,
+        "nonfiniteOrNegative": false
+      },
+      "interpretability": "comparable",
+      "holdout": {
+        "LVEDV": {
+          "boys": true,
+          "girls": true
+        },
+        "LVESV": {
+          "boys": true,
+          "girls": true
+        },
+        "SV": {
+          "boys": true,
+          "girls": true
+        },
+        "cSBP": {
+          "allSexes": true,
+          "simMinusCohortMedian": 7.069046465216587
+        }
+      }
+    },
+    "adolescent": {
+      "age": 15,
+      "height": 165,
+      "weight": 53,
+      "bsaM": 1.558578412100805,
+      "bsaD": 1.5734734809784625,
+      "periodicReferenceConverged": true,
+      "referenceStatus": {
+        "converged": true,
+        "cellConverged": true,
+        "cellResidual": 0.8735226986189559,
+        "hemoConverged": true,
+        "hemoResidual": 0.00018979146835818028,
+        "beats": 73,
+        "reason": null
+      },
+      "reference": {
+        "sec": 0.821917808219178,
+        "HR": 73,
+        "RR": 0,
+        "centralSBP": 109.78529700383201,
+        "centralDBP": 61.79592848200484,
+        "centralMAP": 85.95853384214978,
+        "LVEDV": 118.34950137157035,
+        "LVESV": 47.44662801250634,
+        "SV": 70.90287335906403,
+        "LVSV_from_extrema": 70.90287335906402,
+        "LVEF": 59.90973560290484,
+        "RVEDV": 114.99207264086132,
+        "RVESV": 44.08934225341719,
+        "RVSV": 70.90273038744404,
+        "RVEF": 61.658798523342234,
+        "CO": 5.175909755211675,
+        "CI": 3.3209171351443754,
+        "SVI": 45.49201554992294,
+        "LVEDVi": 75.93426192272692,
+        "LVESVi": 30.442246372803993,
+        "RVEDVi": 73.78010098693957,
+        "RVESVi": 28.288177169084005
+      },
+      "breathingMeans": {
+        "sec": 0.8173801766016286,
+        "HR": 73.40525463861665,
+        "RR": 14,
+        "centralSBP": 109.27202621036925,
+        "centralDBP": 61.85108978120053,
+        "centralMAP": 85.76317539566973,
+        "LVEDV": 117.5622127552016,
+        "LVESV": 47.19876962204208,
+        "SV": 70.36344313315945,
+        "LVSV_from_extrema": 70.36344313315945,
+        "LVEF": 59.820928068143765,
+        "RVEDV": 113.99713465868044,
+        "RVESV": 43.73671931773106,
+        "RVSV": 70.2604153409494,
+        "RVEF": 61.55009247104602,
+        "CO": 5.165046460439393,
+        "CI": 3.3139471330655965,
+        "SVI": 45.145911547893625,
+        "LVEDVi": 75.42912941848058,
+        "LVESVi": 30.283217870586917,
+        "RVEDVi": 73.14173850581179,
+        "RVESVi": 28.061930653061218
+      },
+      "observedSeconds": 60.486133068520516,
+      "beats": 74,
+      "LVminusRVMeanSV": 0.10302779221005665,
+      "numerical": {
+        "m0": 950.6264056723321,
+        "worstChamberFluxError": 2.5882074261573962e-14,
+        "worstInventoryDrift": 1.1596057447604835e-11,
+        "worstUIvsRaw": 1.9895196601282805e-13,
+        "droppedPairs": 0,
+        "nonfiniteOrNegative": false
+      },
+      "interpretability": "comparable",
+      "holdout": {
+        "LVEDV": {
+          "boys": true,
+          "girls": true
+        },
+        "LVESV": {
+          "boys": true,
+          "girls": true
+        },
+        "SV": {
+          "boys": true,
+          "girls": true
+        },
+        "cSBP": {
+          "allSexes": true,
+          "simMinusCohortMedian": 10.572026210369245
+        }
+      }
+    },
+    "smallerAdult": {
+      "age": null,
+      "height": 160,
+      "weight": 52,
+      "bsaM": 1.5202339001321838,
+      "bsaD": 1.5263521126185908,
+      "periodicReferenceConverged": true,
+      "referenceStatus": {
+        "converged": true,
+        "cellConverged": true,
+        "cellResidual": 0.8679797551813806,
+        "hemoConverged": true,
+        "hemoResidual": 0.00013991162421689296,
+        "beats": 80,
+        "reason": null
+      },
+      "reference": {
+        "sec": 0.75,
+        "HR": 80,
+        "RR": 0,
+        "centralSBP": 120.24152351421989,
+        "centralDBP": 71.44656067086662,
+        "centralMAP": 96.38013190303302,
+        "LVEDV": 111.47952093900861,
+        "LVESV": 46.280687417266954,
+        "SV": 65.1988335217418,
+        "LVSV_from_extrema": 65.19883352174165,
+        "LVEF": 58.48503202432368,
+        "RVEDV": 107.15717569814285,
+        "RVESV": 41.95843345799477,
+        "RVSV": 65.1987422401479,
+        "RVEF": 60.84402823737156,
+        "CO": 5.2159066817393445,
+        "CI": 3.4309895873824567,
+        "SVI": 42.887369842280705,
+        "LVEDVi": 73.33050587104754,
+        "LVESVi": 30.44313602876693,
+        "RVEDVi": 70.48729520426137,
+        "RVESVi": 27.599985406421013
+      },
+      "breathingMeans": {
+        "sec": 0.74779501392649,
+        "HR": 80.23589203270369,
+        "RR": 14,
+        "centralSBP": 119.9566700590554,
+        "centralDBP": 71.47958292179571,
+        "centralMAP": 96.24734755124673,
+        "LVEDV": 111.00707616085298,
+        "LVESV": 46.09121578018198,
+        "SV": 64.91586038067103,
+        "LVSV_from_extrema": 64.91586038067102,
+        "LVEF": 58.44736843850894,
+        "RVEDV": 106.54309835895255,
+        "RVESV": 41.66871561585614,
+        "RVSV": 64.87438274309645,
+        "RVEF": 60.7856361669898,
+        "CO": 5.208581964713589,
+        "CI": 3.4261714360275115,
+        "SVI": 42.701231945312244,
+        "LVEDVi": 73.0197347600267,
+        "LVESVi": 30.318502814714478,
+        "RVEDVi": 70.0833591131527,
+        "RVESVi": 27.409410888832998
+      },
+      "observedSeconds": 60.571396128045684,
+      "beats": 81,
+      "LVminusRVMeanSV": 0.041477637574587334,
+      "numerical": {
+        "m0": 927.2388716817425,
+        "worstChamberFluxError": 2.5941054859757173e-14,
+        "worstInventoryDrift": 5.6843418860808015e-12,
+        "worstUIvsRaw": 1.4210854715202004e-13,
+        "droppedPairs": 0,
+        "nonfiniteOrNegative": false
+      },
+      "interpretability": "comparable",
+      "holdout": {
+        "LVEDVi": {
+          "men": true,
+          "women": true
+        },
+        "LVESVi": {
+          "men": true,
+          "women": true
+        },
+        "SVi": {
+          "men": true,
+          "women": true
+        },
+        "RVEDVi": {
+          "men": true,
+          "women": true
+        },
+        "RVESVi": {
+          "men": true,
+          "women": true
+        }
+      }
+    },
+    "tallerAdult": {
+      "age": null,
+      "height": 185,
+      "weight": 80,
+      "bsaM": 2.0275875100994063,
+      "bsaD": 2.0364749447476433,
+      "periodicReferenceConverged": true,
+      "referenceStatus": {
+        "converged": true,
+        "cellConverged": true,
+        "cellResidual": 0.8679797551813806,
+        "hemoConverged": true,
+        "hemoResidual": 0.00013991162421689296,
+        "beats": 80,
+        "reason": null
+      },
+      "reference": {
+        "sec": 0.75,
+        "HR": 80,
+        "RR": 0,
+        "centralSBP": 120.24152351421989,
+        "centralDBP": 71.44656067086662,
+        "centralMAP": 96.38013190303302,
+        "LVEDV": 148.6840178134072,
+        "LVESV": 61.726122380185075,
+        "SV": 86.9578954332224,
+        "LVSV_from_extrema": 86.95789543322212,
+        "LVEF": 58.485032024323736,
+        "RVEDV": 142.91915937685016,
+        "RVESV": 55.96138568898514,
+        "RVSV": 86.95777368786473,
+        "RVEF": 60.84402823737153,
+        "CO": 6.956631634657793,
+        "CI": 3.4309895873824607,
+        "SVI": 42.887369842280755,
+        "LVEDVi": 73.33050587104755,
+        "LVESVi": 30.443136028766933,
+        "RVEDVi": 70.48729520426139,
+        "RVESVi": 27.599985406421016
+      },
+      "breathingMeans": {
+        "sec": 0.74779501392649,
+        "HR": 80.23589203270369,
+        "RR": 14,
+        "centralSBP": 119.95667005905538,
+        "centralDBP": 71.47958292179572,
+        "centralMAP": 96.24734755124672,
+        "LVEDV": 148.0539021902015,
+        "LVESV": 61.47341763202871,
+        "SV": 86.58048455817283,
+        "LVSV_from_extrema": 86.5804845581728,
+        "LVEF": 58.44736843850889,
+        "RVEDV": 142.10014360363962,
+        "RVESV": 55.57497917738036,
+        "RVSV": 86.52516442625931,
+        "RVEF": 60.785636166989825,
+        "CO": 6.946862411148724,
+        "CI": 3.426171436027509,
+        "SVI": 42.701231945312216,
+        "LVEDVi": 73.01973476002665,
+        "LVESVi": 30.31850281471445,
+        "RVEDVi": 70.08335911315261,
+        "RVESVi": 27.40941088883295
+      },
+      "observedSeconds": 60.571396128045684,
+      "beats": 81,
+      "LVminusRVMeanSV": 0.05532013191351837,
+      "numerical": {
+        "m0": 1236.6899297121954,
+        "worstChamberFluxError": 4.3021142204224816e-14,
+        "worstInventoryDrift": 6.366462912410498e-12,
+        "worstUIvsRaw": 2.984279490192421e-13,
+        "droppedPairs": 0,
+        "nonfiniteOrNegative": false
+      },
+      "interpretability": "comparable",
+      "holdout": {
+        "LVEDVi": {
+          "men": true,
+          "women": true
+        },
+        "LVESVi": {
+          "men": true,
+          "women": true
+        },
+        "SVi": {
+          "men": true,
+          "women": true
+        },
+        "RVEDVi": {
+          "men": true,
+          "women": true
+        },
+        "RVESVi": {
+          "men": true,
+          "women": true
+        }
+      }
+    },
+    "reference": {
+      "age": null,
+      "height": 170,
+      "weight": 65,
+      "bsaM": 1.7519830034690533,
+      "bsaD": 1.753597704211684,
+      "periodicReferenceConverged": true,
+      "referenceStatus": {
+        "converged": true,
+        "cellConverged": true,
+        "cellResidual": 0.8679797551813806,
+        "hemoConverged": true,
+        "hemoResidual": 0.00013991162421689296,
+        "beats": 80,
+        "reason": null
+      },
+      "reference": {
+        "sec": 0.75,
+        "HR": 80,
+        "RR": 0,
+        "centralSBP": 120.24152351421989,
+        "centralDBP": 71.44656067086662,
+        "centralMAP": 96.38013190303302,
+        "LVEDV": 128.4737999218629,
+        "LVESV": 53.33585689469603,
+        "SV": 75.13794302716703,
+        "LVSV_from_extrema": 75.13794302716687,
+        "LVEF": 58.485032024323665,
+        "RVEDV": 123.49254315837163,
+        "RVESV": 48.35470532804352,
+        "RVSV": 75.13783783032787,
+        "RVEF": 60.84402823737154,
+        "CO": 6.0110354421733625,
+        "CI": 3.4309895873824554,
+        "SVI": 42.88736984228069,
+        "LVEDVi": 73.33050587104754,
+        "LVESVi": 30.443136028766926,
+        "RVEDVi": 70.48729520426137,
+        "RVESVi": 27.59998540642101
+      },
+      "breathingMeans": {
+        "sec": 0.74779501392649,
+        "HR": 80.23589203270369,
+        "RR": 14,
+        "centralSBP": 119.95667005905538,
+        "centralDBP": 71.47958292179572,
+        "centralMAP": 96.24734755124673,
+        "LVEDV": 127.92933421738513,
+        "LVESV": 53.11750162200841,
+        "SV": 74.81183259537677,
+        "LVSV_from_extrema": 74.81183259537677,
+        "LVEF": 58.44736843850888,
+        "RVEDV": 122.7848539922614,
+        "RVESV": 48.02082201233496,
+        "RVSV": 74.7640319799264,
+        "RVEF": 60.78563616698977,
+        "CO": 6.002594122891353,
+        "CI": 3.426171436027508,
+        "SVI": 42.70123194531221,
+        "LVEDVi": 73.01973476002665,
+        "LVESVi": 30.318502814714474,
+        "RVEDVi": 70.08335911315264,
+        "RVESVi": 27.40941088883297
+      },
+      "observedSeconds": 60.571396128045684,
+      "beats": 81,
+      "LVminusRVMeanSV": 0.04780061545037029,
+      "numerical": {
+        "m0": 1068.58999999999,
+        "worstChamberFluxError": 1.4210854715202004e-14,
+        "worstInventoryDrift": 5.6843418860808015e-12,
+        "worstUIvsRaw": 2.4158453015843406e-13,
+        "droppedPairs": 0,
+        "nonfiniteOrNegative": false
+      },
+      "interpretability": "comparable",
+      "holdout": {}
+    }
+  },
+  "provenance": {
+    "capturedAt": "2026-12-25T07:34:50.934Z",
+    "packedHTML": "心脏动力学-V2.7-候选.html",
+    "mainNumericalFragments": 13,
+    "packedMatchesCheckout": true,
+    "htmlSha256": "f266bf3d9a8a8803f79950c23b8a50ec0e2ec6db90c66e71c785c68f23eb4d0d",
+    "workerAndProductHelpersSha256": "bba18e7c86cb668e6f9bf01a6989c28d8096d2864a84d890ad3ae00b5c4f7219",
+    "criteriaSha256": "328401df2fee90ca029aaa75f58302bb9fc7046eb341961159b6eb1aa48b4bb3",
+    "protocol": "Quiescent product reference; independent samples recomputed. Automatic mode, respiration enabled, ~30 s warm-up then >=60 s of complete beats; averaged over all recorded samples by interval duration. No drugs; default biventricular coupling; relative coronary pathway."
+  }
+}

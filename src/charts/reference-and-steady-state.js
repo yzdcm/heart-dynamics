@@ -57,6 +57,7 @@ function steadyLabel(){
 }
 function steadyTrial(a){
  const sustained=a.start.rx?.filter(x=>x.rate>0).map(rxPlateau);
+ if(pediatricPopulation(a.adultVariant)&&(sustained?.length||corEnabled(a.coronaryMode)))return null;
  startExperiment(false,a);
  // A matched arm may only claim a settled initial reference if the combined
  // circulation/cell convergence check verified it.
@@ -96,14 +97,14 @@ function steadyCompare(){
  pick.forEach(el=>el.innerHTML=opts);
  pick[0].value='rest';pick[1].value=['rest','strain'].includes(a.scene)?'stand':a.scene;
  const variants=[$('adultArmA'),$('adultArmB')];
- read('adultArmCaption',lang('成人生理预设（与急性场景独立）','Adult preset (independent of acute scenario)'));
+ read('adultArmCaption',lang('健康人群预设（与急性场景独立）','Population preset (independent of acute scenario)'));
  for(const [i,el] of variants.entries()){
    fillAdultVariantSelect(el,a.adultVariant);
-   el.setAttribute('aria-label',(i?'B':'A')+lang(' 组成人预设',' adult preset'))
+   el.setAttribute('aria-label',(i?'B':'A')+lang(' 组人群预设',' population preset'))
  }
  read('steadyTitle',lang('生理状态的稳态对比','Steady-state comparison'));
  read('steadyContext',(a.auto?lang('自动调节','Auto'):lang('当前手动设定','Current manual settings'))+'  ·  '+lang('运动负荷 ','Effort ')+a.effort+'%  ·  '+lang('呼吸联动','Breathing')+' '+(a.vent?lang('开','on'):lang('关','off'))+' · '+settings+' · '+mechanicsCaption(a.mechanicsMode??0)+' · '+adultVariantName(a.adultVariant)+rxCompareCaption(a));
- read('steadyAbout',lang('两组分别从共用机械模式和各自成人预设的收敛静息状态独立推演，沿用当前调节模式和设置。显示末段时间加权均值，差值为 B − A。深呼吸始终开启呼吸联动。Valsalva 属于短暂刺激，仅观察恢复过程。','Each run starts independently from the converged resting circulation of its own adult preset under the selected mechanics and retains current controls. Final time-weighted means and B − A are shown. Deep breathing always cycles. Valsalva is transient and excluded.'));
+ read('steadyAbout',lang('两组分别从共用机械模式和各自人群预设的收敛静息状态独立推演，沿用当前调节模式和设置。显示末段时间加权均值，差值为 B − A。深呼吸始终开启呼吸联动。Valsalva 属于短暂刺激，仅观察恢复过程。','Each run starts independently from the converged resting circulation of its own population preset under the selected mechanics and retains current controls. Final time-weighted means and B − A are shown. Deep breathing always cycles. Valsalva is transient and excluded.'));
  read('steadyHow',lang('如何判断稳态','How stability is assessed'));
  read('steadyRules',lang('连续比较 3 段均值，每段 6 秒。开启呼吸时每段取 2 个完整呼吸周期，呼吸频率 ≤ 9 次/分时取 1 个。三段间 HR、MAP、SV 的极差分别不超过 2 bpm、2 mmHg、2 mL，CO、SVR、CVP 分别不超过 0.18 L/min、0.45 WU、0.45 mmHg。初始静息同时核实细胞与循环收敛；任一未核实则不报告该组。对比推演至少 30 秒，100 秒仍未收敛或超出范围则不报告。以上为教学模型的数值判据。','Compare three consecutive 6 s means, or two full breaths per block (one at ≤9 breaths/min). Max ranges for HR, MAP and SV are 2 bpm, 2 mmHg and 2 mL. CO, SVR and CVP limits are 0.18 L/min, 0.45 WU and 0.45 mmHg. Initial rest requires verified convergence of both the cell and circulation. Trials run for 30–100 s. Unverified initial references, unsettled or extrapolated results are withheld. These are numerical teaching criteria.'));
  if(corEnabled(a.coronaryMode)){
@@ -129,7 +130,8 @@ function steadyCompare(){
     const n=k==='co'?2:1;
     return [labels[i]+' <small>'+units[i]+'</small>',p?p[k].toFixed(n):'—',q?q[k].toFixed(n):'—',p&&q?signed(Number(q[k].toFixed(n))-Number(p[k].toFixed(n)),n):'—']
    }));
-   read('steadyMissing',p&&q?'':lang('— 初始参考未核实、未达到稳态或超出范围','— Unverified initial reference, unsettled, or outside model range'))
+   const childPump=variants.some((v,i)=>pediatricPopulation(v.value)&&(!!arms[i].value||corEnabled(a.coronaryMode)));
+   read('steadyMissing',p&&q?'':childPump?lang('— 儿童与青少年未标定药理和定量冠脉；请选择无药、相对冠脉模式。','— Pediatric drugs and quantitative coronary flow are not calibrated; use a drug-free arm with relative coronary flow.'):lang('— 初始参考未核实、未达到稳态或超出范围','— Unverified initial reference, unsettled, or outside model range'))
  }
  function pair(first){
    const k=a.scene==='strain'?'rest':a.scene;

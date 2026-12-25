@@ -86,7 +86,7 @@ function ecPeakTime(a,m){
 function ecLanguage(){
  const l=epLang,t=ecUI.tab;
  ecUI.layout=null;
- read('ecToggle',state.panel===8?l('返回','Back'):l('兴奋–收缩','E–C'));
+ read('ecToggle',state.panel===8?l('兴奋–收缩 · 返回','E–C coupling · back'):l('兴奋–收缩','E–C coupling'));
  $('ecToggle').title=l('心室肌 · 从跨膜电流到心室压力','Ventricular myocyte · from membrane currents to pressure');
  $('ecToggle').setAttribute('aria-label',state.panel===8?l('返回上一个监测面板','Return to previous panel'):$('ecToggle').title);
  $('ecToggle').setAttribute('aria-pressed',state.panel===8);

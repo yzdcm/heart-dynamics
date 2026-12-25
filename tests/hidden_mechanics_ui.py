@@ -1,4 +1,5 @@
 """Verify hidden telemetry optimization without changing displayed values or controls."""
+from monitor_controls import click_control
 from pathlib import Path
 import argparse, json, hashlib
 from playwright.sync_api import sync_playwright
@@ -10,7 +11,7 @@ with sync_playwright() as w:
   err=[];q.on('pageerror',lambda e:err.append(str(e)));q.set_default_timeout(30000)
   q.add_init_script("localStorage.cardiacQuickTourSeen='1';localStorage.cardiacLanguage='en';localStorage.cardiacPrepPolicy='demand'")
   q.goto(p.html.resolve().as_uri(),wait_until='load',timeout=110000)
-  def click(x):q.locator(x if x.startswith(('#','[','.')) else '#'+x).first.click()
+  def click(x):click_control(q, x if x.startswith(('#','[','.')) else '#'+x)
   def ev(x):return q.evaluate(x)
   if q.locator('#wtSkip').is_visible():click('wtSkip')
   if ev('state.run'):click('play')
