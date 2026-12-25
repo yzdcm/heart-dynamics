@@ -1,0 +1,281 @@
+{
+  "scope": "Pharmacology branch verification before other integration changes; local offline artifacts. No measured human outputs.",
+  "sourceCommit": "2c06111f84b0f9e9d2059ae4a6eee69534e62188",
+  "hashes": {
+    "formalV27": "88973de2d03ff0875625deb758c01914dd8e1b046762753edb7b15fc96b15d9e",
+    "unmodifiedV28": "b24310741abaefa1d48ddbfbd7f239ff2b4cb96617546fbcb6b0eca6fe08ed63",
+    "polishedUITestArtifact": "24a5866dd1d0af3fce96006d5cd035358d227c310237350c9ab7e90f2cf0494f",
+    "finalBranchNumericalArtifact": "33088f79c0b018f6d7f3ba47b21da20a29ce234ab4265bcdc035f4b17de3f752"
+  },
+  "browser": {
+    "engine": "Edge 159.0.4402.78",
+    "network": "offline",
+    "originalZh": {
+      "htmlUI": {
+        "blocked": {
+          "giveDisabled": true,
+          "zoomDisabled": false,
+          "probeHidden": false,
+          "pred": "虚线为预演",
+          "ink": 6201
+        },
+        "valid": {
+          "giveDisabled": false,
+          "zoomDisabled": false,
+          "probeHidden": false,
+          "pred": "虚线为预演",
+          "ink": 6518
+        },
+        "history": {
+          "giveDisabled": true,
+          "zoomDisabled": false,
+          "probeHidden": false,
+          "pred": "虚线为预测",
+          "ink": 5808
+        },
+        "unchanged": true,
+        "unchangedHigh": true,
+        "boundary": {
+          "clock": 0.9999999999999999,
+          "elapsed": 0,
+          "expected": 0.75,
+          "priorHr": 80,
+          "storedHr": 80
+        },
+        "errors": []
+      },
+      "fixedRateUpper": {
+        "group": "静息平卧\n健康成人 · 较小体型\nNE —",
+        "reason": "— 初始参考未核实、未达到稳态或超出范围"
+      },
+      "fixedRate4": "静息平卧\n健康成人 · 较小体型\nNE · 1.89 U/min\nCp∞ 5.53 U/L*",
+      "mixedModeLabel": "自动调节 · 运动负荷 65% · 呼吸联动 开 · 呼吸频率随场景 · 心包＋室间隔 · 健康成人 · 高大体型 · 当前人的输注目标 NE 4.00 U/L*",
+      "deltaRowsCompared": 15,
+      "rowsWhereRoundThenSubtractDiffers": [
+        {
+          "name": "SV mL",
+          "got": "-10.0",
+          "old": "-10.0",
+          "exact": "-10.1"
+        },
+        {
+          "name": "CO L/min",
+          "got": "-0.79",
+          "old": "-0.79",
+          "exact": "-0.78"
+        },
+        {
+          "name": "LVEF %",
+          "got": "-0.2",
+          "old": "-0.2",
+          "exact": "-0.1"
+        }
+      ]
+    },
+    "candidateZh": {
+      "htmlUI": {
+        "blocked": {
+          "giveDisabled": true,
+          "zoomDisabled": true,
+          "probeHidden": true,
+          "pred": "超出模型范围，不预演",
+          "ink": 0
+        },
+        "valid": {
+          "giveDisabled": false,
+          "zoomDisabled": false,
+          "probeHidden": false,
+          "pred": "虚线为预演",
+          "ink": 6518
+        },
+        "history": {
+          "giveDisabled": true,
+          "zoomDisabled": false,
+          "probeHidden": false,
+          "pred": "虚线为预测",
+          "ink": 5808
+        },
+        "unchanged": true,
+        "unchangedHigh": true,
+        "boundary": {
+          "clock": 1,
+          "elapsed": 0.75,
+          "expected": 0.75,
+          "priorHr": 80,
+          "storedHr": 80
+        },
+        "errors": []
+      },
+      "fixedRateUpper": {
+        "group": "静息平卧\n健康成人 · 较小体型\nNE · 超出上限",
+        "reason": "A：初始参考未核实、未达到稳态或超出生理模型范围。 B · NE：此泵速在该体型下的 Cp∞ 超出模型上限；改选相同目标或降低原泵速。"
+      },
+      "fixedRate4": "静息平卧\n健康成人 · 较小体型\nNE · 1.89 U/min\nCp∞ 5.53 U/L*\n扩展教学暴露",
+      "mixedModeLabel": "自动调节 · 运动负荷 65% · 呼吸联动 开 · 呼吸频率随场景 · 心包＋室间隔 · 健康成人 · 高大体型 · 当前人的输注目标 NE 4.00 U/L* · 按完全洗脱后比较：PRO",
+      "deltaRowsCompared": 15,
+      "rowsWhereRoundThenSubtractDiffers": [
+        {
+          "name": "SV mL",
+          "got": "-10.1",
+          "old": "-10.0",
+          "exact": "-10.1"
+        },
+        {
+          "name": "CO L/min",
+          "got": "-0.78",
+          "old": "-0.79",
+          "exact": "-0.78"
+        },
+        {
+          "name": "LVEF %",
+          "got": "-0.1",
+          "old": "-0.2",
+          "exact": "-0.1"
+        }
+      ]
+    },
+    "candidateEn": {
+      "htmlUI": {
+        "blocked": {
+          "giveDisabled": true,
+          "zoomDisabled": true,
+          "probeHidden": true,
+          "pred": "Outside model range; no preview",
+          "ink": 0
+        },
+        "valid": {
+          "giveDisabled": false,
+          "zoomDisabled": false,
+          "probeHidden": false,
+          "pred": "Dashed preview",
+          "ink": 6826
+        },
+        "history": {
+          "giveDisabled": true,
+          "zoomDisabled": false,
+          "probeHidden": false,
+          "pred": "Dashes predict",
+          "ink": 4562
+        },
+        "unchanged": true,
+        "unchangedHigh": true,
+        "boundary": {
+          "clock": 1,
+          "elapsed": 0.75,
+          "expected": 0.75,
+          "priorHr": 80,
+          "storedHr": 80
+        },
+        "errors": []
+      },
+      "fixedRateUpper": {
+        "group": "Supine rest\nSmaller-bodied adult\nNE · Above model limit",
+        "reason": "A: unverified resting reference, unsettled, or outside physiological model range. B · NE: this rate exceeds the preset’s modeled Cp∞ limit; match Cp∞ or lower the source rate."
+      },
+      "fixedRate4": "Supine rest\nSmaller-bodied adult\nNE · 1.89 U/min\nCp∞ 5.53 U/L*\nExtended model exposure",
+      "mixedModeLabel": "Auto · Effort 65% · Breathing on · Scenario-specific breathing rates · Pericardium + septum · Taller adult · Current subject targets NE 4.00 U/L* · Compared after complete washout: PRO",
+      "deltaRowsCompared": 15,
+      "rowsWhereRoundThenSubtractDiffers": [
+        {
+          "name": "SV mL",
+          "got": "-10.1",
+          "old": "-10.0",
+          "exact": "-10.1"
+        },
+        {
+          "name": "CO L/min",
+          "got": "-0.78",
+          "old": "-0.79",
+          "exact": "-0.78"
+        },
+        {
+          "name": "LVEF %",
+          "got": "-0.1",
+          "old": "-0.2",
+          "exact": "-0.1"
+        }
+      ]
+    }
+  },
+  "referenceAdultFormalVsCandidate": {
+    "ordinaryBeatVectorsExactlyEqual": 672,
+    "extremeBeatsFiniteAndGuarded": 1152,
+    "automaticZeroEffectCases": 48
+  },
+  "cohortOriginal": {
+    "floatChecks": 977,
+    "pk": 60,
+    "blocked": 24,
+    "cross": {
+      "smallerAdultCp": {
+        "cp": 0.5,
+        "co": 4.995186946004136,
+        "hr": 74.5945945945946
+      },
+      "tallerAdultCp": {
+        "cp": 0.4999999999999999,
+        "co": 6.662250237577879,
+        "hr": 74.5945945945946
+      },
+      "smallerAdultRate": {
+        "cp": 0.5,
+        "co": 4.995186946004136,
+        "hr": 74.5945945945946
+      },
+      "tallerAdultRate": {
+        "cp": 0.3619553679804341,
+        "co": 6.680967821952905,
+        "hr": 75.00000000000001
+      }
+    },
+    "chronotropy": {
+      "reference": [
+        110,
+        110
+      ],
+      "olderSedentary": [
+        104,
+        110
+      ],
+      "olderEndurance": [
+        104,
+        110
+      ]
+    }
+  },
+  "doseRangeOriginal": {
+    "checks": 11100,
+    "beats": 2880,
+    "extrapolated": 208,
+    "maxMass": 3.183231456205249e-12
+  },
+  "efficacyOriginal": {
+    "checks": 35823,
+    "beats": 416,
+    "maxMass": 2.0463630789890885e-12,
+    "maxSv": 4.263256414560601e-13,
+    "extrap": 0,
+    "actualCatalogue": {
+      "pin": true,
+      "ace": true
+    }
+  },
+  "independentPK": {
+    "drugs": 12,
+    "adultPresets": 5,
+    "directedPairs": 300,
+    "pediatricExclusions": 24,
+    "twoDrugAndSubjectCombinations": 160,
+    "siteChecks": 2560,
+    "numericChecks": 11200,
+    "maxRelativeError": 1.1784350861597978e-13
+  },
+  "independentSteady": {
+    "lockedHRBpmAllFive": 90,
+    "sourceUntouched": true,
+    "mixedAndWashoutLimitEqual": true,
+    "reorderedArmsIdentical": true,
+    "badDrugStateFixtures": 5,
+    "numericalAcceptanceAndRejectionFixtures": 13
+  }
+}

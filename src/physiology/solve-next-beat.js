@@ -5,18 +5,18 @@ function respBand(scene){
  return scene==='exercise'||scene==='deep'||scene==='sleep'?scene:'quiet'
 }
 function respiratoryHz(a){
- const key=respBand(a.scene),u=a.start;
+ const key=respBand(a.scene),u=a.start,quiet=populationExample(a.adultVariant)?.breaths??14;
  if(Number.isFinite(a.respRate))return clamp(a.respRate,...respBands[key])/60;
  if(key==='deep')return .10; // ESC paced breathing protocol, not quiet rest.
- if(key==='sleep')return (14-2*u.sleep)/60; // Quiet sleep (NREM example).
+ if(key==='sleep')return (quiet-2*u.sleep)/60; // Quiet sleep (NREM example).
  if(key==='exercise'){
    // The existing filtered model effort smoothly approaches the target.
    // Weavil et al. (2022), Table 4 informs scale and trend, not direct
    // conversion of this slider to percent Wpeak or percent VO2max.
    const w=clamp(u.work);
-   return (14+16*w*(1+w))/60
+   return (quiet+16*w*(1+w))/60
  }
- return 14/60
+ return quiet/60
 }
 // Only a beat edited mid-flight has segments. Earlier chest-pressure samples
 // retain their original time base. The next beat carries just the final phase.
@@ -57,9 +57,10 @@ function solveBeat(a,dominance,inspectOnly=false){
  const pump=118*early,dilation=stand?Math.pow(t/8.5*Math.exp(1-t/8.5),4):0;
  // Compare measured beat MAP and transmural filling with resting operating points.
  // Muscle afferents and local metabolic vasodilation have distinct time scales.
- const set=a.ref.map+13*u.work-8*u.sleep;
- const arterial=clamp((set-u.hemo.map)/20,-1.1,1.1);
- const filling=clamp((a.ref.tmRA-u.hemo.tmRA)/1.55,-1,1);
+ const pop=populationExample(a.adultVariant),kV=pop?.volume??1,kP=pop?.pressure??1;
+ const set=a.ref.map+13*u.work*kP-8*u.sleep*kP;
+ const arterial=clamp((set-u.hemo.map)/(20*kP),-1.1,1.1);
+ const filling=clamp((a.ref.tmRA-u.hemo.tmRA)/(1.55*kP),-1,1);
  const command=.70*work+.30*u.muscle;
  const rsa=activeBreath?-(deep?.34:.14)*Math.cos(2*Math.PI*(u.phase-.19)):0;
  const sTarget=clamp(.68*arterial+.24*filling+command-.10*u.sleep,-.35,1.2);
@@ -67,9 +68,12 @@ function solveBeat(a,dominance,inspectOnly=false){
  const guess=60/Math.max(u.hemo.hr,35);
  const s=sim?lag(u.s,sTarget,2.4,guess):h.sym;
  const v=sim?lag(u.v,vTarget,.62,guess):h.vagus;
- const drive={...restDrive,bpm:sim?80:h.bpm,lock:!sim&&h.lock,sym:s,vagus:v,breath:activeBreath};
- const binding=u.rx?.length?rxPD(u.rx,s,v):null;
- const effective=binding?{...drive,sym:binding.sympathetic,vagus:binding.vagal,rxBounds:true}:drive;
+ const drive={...restDrive,...(pop?.age?{adultVariant:a.adultVariant}:{}),bpm:sim?(pop?.bpm??80):h.bpm,lock:!sim&&h.lock,sym:s,vagus:v,breath:activeBreath};
+ const binding=pop?.age==null&&u.rx?.length?rxPD(u.rx,s,v):null;
+ // Isolated age sensitivity experiment: attenuate positive beta chronotropy
+ // at the sinus node only. Keep central outputs and ligand binding observable.
+ if(a.olderResponse&&isOlderExample(a.adultVariant))drive.betaChronotropy=.8;
+ const effective=binding?{...drive,sym:binding.sympathetic,vagus:binding.vagal,rxBounds:{sym:s,vagus:v}}:drive;
  const m=conduction(effective),dt=m.rr/1000;
  if(binding)m.rx=binding;
  const pool=lag(u.pool,posture,stand?4.2:2.4,dt);
@@ -80,23 +84,31 @@ function solveBeat(a,dominance,inspectOnly=false){
  const ca=lag(u.ca,sim?1-.14*exercise:h.ca,2,dt);
  // Manual vascular and myocardial multipliers describe isolated interventions.
  // Gravity, muscle pump, local vasodilation and thoracic pressure remain active.
- const load={work:exercise,recruit:pool+pump+exercise*217+vein+(sim?0:h.recruit),
+ const load={work:exercise,recruit:pool+pump+exercise*217+vein+(sim?0:h.recruit/kV),
     svr:(sim?1:h.svr)*(1+vaso)*(1-.31*dilation)/(1+1.32*exercise),
     pvr:(sim?1:h.pvr)/(1+.27*exercise),ca,cd:sim?1:h.cd};
  if(binding){load.svr*=binding.resistance;load.recruit+=binding.recruit}
  const inotropy=sim?1:h.inotropy,relax=sim?1:h.relax;
- m.lvStrength*=inotropy;m.rvStrength*=inotropy;m.lus/=relax;
- // Deviations of preceding filling from the local mean modulate tension duration.
+ m.ecInotropy=inotropy;m.ecRelax=relax;
+ // Deviations of preceding filling from the local mean modulate late tension timing.
  // The actual closure times are still determined by pressure and forward flow.
- const fill=u.z[1]-u.z[5],base=u.fillMean??fill;
+ const fill=(u.z[1]-u.z[5])/kV,base=u.fillMean??fill;
  m.splitLoad=activeBreath?clamp((fill-base)*.42,-10,10)*Math.min(1,m.syst)**2:0;
  Object.assign(m,{load,resp,cycles:1,prev:u.prev,seq:u.seq,startMs:u.sec*1000,driveInput:drive});
+ applyAdultVariant(m,a.adultVariant);
+ if(a.mechanicsMode)m.mechanicsMode=a.mechanicsMode;
+ if(pop?.age==null&&corEnabled(a.coronaryMode)){
+   m.coronaryMode=a.coronaryMode;m.coronaryDominance=dominance;
+   m.previousCoronaryDominance=u.coronaryReg?.dominance;
+   m.coronaryTone=m.coronaryMode==='hyperemic'?corMinTone:m.coronaryMode==='fixed'?1:clamp(u.coronaryReg?.tone??1,corMinTone,corMaxTone);
+ }
  processSolution(simulate(m,u.z),dominance,inspectOnly);
  const hemo=bodyValues(m);
- m.extrapolated=!m.beats[0].comparable||(!sim||!!binding)&&(m.hr<40||m.hr>160||hemo.map<60||hemo.map>130||hemo.sbp>190);
- m.hemo=hemo;m.control={arterial,filling,set,work,command,rsa,early,t,sim,s,v,vaso,vein,pool,exercise};
+ m.extrapolated=!m.ec.capture||!m.beats[0].comparable||(!sim||!!binding)&&(m.hr<40||m.hr>160||hemo.map<60||hemo.map>130||hemo.sbp>190);
+ m.hemo=hemo;m.control={arterial,filling,set,work,command,rsa,early,t,sim,s,v,vaso,vein:vein*kV,pool:pool*kV,exercise};
  m.nextBody={z:m.endZ,prev:keepBeat(m),seq:u.seq+1,sec:u.sec+dt,hemo,s,v,vaso,vein,pool,work:exercise,muscle,sleep,ca,fillMean:lag(base,fill,3,dt),
    phase:activeBreath?(resp.steps?respiratoryPhaseAt(resp,dt):mod(u.phase+dt*resp.hz)):0};
  if(binding)m.nextBody.rx=u.rx.map(x=>rxAdvance(x,dt));
+ if(m.coronarySummary)m.nextBody.coronaryReg=corNext(m);
  return m
 }

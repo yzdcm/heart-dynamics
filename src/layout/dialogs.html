@@ -1,3 +1,18 @@
+<dialog id="dopplerLab" aria-labelledby="dopplerLabTitle">
+ <header><h2 id="dopplerLabTitle">多普勒教学实验</h2><button id="dopplerLabClose">返回</button></header>
+ <div class="article">
+  <p>合成速度投影，不是实测回波、射频或 IQ。默认 PW 与彩色显示保持原样。改变标尺不改变血流。</p>
+  <div class="seg"><button data-dlab="0">PW 频谱</button><button data-dlab="3">CW 包络</button><button data-dlab="4">TDI 组织速度</button></div>
+  <label class="dlabRow"><span>PW 脉冲重复频率</span><select id="pwPRF"><option value="0">原始标尺（不折返）</option><option value="500">0.5 kHz</option><option value="1000">1 kHz</option><option value="2000">2 kHz</option><option value="3000">3 kHz</option><option value="4000">4 kHz</option><option value="6000">6 kHz</option></select></label>
+  <label class="dlabRow"><span>彩流脉冲重复频率</span><select id="colorPRF"><option value="0">原始标尺（不折返）</option><option value="500">0.5 kHz</option><option value="1000">1 kHz</option><option value="2000">2 kHz</option><option value="3000">3 kHz</option><option value="4000">4 kHz</option><option value="6000">6 kHz</option></select></label>
+  <label class="dlabRow"><span>发射频率（示例）</span><select id="dopplerMHz"><option value="2.5">2.5 MHz</option><option value="2">2 MHz</option><option value="3.5">3.5 MHz</option><option value="5">5 MHz</option></select></label>
+  <p id="dlabLimits"></p>
+  <p>PW 与彩色的脉冲频率受深度限制，速度越过奈奎斯特限后折返；彩流实验仅显示四条具有示例截面积的瓣口主流束。</p>
+  <p>CW 使用整条选定声束，显示相交的瓣口主流束；不设距离门，不受灰阶扫描深度限制，不做反流诊断。请在谱图上方调整声束线。</p>
+  <label class="dlabRow"><span>TDI 二尖瓣环位置</span><select id="tdiSide"><option value="0">外侧</option><option value="1">间隔侧</option></select></label>
+  <p>TDI 从实际模型瓣环位置的变化推算轴向速度，仅示意 s′、e′、a′。没有有效的瓣环取样或峰形时不报数值。</p>
+ </div>
+</dialog>
 <dialog id="gallery" aria-labelledby="galleryTitle">
  <header><div><span>成人经胸超声 · TTE</span><h2 id="galleryTitle">更多切面</h2></div><button class="icon" data-dismiss="gallery" aria-label="返回超声"><svg><use href="#i-cross"/></svg></button></header>
  <div class="indexRow"><div id="galTabs"></div><input id="viewSearch" type="search" placeholder="查切面、结构或缩写" aria-label="搜索切面"></div>
@@ -7,10 +22,13 @@
 
 <dialog id="settings" aria-labelledby="settingsTitle"><header><h2 id="settingsTitle">血流参数与测量设定</h2><button class="icon" data-dismiss="settings" aria-label="关闭"><svg><use href="#i-cross"/></svg></button></header>
 <div class="article">
+<details id="mechanicsPanel"><summary id="mechanicsTitle"></summary><p id="mechanicsExplanation"></p>
+<div class="measureSwitch" role="group" id="mechanicsSwitch"><button type="button" id="periToggle" aria-pressed="false"></button><button type="button" id="septalToggle" aria-pressed="false"></button></div>
+<p id="mechanicsStatus" aria-live="off"></p><p><small id="mechanicsLimit"></small></p></details>
 <div class="measureSwitch"><button id="outputView">输出与测量</button><button id="loadView">负荷与泵功能</button></div>
 <div id="outMeasures"><div class="bodyinputs">
 <label>身高 <output id="statureValue"></output><input type="range" id="stature" min="130" max="210" step="1" value="170"></label>
-<label>体重 <output id="weightValue"></output><input type="range" id="weight" min="35" max="150" step="1" value="65"></label>
+<label>体重 <output id="weightValue"></output><input type="range" id="weight" min="25" max="150" step="1" value="65"></label>
 <label>LVOT 直径 <output id="diamValue"></output><input type="range" id="diam" min="16" max="28" step="1" value="22"></label>
 </div>
 <p>示例体表面积按 Mosteller 公式计算，身高与体重仅用于标准化。修改流出道直径会改变推算的流速和 VTI，保持同一搏的泵血量。</p>
@@ -22,7 +40,7 @@
 
 <dialog id="detail" aria-labelledby="detailTitle"><header><h2 id="detailTitle">传导起点与局部时差</h2><button class="icon" data-dismiss="detail" aria-label="关闭"><svg><use href="#i-cross"/></svg></button></header>
 <div class="article">
-<p>以本搏右房最早除极为 0 ms。房间与室间激动时差采用固定示例值 28 ms 和 7 ms。PR 间期仍受心率与房室结自主神经调节影响。</p>
+<p>以本搏右房最早除极为 0 ms。右房到左房的激动起始差在成人、10 岁和 15 岁示例中分别为 28、23 和 25 ms。各组左室均比右室早 7 ms。这些数值为教学设定。PR 间期仍受心率与房室结自主神经调节影响。</p>
 <div id="eventTable"></div>
 <p>电激动与主动张力的起点是模型输入。以下瓣口事件由压差与流量求得。时间均从本搏 P 波起点计算，跨入下一搏的事件可大于本搏时长。</p>
 <div id="valveTable"></div>
@@ -109,5 +127,14 @@
    <p>A periodic conduction network drives reduced voltage responses. Values are illustrative. The surface ECG uses regional projections with shared timing. Local voltage drives channel populations to estimate permeability and relative current. The model omits tissue fields and ectopic rhythms and leaves U-wave origin open.</p>
   </div>
   <p><a href="https://journals.physiology.org/doi/full/10.1152/physrev.00024.2019" target="_blank" rel="noopener noreferrer">Physiological Reviews · Cardiac action potentials</a> · <a href="https://cvphysiology.com/arrhythmias/a006" rel="noopener noreferrer" target="_blank">CV Physiology</a></p>
+ </div>
+</dialog>
+<dialog id="windowLessonDialog" aria-labelledby="windowLessonTitle">
+ <header><h2 id="windowLessonTitle">声窗遮挡与衰减</h2></header>
+ <div class="article">
+  <label class="windowLessonField"><span id="windowLessonSwitch">开启声窗示教</span><input id="windowLessonToggle" type="checkbox" checked></label>
+  <label class="windowLessonField"><span id="windowFreqName">示教发射频率</span><select id="windowMHz"><option value="2">2 MHz</option><option value="3" selected>3 MHz</option><option value="5">5 MHz</option></select></label>
+  <p id="windowLessonNote"></p>
+  <button type="button" id="windowLessonClose">返回扫描</button>
  </div>
 </dialog>

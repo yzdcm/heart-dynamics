@@ -165,7 +165,11 @@ function poseCamera(){
  const span=Math.max(size.w<530&&window.innerWidth>930?8.97:8.17,threshold/aspect)/state.zoom;
  const dist=Math.max(span*.5/Math.tan(camera.fov*Math.PI/360),fitDistance(new T.Quaternion().setFromEuler(new T.Euler(cameraState.pitch,cameraState.yaw,0,"YXZ")),0,.49)/state.zoom);
  const {x,y,pitch,yaw}=cameraState;
- camera.position.set(x,.49+y,dist);camera.lookAt(x,.49+y,0);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+ // Fit the largest reference once. Fitting each scaled mesh independently
+ // would visually cancel the intended size difference.
+ const h=subjectScaleView?(populationExample(bodySim.adultVariant)?.length??1):1;
+ const fit=subjectScaleView?populationExamples.tallerAdult.length:1;
+ camera.position.set(x,.49*h+y,dist*fit);camera.lookAt(x,.49*h+y,0);camera.updateProjectionMatrix();camera.updateMatrixWorld();
  organ.rotation.order='YXZ';organ.rotation.set(pitch,yaw,0);syncOrganWorld(); // renderer updates descendants once, after streams
 }
 function center(back=false){
@@ -296,7 +300,7 @@ function layerControls(deferLayout=false){
 }
 function switchMode(i){
  if(i!==4)a4LinkTicket=null;
- priorMonitor=0;
+ priorMonitor='ecg';$('moreMonitors').open=false;
  cancelRange();state.mode=i;
  state.view=[1,0,1,2,1,2][i];state.labels=true;state.flow=i<2;
  closeInfo();center();layerControls(true);if(i===3)selectResponse(2);setPanel([0,5,1,3,4,6][i]);invalidate()
@@ -333,7 +337,7 @@ const initialState={...state},initialBody={...person};
 const initialAudio={site:sound.site,volume:sound.volume,enabled:sound.enabled};
 const initialScan={prefColor:us.prefColor,prefWave:us.prefWave,labels:us.labels,gain:us.gain};
 $('resetAll').onclick=()=>{
- closeRespControl();viewSplits.reset();
+ subjectScaleView=true;adultControlsMemo=null;closeRespControl();viewSplits.reset();
  $('echoFailure').hidden=true;
  apReset();startExperiment(true);rxCleanUI(true);$('trendSet').value='0';
  stopSounds();sound.revision=(sound.revision||0)+1;

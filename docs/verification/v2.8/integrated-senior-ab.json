@@ -1,0 +1,91 @@
+{
+  "entry": "心脏动力学-V2.8-打磨候选.html",
+  "sha256": "81493c5c4dc3b886481918da780eeacc8e9e0bb0d943fb57ce21bd543453ae9d",
+  "runs": [
+    {
+      "reduced": true,
+      "cp": {
+        "hr": [
+          116,
+          109.5
+        ],
+        "header": [
+          "Supine rest\nSmaller-bodied adult\nISO · 0.231 U/min\nCp∞ 0.50 U/L*",
+          "Supine rest\nHealthy older · sedentary\nISO · 0.273 U/min\nCp∞ 0.50 U/L*"
+        ],
+        "note": "Older presets · positive sinus β gain ×0.80",
+        "missing": ""
+      },
+      "rate": {
+        "hr": [
+          116,
+          107
+        ],
+        "header": [
+          "Supine rest\nSmaller-bodied adult\nISO · 0.231 U/min\nCp∞ 0.50 U/L*",
+          "Supine rest\nHealthy older · sedentary\nISO · 0.231 U/min\nCp∞ 0.42 U/L*"
+        ],
+        "note": "Older presets · positive sinus β gain ×0.80",
+        "missing": ""
+      }
+    },
+    {
+      "reduced": false,
+      "cp": {
+        "hr": [
+          116,
+          115.2
+        ],
+        "header": [
+          "Supine rest\nSmaller-bodied adult\nISO · 0.231 U/min\nCp∞ 0.50 U/L*",
+          "Supine rest\nHealthy older · sedentary\nISO · 0.273 U/min\nCp∞ 0.50 U/L*"
+        ],
+        "note": "Older presets · positive sinus β gain ×1.00",
+        "missing": ""
+      },
+      "rate": {
+        "hr": [
+          116,
+          112.3
+        ],
+        "header": [
+          "Supine rest\nSmaller-bodied adult\nISO · 0.231 U/min\nCp∞ 0.50 U/L*",
+          "Supine rest\nHealthy older · sedentary\nISO · 0.231 U/min\nCp∞ 0.42 U/L*"
+        ],
+        "note": "Older presets · positive sinus β gain ×1.00",
+        "missing": ""
+      }
+    },
+    {
+      "reduced": true,
+      "cp": {
+        "hr": [
+          116,
+          109.5
+        ],
+        "header": [
+          "Supine rest\nSmaller-bodied adult\nISO · 0.231 U/min\nCp∞ 0.50 U/L*",
+          "Supine rest\nHealthy older · sedentary\nISO · 0.273 U/min\nCp∞ 0.50 U/L*"
+        ],
+        "note": "Older presets · positive sinus β gain ×0.80",
+        "missing": ""
+      },
+      "rate": {
+        "hr": [
+          116,
+          107
+        ],
+        "header": [
+          "Supine rest\nSmaller-bodied adult\nISO · 0.231 U/min\nCp∞ 0.50 U/L*",
+          "Supine rest\nHealthy older · sedentary\nISO · 0.231 U/min\nCp∞ 0.42 U/L*"
+        ],
+        "note": "Older presets · positive sinus β gain ×0.80",
+        "missing": ""
+      }
+    }
+  ],
+  "errors": [],
+  "edge": "159.0.4402.78",
+  "sameSizeRetained": true,
+  "status": "pass"
+}

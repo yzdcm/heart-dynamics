@@ -13,7 +13,13 @@ webgl.setClearColor(0,0);camera.position.z=15;
 function fixedLocal(o){o.matrixAutoUpdate=false;o.updateMatrix();return o}
 const organ=fixedLocal(new T.Group());fixedLocal(scene);scene.add(organ);
 const matrixRotation=new T.Quaternion();
+let subjectScaleView=true;
 function syncOrganWorld(){
+ // The common scene parent moves the entire mesh, all vascular trees, valve
+ // attachments, activation fronts, picking and particle paths together.
+ // The linked scan has its own cm conversion in beam.unit. Never apply size twice.
+ const k=subjectScaleView&&state.mode!==4?(populationExample(bodySim.adultVariant)?.length??1):1;
+ if(organ.scale.x!==k){organ.scale.setScalar(k);organ.updateMatrix()}
  const q=organ.quaternion,r=matrixRotation;
  if(!(Object.is(r.x,q.x)&&Object.is(r.y,q.y)&&Object.is(r.z,q.z)&&Object.is(r.w,q.w))){
    matrixRotation.copy(organ.quaternion);organ.updateMatrix()

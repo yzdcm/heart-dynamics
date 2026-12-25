@@ -1,0 +1,923 @@
+{
+  "status": "all listed assertions passed",
+  "kind": "offline standalone software tests; not human validation",
+  "identity": {
+    "baseline": {
+      "bytes": 5672080,
+      "sha256": "88973de2d03ff0875625deb758c01914dd8e1b046762753edb7b15fc96b15d9e",
+      "workerBytes": 64940,
+      "workerSha256": "e19eb93c828fd4fcbe8558186bc4064b6d3cd874f473412fae4d436f9145cd15",
+      "refSourceSha256": "38bc45534b79a10144b5f39721c893d8a6e1a35d7c6803a356a90ae970ad7e31",
+      "loops": 30,
+      "residual": 0.00013991162416004954,
+      "fingerprint": [
+        3725510243,
+        2761115083
+      ],
+      "fullSeedComparedBytes": 1009192,
+      "fullSeedComparedScalars": 547,
+      "preservedSourceLF": {
+        "src/audio/s3-sample.js": "5cd9c856ee12cc4fae16c5d8fad59792cdf0b39debfe557134f847d09a8e0bf8",
+        "src/audio/third-heart.js": "7519b4dbe4707a7970d62769dc5ffeff512182c77683b5dc8acb4b9fdae7e166",
+        "src/echo/acoustic-window.js": "0cdf2f4eb8275f707d2fb58d03f7615c3e4e861e3b37f152aaf2ff0d910e7544",
+        "src/charts/wiggers.js": "ff6aabe4e22b24ee9d83fddcb9de4a76dee5d5312fd8e504eecfafb26d031580",
+        "src/charts/action-potential-and-channels.js": "130071c3bb067045c1c294a1a6dc6738e6d2fe3732126c97e166df8a4b8fe06f",
+        "src/physiology/commit-body.js": "2b8f827ab034823c3433f0221865d35ebe855fff262879d1c9e216e04a9f56da",
+        "src/charts/linked-monitors.js (canonical population caption)": "257d4b080fc882a5bd9259d93fb6cc5a2cc44615e4c09cc652a74991723a2bb9"
+      }
+    },
+    "candidate": {
+      "bytes": 5694395,
+      "sha256": "81493c5c4dc3b886481918da780eeacc8e9e0bb0d943fb57ce21bd543453ae9d",
+      "workerBytes": 68274,
+      "workerSha256": "28e4a210886ce72413a0c9b3fff0f90c2e153b1dfb364569e38acb42fb3aa371",
+      "refSourceSha256": "18466d67572807c3194f72303a11d9fa562a46d7badb8e09c61eda2b7363039d",
+      "loops": 30,
+      "residual": 0.00013991162416004954,
+      "fingerprint": [
+        3725510243,
+        2761115083
+      ],
+      "fullSeedComparedBytes": 1009192,
+      "fullSeedComparedScalars": 547,
+      "preservedSourceLF": {
+        "src/audio/s3-sample.js": "5cd9c856ee12cc4fae16c5d8fad59792cdf0b39debfe557134f847d09a8e0bf8",
+        "src/audio/third-heart.js": "7519b4dbe4707a7970d62769dc5ffeff512182c77683b5dc8acb4b9fdae7e166",
+        "src/echo/acoustic-window.js": "0cdf2f4eb8275f707d2fb58d03f7615c3e4e861e3b37f152aaf2ff0d910e7544",
+        "src/charts/wiggers.js": "ff6aabe4e22b24ee9d83fddcb9de4a76dee5d5312fd8e504eecfafb26d031580",
+        "src/charts/action-potential-and-channels.js": "130071c3bb067045c1c294a1a6dc6738e6d2fe3732126c97e166df8a4b8fe06f",
+        "src/physiology/commit-body.js": "2b8f827ab034823c3433f0221865d35ebe855fff262879d1c9e216e04a9f56da",
+        "src/charts/linked-monitors.js (canonical population caption)": "257d4b080fc882a5bd9259d93fb6cc5a2cc44615e4c09cc652a74991723a2bb9"
+      }
+    },
+    "identicalSeedFields": [
+      "loops",
+      "residual",
+      "seed",
+      "endZ",
+      "fingerprint",
+      "mathProbe",
+      "comparedBytes",
+      "comparedScalars"
+    ]
+  },
+  "seedFallback": {
+    "nodeFixtureHit": {
+      "stats": {
+        "attempts": 1,
+        "hits": 1,
+        "failed": 0
+      },
+      "excluded": 19,
+      "refResidual": 0.00013991162421689296
+    },
+    "corruptSeedFallback": {
+      "stats": {
+        "attempts": 1,
+        "hits": 0,
+        "failed": 1
+      },
+      "excluded": 19,
+      "refResidual": 0.00013991162421689296
+    },
+    "actualNodeFallback": {
+      "stats": {
+        "attempts": 0,
+        "hits": 0,
+        "failed": 0
+      },
+      "excluded": 19,
+      "refResidual": 0.00013991162421689296
+    },
+    "actualCacheUnderNodeWindows159UA": {
+      "stats": {
+        "attempts": 0,
+        "hits": 0,
+        "failed": 0
+      },
+      "excluded": 19,
+      "refResidual": 0.00013991162421689296
+    },
+    "excludedControlCases": 19,
+    "workerSha256": "28e4a210886ce72413a0c9b3fff0f90c2e153b1dfb364569e38acb42fb3aa371"
+  },
+  "worker": {
+    "sha256": "81493c5c4dc3b886481918da780eeacc8e9e0bb0d943fb57ce21bd543453ae9d",
+    "browser": "159.0.4402.78",
+    "accepted": [
+      {
+        "label": "reference",
+        "subject": "reference",
+        "seq": 36,
+        "hr": 83,
+        "rx": false,
+        "bytes": 1018992,
+        "arrays": 96,
+        "fields": 73,
+        "scalars": 526
+      },
+      {
+        "label": "reference consecutive",
+        "subject": "reference",
+        "seq": 37,
+        "hr": 79,
+        "rx": false,
+        "bytes": 1070384,
+        "arrays": 96,
+        "fields": 73,
+        "scalars": 532
+      },
+      {
+        "label": "olderSedentary",
+        "subject": "olderSedentary",
+        "seq": 38,
+        "hr": 75,
+        "rx": false,
+        "bytes": 1127400,
+        "arrays": 96,
+        "fields": 74,
+        "scalars": 525
+      },
+      {
+        "label": "olderSedentary consecutive",
+        "subject": "olderSedentary",
+        "seq": 39,
+        "hr": 79,
+        "rx": false,
+        "bytes": 1070384,
+        "arrays": 96,
+        "fields": 74,
+        "scalars": 525
+      },
+      {
+        "label": "olderEndurance",
+        "subject": "olderEndurance",
+        "seq": 40,
+        "hr": 85,
+        "rx": false,
+        "bytes": 995056,
+        "arrays": 96,
+        "fields": 74,
+        "scalars": 521
+      },
+      {
+        "label": "olderEndurance consecutive",
+        "subject": "olderEndurance",
+        "seq": 41,
+        "hr": 85,
+        "rx": false,
+        "bytes": 995056,
+        "arrays": 96,
+        "fields": 74,
+        "scalars": 524
+      },
+      {
+        "label": "schoolChild",
+        "subject": "schoolChild",
+        "seq": 1,
+        "hr": 87,
+        "rx": false,
+        "bytes": 972528,
+        "arrays": 96,
+        "fields": 74,
+        "scalars": 525
+      },
+      {
+        "label": "schoolChild consecutive",
+        "subject": "schoolChild",
+        "seq": 2,
+        "hr": 84,
+        "rx": false,
+        "bytes": 1007024,
+        "arrays": 96,
+        "fields": 74,
+        "scalars": 528
+      },
+      {
+        "label": "adolescent",
+        "subject": "adolescent",
+        "seq": 1,
+        "hr": 76,
+        "rx": false,
+        "bytes": 1112624,
+        "arrays": 96,
+        "fields": 74,
+        "scalars": 525
+      },
+      {
+        "label": "adolescent consecutive",
+        "subject": "adolescent",
+        "seq": 2,
+        "hr": 74,
+        "rx": false,
+        "bytes": 1142896,
+        "arrays": 96,
+        "fields": 74,
+        "scalars": 525
+      },
+      {
+        "label": "smallerAdult",
+        "subject": "smallerAdult",
+        "seq": 1,
+        "hr": 83,
+        "rx": false,
+        "bytes": 1018992,
+        "arrays": 96,
+        "fields": 74,
+        "scalars": 531
+      },
+      {
+        "label": "smallerAdult consecutive",
+        "subject": "smallerAdult",
+        "seq": 2,
+        "hr": 81,
+        "rx": false,
+        "bytes": 1044336,
+        "arrays": 96,
+        "fields": 74,
+        "scalars": 531
+      },
+      {
+        "label": "tallerAdult",
+        "subject": "tallerAdult",
+        "seq": 1,
+        "hr": 83,
+        "rx": false,
+        "bytes": 1018992,
+        "arrays": 96,
+        "fields": 74,
+        "scalars": 531
+      },
+      {
+        "label": "tallerAdult consecutive",
+        "subject": "tallerAdult",
+        "seq": 2,
+        "hr": 81,
+        "rx": false,
+        "bytes": 1044336,
+        "arrays": 96,
+        "fields": 74,
+        "scalars": 531
+      },
+      {
+        "label": "smaller adult + synthetic ISO pump + demand-regulated coronary",
+        "subject": "smallerAdult",
+        "seq": 1,
+        "hr": 83,
+        "rx": true,
+        "bytes": 1134672,
+        "arrays": 106,
+        "fields": 80,
+        "scalars": 605
+      },
+      {
+        "label": "same adult pump after transport",
+        "subject": "smallerAdult",
+        "seq": 2,
+        "hr": 81,
+        "rx": true,
+        "bytes": 1162896,
+        "arrays": 106,
+        "fields": 80,
+        "scalars": 605
+      },
+      {
+        "label": "older + ISO after beta change",
+        "subject": "olderSedentary",
+        "seq": 4,
+        "hr": 77,
+        "rx": true,
+        "bytes": 1098544,
+        "arrays": 96,
+        "fields": 75,
+        "scalars": 581
+      },
+      {
+        "label": "fresh Worker after demand mode",
+        "subject": "olderSedentary",
+        "seq": 7,
+        "hr": 84,
+        "rx": true,
+        "bytes": 1007024,
+        "arrays": 96,
+        "fields": 75,
+        "scalars": 582
+      }
+    ],
+    "staleGuards": {
+      "pendingSubject": {
+        "subject": "schoolChild",
+        "seq": 1,
+        "hr": 87,
+        "rx": false,
+        "bytes": 972528,
+        "arrays": 96,
+        "fields": 74,
+        "scalars": 525
+      },
+      "readySubject": {
+        "subject": "olderSedentary",
+        "seq": 1,
+        "hr": 83,
+        "rx": false,
+        "bytes": 1018992,
+        "arrays": 96,
+        "fields": 74,
+        "scalars": 525
+      },
+      "pendingBeta": {
+        "subject": "olderSedentary",
+        "seq": 3,
+        "hr": 78,
+        "rx": true,
+        "bytes": 1084464,
+        "arrays": 96,
+        "fields": 75,
+        "scalars": 584
+      },
+      "readySignature": {
+        "subject": "olderSedentary",
+        "seq": 5,
+        "hr": 80,
+        "rx": true,
+        "bytes": 1057000,
+        "arrays": 96,
+        "fields": 75,
+        "scalars": 582
+      },
+      "demandPolicy": {
+        "subject": "olderSedentary",
+        "seq": 6,
+        "hr": 83,
+        "rx": true,
+        "bytes": 1018992,
+        "arrays": 96,
+        "fields": 75,
+        "scalars": 579
+      }
+    },
+    "slowFrames": [
+      {
+        "subject": "schoolChild",
+        "frames": 19,
+        "elapsedMs": 5176,
+        "commits": 8,
+        "hrFrom": 87,
+        "hrTo": 92,
+        "phaseErrorMs": -1.1368683772161603e-12,
+        "rx": false
+      },
+      {
+        "subject": "olderSedentary",
+        "frames": 19,
+        "elapsedMs": 5176,
+        "commits": 9,
+        "hrFrom": 90,
+        "hrTo": 105,
+        "phaseErrorMs": 3.410605131648481e-13,
+        "rx": true
+      }
+    ],
+    "final": {
+      "worker": {
+        "requested": 23,
+        "accepted": 18,
+        "stale": 2,
+        "sync": 23,
+        "blocked": false
+      },
+      "seed": {
+        "attempts": 1,
+        "hits": 1,
+        "failed": 0
+      },
+      "sound": false
+    },
+    "fallback": [
+      {
+        "capability": "low-cpu",
+        "before": {
+          "requested": 0,
+          "accepted": 0,
+          "stale": 0,
+          "sync": 0,
+          "blocked": true
+        },
+        "after": {
+          "requested": 0,
+          "accepted": 0,
+          "stale": 0,
+          "sync": 1,
+          "blocked": true
+        },
+        "sound": false
+      },
+      {
+        "capability": "no-worker",
+        "before": {
+          "requested": 0,
+          "accepted": 0,
+          "stale": 0,
+          "sync": 0,
+          "blocked": true
+        },
+        "after": {
+          "requested": 0,
+          "accepted": 0,
+          "stale": 0,
+          "sync": 1,
+          "blocked": true
+        },
+        "sound": false
+      }
+    ],
+    "protocols": [
+      "file:",
+      "blob:"
+    ],
+    "errors": []
+  },
+  "naturalWorker": [
+    {
+      "label": "initial",
+      "result": {
+        "cache": {
+          "attempts": 1,
+          "hits": 1,
+          "failed": 0
+        },
+        "ref": 0.00013991162416004954,
+        "loops": 30,
+        "seed": true,
+        "worker": {
+          "requested": 1,
+          "accepted": 0,
+          "stale": 0,
+          "sync": 0,
+          "blocked": false
+        },
+        "audio": false
+      }
+    },
+    {
+      "label": "healthy rest",
+      "result": {
+        "accepted": 1,
+        "bytes": 995856,
+        "arrays": 94,
+        "scalars": 449,
+        "seq": 36,
+        "scene": "rest",
+        "coronary": "relative",
+        "rx": false
+      }
+    },
+    {
+      "label": "healthy successive beat",
+      "result": {
+        "accepted": 2,
+        "bytes": 1073600,
+        "arrays": 94,
+        "scalars": 452,
+        "seq": 38,
+        "scene": "rest",
+        "coronary": "relative",
+        "rx": false
+      }
+    },
+    {
+      "label": "stand + coronary demand + synthetic NE",
+      "result": {
+        "accepted": 3,
+        "bytes": 1025520,
+        "arrays": 104,
+        "scalars": 519,
+        "seq": 39,
+        "scene": "stand",
+        "coronary": "auto",
+        "rx": true
+      }
+    },
+    {
+      "label": "same simultaneous next beat",
+      "result": {
+        "accepted": 4,
+        "bytes": 1098480,
+        "arrays": 104,
+        "scalars": 516,
+        "seq": 41,
+        "scene": "stand",
+        "coronary": "auto",
+        "rx": true
+      }
+    },
+    {
+      "label": "demand fallback",
+      "result": {
+        "before": {
+          "requested": 8,
+          "accepted": 4,
+          "stale": 4,
+          "sync": 2,
+          "blocked": false
+        },
+        "after": {
+          "requested": 8,
+          "accepted": 4,
+          "stale": 4,
+          "sync": 3,
+          "blocked": false
+        },
+        "sound": false,
+        "cache": {
+          "attempts": 1,
+          "hits": 1,
+          "failed": 0
+        }
+      }
+    }
+  ],
+  "transport": {
+    "browser": {
+      "forward": [
+        37,
+        38
+      ],
+      "deltaMs": 1.0000000000012221,
+      "backwardClampedMs": 0,
+      "coronaryKey": [
+        38,
+        39
+      ],
+      "preview": [
+        39,
+        39
+      ],
+      "errors": []
+    },
+    "numeric": [
+      "stand pass 1 → 2 88 → 87",
+      "standing-drug pass 1 → 2 95 → 87",
+      "manual-rate pass 1 → 2 160 → 160",
+      "coronary-prepared pass 1 → 2 88 → 87",
+      "PASS: each running transport boundary dispatched once; manual stepping silent",
+      "PASS: exact 80 bpm/2×/8 fps, near-P rounding, no early/duplicate commit; coupled state and replay"
+    ]
+  },
+  "echo": {
+    "matchedState": {
+      "seq": 4,
+      "hr": 77,
+      "sec": 2.973603816977311,
+      "sha256": "27c251b5e434fff174ccc928a30f2752c346706527956369d115f102709f64d1"
+    },
+    "defaultPW": {
+      "quality": 0.6586230129248443,
+      "partial": false,
+      "pair": {
+        "e": 230,
+        "a": 848,
+        "ratio": 2.1793324947996626,
+        "eTime": -151.44699355225657,
+        "aTime": 157.44358271619336,
+        "eValue": 92.52593808028435,
+        "aValue": 42.45609070716393
+      }
+    },
+    "offParity": {
+      "old": {
+        "pw": "235908a55e0d603b580d8b42cf878fa26d41902c0433281bc8ab79f8f8d04732",
+        "q": "8303f61c2e32e77081a818373acb4eaaea084fc07f9ac6d774eaa74e5349e125",
+        "cw": "0136ec2f5983a415c6b763fbdc4ebc4259df110a7e0dd69277d38cea70b254de",
+        "tdi": "26ec9b922d33b4dfb1a58d95945ed766634e5693a6521156587b80cdd7ea866f",
+        "m": "76a48cf68de84e0da69b09c2443bbb9962777732e8b4c08d98a35d8615093e7e"
+      },
+      "new": {
+        "pw": "235908a55e0d603b580d8b42cf878fa26d41902c0433281bc8ab79f8f8d04732",
+        "q": "8303f61c2e32e77081a818373acb4eaaea084fc07f9ac6d774eaa74e5349e125",
+        "cw": "0136ec2f5983a415c6b763fbdc4ebc4259df110a7e0dd69277d38cea70b254de",
+        "tdi": "26ec9b922d33b4dfb1a58d95945ed766634e5693a6521156587b80cdd7ea866f",
+        "m": "76a48cf68de84e0da69b09c2443bbb9962777732e8b4c08d98a35d8615093e7e"
+      }
+    },
+    "windowAliasing": {
+      "limit": 7.7,
+      "aliased": true,
+      "peak": -1,
+      "pair": null,
+      "vti": null,
+      "valid": 2092,
+      "min": -7.689104037083769,
+      "max": 7.688887354664473
+    },
+    "solverQ": {
+      "length": 2092,
+      "sha256": "bc994fd480ff22380a493512e2a7e282212f8fe38127d87613ee8d175687c2d5"
+    },
+    "rays": {
+      "good": 309,
+      "bad": 75
+    },
+    "blockedFixtures": {
+      "pw": {
+        "i": 4,
+        "pos": 2.3,
+        "g": 0
+      },
+      "tdi": {
+        "i": 4,
+        "pos": 2.3,
+        "side": 0
+      }
+    },
+    "blockedPW": {
+      "geometry": true,
+      "quality": 0,
+      "partial": true,
+      "pair": null,
+      "vti": null,
+      "peak": -1,
+      "value": "— cm/s",
+      "info": "No valid echo at cursor　|　Angle 11°",
+      "missing": 1559
+    },
+    "blockedTDI": {
+      "geometry": true,
+      "quality": 0,
+      "partial": true,
+      "value": "— cm/s",
+      "info": "TDI · Lateral · No valid sampling · echo gaps blank",
+      "missing": 2092
+    },
+    "partialCW": {
+      "angle": 14,
+      "depthBefore": "17",
+      "depthAfter": "8",
+      "lost": 523,
+      "visible": 1828,
+      "readout": "— cm/s",
+      "info": "CW · visible ray (no depth gate) · incomplete, no full-ray peak",
+      "hash": "8954a908103718d0bdf317c426b22e2c58959f1ddf4b6e8b96d5d8705e945526"
+    },
+    "partialM": {
+      "lowGain": {
+        "angle": 31,
+        "key": "a4|31|0.55|13|3",
+        "clear": 38,
+        "depthRows": 258,
+        "blockedRow": 257,
+        "pixel": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "adjacent": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "count": 1,
+        "previous": false,
+        "info": "M -mode · Custom line 　+31° · shadowed depths blank"
+      },
+      "highGain": {
+        "angle": 31,
+        "key": "a4|31|1.55|13|3",
+        "clear": 38,
+        "depthRows": 258,
+        "blockedRow": 257,
+        "pixel": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "adjacent": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "count": 1,
+        "previous": false,
+        "info": "M -mode · Custom line 　+31° · shadowed depths blank"
+      },
+      "frequencyReset": {
+        "key": "a4|31|1.55|13|5",
+        "previous": false,
+        "count": 1,
+        "clear": 38
+      }
+    }
+  },
+  "color": {
+    "shaderUnchanged": true,
+    "unwindowedHashes": {
+      "old": "6700066c2fbf0d4fc08d7be0e777f885d5ccb5a1d78dc45be53902e354dda1fe",
+      "unwindowed": "6700066c2fbf0d4fc08d7be0e777f885d5ccb5a1d78dc45be53902e354dda1fe"
+    },
+    "restoredHash": "6700066c2fbf0d4fc08d7be0e777f885d5ccb5a1d78dc45be53902e354dda1fe",
+    "noContact": {
+      "coloredClear": 0,
+      "coloredBlocked": 0,
+      "maskedPixels": 78918,
+      "clearPixels": 0,
+      "delta": 0,
+      "rayAgreements": 1536,
+      "nearClear": 0,
+      "farBlocked": 0,
+      "ribs": 0,
+      "lungs": 0,
+      "gaps": 384,
+      "depth": 17,
+      "window": "a4",
+      "unit": 2.4,
+      "freq": 3
+    },
+    "errors": []
+  },
+  "heartSounds": {
+    "clock": {
+      "beats": 672,
+      "eventChecks": 13440,
+      "pcgSampleChecks": 207495,
+      "schedulerChecks": 252,
+      "s3Schedules": 36,
+      "markers": "real flow edges; missing/nonunique/NaN, overlap, signed order, respiratory boundaries and mid-beat rate edit checked"
+    },
+    "pairedTiming": "PASS 420 paired beats; candidate and event times/amplitudes match for Off, Auto and Enhanced",
+    "defaultAndControls": 26,
+    "graphics": [
+      {
+        "width": 1366,
+        "height": 768,
+        "language": "zh",
+        "cross": [
+          {
+            "mode": 0,
+            "focus": "wigChart",
+            "visible": true
+          },
+          {
+            "mode": 1,
+            "focus": "wigChart",
+            "visible": true
+          },
+          {
+            "mode": 2,
+            "focus": "wigChart",
+            "visible": true
+          },
+          {
+            "mode": 3,
+            "focus": "wigChart",
+            "visible": true
+          },
+          {
+            "mode": 4,
+            "focus": "wigChart",
+            "visible": true
+          },
+          {
+            "mode": 5,
+            "focus": "wigChart",
+            "visible": true
+          }
+        ],
+        "errors": [],
+        "network": [
+          "file:"
+        ]
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "language": "zh",
+        "cross": [
+          {
+            "mode": 0,
+            "focus": "wigChart",
+            "visible": true
+          },
+          {
+            "mode": 5,
+            "focus": "wigChart",
+            "visible": true
+          }
+        ],
+        "errors": [],
+        "network": [
+          "file:"
+        ]
+      },
+      {
+        "width": 320,
+        "height": 640,
+        "language": "en",
+        "cross": [
+          {
+            "mode": 0,
+            "focus": "wigChart",
+            "visible": true
+          },
+          {
+            "mode": 5,
+            "focus": "wigChart",
+            "visible": true
+          }
+        ],
+        "errors": [],
+        "network": [
+          "file:"
+        ]
+      }
+    ]
+  },
+  "monitors": {
+    "browser": "159.0.4402.78",
+    "defaultPins": [
+      "wiggers",
+      "ecg",
+      "pv",
+      "flow"
+    ],
+    "tenEntries": 10,
+    "realReload": true,
+    "allPinned": true,
+    "nonePinned": true,
+    "threeWidths": true,
+    "english": true,
+    "unchangedExperiment": true,
+    "errors": []
+  },
+  "gates": [
+    {
+      "case": "color",
+      "baseline": "88973de2d03ff0875625deb758c01914dd8e1b046762753edb7b15fc96b15d9e",
+      "candidate": "81493c5c4dc3b886481918da780eeacc8e9e0bb0d943fb57ce21bd543453ae9d",
+      "exitCode": 0
+    },
+    {
+      "case": "pins",
+      "baseline": "88973de2d03ff0875625deb758c01914dd8e1b046762753edb7b15fc96b15d9e",
+      "candidate": "81493c5c4dc3b886481918da780eeacc8e9e0bb0d943fb57ce21bd543453ae9d",
+      "exitCode": 0
+    },
+    {
+      "case": "s2-clock",
+      "baseline": "88973de2d03ff0875625deb758c01914dd8e1b046762753edb7b15fc96b15d9e",
+      "candidate": "81493c5c4dc3b886481918da780eeacc8e9e0bb0d943fb57ce21bd543453ae9d",
+      "exitCode": 0
+    },
+    {
+      "case": "s3-default",
+      "baseline": "88973de2d03ff0875625deb758c01914dd8e1b046762753edb7b15fc96b15d9e",
+      "candidate": "81493c5c4dc3b886481918da780eeacc8e9e0bb0d943fb57ce21bd543453ae9d",
+      "exitCode": 0
+    },
+    {
+      "case": "s3-graphs",
+      "baseline": "88973de2d03ff0875625deb758c01914dd8e1b046762753edb7b15fc96b15d9e",
+      "candidate": "81493c5c4dc3b886481918da780eeacc8e9e0bb0d943fb57ce21bd543453ae9d",
+      "exitCode": 0
+    },
+    {
+      "case": "s3-parity",
+      "baseline": "88973de2d03ff0875625deb758c01914dd8e1b046762753edb7b15fc96b15d9e",
+      "candidate": "81493c5c4dc3b886481918da780eeacc8e9e0bb0d943fb57ce21bd543453ae9d",
+      "exitCode": 0
+    },
+    {
+      "case": "spectral",
+      "baseline": "88973de2d03ff0875625deb758c01914dd8e1b046762753edb7b15fc96b15d9e",
+      "candidate": "81493c5c4dc3b886481918da780eeacc8e9e0bb0d943fb57ce21bd543453ae9d",
+      "exitCode": 0
+    },
+    {
+      "case": "step-bounds",
+      "baseline": "88973de2d03ff0875625deb758c01914dd8e1b046762753edb7b15fc96b15d9e",
+      "candidate": "81493c5c4dc3b886481918da780eeacc8e9e0bb0d943fb57ce21bd543453ae9d",
+      "exitCode": 0
+    },
+    {
+      "case": "step-ui",
+      "baseline": "88973de2d03ff0875625deb758c01914dd8e1b046762753edb7b15fc96b15d9e",
+      "candidate": "81493c5c4dc3b886481918da780eeacc8e9e0bb0d943fb57ce21bd543453ae9d",
+      "exitCode": 0
+    },
+    {
+      "case": "worker-natural",
+      "baseline": "88973de2d03ff0875625deb758c01914dd8e1b046762753edb7b15fc96b15d9e",
+      "candidate": "81493c5c4dc3b886481918da780eeacc8e9e0bb0d943fb57ce21bd543453ae9d",
+      "exitCode": 0
+    },
+    {
+      "case": "worker",
+      "baseline": "88973de2d03ff0875625deb758c01914dd8e1b046762753edb7b15fc96b15d9e",
+      "candidate": "81493c5c4dc3b886481918da780eeacc8e9e0bb0d943fb57ce21bd543453ae9d",
+      "exitCode": 0
+    }
+  ]
+}

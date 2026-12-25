@@ -32,7 +32,7 @@ Object.assign(exactEnglish,{
  '趋势指标':'Trend variables','泵血与血压':'Output & BP','充盈与负荷':'Filling & load','反射与心率':'Reflexes & HR',
  'Δ 静息':'Δ rest','逐搏趋势，虚线为静息参考':'Trends with dashed resting references',
  '相对静息的神经驱动':'Drive vs. rest','测量与明细 ↗':'Measures ↗','血流参数与测量设定':'Flow and measurements',
- '以本搏右房最早除极为 0 ms。房间与室间激动时差采用固定示例值 28 ms 和 7 ms。PR 间期仍受心率与房室结自主神经调节影响。':'Earliest right atrial activation marks 0 ms. Fixed illustrative offsets are 28 ms between atria and 7 ms between ventricles. PR still varies with rate and autonomic effects on the AV node.',
+ '以本搏右房最早除极为 0 ms。右房到左房的激动起始差在成人、10 岁和 15 岁示例中分别为 28、23 和 25 ms。各组左室均比右室早 7 ms。这些数值为教学设定。PR 间期仍受心率与房室结自主神经调节影响。':'Earliest right atrial activation marks 0 ms. The illustrative RA-to-LA onset delay is 28 ms in adults, 23 ms at age 10 and 25 ms at age 15. LV onset precedes RV onset by 7 ms in all presets. PR still varies with rate and autonomic effects on the AV node.',
  '每搏量 SV 取主动脉前向流积分。CO = SV × HR ÷ 1000，CI = CO ÷ BSA。LVOT 的 VTI 与截面积相乘得到同一 SV。':'SV is integrated forward aortic flow. CO = SV × HR ÷ 1000. CI = CO ÷ BSA. LVOT area × VTI gives the same SV.'
 });
 for(const [cn,en] of Object.values(bodyScenes))exactEnglish[cn]=en;
@@ -52,7 +52,17 @@ Object.assign(exactEnglish,{
  '按当前条件逐搏快进约 10 秒模拟时间，不表示生理瞬变':'Simulate about 10 seconds beat by beat. This is not an instant physiological change.'
 });
 exactEnglish['心动时序']='Events';
+Object.assign(exactEnglish,{'其他监测':'More','其他监测项目':'Other monitors','同步监测项目':'Monitor views','同步生理监测':'Synchronized physiological monitors','返回刚才的监测':'Return to the previous monitor','查看 Wiggers 心动周期图':'Show the Wiggers diagram','动作电位 · 返回':'Action potentials · back'});
 exactEnglish['超声定位模型也显示与扫查相关的分支血管。']='The 3D locator also shows vessel branches relevant to the scan.';
+Object.assign(exactEnglish,{
+ '多普勒教学实验':'Doppler lab','超声谱图、运动轨迹或流量图，拖动定位':'Echo spectrum, motion or flow; drag to seek',
+ '合成速度投影，不是实测回波、射频或 IQ。默认 PW 与彩色显示保持原样。改变标尺不改变血流。':'Synthetic velocity projections, not measured echoes, RF or IQ. Default PW and color are unchanged. A scale change does not change flow.',
+ 'CW 包络':'CW envelope','TDI 组织速度':'TDI tissue velocity','PW 脉冲重复频率':'PW pulse repetition frequency','彩流脉冲重复频率':'Color pulse repetition frequency','原始标尺（不折返）':'Original scale (unfolded)','发射频率（示例）':'Transmit frequency (example)',
+ 'PW 与彩色的脉冲频率受深度限制，速度越过奈奎斯特限后折返；彩流实验仅显示四条具有示例截面积的瓣口主流束。':'PW and color PRF are depth-limited; velocity folds across the Nyquist limit. The color exercise shows only four valve flow tracks with illustrative areas.',
+ 'CW 使用整条选定声束，显示相交的瓣口主流束；不设距离门，不受灰阶扫描深度限制，不做反流诊断。请在谱图上方调整声束线。':'CW shows intersected valve flow tracks along the entire selected ray, without a depth gate or B-mode depth restriction. Not for diagnosing regurgitation. Adjust the beam line above the plot.',
+ 'TDI 二尖瓣环位置':'TDI mitral annulus site','外侧':'Lateral','间隔侧':'Septal',
+ 'TDI 从实际模型瓣环位置的变化推算轴向速度，仅示意 s′、e′、a′。没有有效的瓣环取样或峰形时不报数值。':'TDI derives axial velocity from the moving model annulus, illustrating s′, e′ and a′. No peak is reported if sampling or peak shape is inadequate.'
+});
 function englishText(s){
  if(!/[一-鿿]/.test(s))return s;
  if(exactEnglish[s])return exactEnglish[s];
@@ -72,7 +82,7 @@ function localizeField(n,key){
 const transAttrs=['title','aria-label','placeholder','label','aria-valuetext'];
 function localizeTree(n){
  if(n.nodeType===3){localizeField(n,'');return}
- if(n.nodeType!==1||n.matches('script,style,#rxOpen,#rxTab,.rxHead,#rxPane,#echoFailure,#hdPreferences,#hdOpenSettings,#hdGuideSettings,#hdModelQualityBar,#pages,#langChoice,#help>.article:not(.enGuide),.apZh,#apSites,#apPairs,#apTable'))return;
+ if(n.nodeType!==1||n.matches('script,style,#s3Lab,#listenHint,#ecLab,#ecToggle,#mechanicsPanel,#rxOpen,#rxTab,.rxHead,#rxPane,#echoFailure,#hdPreferences,#hdOpenSettings,#hdGuideSettings,#hdEchoShortcut,#hdModelQualityBar,#pages,#langChoice,#help>.article:not(.enGuide),.apZh,#apSites,#apPairs,#apTable'))return;
  for(const k of transAttrs)if(n.hasAttribute(k))localizeField(n,k);
  for(const child of n.childNodes)localizeTree(child)
 }
@@ -94,9 +104,9 @@ function changeLanguage(en){
  localeWatch.disconnect();
  us.spectral=null;us.metrics=null;lab.beat=-1;
  document.documentElement.lang=en?'en':'zh-CN';
- document.title=en?'Cardiac Dynamics V2 · Pharmacology Lab':'心脏动力学 V2 · 药理实验';
+ document.title=en?'Cardiac Dynamics V2.8':'心脏动力学 V2.8';
  langBtn.textContent=en?'中文':'English';langBtn.lang=en?'zh-CN':'en';
- localizeTree(document.body);cameraLabels();rxLanguage();
+ localizeTree(document.body);cameraLabels();rxLanguage();s3Language();ecLanguage();
  if(en)localeWatch.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:transAttrs});
  syncDeck();if($('settings').open)showAllParams();renderGuide();labelState='';lastPhase=lastElec=-1;resize();invalidate();draw();
  try{localStorage.setItem('cardiacLanguage',en?'en':'zh')}catch{}

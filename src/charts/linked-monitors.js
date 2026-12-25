@@ -406,15 +406,25 @@ function adjustTable(){
 }
 function compareTable(){
  const hr=tm.hr;
- const get=(sym,vagus,bias=0)=>timing({...state,bpm:hr,sym,vagus,bias,lock:true,breath:false});
+ const get=(sym,vagus,bias=0)=>timing({...state,bpm:hr,sym,vagus,bias,lock:true,breath:false,mechanicsMode:bodySim.mechanicsMode??0,adultVariant:adultVariantKey(bodySim.adultVariant)});
  const ms0=[get(0,0),get(1,0),get(0,1),get(tm.rx?.sympathetic??state.sym,tm.rx?.vagal??state.vagus,state.bias)];
- const row=(title,fn)=>[title,...ms0.map(m=>fn(m,m.beats[0]))];
- $('compareTitle').textContent=epLang('各组固定在 '+hr+' 次/分，统一使用静息负荷。心肌增益以基准为 100%。','All groups use '+hr+' bpm and resting loads. Reference myocardial gain is 100%.');
- if(tm.rx)$('compareTitle').textContent+=epLang(' 当前列含心脏受体效应，不含药物的血管负荷变化。',' Current includes cardiac receptor effects at fixed vascular load.');
- $('comparisonTable').innerHTML=htmlTable(['参数','基准','交感增强','迷走增强','当前设定'],[
+ // A finite but unsettled reference is NOT a periodic beat. Withhold the
+ // entire corresponding column; matched-rate gains also need a valid base.
+ const refOK=m=>m.referenceStatus?.converged===true;
+ const l=epLang,names=[l('基准','Reference'),l('交感增强','Sympathetic'),l('迷走增强','Vagal'),l('当前设定','Current')];
+ const row=(title,fn)=>[title,...ms0.map(m=>refOK(m)?fn(m,m.beats[0]):'—')];
+ const relGain=(m,k)=>{
+   const base=ms0[0][k],v=m[k];
+   return refOK(ms0[0])&&Number.isFinite(base)&&base>0&&Number.isFinite(v)?ratefmt(v/base):'—'
+ };
+ const unavailable=ms0.flatMap((m,i)=>refOK(m)?[]:[names[i]+' ('+(m.referenceStatus?.reason==='cell-unsettled'?l('细胞未收敛','cell unsettled'):m.referenceStatus?.reason==='circulation-unsettled'?l('循环未收敛','circulation unsettled'):l('收敛未核实','convergence unverified'))+')']);
+ $('compareTitle').textContent=l('各组固定在 '+hr+' 次/分，使用同一静息负荷、同一人群预设及所选机械机制。各收缩增益相对本表同频基准归一化为100%；不改变压力标尺。','All groups use '+hr+' bpm, the same resting loads and population preset, and the selected mechanics. Each contraction gain is relative to its matched-rate reference (100%); pressure scaling is unchanged.');
+ if(tm.rx)$('compareTitle').textContent+=l(' 当前列含心脏受体效应，不含药物的血管负荷变化。',' Current includes cardiac receptor effects at fixed vascular load.');
+ if(unavailable.length)$('compareTitle').textContent+=l(' — 未核实周期稳态的组不报告数值：',' — No values for references without verified periodic convergence: ')+unavailable.join(' · ');
+ $('comparisonTable').innerHTML=htmlTable([l('参数','Metric'),...names],[
    row('PR 间期',m=>ms(m.pr)),row('房室结传导时间',m=>ms(m.nodal)),row('房室结有效不应期',m=>ms(m.erp)),
-   row('心房主动弹性增益',m=>ratefmt(m.atrStrength)),row('左室主动弹性增益',m=>ratefmt(m.lvStrength)),row('右室主动弹性增益',m=>ratefmt(m.rvStrength)),
-   row('左室主动张力衰减时长',m=>ms(104*m.syst*m.lus)),
+   row(l('心房收缩相对增益','Relative atrial gain'),m=>relGain(m,'atrStrength')),row(l('左室主动应力相对增益','Relative LV active stress'),m=>relGain(m,'lvStrength')),row(l('右室主动应力相对增益','Relative RV active stress'),m=>relGain(m,'rvStrength')),
+   row('左室主动张力衰减时长',m=>ms(m.ec.relax)),
    row('左室最大升压速率 <small>mmHg/s</small>',(m,h)=>Math.round(h.lvRise)),row('左室最大降压速率 <small>mmHg/s</small>',(m,h)=>Math.round(h.lvFall)),
    row('左室舒张末容积 <small>mL</small>',(m,h)=>h.comparable?fixed(h.lvEDV):'—'),row('左室收缩末容积 <small>mL</small>',(m,h)=>h.comparable?fixed(h.lvESV):'—'),
    row('每搏输出量 <small>mL</small>',(m,h)=>h.comparable?fixed(h.av.sum):'—'),row('左室射血分数',(m,h)=>h.comparable?ratefmt(h.av.sum/h.lvEDV):'—'),
@@ -429,19 +439,19 @@ function neuroSettings(m){
  const gain=x=>x>1?'pos':x<1?'neg':'';
  $('strengths').innerHTML=[
   a(state.lock?'解除后预计':'实际心率',(state.lock?m.modulatedHr:m.hr)+' bpm'),a('房室结传导',ms(m.nodal)),
-  a('心房收缩增益',ratefmt(m.atrStrength),gain(m.atrStrength)),a('结区不应期',ms(m.erp)),
-  a('左室收缩增益',ratefmt(m.lvStrength),gain(m.lvStrength)),a('右室收缩增益',ratefmt(m.rvStrength),gain(m.rvStrength)),
-  a('左室张力衰减',ms(m.syst*m.lus*104)),a('每搏量',m.beats[0].comparable?fixed(m.beats[0].av.sum)+' mL':'—')
+  a(epLang('心房主动弹性系数','Atrial elastance factor'),m.atrStrength.toFixed(2)+'×',gain(m.atrStrength)),a('结区不应期',ms(m.erp)),
+  a(epLang('左室主动应力峰值','LV peak active stress'),Number.isFinite(m.lvStrength)?(m.lvStrength*ecRefStress).toFixed(1)+' kPa':'—'),
+  a(epLang('右室主动应力峰值','RV peak active stress'),Number.isFinite(m.rvStrength)?(m.rvStrength*ecRefStress).toFixed(1)+' kPa':'—'),
+  a('左室张力衰减',ms(m.ec.relax)),a('每搏量',m.beats[0].comparable?fixed(m.beats[0].av.sum)+' mL':'—')
  ].join('')
 }
 
-function setPanel(p){
- const lastPanel=state.panel;
- state.panel=p;apPanelMode(p);comboMonitor();rxVisibility();
- if(p===6&&lastPanel===7&&apState.memoPanel===6)priorMonitor=0;
- ['signals','timingPanel','pressurePanel','nervePanel','metricPanel','perfPanel','wigPanel','apPanel'].forEach((id,i)=>$(id).hidden=i!==p);
+function setPanel(p,ionView){
+ state.panel=p;apPanelMode(p,ionView);comboMonitor();rxVisibility();
+ $('monitor').classList.toggle('isEC',p===8);ecLanguage();
+ ['signals','timingPanel','pressurePanel','nervePanel','metricPanel','perfPanel','wigPanel','apPanel','ecLab'].forEach((id,i)=>$(id).hidden=i!==p);
  if(p!==1&&state.loop<4)cancelRange();
- choose('[data-panel]','panel',p);syncPanels();resize()
+ choose('[data-panel]','panel',p);syncMonitorSelection();syncPanels();resize()
 }
 function syncPanels(){
  choose('[data-event]','event',lab.focus);
@@ -483,17 +493,31 @@ function toggleRange(){
 }
 function fineStep(dt){
  setRunning(false);
- state.clock+=dt/tm.rr;
- if(state.loop===4){
-   const {a,b}=windowFor(tm,null,4),t=recoveryLoopTime(mod(state.clock)*tm.rr,tm);
-   if(t<a||t>b)cancelRange();
-   invalidate();return
+ if(state.loop>=0){
+   advancePreviewClock(dt);invalidate();return
  }
- const f=frame(state.clock,tm),pos=windowFor(tm,f.h,lab.focus);
- if(f.t<pos.a||f.t>pos.b)cancelRange();
+ advanceBodyClock(dt);
+ if(lab.focus>=0){
+   const f=frame(state.clock,tm),pos=windowFor(tm,f.h,lab.focus);
+   if(f.t<pos.a||f.t>pos.b)cancelRange()
+ }
  invalidate()
 }
+function stepHints(){
+ const l=epLang;
+ const preview=l('在循环内只重复观察，不推进生理状态。','Inside a loop, replay inspection only; physiology does not advance.');
+ for(const id of ['milliBack','apMinus','ionPrev']){
+   const e=$(id);e.title=l('后退最多到本搏 P 波起点；不可倒退到上一搏。','Backward stops at current P onset; previous beats cannot be rewound.')+' '+preview;
+   e.setAttribute('aria-description',e.title)
+ }
+ for(const id of ['milliNext','apPlus','ionNext']){
+   const e=$(id);e.title=l('向前跨过 P 波起点时进入下一实际模拟搏。','Stepping forward across P onset advances one simulated beat.')+' '+preview;
+   e.setAttribute('aria-description',e.title)
+ }
+}
 function initPanels(){
+ stepHints();
+ new MutationObserver(stepHints).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  all('[data-panel]').forEach(b=>b.onclick=()=>setPanel(+b.dataset.panel));
  all('[data-event]').forEach(b=>b.onclick=()=>focusEvent(+b.dataset.event));
  all('[data-plot]').forEach(b=>b.onclick=()=>{lab.plot=+b.dataset.plot;syncPanels();invalidate()});
@@ -551,9 +575,11 @@ function beatPerfusion(m,j){
  return h.perfusion=rows
 }
 function drawPerfusion(f){
+ syncCorUI(f.tm);
  const box=chartBox('perfCanvas');if(!box)return;
  const {g,w,h}=box,{tm:m,j}=f,rows=beatPerfusion(m,j),small=w<365,paths=perfusionPaths(m,j,w,h);
  const L=small?61:72,R=w-12,xf=t=>L+(R-L)*t/m.rr,top=24,bottom=h-21,H=(bottom-top)/3;
+ if(m.coronarySummary){drawCorQuant(f,box,L,R,top,bottom,small);return}
  const A=xf(f.h.mv.off),B=xf(f.h.av.off),X=xf(f.t);
  g.fillStyle='#ff946817';g.fillRect(A,top,B-A,bottom-top);
  g.fillStyle='#57d9c710';g.fillRect(L,top,A-L,bottom-top);g.fillRect(B,top,R-B,bottom-top);
@@ -586,16 +612,19 @@ function scrubPerf(e){
 perfCanvas.onpointerdown=e=>{perfCanvas.setPointerCapture(e.pointerId);scrubPerf(e)};
 perfCanvas.onpointermove=e=>{if(perfCanvas.hasPointerCapture(e.pointerId))scrubPerf(e)};
 for(let k=0;k<2;k++)$('perfPeak'+k).onclick=()=>{
- const j=mod(Math.floor(state.clock),tm.cycles);seekAt(beatPerfusion(tm,j)[k].peak/tm.rr)
+ const j=mod(Math.floor(state.clock),tm.cycles);
+ const peaks=tm.coronarySummary?corQuantRows(tm).map(r=>r.peak):beatPerfusion(tm,j).map(r=>r.peak);
+ seekAt(peaks[k]/tm.rr)
 };
 perfCanvas.onkeydown=e=>{
  if(['ArrowLeft','ArrowRight'].includes(e.key)){
-   e.stopPropagation();e.preventDefault();setRunning(false);
-   state.clock+=(e.key==='ArrowLeft'?-1:1)/tm.rr;invalidate()
+   e.stopPropagation();e.preventDefault();
+   fineStep(e.key==='ArrowLeft'?-1:1)
  }
 }
 
 function drawLab(f){
+ if(state.panel===8)ecFrame(f);
  if(state.panel===7)apFrame(f);
  if(state.panel===6)drawWiggers(f);
  if(state.panel===5)drawPerfusion(f);
@@ -675,6 +704,8 @@ function note(f){
  else if((p.av>0)!==(p.pv>0))msg=p.pv>0?'肺动脉瓣仍有前向血流，主动脉瓣已关闭或尚未开放。两侧压力和射血时序不同。':'当前仅左室向主动脉射血，两侧动脉瓣分别受各自的跨瓣压差和血流惯性影响。';
  else if((p.mv>0)!==(p.tv>0))msg=p.tv>0?'三尖瓣有前向血流，二尖瓣已关闭或尚未开放。':'二尖瓣有前向血流，三尖瓣已关闭或尚未开放。';
  else msg=['心房肌激动后收缩，完成心室舒张末期的补充充盈。','心室肌张力上升，房室瓣已闭，动脉瓣等待开放。','右室向肺动脉射血，左室向主动脉射血。心室容积下降，肌壁增厚。','动脉瓣已闭，心室压力下降，房室瓣等待开放。','心房压高于舒张中的心室压，血液迅速流入心室。','房室压差减小，心室继续充盈。心率增快时减慢充盈可消失。'][f.phase];
+ if((state.panel===6||state.panel===1||state.panel===0&&state.mode===0)&&s3Event(h)&&t>=h.s3.off&&t<h.s3.off+95)
+  msg=epLang('S₃ · 二尖瓣 E 峰已过，左室快速充盈正在减速。','S₃ · Mitral E has peaked. Early filling of the left ventricle is slowing.');
  if(leftOverlap)msg+=(msg?' ':'')+overlapNote(p.mv,p.av,0);
  if(rightOverlap)msg+=(msg?' ':'')+overlapNote(p.tv,p.pv,1);
  const rightBeatNote=rightEjectionOverlapNote(f);
@@ -817,3 +848,89 @@ function setSelected(info){
  }
 }
 
+
+// The original Wiggers and directional overlays remain explicitly relative.
+// The new coronary plot uses one signed physical scale for the model ports.
+let corUIKey='';
+let corReserveModel=null,corReserveData=null;
+const corModeText=[
+ ['相位示意（原模型）','Phasic guide (original)'],
+ ['定量 · 基础阻力','Quantitative · basal R'],
+ ['定量 · 需求调节','Quantitative · demand control'],
+ ['定量 · 最大舒张示例','Quantitative · max dilation']
+];
+function corUILabel(id,zh,en){const el=$(id),v=epLang(zh,en);if(el.textContent!==v)el.textContent=v}
+function syncCorUI(m){
+ const mode=bodySim.coronaryMode||'relative',on=!!m.coronarySummary;
+ const child=pediatricPopulation(bodySim.adultVariant),key=mode+'|'+document.documentElement.lang+'|'+child;
+ if(corUIKey!==key){
+   corUIKey=key;
+   $('corMode').value=mode;corUILabel('corModeName','冠脉实验','Coronary lab');
+   Array.from($('corMode').options).forEach((opt,i)=>{opt.textContent=epLang(...corModeText[i]);opt.disabled=child&&i!==0});
+   corUILabel('corReserveBtn','定量明细','Details');
+   corUILabel('corDetailTitle','同压冠脉储备与外功','Matched-pressure reserve & work');
+   corUILabel('corDetailClose','关闭','Close');
+   $('corReserveBtn').title=epLang('冻结本搏压力，独立重放基础阻力与最大舒张两个冠床；不改当前循环，不是临床 CFR。','Replay this beat’s pressures with basal and maximum-dilation beds independently; no live state change and not clinical CFR.');
+   $('perfCanvas').setAttribute('aria-label',on?epLang('模型冠脉带符号流量，毫升每分钟。','Signed model coronary port flow, mL/min.'):epLang('左冠、右冠及心静脉相对血流。','Relative left, right and coronary venous flow.'));
+   $('corReserveBtn').hidden=!on;
+   read('corAxisNote',child?epLang('仅相对相位 · 儿童绝对流量未校准','Relative phase only · pediatric flow not calibrated'):on?epLang('净流量 · mL/min','Net flow · mL/min'):epLang('虚线为均值 1×','Dashed = mean 1×'));
+ }
+ if(!on)return;
+ const s=m.coronarySummary,fmt=x=>Number.isFinite(x)?x.toFixed(1):'—';
+ const total=s.left+s.right;
+ read('corExplanation',epLang('同压对照独立重放当前搏内压力波形，比较基础阻力与最大舒张示例，不改变现场循环。只有静息参考状态可用作冠脉储备概念示范，其他状态仅为同压舒张容量比较。PV 外功是本搏 −∫P dV（瞬态不一定形成闭环），不是 PVA；需氧代理仅由心率及正净外功构成，不是实际耗氧、ATP 或临床指标。','The pressure replay independently compares basal resistance and example maximum dilation under the current beat’s pressure waveform, without changing the live circuit. Rest is a coronary reserve illustration; other states compare capacity under matched pressures only. PV work is −∫P dV (a transient beat need not close), not PVA; the demand proxy uses HR and positive net work, not measured oxygen, ATP, or a clinical index.'));
+ read('corFlowRead',epLang('左＋右净入／静脉净出：','L + R net in / venous out: ')+fmt(s.left)+' + '+fmt(s.right)+' / '+fmt(s.venous)+' mL/min');
+ read('corEnergyRead',epLang('每搏净 PV 外功（左／右）：','Net PV work/beat (L / R): ')+s.lvWork.toFixed(2)+' / '+s.rvWork.toFixed(2)+' J');
+ read('corDemandRead',epLang('相对需氧代理 ','Relative demand proxy ')+s.demand.toFixed(2)+'× · '+epLang('冠床阻力 ','Coronary tone ')+s.tone.toFixed(2)+'×'+(mode==='auto'?' · '+epLang('目标 ','Target ')+fmt(s.target)+' mL/min':''));
+ const r=corReserveModel===m?corReserveData:null;
+ if(r)read('corReserveRead',epLang('同压最大/基础（左／右／总）：','Matched-pressure max/basal (L/R/total): ')+r.left.toFixed(2)+' / '+r.right.toFixed(2)+' / '+r.total.toFixed(2)+'×');
+ else if(corReserveModel===m)read('corReserveRead',epLang('本搏储备不可比较','Reserve unavailable for this beat'));
+ else read('corReserveRead',epLang('教学值：非测量；净外功非耗氧。','Illustrative values; work is not oxygen consumption.'));
+}
+function corQuantRows(m){
+ if(m.corPlotRows)return m.corPlotRows;
+ return m.corPlotRows=[['cArtL','左冠','#ff957e'],['cArtR','右冠','#ffd070'],['cVein','静脉回流','#74caff']].map(([key,title,color])=>{
+   let tr=m.data[key],min=0,max=0,peak=0;
+   for(let i=0;i<tr.length;i++){
+     let q=tr[i]*60;if(q>max){max=q;peak=i*m.dt}min=Math.min(min,q)
+   }
+   return {key,title,color,min,max,peak}
+ })
+}
+function drawCorQuant(f,{g,w,h},L,R,top,bottom,small){
+ const {tm:m}=f,rows=corQuantRows(m),H=(bottom-top)/3,xf=t=>L+(R-L)*t/m.rr,X=xf(f.t);
+ if(H<12)return;
+ const low=Math.min(0,...rows.map(z=>z.min)),high=Math.max(10,...rows.map(z=>z.max));
+ const sc=(H-10)/Math.max(10,(high-low)*1.08);
+ const A=xf(f.h.mv.off),B=xf(f.h.av.off);
+ g.fillStyle='#ff946817';g.fillRect(A,top,B-A,bottom-top);
+ g.fillStyle='#57d9c710';g.fillRect(L,top,A-L,bottom-top);g.fillRect(B,top,R-B,bottom-top);
+ for(const [i,r] of rows.entries()){
+   const y=top+i*H+5+high*sc,ratio=f.p[r.key]*60;
+   txt(g,4,top+i*H+H*.36,r.title,r.color,'left',small?10:11,600);
+   txt(g,4,top+i*H+H*.72,ratio.toFixed(0),r.color,'left',11);
+   g.setLineDash([3,4]);line(g,L,y,R,y,'#8cacc665',1);g.setLineDash([]);
+   drawGraph(g,L,R,y,sc,u=>at(m.data[r.key],u*(m.n-1))*60,r.color,true,1.9,perfusionPaths(m,0,w,h),r.key);
+   disk(g,X,y-sc*ratio,3,r.color)
+ }
+ line(g,X,top,X,bottom,'#ffefbc',1.2);
+ txt(g,L,h-9,'0',muted);txt(g,R,h-9,ms(m.rr),muted,'right');
+ txt(g,(L+R)/2,h-9,ms(f.t)+' · '+phases[f.phase],goldColor,'center',11,550);
+ const s=m.coronarySummary;
+ read('perfShare',epLang('净入 / 静脉净出 ','Net in / venous out ')+(s.left+s.right).toFixed(0)+' / '+s.venous.toFixed(0));
+ read('perfOrigin',epLang('三维箭头为前向示意；负值表示净逆流。SVR 指非冠体循环床。','3D arrows show forward flow; negative = net reverse flow. SVR is the non-coronary bed.'));
+ for(let k=0;k<2;k++)read('perfPeak'+k,(k?epLang('右冠','RCA'):epLang('左冠','LCA'))+' '+epLang('峰值 ','Peak ')+ms(rows[k].peak));
+}
+$('corMode').onchange=()=>{
+ const mode=$('corMode').value;if(pediatricPopulation(bodySim.adultVariant)&&mode!=='relative'){$('corMode').value='relative';return}if(mode===(bodySim.coronaryMode||'relative'))return;
+ bodySim.coronaryMode=mode;bodySim.track=null;bodySim.ghost=null;
+ corReserveModel=null;corReserveData=null;
+ if(state.loop>=0)cancelRange();
+ recalc();syncCorUI(tm);invalidate();
+};
+$('corReserveBtn').onclick=()=>{
+ if(!tm.coronarySummary)return;
+ setRunning(false);corReserveModel=tm;corReserveData=corReserve(tm);syncCorUI(tm);$('corDetails').showModal();invalidate()
+};
+
+$('corDetailClose').onclick=()=>$('corDetails').close();

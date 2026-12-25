@@ -1,0 +1,1462 @@
+{
+  "entry": "candidate.html",
+  "sha256": "535d4aac7d3748c2ea9882a5cc26c125047a78b8a65584291d368caa04e0cf6b",
+  "navigation": {
+    "entry": "candidate.html",
+    "cases": [
+      {
+        "lang": "zh",
+        "width": 1366,
+        "mode": 0,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "zh",
+        "width": 1366,
+        "mode": 1,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "zh",
+        "width": 1366,
+        "mode": 2,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "zh",
+        "width": 1366,
+        "mode": 3,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "zh",
+        "width": 1366,
+        "mode": 4,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "zh",
+        "width": 1366,
+        "mode": 5,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "zh",
+        "width": 390,
+        "mode": 0,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "zh",
+        "width": 390,
+        "mode": 1,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "zh",
+        "width": 390,
+        "mode": 2,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "zh",
+        "width": 390,
+        "mode": 3,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "zh",
+        "width": 390,
+        "mode": 4,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "zh",
+        "width": 390,
+        "mode": 5,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "zh",
+        "width": 320,
+        "mode": 0,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "zh",
+        "width": 320,
+        "mode": 1,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "zh",
+        "width": 320,
+        "mode": 2,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "zh",
+        "width": 320,
+        "mode": 3,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "zh",
+        "width": 320,
+        "mode": 4,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "zh",
+        "width": 320,
+        "mode": 5,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 1366,
+        "mode": 0,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 1366,
+        "mode": 1,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 1366,
+        "mode": 2,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 1366,
+        "mode": 3,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 1366,
+        "mode": 4,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 1366,
+        "mode": 5,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "mode": 0,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "mode": 1,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "mode": 2,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "mode": 3,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "mode": 4,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 390,
+        "mode": 5,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 320,
+        "mode": 0,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 320,
+        "mode": 1,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 320,
+        "mode": 2,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 320,
+        "mode": 3,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 320,
+        "mode": 4,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "lang": "en",
+        "width": 320,
+        "mode": 5,
+        "direct": [
+          6,
+          0,
+          2,
+          4
+        ],
+        "secondary": [
+          1,
+          3,
+          5,
+          9,
+          7,
+          8
+        ]
+      }
+    ],
+    "errors": [],
+    "browser": "159.0.4402.78",
+    "status": "pass"
+  },
+  "membraneAndEc": {
+    "file": "candidate.html",
+    "browser": "159.0.4402.78",
+    "rows": [
+      {
+        "lang": "zh",
+        "mode": 0,
+        "first": {
+          "panel": 7,
+          "ion": true,
+          "pins": true,
+          "phase": 0.034097455869504856,
+          "samples": [
+            "le",
+            "re"
+          ],
+          "kinds": [
+            "endo",
+            "endo"
+          ],
+          "probes": [
+            17,
+            17
+          ],
+          "pairs": 7,
+          "metrics": 10,
+          "channels": [
+            [
+              "na",
+              "to",
+              "cal",
+              "kr",
+              "ks",
+              "k1"
+            ],
+            [
+              "na",
+              "to",
+              "cal",
+              "kr",
+              "ks",
+              "k1"
+            ]
+          ],
+          "units": "↑ 外向　↓ 内向 · 分行定标",
+          "gate": "点击查看门控详解，箭头表示群体通量 · 电压依赖性阻滞"
+        },
+        "allSites": [
+          "sa",
+          "av",
+          "ra",
+          "la",
+          "bridge",
+          "his",
+          "lb",
+          "rb",
+          "sp",
+          "lp",
+          "rp",
+          "sl",
+          "sr",
+          "le",
+          "lx",
+          "re",
+          "rx"
+        ],
+        "tissueKinds": [
+          "sinus",
+          "av",
+          "atr",
+          "his",
+          "bundle",
+          "pf",
+          "sept",
+          "endo",
+          "epi"
+        ],
+        "ec": true
+      },
+      {
+        "lang": "zh",
+        "mode": 1,
+        "first": {
+          "panel": 7,
+          "ion": true,
+          "pins": true,
+          "phase": 0.2451085670884705,
+          "samples": [
+            "sa",
+            "le"
+          ],
+          "kinds": [
+            "sinus",
+            "endo"
+          ],
+          "probes": [
+            17,
+            17
+          ],
+          "pairs": 7,
+          "metrics": 10,
+          "channels": [
+            [
+              "f",
+              "cat",
+              "cal",
+              "kr",
+              "ks",
+              "ach"
+            ],
+            [
+              "na",
+              "to",
+              "cal",
+              "kr",
+              "ks",
+              "k1"
+            ]
+          ],
+          "units": "↑ 外向　↓ 内向 · 分行定标　虚线 A · AT 对齐",
+          "gate": "点击查看门控详解，箭头表示群体通量 · 快速失活"
+        },
+        "allSites": [],
+        "tissueKinds": [],
+        "ec": true
+      },
+      {
+        "lang": "zh",
+        "mode": 2,
+        "first": {
+          "panel": 7,
+          "ion": true,
+          "pins": true,
+          "phase": 0.2451085670884705,
+          "samples": [
+            "sa",
+            "le"
+          ],
+          "kinds": [
+            "sinus",
+            "endo"
+          ],
+          "probes": [
+            17,
+            17
+          ],
+          "pairs": 7,
+          "metrics": 10,
+          "channels": [
+            [
+              "f",
+              "cat",
+              "cal",
+              "kr",
+              "ks",
+              "ach"
+            ],
+            [
+              "na",
+              "to",
+              "cal",
+              "kr",
+              "ks",
+              "k1"
+            ]
+          ],
+          "units": "↑ 外向　↓ 内向 · 分行定标　虚线 A · AT 对齐",
+          "gate": "点击查看门控详解，箭头表示群体通量 · 快速失活"
+        },
+        "allSites": [
+          "sa",
+          "av",
+          "ra",
+          "la",
+          "bridge",
+          "his",
+          "lb",
+          "rb",
+          "sp",
+          "lp",
+          "rp",
+          "sl",
+          "sr",
+          "le",
+          "lx",
+          "re",
+          "rx"
+        ],
+        "tissueKinds": [
+          "sinus",
+          "av",
+          "atr",
+          "his",
+          "bundle",
+          "pf",
+          "sept",
+          "endo",
+          "epi"
+        ],
+        "ec": true
+      },
+      {
+        "lang": "zh",
+        "mode": 3,
+        "first": {
+          "panel": 7,
+          "ion": true,
+          "pins": true,
+          "phase": 0.2451085670884705,
+          "samples": [
+            "sa",
+            "av"
+          ],
+          "kinds": [
+            "sinus",
+            "av"
+          ],
+          "probes": [
+            17,
+            17
+          ],
+          "pairs": 7,
+          "metrics": 10,
+          "channels": [
+            [
+              "f",
+              "cat",
+              "cal",
+              "kr",
+              "ks",
+              "ach"
+            ],
+            [
+              "f",
+              "cat",
+              "cal",
+              "kr",
+              "ks",
+              "ach"
+            ]
+          ],
+          "units": "↑ 外向　↓ 内向 · 分行定标",
+          "gate": "点击查看门控详解，箭头表示群体通量 · 超极化激活"
+        },
+        "allSites": [],
+        "tissueKinds": [],
+        "ec": true
+      },
+      {
+        "lang": "zh",
+        "mode": 4,
+        "first": {
+          "panel": 7,
+          "ion": true,
+          "pins": true,
+          "phase": 0.2451085670884705,
+          "samples": [
+            "sa",
+            "av"
+          ],
+          "kinds": [
+            "sinus",
+            "av"
+          ],
+          "probes": [
+            17,
+            17
+          ],
+          "pairs": 7,
+          "metrics": 10,
+          "channels": [
+            [
+              "f",
+              "cat",
+              "cal",
+              "kr",
+              "ks",
+              "ach"
+            ],
+            [
+              "f",
+              "cat",
+              "cal",
+              "kr",
+              "ks",
+              "ach"
+            ]
+          ],
+          "units": "↑ 外向　↓ 内向 · 分行定标",
+          "gate": "点击查看门控详解，箭头表示群体通量 · 超极化激活"
+        },
+        "allSites": [],
+        "tissueKinds": [],
+        "ec": true
+      },
+      {
+        "lang": "zh",
+        "mode": 5,
+        "first": {
+          "panel": 7,
+          "ion": true,
+          "pins": true,
+          "phase": 0.2451085670884705,
+          "samples": [
+            "sa",
+            "av"
+          ],
+          "kinds": [
+            "sinus",
+            "av"
+          ],
+          "probes": [
+            17,
+            17
+          ],
+          "pairs": 7,
+          "metrics": 10,
+          "channels": [
+            [
+              "f",
+              "cat",
+              "cal",
+              "kr",
+              "ks",
+              "ach"
+            ],
+            [
+              "f",
+              "cat",
+              "cal",
+              "kr",
+              "ks",
+              "ach"
+            ]
+          ],
+          "units": "↑ 外向　↓ 内向 · 分行定标",
+          "gate": "点击查看门控详解，箭头表示群体通量 · 超极化激活"
+        },
+        "allSites": [],
+        "tissueKinds": [],
+        "ec": true
+      },
+      {
+        "lang": "en",
+        "mode": 0,
+        "first": {
+          "panel": 7,
+          "ion": true,
+          "pins": true,
+          "phase": 0.034097455869504856,
+          "samples": [
+            "le",
+            "re"
+          ],
+          "kinds": [
+            "endo",
+            "endo"
+          ],
+          "probes": [
+            17,
+            17
+          ],
+          "pairs": 7,
+          "metrics": 10,
+          "channels": [
+            [
+              "na",
+              "to",
+              "cal",
+              "kr",
+              "ks",
+              "k1"
+            ],
+            [
+              "na",
+              "to",
+              "cal",
+              "kr",
+              "ks",
+              "k1"
+            ]
+          ],
+          "units": "↑ Out  ↓ In · row scales",
+          "gate": "Review gating and population flux · Voltage-dependent block"
+        },
+        "allSites": [
+          "sa",
+          "av",
+          "ra",
+          "la",
+          "bridge",
+          "his",
+          "lb",
+          "rb",
+          "sp",
+          "lp",
+          "rp",
+          "sl",
+          "sr",
+          "le",
+          "lx",
+          "re",
+          "rx"
+        ],
+        "tissueKinds": [
+          "sinus",
+          "av",
+          "atr",
+          "his",
+          "bundle",
+          "pf",
+          "sept",
+          "endo",
+          "epi"
+        ],
+        "ec": true
+      },
+      {
+        "lang": "en",
+        "mode": 1,
+        "first": {
+          "panel": 7,
+          "ion": true,
+          "pins": true,
+          "phase": 0.2451085670884705,
+          "samples": [
+            "sa",
+            "le"
+          ],
+          "kinds": [
+            "sinus",
+            "endo"
+          ],
+          "probes": [
+            17,
+            17
+          ],
+          "pairs": 7,
+          "metrics": 10,
+          "channels": [
+            [
+              "f",
+              "cat",
+              "cal",
+              "kr",
+              "ks",
+              "ach"
+            ],
+            [
+              "na",
+              "to",
+              "cal",
+              "kr",
+              "ks",
+              "k1"
+            ]
+          ],
+          "units": "↑ Out  ↓ In · row scales   Dashed A · AT aligned",
+          "gate": "Review gating and population flux · Fast inactivation"
+        },
+        "allSites": [],
+        "tissueKinds": [],
+        "ec": true
+      },
+      {
+        "lang": "en",
+        "mode": 2,
+        "first": {
+          "panel": 7,
+          "ion": true,
+          "pins": true,
+          "phase": 0.2451085670884705,
+          "samples": [
+            "sa",
+            "le"
+          ],
+          "kinds": [
+            "sinus",
+            "endo"
+          ],
+          "probes": [
+            17,
+            17
+          ],
+          "pairs": 7,
+          "metrics": 10,
+          "channels": [
+            [
+              "f",
+              "cat",
+              "cal",
+              "kr",
+              "ks",
+              "ach"
+            ],
+            [
+              "na",
+              "to",
+              "cal",
+              "kr",
+              "ks",
+              "k1"
+            ]
+          ],
+          "units": "↑ Out  ↓ In · row scales   Dashed A · AT aligned",
+          "gate": "Review gating and population flux · Fast inactivation"
+        },
+        "allSites": [
+          "sa",
+          "av",
+          "ra",
+          "la",
+          "bridge",
+          "his",
+          "lb",
+          "rb",
+          "sp",
+          "lp",
+          "rp",
+          "sl",
+          "sr",
+          "le",
+          "lx",
+          "re",
+          "rx"
+        ],
+        "tissueKinds": [
+          "sinus",
+          "av",
+          "atr",
+          "his",
+          "bundle",
+          "pf",
+          "sept",
+          "endo",
+          "epi"
+        ],
+        "ec": true
+      },
+      {
+        "lang": "en",
+        "mode": 3,
+        "first": {
+          "panel": 7,
+          "ion": true,
+          "pins": true,
+          "phase": 0.2451085670884705,
+          "samples": [
+            "sa",
+            "av"
+          ],
+          "kinds": [
+            "sinus",
+            "av"
+          ],
+          "probes": [
+            17,
+            17
+          ],
+          "pairs": 7,
+          "metrics": 10,
+          "channels": [
+            [
+              "f",
+              "cat",
+              "cal",
+              "kr",
+              "ks",
+              "ach"
+            ],
+            [
+              "f",
+              "cat",
+              "cal",
+              "kr",
+              "ks",
+              "ach"
+            ]
+          ],
+          "units": "↑ Out  ↓ In · row scales",
+          "gate": "Review gating and population flux · Hyperpolarization gating"
+        },
+        "allSites": [],
+        "tissueKinds": [],
+        "ec": true
+      },
+      {
+        "lang": "en",
+        "mode": 4,
+        "first": {
+          "panel": 7,
+          "ion": true,
+          "pins": true,
+          "phase": 0.2451085670884705,
+          "samples": [
+            "sa",
+            "av"
+          ],
+          "kinds": [
+            "sinus",
+            "av"
+          ],
+          "probes": [
+            17,
+            17
+          ],
+          "pairs": 7,
+          "metrics": 10,
+          "channels": [
+            [
+              "f",
+              "cat",
+              "cal",
+              "kr",
+              "ks",
+              "ach"
+            ],
+            [
+              "f",
+              "cat",
+              "cal",
+              "kr",
+              "ks",
+              "ach"
+            ]
+          ],
+          "units": "↑ Out  ↓ In · row scales",
+          "gate": "Review gating and population flux · Hyperpolarization gating"
+        },
+        "allSites": [],
+        "tissueKinds": [],
+        "ec": true
+      },
+      {
+        "lang": "en",
+        "mode": 5,
+        "first": {
+          "panel": 7,
+          "ion": true,
+          "pins": true,
+          "phase": 0.2451085670884705,
+          "samples": [
+            "sa",
+            "av"
+          ],
+          "kinds": [
+            "sinus",
+            "av"
+          ],
+          "probes": [
+            17,
+            17
+          ],
+          "pairs": 7,
+          "metrics": 10,
+          "channels": [
+            [
+              "f",
+              "cat",
+              "cal",
+              "kr",
+              "ks",
+              "ach"
+            ],
+            [
+              "f",
+              "cat",
+              "cal",
+              "kr",
+              "ks",
+              "ach"
+            ]
+          ],
+          "units": "↑ Out  ↓ In · row scales",
+          "gate": "Review gating and population flux · Hyperpolarization gating"
+        },
+        "allSites": [],
+        "tissueKinds": [],
+        "ec": true
+      }
+    ]
+  },
+  "onboarding": {
+    "browser": "159.0.4402.78",
+    "cases": [
+      {
+        "width": 1366,
+        "height": 864,
+        "lang": "zh",
+        "visited": [
+          "先转动心脏",
+          "放慢一搏",
+          "对照同一时刻的信号",
+          "尝试改变身体状态",
+          "选择下一个观察主题",
+          "新版设置，从这里打开",
+          "Return to the starting view",
+          "Find help as you explore"
+        ],
+        "header": [
+          1004.375,
+          8.953125,
+          1090.375,
+          54.953125,
+          86,
+          46
+        ],
+        "range": 32
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "lang": "en",
+        "visited": [
+          "Explore the heart",
+          "Slow down a beat",
+          "Connect motion to signals",
+          "Try a different scenario",
+          "Choose a different view",
+          "Settings, all in one place",
+          "随时回到起点",
+          "需要帮助时，打开图谱说明"
+        ],
+        "header": [
+          130.46875,
+          5.5,
+          188.578125,
+          51.5,
+          58.109375,
+          46
+        ],
+        "range": 2
+      },
+      {
+        "width": 320,
+        "height": 640,
+        "lang": "zh",
+        "visited": [
+          "先转动心脏",
+          "放慢一搏",
+          "对照同一时刻的信号",
+          "尝试改变身体状态",
+          "选择下一个观察主题",
+          "新版设置，从这里打开",
+          "Return to the starting view",
+          "Find help as you explore"
+        ],
+        "header": [
+          125,
+          5.5,
+          179,
+          51.5,
+          54,
+          46
+        ],
+        "range": 2
+      }
+    ],
+    "legacySeen": true,
+    "replay": true,
+    "skip": true,
+    "errors": [],
+    "protocols": [
+      "file:"
+    ]
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "entry": "candidate2.html",
+  "sha256": "0ee09853f5065b12bbdbf1407f1094fa6f43f021dcfe265a402aedf5aa9d7e2e",
+  "surfaceChecks": {
+    "reference": {
+      "preset": "reference",
+      "k": 1,
+      "scale": 1,
+      "scaleY": 1,
+      "unit": 2.4,
+      "px": 116.09632428274237,
+      "labels": 15,
+      "maxErr": 0.06405583451314731,
+      "drawCalls": 136
+    },
+    "olderSedentary": {
+      "preset": "olderSedentary",
+      "k": 1,
+      "scale": 1,
+      "scaleY": 1,
+      "unit": 2.4,
+      "px": 116.09632428274237,
+      "labels": 15,
+      "maxErr": 0.054802055298657885,
+      "drawCalls": 138
+    },
+    "olderEndurance": {
+      "preset": "olderEndurance",
+      "k": 1,
+      "scale": 1,
+      "scaleY": 1,
+      "unit": 2.4,
+      "px": 116.09632428274237,
+      "labels": 15,
+      "maxErr": 0.06405583451314731,
+      "drawCalls": 136
+    },
+    "schoolChild": {
+      "preset": "schoolChild",
+      "k": 0.8710989640036026,
+      "scale": 0.8710989640036026,
+      "scaleY": 0.8710989640036026,
+      "unit": 2.0906375136086464,
+      "px": 101.13138780732318,
+      "labels": 15,
+      "maxErr": 0.06984010322254876,
+      "drawCalls": 116
+    },
+    "adolescent": {
+      "preset": "adolescent",
+      "k": 0.9617589931427213,
+      "scale": 0.9617589931427213,
+      "scaleY": 0.9617589931427213,
+      "unit": 2.308221583542531,
+      "px": 111.6566839497412,
+      "labels": 15,
+      "maxErr": 0.05201501726345808,
+      "drawCalls": 116
+    },
+    "smallerAdult": {
+      "preset": "smallerAdult",
+      "k": 0.9538062737319257,
+      "scale": 0.9538062737319257,
+      "scaleY": 0.9538062737319257,
+      "unit": 2.2891350569566216,
+      "px": 110.73340245809581,
+      "labels": 15,
+      "maxErr": 0.06285006983015146,
+      "drawCalls": 116
+    },
+    "tallerAdult": {
+      "preset": "tallerAdult",
+      "k": 1.049904763682488,
+      "scale": 1.049904763682488,
+      "scaleY": 1.049904763682488,
+      "unit": 2.5197714328379712,
+      "px": 121.89008391047814,
+      "labels": 15,
+      "maxErr": 0.06240779271048086,
+      "drawCalls": 116
+    }
+  },
+  "errors": [],
+  "outbound": [],
+  "edge": "159.0.4402.78",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "defaults": {
+    "pins": [
+      "wiggers",
+      "ecg",
+      "pv",
+      "flow"
+    ],
+    "window": true,
+    "scale": true,
+    "s3Setting": "1"
+  },
+  "betaRetention": {
+    "rows": 3,
+    "loop": 1,
+    "unchanged": true
+  },
+  "modes": [
+    {
+      "mode": 0,
+      "calls": 116,
+      "triangles": 179052,
+      "scale": 0.8710989640036026
+    },
+    {
+      "mode": 1,
+      "calls": 145,
+      "triangles": 218463,
+      "scale": 0.8710989640036026
+    },
+    {
+      "mode": 2,
+      "calls": 132,
+      "triangles": 198116,
+      "scale": 0.8710989640036026
+    },
+    {
+      "mode": 3,
+      "calls": 160,
+      "triangles": 245043,
+      "scale": 0.8710989640036026
+    },
+    {
+      "mode": 4,
+      "calls": 130,
+      "triangles": 235399,
+      "scale": 1
+    },
+    {
+      "mode": 5,
+      "calls": 173,
+      "triangles": 248119,
+      "scale": 0.8710989640036026
+    }
+  ],
+  "apPickErrorPx": 1.0186488303222965,
+  "sectors": [
+    {
+      "key": "a4",
+      "subject": "schoolChild",
+      "D": 12.436397907699186,
+      "frameD": 12.436397907699186,
+      "physicalDepth": 26.000000000000004,
+      "scale": 1,
+      "cm": 26,
+      "points": 97,
+      "maxX": 0.8554408682263487,
+      "maxY": 0.957666688656232,
+      "color": true
+    },
+    {
+      "key": "avx",
+      "subject": "schoolChild",
+      "D": 12.436397907699186,
+      "frameD": 12.436397907699186,
+      "physicalDepth": 26,
+      "scale": 1,
+      "cm": 26,
+      "points": 97,
+      "maxX": 0.7961885134712714,
+      "maxY": 0.8322410636197392,
+      "color": true
+    },
+    {
+      "key": "pm",
+      "subject": "schoolChild",
+      "D": 12.436397907699186,
+      "frameD": 12.436397907699186,
+      "physicalDepth": 25.999999999999996,
+      "scale": 1,
+      "cm": 26,
+      "points": 97,
+      "maxX": 0.9709570559255072,
+      "maxY": 0.7389490336892001,
+      "color": true
+    }
+  ],
+  "echoGate": {
+    "cm": 2.0371989921356384e-15,
+    "screen": [
+      41.6409937852527,
+      143.97806974148136
+    ],
+    "sample": [
+      41.6409937852527,
+      143.9780697414814
+    ]
+  },
+  "measurement": {
+    "before": {
+      "w": 52,
+      "bsa": 1.5202339001321838,
+      "pk": 0.8,
+      "unit": 2.2891350569566216,
+      "area": 4.912630602176058,
+      "hr": 81,
+      "co": 5.337019605277157
+    },
+    "after": {
+      "w": 53,
+      "bsa": 1.5347819244295118,
+      "pk": 0.8,
+      "unit": 2.2891350569566216,
+      "area": 4.912630602176058,
+      "hr": 81,
+      "co": 5.337019605277157
+    }
+  },
+  "confirmDialogs": 2,
+  "sizes": [
+    {
+      "width": 1366,
+      "height": 864,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "ok": true
+    },
+    {
+      "width": 320,
+      "height": 844,
+      "ok": true
+    }
+  ],
+  "status": "pass"
+}
