@@ -1,22 +1,32 @@
 # 心脏动力学更新日志 / Heart Dynamics changelog
 
-## V2.7 · 2026-12-25 · 正式修订 / Revised release
+## V2.7 · 2026-12-25
 
-V2.7 正式修订：通用设置置首，语言放进通用；默认仅 Wiggers、12 导联、压力容积、血流参数外显，10项监测均可自定义固定、恢复默认或放入其他监测。旧动作电位、膜电流与离子通道，以及心室兴奋–收缩耦联独立保留。默认 S₃ 随充盈、声窗开启；彩色多普勒、PW、CW、TDI、M 型依据局部声束是否可观测，不再全局关闭。无回波不等于零速度。独立58,343采样核验通过，原数值内核与 V2.7 初版一致。双卡小样本实测持续超声及综合基本持平，首次默认超声增加约0.12秒；不宣称所有场景无性能退化。
+### 相比 V2.6
 
-V2.7 revised release: General first with language inside; only Wiggers, 12-lead, pressure–volume and flow metrics are pinned by default. All ten monitors can be pinned, restored to defaults or accessed under More. Separate action potentials, legacy membrane-current/ion-channel teaching and ventricular E–C coupling remain available. Filling-dependent S₃ and acoustic windows are on by default. Color, PW, CW, TDI and M-mode now use locally available beam returns, rather than global disabling; missing echoes do not mean zero velocity. Independent verification covered 58,343 samples; the original V2.7 numerical worker is unchanged. In a small paired two-GPU sanity check, sustained echo and integrated callbacks were close, with about 0.12 s added to first default echo. No claim of universally unchanged performance.
+- **四个新人群，原三个成人预设保留。** 新增 10 岁学龄儿童、15 岁青少年、较小体型成人和高大体型成人。不同体型有各自的静息状态、搏量和超声尺度，不只是换了名称。换体型会从新主体的无药静息状态开始；当前有用药时先询问确认。两个未成年示例不开放给药或绝对冠脉灌注量。
+- **声窗默认开启，遮挡不再关掉整幅血流图。** V2.6 的可选声窗只允许灰阶成像和模型流量 Q。现在彩色多普勒、PW、CW、TDI 和 M 型仍可用，按声束位置和深度遮挡；看不见回波记为缺测，不是零流速，也不改变求解器的 Q。
+- **可自选哪些监测放在前排。** 六个模块默认只在前排显示 Wiggers、12 导联心电图、压力–容积环、血流参数。在「设置 → 通用 → 常用监测项目」可选择十项中哪些显示在前排，其余在「其他监测」里；选择可保存，也可恢复四项默认。原动作电位、膜电流与离子通道实验、心室兴奋–收缩耦联仍有各自的入口。
+- **设置、引导和图谱更容易找。** 页眉去掉「兴奋–收缩耦联」副标题，功能没有删除。醒目的设置按钮打开「通用 / 生理 / 心超」三页；通用在首位，首行切换语言。新手引导由七页增为八页，新增设置介绍。说明图谱把原有 15 章分为四组，保留原有练习和 131 个参考链接。
+- **第三心音（S₃）可静音查找。** 默认从关闭改为随充盈判定，扬声器仍默认静音。在已标定的参考青年成人示例里，符合模型条件时可在 Wiggers 心音轨和心音图看到标记；修复窄屏点「定位」后看不到心音轨的问题，未标定或未达门槛时不画假事件。没有新增音频样本。
+- **澄清输注平台，而不是另加药代延迟。** 输注设置明确区分预计平台 Cp∞、当前血浆 Cp 和效应室 Ce。V2.6 已有二室分布、清除和效应室滞后；开泵并不等于立即到达平台，本次未更换该算法，也未改用临床剂量。
 
-[修订技术报告 / Revised release verification](docs/ACOUSTIC_MONITOR_FOLLOWUP_VERIFICATION.md) · SHA-256: `88973de2d03ff0875625deb758c01914dd8e1b046762753edb7b15fc96b15d9e`
+**验证边界。** 旧成人路径的 54 组逐搏指纹与 V2.6 一致；四个新人群的 152 个动态心搏通过闭环血量守恒检查。正式文件中，声窗独立测试的 58,343 个 PW/TDI 样本有 21,477 个按预期遮蔽，其余 36,866 个保留原速度。这些是模型回归检查，不是临床验证。未在真实 iPhone、iPad 或 Safari 上验收，也没有支持全场景「性能不变」的正式版本对照。
 
-初版 V2.7 保留在 [v2.7-original](https://github.com/yzdcm/heart-dynamics/tree/v2.7-original)。 / Initial V2.7 archived.
+### Changes from V2.6
 
-## V2.7 初版 / Initial release · 2026-12-25
+- **Four new population presets; the three existing adult presets remain.** Choose a 10-year-old schoolchild, a 15-year-old adolescent, a smaller adult or a taller adult. Body size affects the resting state, stroke volume and echo scale, not just the label. Switching body size starts a new drug-free resting subject and asks for confirmation if a drug is present. Drug administration and absolute coronary perfusion are unavailable in the two pediatric examples.
+- **The acoustic window is on by default and shadows no longer hide the entire flow view.** V2.6’s optional window allowed only B-mode and solver flow Q. Color Doppler, PW, CW, TDI and M-mode now remain available where the beam returns a signal, with local, depth-dependent shadowing. Missing echoes are not zero velocity and do not change solver flow Q.
+- **Choose which monitors appear up front.** In all six modules, four entries are pinned by default: Wiggers, 12-lead ECG, the pressure–volume loop and flow metrics. In Settings → General → Pinned monitors, choose which of the ten entries appear directly; the rest stay under More. Preferences persist and can be reset to the four defaults. Action potentials, the membrane-current/ion-channel experiment and ventricular excitation–contraction coupling retain distinct entry points.
+- **Settings, onboarding and the atlas are easier to navigate.** The header drops the excitation–contraction subtitle, not the feature. A more prominent settings button opens General, Physiology and Echo; General opens first with language in the first row. A new settings page brings the tour from seven steps to eight. The atlas groups its existing 15 chapters into four sections, retaining its exercises and 131 reference links.
+- **Find the third heart sound (S₃) even while muted.** S₃ changes from off by default to filling-dependent; speaker audio still starts muted. In the calibrated reference young-adult example, qualifying events appear on the Wiggers heart-sound row and phonocardiogram. Find now brings that row into view on narrow screens. Uncalibrated or below-threshold cases do not generate a marker. No new audio sample was added.
+- **The infusion display distinguishes the target plateau from current concentrations.** The controls identify expected plateau Cp∞, current plasma Cp and effect-site Ce. V2.6 already modeled two-compartment distribution, elimination and effect-site lag; starting the pump does not instantaneously reach the plateau. This change neither replaces that algorithm nor introduces clinical doses.
 
-V2.7 重整设置、监测和说明图谱：生理、心超、通用三类设置；常用监测直接切换，Wiggers 保留外显；八页新手引导新增设置介绍，15章图谱分四组。新增10岁学龄儿童、15岁青少年、较小体型和高大体型健康成人四个教学实例。澄清静脉输注目标浓度并修复手机 S₃ 定位，不改既有药代与心音事件算法。原成人预设54组数值指纹一致，152动态搏守恒验收通过；儿童药理、绝对冠脉和年龄特异解剖/电生理仍未标定。既有双GPU配对测试中 RTX 基本持平，AMD E–C p95 尾部延迟增加且复现，随后引导图谱增补未再做完整性能对照。仅供教学。
+**Verification limits.** All 54 legacy adult beat fingerprints matched V2.6; 152 dynamic beats across the four new subjects passed closed-circuit volume checks. An independent window test of the released file masked the expected 21,477 of 58,343 PW/TDI samples; the other 36,866 retained their original velocities. These are model regression checks, not clinical validation. Real iPhone, iPad and Safari were not tested. No full release-to-release benchmark establishes unchanged performance across all views.
 
-V2.7 reorganizes settings, monitoring and the atlas: Physiology, Echo and General settings; direct core monitors with Wiggers retained; eight onboarding steps including Settings; 15 atlas chapters in four groups. Adds four educational healthy-population examples (age 10, age 15, smaller adult, taller adult). Clarifies the infusion target and fixes narrow-screen S₃ navigation without changing existing PK or S₃ event algorithms. All 54 legacy adult numerical fingerprints matched; 152 dynamic beats passed conservation checks. Pediatric pharmacology, absolute coronary flow, age-specific anatomy and electrophysiology remain uncalibrated. Earlier paired GPU tests found near-stable RTX performance but a reproducible AMD E–C callback-tail increase; the later onboarding/atlas addendum was not independently rebenchmarked end to end. Educational only.
+[源码差异 / Source diff](https://github.com/yzdcm/heart-dynamics/compare/v2.6...v2.7) · [技术报告 / Technical report](docs/TECHNICAL_REPORT_V2.7.md) · [发布文件 / Release](https://github.com/yzdcm/heart-dynamics/releases/tag/v2.7)
 
-[技术报告与验收 / Technical report and verification](docs/V2.7_INTEGRATED_VERIFICATION.md) · SHA-256: `95abea1eb1c85b20b6e772b2100f7037dc0247a8eb1134d2ea963ada6d9a8330`
+HTML SHA-256: `88973de2d03ff0875625deb758c01914dd8e1b046762753edb7b15fc96b15d9e`
 
 ## V2.6 · 2026-12-25
 
