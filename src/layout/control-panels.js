@@ -152,13 +152,13 @@ function responseNote(m){
  return epLang('选择体位或运动，观察心率先变、血管张力随后改变。切换模式会从静息重演同一刺激。','Select a posture or exercise to compare fast cardiac and slower vascular responses. Switching modes replays from rest.')
 }
 function renderFeedback(m){
- const a=bodySim,c=m.control,l=m.load,h=m.hemo,u=a.start.hemo;
+ const a=bodySim,c=m.control,l=m.load,h=m.hemo,u=a.start.hemo,refOK=a.rest.referenceStatus?.converged===true;
  const captions=[
   [epLang('上一搏动脉压','Prior MAP'),Math.round(u.map)+' mmHg',a.auto?epLang('工作点 ','Target ')+Math.round(c.set):epLang('反馈关闭','Open loop')],
-  [epLang('右房跨壁压','RA transmural'),u.tmRA.toFixed(1)+' mmHg',epLang('静息 ','Rest ')+a.ref.tmRA.toFixed(1)],
+  [epLang('右房跨壁压','RA transmural'),u.tmRA.toFixed(1)+' mmHg',refOK?epLang('静息 ','Rest ')+a.ref.tmRA.toFixed(1):epLang('静息未核实','Rest unverified')],
   [epLang('心脏自主神经','Cardiac drive'),epLang('交感 ','Symp. ')+tonePct(c.s),epLang('迷走 ','Vagal ')+tonePct(c.v)],
   [epLang('回流与射血','Return / output'),h.vr.toFixed(1)+' L/min','CO '+(h.co===null?'—':h.co.toFixed(1))],
-  [m.coronarySummary?epLang('非冠外周阻力','Noncoronary R'):epLang('体循环阻力','Systemic R'),h.svr.toFixed(1)+' WU','Δ '+signed(h.svr-a.ref.svr,1)]
+  [m.coronarySummary?epLang('非冠外周阻力','Noncoronary R'):epLang('体循环阻力','Systemic R'),h.svr.toFixed(1)+' WU',refOK?'Δ '+signed(h.svr-a.ref.svr,1):epLang('参考未核实','Ref. unverified')]
  ];
  const rows=captions.map(r=>'<div><span>'+r[0]+'</span><b>'+r[1]+'</b><span>'+r[2]+'</span></div>').join('');
  if(m.rx){
@@ -221,10 +221,17 @@ function drawResponse(f){
  if(inspect)line(g,x(point.sec),0,x(point.sec),h-17,'#ffdb86');
  fields.forEach(([k,label,unit,d,half,color],i)=>{
     const val=r=>Number.isFinite(r[k])?r[k]*(k==='s'||k==='v'?100:1):null;
-    const top=i*height,mid=top+height/2,base=val(a.ref),now=val(point);
-    const radius=Math.max(half,...series.concat(ghost).map(row=>val(row)===null?0:Math.abs(val(row)-base)*1.16));
-    const y=r=>mid-(val(r)-base)*(height/2-3)/radius;
-    line(g,0,top,w,top,'#233643');g.setLineDash([3,4]);line(g,L,mid,R,mid,'#495767');g.setLineDash([]);
+    const top=i*height,mid=top+height/2,now=val(point);
+    const refOK=a.rest.referenceStatus?.converged===true;
+    // A verified rest has zero neural drive by design. Otherwise do not
+    // plot a dashed reference or a delta from unverified initial values.
+    const base=refOK?(k==='s'||k==='v'?0:val(a.ref)):null;
+    const samples=series.concat(ghost).map(val).filter(x=>x!==null);
+    const center=base??(samples.length?(Math.min(...samples)+Math.max(...samples))*.5:0);
+    const radius=Math.max(half,...samples.map(x=>Math.abs(x-center)*1.16));
+    const y=r=>mid-(val(r)-center)*(height/2-3)/radius;
+    line(g,0,top,w,top,'#233643');
+    if(base!==null){g.setLineDash([3,4]);line(g,L,mid,R,mid,'#495767');g.setLineDash([])}
     g.save();g.beginPath();g.rect(L,top,R-L,height);g.clip();
     for(const group of [ghost,series]){
       g.lineWidth=group===series?1.85:1.4;g.strokeStyle=group===series?color:'#8c9aaa';g.beginPath();
@@ -239,7 +246,7 @@ function drawResponse(f){
     g.restore();if(now!==null)disk(g,x(point.sec),y(point),inspect?3.2:2.6,inspect?goldColor:color);
     txt(g,7,mid-7,label+' · '+unit,muted,'left',small?10:11,480);
     txt(g,7,mid+7,now===null?'—':now.toFixed(d),color,'left',small?12:14,650);
-    txt(g,w-6,mid,now===null?'—':signed(now-base,d),color,'right',small?10.5:12,570);
+    txt(g,w-6,mid,now===null||base===null?'—':signed(now-base,d),color,'right',small?10.5:12,570);
  })
 }
 function showLoads(m){
@@ -269,9 +276,9 @@ function selectMeasures(i){
  $('settings').scrollTop=0;
 }
 function setPVGuide(){
- const i=bodySim.pv;
- read('pvGuide',epLang(['静息对照',bodySim.mechanicsMode?'条件性导线':'充盈与张力','隐藏参考'][i],['Rest overlay',bodySim.mechanicsMode?'Conditional guides':'P–V guides','Hide guides'][i]));
- $('pvGuide').title=i===1?epLang('灰线为所选机械模式的无药静息环。','Grey loop: drug-free rest with the selected mechanics.'):i===2&&bodySim.mechanicsMode?epLang('导线随所选机械耦合变化；另一室取本搏平均容积并保持舒张，两房取平均容积。不等于临床 EDPVR / ESPVR。','Conditional guides use the selected mechanical coupling at mean atrial and opposite ventricular volumes, with the other ventricle passive. Not clinical EDPVR / ESPVR.'):'';
+ const i=bodySim.pv,refOK=bodySim.rest?.referenceStatus?.converged===true;
+ read('pvGuide',i===1&&!refOK?epLang('静息未核实','Rest unverified'):epLang(['静息对照',bodySim.mechanicsMode?'条件性导线':'充盈与张力','隐藏参考'][i],['Rest overlay',bodySim.mechanicsMode?'Conditional guides':'P–V guides','Hide guides'][i]));
+ $('pvGuide').title=i===1?(refOK?epLang('灰线为所选机械模式的无药静息环。','Grey loop: drug-free rest with the selected mechanics.'):epLang('静息参考的细胞或循环收敛未核实，暂不绘制参考环。','Cell/circulation convergence of the resting reference is unverified; the reference loop is withheld.')):i===2&&bodySim.mechanicsMode?epLang('导线随所选机械耦合变化；另一室取本搏平均容积并保持舒张，两房取平均容积。不等于临床 EDPVR / ESPVR。','Conditional guides use the selected mechanical coupling at mean atrial and opposite ventricular volumes, with the other ventricle passive. Not clinical EDPVR / ESPVR.'):'';
 
  $('pvGuide').setAttribute('aria-pressed',!!i)
 }
@@ -295,6 +302,7 @@ function conditionalPVGuides(m,side){
  }))
 }
 function drawPVGuide(g,m,side,v,x,y,L,R,top,bot){
+ if(bodySim.pv===1&&bodySim.rest?.referenceStatus?.converged!==true)return;
  g.save();g.beginPath();g.rect(L,top,R-L,bot-top);g.clip();
  g.lineWidth=1.25;g.setLineDash([4,3]);
  if(bodySim.pv===1){

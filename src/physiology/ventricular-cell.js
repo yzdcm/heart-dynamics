@@ -50,28 +50,69 @@ const ecTotal=(c,b,k)=>c+b*c/(c+k);
 // State indices 0..10: m,h,j,Xr1,Xr2,Xs,r,s,d,f,f2. 11 fCass, 12 R',
 // 13 V, 14..16 free Ca in cytosol, dyadic subspace and SR, 17 CaTnC,
 // 18 permissive thin filament fraction, 19 weak and 20 strong cross-bridges.
+// 21 adapted frequency drive, 22 elapsed time since the preceding ventricular
+// stimulus (ms), 23 target frequency drive from the last completed interval.
+// The additional three pacing-memory variables are not ionic concentrations.
 const ecInitial=[.00172,.7444,.7045,.00621,.4712,.0095,2.42e-8,.999998,.00003373,.7888,.9755,.9953,.9073,-85.23,.000126,.00036,3.64,.16,.001,.001,.001];
 const ecLabels='vm cai ss sr tn open weak strong force ina ical ito ikr iks ik1 inak incx ibna ibca ipca ipk inet istim rel up'.split(' ');
 const ecCurrents=['ina','ical','ito','ikr','iks','ik1','inak','incx','ibna','ibca','ipca','ipk'];
+const ecFrequency=ms=>clamp((60000/ms-80)/80,-.45,1.25);
+// Effective frequency-dependent recruitment/relaxation adapts after measured
+// pacing intervals, not the future RR setting. The 1.5 s time constant is a
+// teaching assumption, not a measured molecular CaMKII/phosphorylation rate.
+const ecFrequencyTau=1500;
+function ecInitialState(m,previous){
+ const y=new Float64Array(24);
+ y.set(previous||ecInitial);
+ if(!previous||previous.length<24){
+   const rate=ecFrequency(m.rr);
+   y[21]=rate;y[22]=m.rr-m.q;y[23]=rate
+ }
+ return y
+}
+// Unit-aware one-cycle residual: retain the established Vm/SR tolerances and
+// test every other propagated state, including the stimulus-history variables.
+const ecTolerance=[...Array(13).fill(1e-6),.001,1e-8,1e-8,1e-6,1e-5,1e-5,1e-5,1e-5,1e-6,.001,1e-6];
+function ecStateResidual(a,b){
+ let result=0;
+ for(let i=0;i<ecTolerance.length;i++){
+   const d=Math.abs(a[i]-b[i])/ecTolerance[i];
+   if(!Number.isFinite(d))return Infinity;
+   result=Math.max(result,d)
+ }
+ return result
+}
 // One substep updates every current, voltage and calcium compartment together.
 // No prescribed APD, Ca peak, twitch envelope or per-beat normalization.
 function ecIntegrate(m,y,ec,refine=1){
  const n=m.n,dt=m.dt,stimIndex=Math.floor(m.q/dt),steps=2*refine,upsteps=24*refine;
- const beta=clamp(m.stress,-.58,1.75),rate=clamp((m.hr-80)/80,-.45,1.25);
- const gCal=1+.28*beta,gKs=1+.64*beta+.28*rate;
- const pump=.006375*(1+.26*beta+.13*rate),kup=.00025/(1+.15*beta);
- const kt=.00065*(1+.08*beta),crossRate=1+.21*beta+.30*rate;
- const relax=m.ecRelax||1;
- // Reduced cooperative recruitment. Rate-dependent CaTnC sensitivity and
- // cycling are calibrated to systolic and filling intervals, not patient data.
- const sens=.280+.040*rate+.073*Math.max(0,rate)-.33*Math.pow(Math.max(0,-rate),2);
+ const beta=clamp(m.stress,-.58,1.75);
+ const gCal=1+.28*beta,kup=.00025/(1+.15*beta),kt=.00065*(1+.08*beta),relax=m.ecRelax||1;
+ let rate=y[21],target=y[23];
+ const nextRate=ecFrequency(y[22]+m.q),rateAlpha=-Math.expm1(-dt/ecFrequencyTau);
+ let gKs,pump,crossRate,sens,relaxRate,lastRate=NaN;
+ // The surviving normal human ventricular twitch generally potentiates as
+ // pacing accelerates, with faster contraction/relaxation (Mulieri 1992,
+ // PMID 1572031; Chung 2019, PMID 31347914). Remove the excessive low-rate
+ // sensitization and high-rate desensitization. The effective cycling factor
+ // describes recruitment under changing activation, not measured maximal Ktr.
+ // These gains are phenomenological; do not force monotonicity or scale force.
+ const rateCoefficients=()=>{
+   gKs=1+.64*beta+.28*rate;
+   pump=.006375*(1+.26*beta+.13*rate);
+   crossRate=1+.21*beta+.30*Math.min(rate,0)+1.5*Math.max(rate,0);
+   sens=.280+.065*Math.min(rate,0)+.100*Math.max(rate,0);
+   relaxRate=relax*(1+.4*Math.max(rate,0));
+   lastRate=rate
+ };
  let ca=y[14],ss=y[15],sr=y[16],v=y[13],tn=y[17],op=y[18],w=y[19],b=y[20];
  let tc=ecTotal(ca,.13,.001),ts=ecTotal(ss,.4,.00025),tr=ecTotal(sr,10,.3);
  const mass0=(tc+.07*tn)*ecVc+ts*ecVss+tr*ecVsr,v0=v;
  let influx=0,charge=0,maxdv=0,minV=v,peak=-200,upAt=0,apd=null;
  const accum=new Float64Array(16);
  for(let i=0;i<n;i++){
-   const stim=i-stimIndex,fast=stim>=0&&stim*dt<6.5,ns=fast?upsteps:steps,h=dt/ns;
+   if(rate!==lastRate)rateCoefficients();
+   const stim=i-stimIndex,fast=stim>=0&&stim*dt<6.5,ns=fast?upsteps:rate<-.30?steps+refine:steps,h=dt/ns;
    // Deposit the 1 ms pulse by temporal overlap, independently of the output grid.
    if(ec){
     ec.vm[i]=v;ec.cai[i]=ca*1000;ec.ss[i]=ss*1000;ec.sr[i]=sr;ec.tn[i]=tn;
@@ -110,9 +151,9 @@ function ecIntegrate(m,y,ec,refine=1){
     ca=ecFree(tc,.13,.001);ss=ecFree(ts,.4,.00025);sr=ecFree(tr,10,.3);
     // CaTnC -> cooperative regulatory units -> weak/strong cycling.
     const u=tn/sens,u2=u*u,u4=u2*u2,u8=u4*u4,u14=u8*u4*u2,perm=u14/(1+u14);
-    op+=(perm-op)*h*crossRate/(perm>op?16:18/relax);
+    op+=(perm-op)*h*crossRate/(perm>op?16:18/relaxRate);
     const bind=(.01098+.01098*b)*op*(1-w-b),stroke=.0222*op*w,unhook=(.004+.04*(1-op))*w;
-    const detach=(.002+.083*(1-op)**3*relax)*b;
+    const detach=(.002+.083*(1-op)**3*relaxRate)*b;
     w+=h*crossRate*(bind-stroke-unhook);b+=h*crossRate*(stroke-detach);
     if(ec){
      const z=accum;
@@ -127,8 +168,18 @@ function ecIntegrate(m,y,ec,refine=1){
     }
    }
    if(ec)for(let l=0;l<16;l++)ec[ecLabels[l+9]][i]=accum[l]/ns;
+   // Hold the established rate drive before the ventricular stimulus. Change
+   // its target only after the actual scheduled stimulus, including its
+   // fractional position on the output grid. The state itself is continuous.
+   if(i===stimIndex){
+     const before=clamp(m.q-i*dt,0,dt);
+     if(rate!==target)rate+=(target-rate)*(-Math.expm1(-before/ecFrequencyTau));
+     target=nextRate;
+     if(rate!==target)rate+=(target-rate)*(-Math.expm1(-(dt-before)/ecFrequencyTau))
+   }else if(rate!==target)rate+=(target-rate)*rateAlpha
  }
  y[13]=v;y[14]=ca;y[15]=ss;y[16]=sr;y[17]=tn;y[18]=op;y[19]=w;y[20]=b;
+ y[21]=rate;y[22]=m.rr-m.q;y[23]=target;
  if(ec){
   ec.apd=apd;ec.peak=peak;ec.rest=minV;ec.upstrokeTime=upAt;ec.dv=maxdv;ec.capture=peak>0&&maxdv>50;
   ec.err={v:v-v0+charge,ca:(tc+.07*tn)*ecVc+ts*ecVss+tr*ecVsr-mass0-influx};
@@ -136,17 +187,26 @@ function ecIntegrate(m,y,ec,refine=1){
  }
 }
 function ecSolve(m,previous=null,refine=1){
- const y=new Float64Array(previous||ecInitial);
- // Converge the independent reference, including the slowly equilibrating SR.
- // A live beat always begins at its predecessor's actual end state.
- let paced=0;
- if(!previous)for(;paced<150;){
-   const sr=y[16],v=y[13],xb=y[20];
+ const y=ecInitialState(m,previous);
+ // Independent references must demonstrate one-period convergence; a bounded
+ // iteration budget is not convergence. Never discard real alternation in a
+ // live beat, nor claim that a sampled member of an oscillation is periodic.
+ let paced=0,residual=Infinity,settled=0;
+ const snapshot=previous?null:new Float64Array(y.length);
+ if(snapshot)for(;paced<150;){
+    snapshot.set(y);
    ecIntegrate(m,y,null,refine);paced++;
-   if(paced>=16&&Math.abs(sr-y[16])<1e-6&&Math.abs(v-y[13])<.001&&Math.abs(xb-y[20])<1e-5)break
+    residual=ecStateResidual(y,snapshot);
+    settled=residual<=1?settled+1:0;
+    if(paced>=16&&settled>=2)break
  }
  const out={};for(const k of ecLabels)out[k]=new Float64Array(m.n);
+ if(snapshot)snapshot.set(y);
  ecIntegrate(m,y,out,refine);out.paced=paced;
+ if(snapshot){
+   const saved=ecStateResidual(y,snapshot);
+   out.reference={converged:settled>=2&&saved<=1&&out.capture,residual:Math.max(residual,saved),beats:paced}
+ }
  return out
 }
 

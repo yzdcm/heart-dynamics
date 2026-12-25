@@ -19,7 +19,7 @@ function simulate(m,seed=null){
  const recruited=load.recruit||0,lvPassiveScale=load.lvPassiveScale??1;
  const z=seed?seed.slice():[45,120,paC*14,pvC*10.3,55,118,1.29*93,svC*4.44,0,0,0,0];
  const useCor=corEnabled(m.coronaryMode),beds=useCor?corConfig(m.coronaryDominance):null;
- corSeed(z,useCor,m.coronaryDominance);
+ corSeed(z,useCor,m.coronaryDominance,m.previousCoronaryDominance);
  let corWork=[0,0];
  const chest=new Float64Array(count);
  if(m.resp)for(let j=0;j<count;j++)chest[j]=respPressure(m.resp,j*h);

@@ -19,13 +19,15 @@ function neutralReferenceFingerprint(m){
  // Provenance is separately bound to the SHA-256 of the packed source.
  let a=2166136261,b=0x9e3779b9;
  const put=x=>{a=Math.imul(a^x,16777619);b=Math.imul(b^x,2246822519)};
- for(const list of [Object.values(m.data),m.drives,m.tension,Object.values(m.aperture),Object.values(m.progress)]){
+ for(const list of [Object.values(m.data),m.drives,m.tension,Object.values(m.aperture),Object.values(m.progress),
+   ecLabels.map(k=>m.ec[k]),[m.ec.end,m.ecCarry.tail]]){
    for(const x of list){
      const w=new Uint32Array(x.buffer,x.byteOffset,x.byteLength/4);
      put(w.length);for(let i=0;i<w.length;i++)put(w[i])
    }
  }
- const meta=JSON.stringify([m.residual,m.loops,m.beats,m.endZ]);
+ const meta=JSON.stringify([m.residual,m.loops,m.beats,m.endZ,m.ec.reference,m.ec.paced,m.ec.apd,
+   m.ec.capture,m.ec.rest,m.ec.peak,m.ec.upstrokeTime,m.ec.dv,m.ecCarry.dt,m.ecCarry.scale,m.ecCarry.delays]);
  for(let i=0;i<meta.length;i++)put(meta.charCodeAt(i));
  return [a>>>0,b>>>0]
 }
@@ -48,6 +50,13 @@ function matchesNeutralReference(m,c){
  const check=neutralReferenceFingerprint(m);
  return check.every((x,i)=>x===c.fingerprint[i])
 }
+function referenceStatus(m){
+ const cell=m.ec.reference,cellConverged=cell?.converged===true;
+ const hemoConverged=Number.isFinite(m.residual)&&m.residual<=.0003;
+ return {converged:cellConverged&&hemoConverged,cellConverged,cellResidual:cell?.residual??Infinity,
+   hemoConverged,hemoResidual:m.residual,beats:cell?.beats??0,
+   reason:!cellConverged?'cell-unsettled':!hemoConverged?'circulation-unsettled':null}
+}
 function timing(controls=state){
  // The page explicitly requests its selected mechanical mode. Independent
  // historical pure-kernel calls that omit it still use the original V2.
@@ -65,7 +74,9 @@ function timing(controls=state){
      const m=processSolution(simulate(model(),c.seed),0);m.loops=c.loops;
      if(matchesNeutralReference(m,c)){result=m;neutralSeedStats.hits++}else neutralSeedStats.failed++
    }
-   memo.set(key,result??processSolution(simulate(model()),controls.dominance??0))
+   const reference=result??processSolution(simulate(model()),controls.dominance??0);
+   reference.referenceStatus=referenceStatus(reference);
+   memo.set(key,reference)
  }
  return memo.get(key)
 }

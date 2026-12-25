@@ -169,7 +169,7 @@ function initCombo(){
  $('wigToggle').onclick=()=>{
    if(state.panel===7){setPanel(6);return}
    if(state.panel===6&&priorMonitor===7){setPanel(7);return}
-   setPanel(state.panel===6?(comboOn()?0:priorMonitor):6)
+   setPanel(state.panel===6?(priorMonitor===8?8:comboOn()?0:priorMonitor):6)
  };
 }
 let priorMonitor=0;

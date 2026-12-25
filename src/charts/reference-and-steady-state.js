@@ -1,43 +1,54 @@
 // Separate experimental clock. Compare three non-overlapping time-weighted blocks.
 const steadLimits={hr:2,map:2,sv:2,co:.18,svr:.45,cvp:.45};
 const steadKeys=['hr','sbp','dbp','map','sv','co','ef','edv','cvp','svr','pap','pr'];
-function steadyKey(a){return JSON.stringify([a.rxSession?.revision||0,a.mechanicsMode||0,adultVariantKey(a.adultVariant),a.coronaryMode||'relative',a.scene,a.auto,a.onset,a.vent,a.respRate,a.effort,a.auto?null:a.hand])}
+const steadyCorKeys=['corLeft','corRight','corTone'];
+function steadyKey(a){return JSON.stringify([a.rxSession?.revision||0,a.mechanicsMode||0,adultVariantKey(a.adultVariant),a.coronaryMode||'relative',corEnabled(a.coronaryMode)?state.dominance:null,a.scene,a.auto,a.onset,a.vent,a.respRate,a.effort,a.auto?null:a.hand])}
 function steadyReset(a){
  a.track={key:steadyKey(a),rows:[],phase:0,born:a.start.sec,ready:false};
 }
 function steadyAdd(a,m){
  // A beat spanning two respiratory rates is a transition, not steady data.
- if(m.resp.steps||!rxEquilibrated(a.start.rx)||(a.start.rx?.length&&m.extrapolated)){steadyReset(a);return}
+ if(m.resp.steps||!rxEquilibrated(a.start.rx)||m.extrapolated){steadyReset(a);a.track.born=m.nextBody.sec;return}
  if(!a.track||a.track.key!==steadyKey(a))steadyReset(a);
  const b=a.track,dt=m.rr/1000,rate=m.breath?m.resp.hz:0;
  b.phase+=dt*rate;
- b.rows.push({...m.hemo,pr:m.pr,sec:m.nextBody.sec,phase:b.phase,dt,rate});
+ const cor=m.coronarySummary,extra=cor?{corLeft:cor.left,corRight:cor.right,corTone:cor.tone}:{};
+ const keys=cor?[...steadKeys,...steadyCorKeys]:steadKeys;
+ b.rows.push({...m.hemo,...extra,pr:m.pr,sec:m.nextBody.sec,phase:b.phase,dt,rate});
  while(b.rows.length>1&&b.rows[0].sec<m.nextBody.sec-65)b.rows.shift();
  b.ready=false;
- if(m.extrapolated||a.scene==='strain'&&m.control.t<30)return;
+ if(a.scene==='strain'&&m.control.t<30)return;
  const blocks=[],width=rate?(rate>.15?2:1):6;
  for(let i=0;i<3;i++){
    const end=(rate?b.phase:m.nextBody.sec)-i*width,begin=end-width;
-   let sum=0,avg=Object.fromEntries(steadKeys.map(k=>[k,0]));
+   let sum=0,covered=0,avg=Object.fromEntries(keys.map(k=>[k,0]));
    if(begin<(rate?0:b.born)-1e-7)return;
    for(const row of b.rows){
      const x=rate?row.phase:row.sec;
-     const w=Math.max(0,Math.min(x,end)-Math.max(begin,x-row.dt*(rate?row.rate:1)))/(rate?row.rate||1:1);
+     const span=Math.max(0,Math.min(x,end)-Math.max(begin,x-row.dt*(rate?row.rate:1)));
+     const w=span/(rate?row.rate||1:1);
      if(w<=0)continue;
-     if(steadKeys.some(k=>!Number.isFinite(row[k])))return;
-     sum+=w;for(const k of steadKeys)avg[k]+=w*row[k]
+     covered+=span;
+     if(keys.some(k=>!Number.isFinite(row[k])))return;
+     sum+=w;for(const k of keys)avg[k]+=w*row[k]
    }
-   if(sum<1)return;
-   for(const k of steadKeys)avg[k]/=sum;
+   if(sum<1||covered<width-1e-7)return;
+   for(const k of keys)avg[k]/=sum;
    blocks.push(avg)
  }
  if(!Object.entries(steadLimits).every(([k,d])=>{const v=blocks.map(r=>r[k]);return Math.max(...v)-Math.min(...v)<=d}))return;
+ // Model-specific convergence thresholds, not human reference ranges.
+ if(cor&&!steadyCorKeys.every(k=>{
+   const values=blocks.map(r=>r[k]),mean=values.reduce((s,x)=>s+x,0)/values.length;
+   const limit=k==='corTone'?.03:Math.max(2.5,.02*Math.abs(mean));
+   return Math.max(...values)-Math.min(...values)<=limit
+ }))return;
  b.ready=true;b.avg=blocks[0]
 }
 function steadyLabel(){
  const a=bodySim;
  if(!a.track||a.track.key!==steadyKey(a))steadyReset(a);
- const rest=!a.mechanicalReferenceChanged&&a.rest.residual<=.0003&&!corEnabled(a.coronaryMode)&&!a.start.rx?.length&&a.scene==='rest'&&a.auto&&!a.vent&&a.onset===0&&a.track.born===0&&a.start.sec<18;
+ const rest=!a.mechanicalReferenceChanged&&a.rest.referenceStatus?.converged===true&&!corEnabled(a.coronaryMode)&&!a.start.rx?.length&&a.scene==='rest'&&a.auto&&!a.vent&&a.onset===0&&a.track.born===0&&a.start.sec<18;
  const ok=(rest||a.track.ready)&&!tm.extrapolated;
  const label=tm.extrapolated?epLang('外推','Outside range'):ok?(tm.breath?epLang('周期稳态','Periodic'):epLang('已达稳态','Steady')):a.scene==='strain'?epLang('瞬态 / 恢复','Transient'):epLang('调节中','Settling');
  const btn=$('steadyBtn');btn.classList.toggle('settled',ok);
@@ -47,6 +58,9 @@ function steadyLabel(){
 function steadyTrial(a){
  const sustained=a.start.rx?.filter(x=>x.rate>0).map(rxPlateau);
  startExperiment(false,a);
+ // A matched arm may only claim a settled initial reference if the combined
+ // circulation/cell convergence check verified it.
+ if(a.rest.referenceStatus?.converged!==true)return null;
  if(sustained?.length)a.start.rx=sustained;
  while(a.start.sec<100){
   const m=solveBody(a,true);commitBody(m,null,a);
@@ -91,8 +105,11 @@ function steadyCompare(){
  read('steadyContext',(a.auto?lang('自动调节','Auto'):lang('当前手动设定','Current manual settings'))+'  ·  '+lang('运动负荷 ','Effort ')+a.effort+'%  ·  '+lang('呼吸联动','Breathing')+' '+(a.vent?lang('开','on'):lang('关','off'))+' · '+settings+' · '+mechanicsCaption(a.mechanicsMode??0)+' · '+adultVariantName(a.adultVariant)+rxCompareCaption(a));
  read('steadyAbout',lang('两组分别从共用机械模式和各自成人预设的收敛静息状态独立推演，沿用当前调节模式和设置。显示末段时间加权均值，差值为 B − A。深呼吸始终开启呼吸联动。Valsalva 属于短暂刺激，仅观察恢复过程。','Each run starts independently from the converged resting circulation of its own adult preset under the selected mechanics and retains current controls. Final time-weighted means and B − A are shown. Deep breathing always cycles. Valsalva is transient and excluded.'));
  read('steadyHow',lang('如何判断稳态','How stability is assessed'));
- read('steadyRules',lang('连续比较 3 段均值，每段 6 秒。开启呼吸时每段取 2 个完整呼吸周期，呼吸频率 ≤ 9 次/分时取 1 个。三段间 HR、MAP、SV 的极差分别不超过 2 bpm、2 mmHg、2 mL，CO、SVR、CVP 分别不超过 0.18 L/min、0.45 WU、0.45 mmHg。初始静息由预先收敛的循环给出。对比推演至少 30 秒，100 秒仍未收敛或超出范围则不报告。以上为教学模型的数值判据。','Compare three consecutive 6 s means, or two full breaths per block (one at ≤9 breaths/min). Max ranges for HR, MAP and SV are 2 bpm, 2 mmHg and 2 mL. CO, SVR and CVP limits are 0.18 L/min, 0.45 WU and 0.45 mmHg. Initial rest is pre-equilibrated. Trials run for 30–100 s. Unsettled or extrapolated results are withheld. These are numerical teaching criteria.'));
- if(corEnabled(a.coronaryMode))$('steadyAbout').textContent+=lang(' 两组沿用同一冠脉实验模式；SVR 为非冠外周床阻力。',' Both arms retain the selected coronary mode; SVR denotes noncoronary bed resistance.');
+ read('steadyRules',lang('连续比较 3 段均值，每段 6 秒。开启呼吸时每段取 2 个完整呼吸周期，呼吸频率 ≤ 9 次/分时取 1 个。三段间 HR、MAP、SV 的极差分别不超过 2 bpm、2 mmHg、2 mL，CO、SVR、CVP 分别不超过 0.18 L/min、0.45 WU、0.45 mmHg。初始静息同时核实细胞与循环收敛；任一未核实则不报告该组。对比推演至少 30 秒，100 秒仍未收敛或超出范围则不报告。以上为教学模型的数值判据。','Compare three consecutive 6 s means, or two full breaths per block (one at ≤9 breaths/min). Max ranges for HR, MAP and SV are 2 bpm, 2 mmHg and 2 mL. CO, SVR and CVP limits are 0.18 L/min, 0.45 WU and 0.45 mmHg. Initial rest requires verified convergence of both the cell and circulation. Trials run for 30–100 s. Unverified initial references, unsettled or extrapolated results are withheld. These are numerical teaching criteria.'));
+ if(corEnabled(a.coronaryMode)){
+   $('steadyAbout').textContent+=lang(' 两组沿用同一冠脉实验模式；SVR 为非冠外周床阻力。改换优势型是解剖对照，不是体内瞬时变化；受移交的供血区连同其模型储血重新分配，循环总量不变，重新评定稳态。',' Both arms retain the selected coronary mode; SVR denotes noncoronary bed resistance. A dominance change compares anatomies, not a physiological event: the transferred territory carries its modeled blood storage, conserving circuit volume, and stability is assessed anew.');
+   $('steadyRules').textContent+=lang(' 定量冠脉实验另要求左右冠净流量的三段均值极差各不超过 2.5 mL/min 或其平均值的 2%（取较大者），冠床阻力系数极差不超过 0.03。',' Quantitative coronary modes also require each artery’s net-flow block means to span no more than the greater of 2.5 mL/min and 2% of their mean, and coronary tone to span no more than 0.03.')
+ };
  const units=['bpm','mmHg','mmHg','mmHg','mL','L/min','%','mL','mmHg','WU','mmHg','ms'];
  const labels=['HR','SBP','DBP','MAP','SV','CO','LVEF','LVEDV','CVP','SVR','mPAP','PR'];
  function render(){
@@ -112,7 +129,7 @@ function steadyCompare(){
     const n=k==='co'?2:1;
     return [labels[i]+' <small>'+units[i]+'</small>',p?p[k].toFixed(n):'—',q?q[k].toFixed(n):'—',p&&q?signed(Number(q[k].toFixed(n))-Number(p[k].toFixed(n)),n):'—']
    }));
-   read('steadyMissing',p&&q?'':lang('— 未达到稳态或超出模型范围','— Unsettled or outside model range'))
+   read('steadyMissing',p&&q?'':lang('— 初始参考未核实、未达到稳态或超出范围','— Unverified initial reference, unsettled, or outside model range'))
  }
  function pair(first){
    const k=a.scene==='strain'?'rest':a.scene;
@@ -128,11 +145,19 @@ function steadyCompare(){
 function jumpSteady(){
  const a=bodySim;
  if(a.start.rx?.length&&!rxEquilibrated(a.start.rx)){rxSettle();return}
- if(tm.extrapolated||a.track?.ready)return;
+ if(a.track?.ready)return;
  cancelRange();stopSounds();
  const end=a.start.sec+100;
  let m=tm,n=0;
- while(!a.track?.ready&&a.start.sec<end&&!m.extrapolated){
+ // A brief excursion outside the example band is not a numerical failure
+ // or proof of non-convergence. Keep the original stimulus and let feedback
+ // recover, if it can. The steady tracker excludes out-of-range windows.
+ // Stop on non-finite state / a clock that cannot advance, or the same
+ // bounded 100-second budget; retain the outside-range status if ongoing.
+ while(!a.track?.ready&&a.start.sec<end){
+   const u=m.nextBody;
+   if(!u||!Number.isFinite(u.sec)||u.sec<=a.start.sec||!Number.isFinite(u.hemo.map)||!u.z.every(Number.isFinite)||
+      (m.ecCarry?.end&&!m.ecCarry.end.every(Number.isFinite)))break;
    commitBody(m,n?profiles(m):trace);n++;m=solveBody()
  }
  state.clock=Math.floor(state.clock)+n+mod(state.clock);
@@ -145,21 +170,21 @@ function intervalLabels(m){
  const delta=m.hr-m.baseHr;
  if(!m.extrapolated)read('effect',state.lock?epLang('已固定至基准','Locked'):delta?'Δ '+(delta>0?'+':'')+delta+' bpm':m.breath?epLang('呼吸','Resp.'):'' );
  const ready=bodySim.track?.ready;
- $('jumpSteady').disabled=!!ready||!!m.extrapolated&&!bodySim.start.rx?.length;
+ $('jumpSteady').disabled=!!ready;
  read('jumpSteady',bodySim.start.rx?.length?rxLimitLabel():epLang('直达稳态','Settle now'));
- $('jumpSteady').title=bodySim.start.rx?.length?rxJumpHint():epLang('保持当前输入，逐搏快进至稳态，最多推演 100 秒。','Advance up to 100 simulated seconds with current inputs until stable.');
+ $('jumpSteady').title=bodySim.start.rx?.length?rxJumpHint():epLang('保持当前输入，逐搏快进至稳态，最多推演 100 秒；短暂外推不算稳态样本。','Advance up to 100 simulated seconds with current inputs; transient extrapolations are not steady samples.');
 }
 // The axes depend on panel settings, not playback time.
 let axisSignature;
 function axisNotes(){
- const signature=[document.documentElement.lang,state.panel,lab.focus,lab.plot,bodySim.page,us.wave].join('/');
+ const signature=[document.documentElement.lang,state.panel,lab.focus,lab.plot,bodySim.page,us.wave,bodySim.rest?.referenceStatus?.converged===true].join('/');
  if(axisSignature===signature)return;
  axisSignature=signature;
  const l=epLang, time=l('时间','Time')+' (ms)',v=l('电压','Voltage')+' (mV)';
  const timing=lab.focus===0||lab.focus===1?l('心电 (mV) / 激活度 (0–1)','ECG (mV) / activation (0–1)'):lab.focus===2||lab.focus===3?l('流量 (mL/s) / 开度 (0–1)','Flow (mL/s) / opening (0–1)'):l('上 · 相对张力 / 下 · 开度 (0–1)','Tension (rel.) / opening (0–1)');
  const labels=[
  [time,v],[time,timing],lab.plot?[l('容积','Volume')+' (mL)',l('压力','Pressure')+' (mmHg)']:[time,l('压力','Pressure')+' (mmHg)'],
- [l('时间','Time')+' (s)',l('各行指标，虚线为静息值','Row units, dashed = rest')],
+ [l('时间','Time')+' (s)',bodySim.rest?.referenceStatus?.converged===true?l('各行指标，虚线为静息值','Row units, dashed = rest'):l('各行指标，静息参考未核实','Row units, resting reference unverified')],
  [time,l('流量','Flow')+' (mL/s)'],[time,l('相对血流 (均值 1×)','Relative flow (mean 1×)')],
  [time,l('各行单位见左侧','Units at left')],[time,l('膜电位','Vm')+' (mV)']];
  const fmt=pair=>'X · '+pair[0]+'     Y · '+pair[1];

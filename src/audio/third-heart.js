@@ -28,7 +28,11 @@ function s3Refresh(h){
  read('s3Jump',l('定位 S₃ ↗','Find S₃ ↗'));
  read('s3Reading',e?'A₂ → S₃   '+Math.round(f.delta)+' ms':
   f?.reason==='age'?l('仅在参照成人演示','Reference adult only'):
-  f?.reason?l('本搏缺少独立充盈窗口','No separate filling window'):
+  f?.reason==='pair'?l('缺少完整关瓣对','Incomplete closure pair'):
+  f?.reason==='pWindow'?l('接近或跨越下一 P 波，未判定 S₃','S₃ not assessed near/across next P'):
+  f?.reason==='s2Window'?l('超出本示教与第二心音的间隔窗','Outside teaching S₂ timing window'):
+  f?.reason==='noOpening'?l('本搏未找到射血后的二尖瓣开放','No post-ejection mitral opening this beat'):
+  f?.reason?l('未识别到独立的快速充盈减速段','Distinct early-filling deceleration not resolved'):
   l('本搏充盈减速较弱','Filling deceleration too weak'));
  read('s3Flow',f&&!f.reason?l('E 峰 ','E peak ')+Math.round(f.peak)+' mL/s · '+l('减速 ','Slowing ')+f.dec.toFixed(1)+' L/s²':'');
  $('s3Reading').classList.toggle('present',!!e)

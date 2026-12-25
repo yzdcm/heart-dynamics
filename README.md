@@ -1,20 +1,21 @@
-# 心脏动力学 V2.5
+# 心脏动力学 V2.5.1（V2.5 修复版）
 
 **简体中文** | [English](README.en.md)
 
 **[在线体验 / Launch interactive demo](https://yzdcm.github.io/heart-dynamics/)**
 
-直接打开 [心脏动力学-V2.5.html](心脏动力学-V2.5.html)，无需安装、登录或联网下载模型。
+直接打开 [心脏动力学-V2.5.1.html](心脏动力学-V2.5.1.html)，无需安装、登录或联网下载模型。
 
 V2.3 历史基线：心包与室间隔双室机械耦合默认启用，保留旧对照；增加成人变异与可选超声声窗。整合重复 DOM 更新优化和受严密门控的精确中性参考缓存。核显复验有慢帧改善信号，冷开未证实提速，最终优化未复测 RTX 或真实苹果设备。
 
-V2.5 新增代表性心室肌细胞的兴奋–收缩耦联、膜电流/钙循环/肌丝可视化、主动应力驱动双室压力，以及条件性第三心音示教。保留 V2.3 及历史版本。该版本已进行数值与交互测试，但独立审查发现快速变频、力–频关系、部分参考搏与交互/超声问题，修复正在进行；不用于临床。
+V2.5.1 是 V2.5 的修复发行版，修复15项确认问题（另有2项相邻程序问题），包括变频历史、力–频响应、参考搏收敛、药理基准、冠脉切换守恒、超声切面及心音事件调度。233组血流动力学场景、13,202搏、18,807,499采样点完成数值验收。双GPU配对实测三个主要界面 rAF p95 变化不超过0.10ms；103 bpm 冷参考因严格收敛检查增加约35–37ms。保留安静呼吸S2及极端组合右室瓣口时相的校准局限，不强行钳制生理极端值。仅教学用。
 
 ## 版本记录 / Version history
 
 | 版本 / Version | 变化 / Changes | SHA-256 |
 |---|---|---|
-| [心脏动力学-V2.5.html](心脏动力学-V2.5.html) | 兴奋–收缩耦联与第三心音示教；已知问题待修 | `c1ac1694ff0ab47300d6090f9dce28a2013e175129851af331b3a9e6d93eb9ba` |
+| [心脏动力学-V2.5.1.html](心脏动力学-V2.5.1.html) | V2.5 修复版 / Maintenance release | `27b332ebd11a1023a98c162b416ffdd9e2d9f14ed467dd8e58e992aef119e861` |
+| [心脏动力学-V2.5.html](心脏动力学-V2.5.html) | V2.5原始发行（历史基线） | `c1ac1694ff0ab47300d6090f9dce28a2013e175129851af331b3a9e6d93eb9ba` |
 | [心脏动力学-V2.3.html](心脏动力学-V2.3.html) | 双室机械、成人变异、声窗及性能优化 | `60e62fe262c4da95c084255d94be3aa4c2852bccb3a854e4cce9964474ab7732` |
 | [心脏动力学-V2.2.html](心脏动力学-V2.2.html) | 药理学实验扩展 | `6c00d91919378a6ba899ec84b023b178d4b259713ef9cc8a1eee9a569ac7b6e1` |
 | [心脏动力学-V2.1.html](心脏动力学-V2.1.html) | 冠脉与生理、超声扩展 | `5ae416fcda84d28b6bcf36f8170e91b8a6bcc8111b8d90a13a6c5e3e6cb9112c` |
@@ -24,6 +25,7 @@ V2.5 新增代表性心室肌细胞的兴奋–收缩耦联、膜电流/钙循�
 
 ## 技术报告与验证 / Technical reports and verification
 
+- [V2.5.1 修复技术报告与验收 / Maintenance technical report and verification](docs/V2.5_REPAIR_VERIFICATION.md)
 - [V2.5 技术报告 / Technical report](docs/TECHNICAL_REPORT_V2.5.md)
 - [V2.1 冠脉与生理、超声扩展](docs/V2_IMPROVEMENT_CANDIDATE.md)
 - [V2.2 药理学实验扩展](docs/V2_PHARMACOLOGY_CANDIDATE.md)

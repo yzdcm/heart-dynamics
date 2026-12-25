@@ -1,0 +1,132 @@
+{
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+  "file": "心脏动力学-V2.5.1.html",
+  "ref": {
+    "prev": {
+      "hr": 80,
+      "map": 96.380131903033,
+      "co": 6.011035442173357,
+      "svr": 14.5,
+      "pr": 161.0936303783637
+    },
+    "now": {
+      "sec": 0,
+      "hr": 90,
+      "map": 97.36362499197793,
+      "steady": false,
+      "extrap": false,
+      "ce": null,
+      "delta": "—",
+      "status": ""
+    },
+    "got": {
+      "sec": 0,
+      "hr": 90,
+      "map": 97.36362499197793,
+      "steady": false,
+      "extrap": false,
+      "ref": {
+        "hr": 80,
+        "map": 96.380131903033,
+        "co": 6.011035442173357,
+        "pr": 161.0936303783637,
+        "svr": 14.5
+      },
+      "ce": 0,
+      "delta": "Δ +10",
+      "status": "Paused. Play or advance 10 s to observe the response."
+    }
+  },
+  "settle": {
+    "sec": 38.56337965089251,
+    "hr": 107,
+    "map": 124.19123109364259,
+    "steady": true,
+    "extrap": false,
+    "ref": {
+      "hr": 80,
+      "map": 96.380131903033,
+      "co": 6.011035442173357,
+      "pr": 161.0936303783637,
+      "svr": 14.5
+    },
+    "ce": 4,
+    "delta": "Δ +27",
+    "status": "Infusion and circulation settled"
+  },
+  "zero": [
+    {
+      "before": {
+        "sec": 0,
+        "hr": 19,
+        "map": 57.7070136414903,
+        "steady": false,
+        "extrap": true,
+        "ce": null,
+        "delta": "Δ +27",
+        "status": "Infusion and circulation settled"
+      },
+      "after": {
+        "sec": 0,
+        "hr": 19,
+        "map": 57.7070136414903,
+        "steady": false,
+        "extrap": true,
+        "ref": {
+          "hr": 80,
+          "map": 96.380131903033,
+          "co": 6.011035442173357,
+          "pr": 161.0936303783637,
+          "svr": 14.5
+        },
+        "ce": 0,
+        "delta": "Δ -61",
+        "status": "Outside the model range. Interpret direction only."
+      },
+      "net": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rateLocked": false
+    },
+    {
+      "before": {
+        "sec": 0,
+        "hr": 191,
+        "map": 98.8924754507405,
+        "steady": false,
+        "extrap": true,
+        "ce": null,
+        "delta": "Δ -61",
+        "status": "Outside the model range. Interpret direction only."
+      },
+      "after": {
+        "sec": 0,
+        "hr": 191,
+        "map": 98.8924754507405,
+        "steady": false,
+        "extrap": true,
+        "ref": {
+          "hr": 80,
+          "map": 96.380131903033,
+          "co": 6.011035442173357,
+          "pr": 161.0936303783637,
+          "svr": 14.5
+        },
+        "ce": 0,
+        "delta": "Δ +111",
+        "status": "Outside the model range. Interpret direction only."
+      },
+      "net": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rateLocked": false
+    }
+  ],
+  "exceptions": []
+}

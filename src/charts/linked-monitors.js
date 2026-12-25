@@ -408,12 +408,22 @@ function compareTable(){
  const hr=tm.hr;
  const get=(sym,vagus,bias=0)=>timing({...state,bpm:hr,sym,vagus,bias,lock:true,breath:false,mechanicsMode:bodySim.mechanicsMode??0,adultVariant:adultVariantKey(bodySim.adultVariant)});
  const ms0=[get(0,0),get(1,0),get(0,1),get(tm.rx?.sympathetic??state.sym,tm.rx?.vagal??state.vagus,state.bias)];
- const row=(title,fn)=>[title,...ms0.map(m=>fn(m,m.beats[0]))];
- $('compareTitle').textContent=epLang('各组固定在 '+hr+' 次/分，使用同一静息负荷与所选机械机制。心肌增益以基准为 100%。','All groups use '+hr+' bpm, matched resting loads and the selected mechanics. Reference myocardial gain is 100%.');
- if(tm.rx)$('compareTitle').textContent+=epLang(' 当前列含心脏受体效应，不含药物的血管负荷变化。',' Current includes cardiac receptor effects at fixed vascular load.');
- $('comparisonTable').innerHTML=htmlTable(['参数','基准','交感增强','迷走增强','当前设定'],[
+ // A finite but unsettled reference is NOT a periodic beat. Withhold the
+ // entire corresponding column; matched-rate gains also need a valid base.
+ const refOK=m=>m.referenceStatus?.converged===true;
+ const l=epLang,names=[l('基准','Reference'),l('交感增强','Sympathetic'),l('迷走增强','Vagal'),l('当前设定','Current')];
+ const row=(title,fn)=>[title,...ms0.map(m=>refOK(m)?fn(m,m.beats[0]):'—')];
+ const relGain=(m,k)=>{
+   const base=ms0[0][k],v=m[k];
+   return refOK(ms0[0])&&Number.isFinite(base)&&base>0&&Number.isFinite(v)?ratefmt(v/base):'—'
+ };
+ const unavailable=ms0.flatMap((m,i)=>refOK(m)?[]:[names[i]+' ('+(m.referenceStatus?.reason==='cell-unsettled'?l('细胞未收敛','cell unsettled'):m.referenceStatus?.reason==='circulation-unsettled'?l('循环未收敛','circulation unsettled'):l('收敛未核实','convergence unverified'))+')']);
+ $('compareTitle').textContent=l('各组固定在 '+hr+' 次/分，使用同一静息负荷、成人预设及所选机械机制。各收缩增益相对本表同频基准归一化为100%；不改变压力标尺。','All groups use '+hr+' bpm, matched resting loads, adult exemplar and mechanics. Each contraction gain is relative to its matched-rate reference (100%); pressure scaling is unchanged.');
+ if(tm.rx)$('compareTitle').textContent+=l(' 当前列含心脏受体效应，不含药物的血管负荷变化。',' Current includes cardiac receptor effects at fixed vascular load.');
+ if(unavailable.length)$('compareTitle').textContent+=l(' — 未核实周期稳态的组不报告数值：',' — No values for references without verified periodic convergence: ')+unavailable.join(' · ');
+ $('comparisonTable').innerHTML=htmlTable([l('参数','Metric'),...names],[
    row('PR 间期',m=>ms(m.pr)),row('房室结传导时间',m=>ms(m.nodal)),row('房室结有效不应期',m=>ms(m.erp)),
-   row('心房主动弹性增益',m=>ratefmt(m.atrStrength)),row('左室主动弹性增益',m=>ratefmt(m.lvStrength)),row('右室主动弹性增益',m=>ratefmt(m.rvStrength)),
+   row(l('心房收缩相对增益','Relative atrial gain'),m=>relGain(m,'atrStrength')),row(l('左室主动应力相对增益','Relative LV active stress'),m=>relGain(m,'lvStrength')),row(l('右室主动应力相对增益','Relative RV active stress'),m=>relGain(m,'rvStrength')),
    row('左室主动张力衰减时长',m=>ms(m.ec.relax)),
    row('左室最大升压速率 <small>mmHg/s</small>',(m,h)=>Math.round(h.lvRise)),row('左室最大降压速率 <small>mmHg/s</small>',(m,h)=>Math.round(h.lvFall)),
    row('左室舒张末容积 <small>mL</small>',(m,h)=>h.comparable?fixed(h.lvEDV):'—'),row('左室收缩末容积 <small>mL</small>',(m,h)=>h.comparable?fixed(h.lvESV):'—'),
@@ -429,8 +439,9 @@ function neuroSettings(m){
  const gain=x=>x>1?'pos':x<1?'neg':'';
  $('strengths').innerHTML=[
   a(state.lock?'解除后预计':'实际心率',(state.lock?m.modulatedHr:m.hr)+' bpm'),a('房室结传导',ms(m.nodal)),
-  a('心房收缩增益',ratefmt(m.atrStrength),gain(m.atrStrength)),a('结区不应期',ms(m.erp)),
-  a('左室收缩增益',ratefmt(m.lvStrength),gain(m.lvStrength)),a('右室收缩增益',ratefmt(m.rvStrength),gain(m.rvStrength)),
+  a(epLang('心房主动弹性系数','Atrial elastance factor'),m.atrStrength.toFixed(2)+'×',gain(m.atrStrength)),a('结区不应期',ms(m.erp)),
+  a(epLang('左室主动应力峰值','LV peak active stress'),Number.isFinite(m.lvStrength)?(m.lvStrength*ecRefStress).toFixed(1)+' kPa':'—'),
+  a(epLang('右室主动应力峰值','RV peak active stress'),Number.isFinite(m.rvStrength)?(m.rvStrength*ecRefStress).toFixed(1)+' kPa':'—'),
   a('左室张力衰减',ms(m.ec.relax)),a('每搏量',m.beats[0].comparable?fixed(m.beats[0].av.sum)+' mL':'—')
  ].join('')
 }
@@ -484,17 +495,31 @@ function toggleRange(){
 }
 function fineStep(dt){
  setRunning(false);
- state.clock+=dt/tm.rr;
- if(state.loop===4){
-   const {a,b}=windowFor(tm,null,4),t=recoveryLoopTime(mod(state.clock)*tm.rr,tm);
-   if(t<a||t>b)cancelRange();
-   invalidate();return
+ if(state.loop>=0){
+   advancePreviewClock(dt);invalidate();return
  }
- const f=frame(state.clock,tm),pos=windowFor(tm,f.h,lab.focus);
- if(f.t<pos.a||f.t>pos.b)cancelRange();
+ advanceBodyClock(dt);
+ if(lab.focus>=0){
+   const f=frame(state.clock,tm),pos=windowFor(tm,f.h,lab.focus);
+   if(f.t<pos.a||f.t>pos.b)cancelRange()
+ }
  invalidate()
 }
+function stepHints(){
+ const l=epLang;
+ const preview=l('在循环内只重复观察，不推进生理状态。','Inside a loop, replay inspection only; physiology does not advance.');
+ for(const id of ['milliBack','apMinus','ionPrev']){
+   const e=$(id);e.title=l('后退最多到本搏 P 波起点；不可倒退到上一搏。','Backward stops at current P onset; previous beats cannot be rewound.')+' '+preview;
+   e.setAttribute('aria-description',e.title)
+ }
+ for(const id of ['milliNext','apPlus','ionNext']){
+   const e=$(id);e.title=l('向前跨过 P 波起点时进入下一实际模拟搏。','Stepping forward across P onset advances one simulated beat.')+' '+preview;
+   e.setAttribute('aria-description',e.title)
+ }
+}
 function initPanels(){
+ stepHints();
+ new MutationObserver(stepHints).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  all('[data-panel]').forEach(b=>b.onclick=()=>setPanel(+b.dataset.panel));
  all('[data-event]').forEach(b=>b.onclick=()=>focusEvent(+b.dataset.event));
  all('[data-plot]').forEach(b=>b.onclick=()=>{lab.plot=+b.dataset.plot;syncPanels();invalidate()});
@@ -595,8 +620,8 @@ for(let k=0;k<2;k++)$('perfPeak'+k).onclick=()=>{
 };
 perfCanvas.onkeydown=e=>{
  if(['ArrowLeft','ArrowRight'].includes(e.key)){
-   e.stopPropagation();e.preventDefault();setRunning(false);
-   state.clock+=(e.key==='ArrowLeft'?-1:1)/tm.rr;invalidate()
+   e.stopPropagation();e.preventDefault();
+   fineStep(e.key==='ArrowLeft'?-1:1)
  }
 }
 

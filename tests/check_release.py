@@ -12,10 +12,10 @@ def main():
     ap.add_argument('--syntax-check',action='store_true',help='also run Node syntax checks')
     args=ap.parse_args()
     version=(ROOT/'VERSION').read_text('ascii').strip()
-    require(re.fullmatch(r'V[1-9][0-9]*(?:\.[1-9][0-9]*)?',version),'invalid product version')
+    require(re.fullmatch(r'V[1-9][0-9]*(?:\.[0-9]+){0,2}',version),'invalid product version')
     name='心脏动力学-'+version+'.html'
     entries={}
-    release_pattern=r'([0-9a-f]{64})  (心脏动力学-V[1-9][0-9]*(?:\.[1-9][0-9]*)?\.html)'
+    release_pattern=r'([0-9a-f]{64})  (心脏动力学-V[1-9][0-9]*(?:\.[0-9]+){0,2}\.html)'
     for line in (ROOT/'release.sha256').read_text(encoding='utf-8').splitlines():
         match=re.fullmatch(release_pattern,line)
         require(match and match[2] not in entries,'invalid or duplicate release checksum')

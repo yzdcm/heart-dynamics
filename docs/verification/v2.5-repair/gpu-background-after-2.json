@@ -1,0 +1,7 @@
+{
+  "utc": "2026-12-25T03:24:26.8605867Z",
+  "note": "Post-test spot check only, not concurrent per-arm telemetry. Integer GPU engine utilization counters.",
+  "count": 394,
+  "max": 0.0,
+  "nonzero": []
+}

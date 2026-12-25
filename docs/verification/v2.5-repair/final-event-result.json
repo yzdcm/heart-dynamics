@@ -1,0 +1,1787 @@
+{
+  "candidate": {
+    "tri": [
+      {
+        "p": "a4",
+        "dz": 0,
+        "depth": 17,
+        "hits": [
+          {
+            "hits": 1500,
+            "peaks": [
+              [
+                "s′",
+                5.1979578431180595
+              ],
+              [
+                "e′",
+                -3.6560733182046206
+              ],
+              [
+                "a′",
+                -2.070743639684212
+              ]
+            ]
+          },
+          {
+            "hits": 1500,
+            "peaks": [
+              [
+                "s′",
+                5.058017862476769
+              ],
+              [
+                "e′",
+                -3.537905438712271
+              ],
+              [
+                "a′",
+                -1.9111765991813523
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "p": "a4",
+        "dz": 12,
+        "depth": 17,
+        "hits": [
+          {
+            "hits": 0,
+            "peaks": []
+          },
+          {
+            "hits": 0,
+            "peaks": []
+          }
+        ]
+      },
+      {
+        "p": "ivc",
+        "dz": 0,
+        "depth": 14,
+        "hits": [
+          {
+            "hits": 0,
+            "peaks": []
+          },
+          {
+            "hits": 0,
+            "peaks": []
+          }
+        ]
+      },
+      {
+        "p": "a4",
+        "dz": 12,
+        "depth": 8,
+        "hits": [
+          {
+            "hits": 0,
+            "peaks": []
+          },
+          {
+            "hits": 0,
+            "peaks": []
+          }
+        ]
+      },
+      {
+        "p": "a4",
+        "dz": 12,
+        "depth": 18,
+        "hits": [
+          {
+            "hits": 0,
+            "peaks": []
+          },
+          {
+            "hits": 0,
+            "peaks": []
+          }
+        ]
+      }
+    ],
+    "filling": [
+      {
+        "bpm": 40,
+        "s": {
+          "off": 624.5,
+          "delta": 188,
+          "eTime": 586.5,
+          "peak": 424.4723824812754,
+          "dec": 3.8624759234843453,
+          "score": 1639.5143575179645,
+          "audible": false,
+          "weight": 0.57
+        },
+        "pair": {
+          "e": 299,
+          "a": 2457,
+          "ratio": 2.410804800758249,
+          "eTime": -913,
+          "aTime": 166,
+          "eValue": 425.8310135364908,
+          "aValue": 176.63438093476415
+        },
+        "label": "Filling deceleration too weak",
+        "previousCandidate": {
+          "off": 625,
+          "delta": 187.5,
+          "eTime": 587,
+          "peak": 425.8310135364908,
+          "dec": 3.8638394735427966,
+          "score": 1645.34267916103,
+          "audible": false,
+          "weight": 0.57
+        }
+      },
+      {
+        "bpm": 80,
+        "s": {
+          "off": 654.5,
+          "delta": 153.5,
+          "eTime": 617,
+          "peak": 496.0750086391532,
+          "dec": 4.1959408002024166,
+          "score": 2081.5013687097894,
+          "audible": true,
+          "weight": 0.6538241822517592
+        },
+        "pair": {
+          "e": 232,
+          "a": 810,
+          "ratio": 2.1421931204809406,
+          "eTime": -133,
+          "aTime": 156,
+          "eValue": 496.0750081839276,
+          "aValue": 231.57342979075318
+        },
+        "label": "A₂ → S₃   154 ms",
+        "previousCandidate": {
+          "off": 654.5,
+          "delta": 153.5,
+          "eTime": 617,
+          "peak": 496.0750081839276,
+          "dec": 4.195940800495623,
+          "score": 2081.501366945142,
+          "audible": true,
+          "weight": 0.6538241804041257
+        }
+      },
+      {
+        "bpm": 88,
+        "s": {
+          "off": 627.8325779792056,
+          "delta": 141.96214342841904,
+          "eTime": 593.841642228739,
+          "peak": 505.34416002719513,
+          "dec": 4.366654047889604,
+          "score": 2206.6631219601236,
+          "audible": true,
+          "weight": 0.8064635957953696
+        },
+        "pair": {
+          "e": 216,
+          "a": 703,
+          "ratio": 2.128375822399198,
+          "eTime": -87.97653958944477,
+          "aTime": 155.45854438816318,
+          "eValue": 505.32631459063174,
+          "aValue": 237.42344245435274
+        },
+        "label": "A₂ → S₃   142 ms",
+        "previousCandidate": {
+          "off": 627.8325779792056,
+          "delta": 141.96214342841904,
+          "eTime": 593.841642228739,
+          "peak": 505.32631459063174,
+          "dec": 4.366631905878427,
+          "score": 2206.574008171412,
+          "audible": true,
+          "weight": 0.806349146983337
+        }
+      },
+      {
+        "bpm": 90,
+        "s": {
+          "off": 621.1894052973513,
+          "delta": 139.43028485757122,
+          "eTime": 588.2058970514742,
+          "peak": 506.93066774525954,
+          "dec": 4.400615112600596,
+          "score": 2230.8067575205005,
+          "audible": true,
+          "weight": 0.8371732138803937
+        },
+        "pair": {
+          "e": 213,
+          "a": 681,
+          "ratio": 2.1228285554361275,
+          "eTime": -78.46076961519373,
+          "aTime": 155.4222888555722,
+          "eValue": 506.91241979474887,
+          "aValue": 238.79103119121436
+        },
+        "label": "A₂ → S₃   139 ms",
+        "previousCandidate": {
+          "off": 621.1894052973513,
+          "delta": 139.43028485757122,
+          "eTime": 588.2058970514742,
+          "peak": 506.91241979474887,
+          "dec": 4.400640258415276,
+          "score": 2230.7392020394764,
+          "audible": true,
+          "weight": 0.8370883853197735
+        }
+      },
+      {
+        "bpm": 100,
+        "s": {
+          "reason": "pWindow"
+        },
+        "pair": {
+          "e": 200,
+          "a": 588,
+          "ratio": 2.0908377165489127,
+          "eTime": -39.50000000000364,
+          "aTime": 154.5,
+          "eValue": 511.43408813543243,
+          "aValue": 244.6072615236698
+        },
+        "label": "S₃ not assessed near/across next P",
+        "previousCandidate": {
+          "reason": "pWindow"
+        }
+      },
+      {
+        "bpm": 120,
+        "s": {
+          "reason": "pWindow"
+        },
+        "pair": {
+          "e": 187,
+          "a": 478,
+          "ratio": 1.9935271270812394,
+          "eTime": 6,
+          "aTime": 151.5,
+          "eValue": 507.5213551144614,
+          "aValue": 254.58462451801847
+        },
+        "label": "S₃ not assessed near/across next P",
+        "previousCandidate": {
+          "reason": "pWindow"
+        }
+      },
+      {
+        "bpm": 160,
+        "s": {
+          "reason": "noOpening"
+        },
+        "pair": {
+          "e": 180,
+          "a": 407,
+          "ratio": 1.6832821318280025,
+          "eTime": 29,
+          "aTime": 142.5,
+          "eValue": 455.41740485321594,
+          "aValue": 270.55322232800273
+        },
+        "label": "No post-ejection mitral opening this beat",
+        "previousCandidate": {
+          "reason": "noOpening"
+        }
+      }
+    ],
+    "sceneChecks": [
+      [
+        {
+          "s": 653.2713550257411,
+          "eligible": true,
+          "audible": true,
+          "hr": 81,
+          "split": 13.995101714399993
+        },
+        {
+          "s": 649.9025146228065,
+          "eligible": true,
+          "audible": true,
+          "hr": 83,
+          "split": 12.49812528120782
+        },
+        {
+          "s": 648.2731044134553,
+          "eligible": true,
+          "audible": true,
+          "hr": 81,
+          "split": 17.493877142999963
+        },
+        {
+          "s": 655.2706552706553,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 18.99335232668568
+        },
+        {
+          "s": 660.2634056129887,
+          "eligible": true,
+          "audible": true,
+          "hr": 77,
+          "split": 14.994626925351781
+        },
+        {
+          "s": 660.994491712569,
+          "eligible": true,
+          "audible": true,
+          "hr": 79,
+          "split": 9.999916667361163
+        },
+        {
+          "s": 653.9019147127931,
+          "eligible": true,
+          "audible": true,
+          "hr": 83,
+          "split": 9.998500224966278
+        },
+        {
+          "s": 646.9029645553167,
+          "eligible": true,
+          "audible": true,
+          "hr": 83,
+          "split": 14.997750337449418
+        },
+        {
+          "s": 650,
+          "eligible": true,
+          "audible": true,
+          "hr": 80,
+          "split": 19.5
+        },
+        {
+          "s": 657.2644802279184,
+          "eligible": true,
+          "audible": true,
+          "hr": 77,
+          "split": 18.993194105445525
+        },
+        {
+          "s": 660.268905882941,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 13.995101714399993
+        },
+        {
+          "s": 657.7697805767981,
+          "eligible": true,
+          "audible": true,
+          "hr": 81,
+          "split": 9.996501224571375
+        },
+        {
+          "s": 650.9023646453031,
+          "eligible": true,
+          "audible": true,
+          "hr": 83,
+          "split": 10.998350247462895
+        },
+        {
+          "s": 645.90311453282,
+          "eligible": true,
+          "audible": true,
+          "hr": 83,
+          "split": 16.497525371194342
+        },
+        {
+          "s": 650.994575045208,
+          "eligible": true,
+          "audible": true,
+          "hr": 79,
+          "split": 19.99983333472221
+        },
+        {
+          "s": 657.76430112543,
+          "eligible": true,
+          "audible": true,
+          "hr": 77,
+          "split": 17.493731412910392
+        },
+        {
+          "s": 660.7687309441695,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 11.995801469485684
+        },
+        {
+          "s": 656.2375049980009,
+          "eligible": true,
+          "audible": true,
+          "hr": 82,
+          "split": 9.496201519392287
+        },
+        {
+          "s": 648.8053583924823,
+          "eligible": true,
+          "audible": true,
+          "hr": 84,
+          "split": 12.496251124662592
+        },
+        {
+          "s": 646.7413034786086,
+          "eligible": true,
+          "audible": true,
+          "hr": 82,
+          "split": 17.493002798880468
+        },
+        {
+          "s": 652.7715299645124,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 19.99300244914275
+        },
+        {
+          "s": 659.2637638179652,
+          "eligible": true,
+          "audible": true,
+          "hr": 77,
+          "split": 15.994268720375146
+        },
+        {
+          "s": 660.4944958792009,
+          "eligible": true,
+          "audible": true,
+          "hr": 79,
+          "split": 10.999908334097142
+        },
+        {
+          "s": 654.4018397240413,
+          "eligible": true,
+          "audible": true,
+          "hr": 83,
+          "split": 9.998500224966278
+        },
+        {
+          "s": 647.402889566565,
+          "eligible": true,
+          "audible": true,
+          "hr": 83,
+          "split": 13.997900314952801
+        },
+        {
+          "s": 648.2731044134553,
+          "eligible": true,
+          "audible": true,
+          "hr": 81,
+          "split": 18.99335232668568
+        },
+        {
+          "s": 655.2706552706553,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 18.99335232668568
+        },
+        {
+          "s": 659.763584715477,
+          "eligible": true,
+          "audible": true,
+          "hr": 77,
+          "split": 14.994626925351724
+        },
+        {
+          "s": 659.5,
+          "eligible": true,
+          "audible": true,
+          "hr": 80,
+          "split": 10
+        },
+        {
+          "s": 652.4021396790481,
+          "eligible": true,
+          "audible": true,
+          "hr": 83,
+          "split": 10.498425236214587
+        }
+      ],
+      [
+        {
+          "s": 651.2395041983208,
+          "eligible": true,
+          "audible": true,
+          "hr": 82,
+          "split": 13.994402239104318
+        },
+        {
+          "s": 647.1979742786699,
+          "eligible": true,
+          "audible": true,
+          "hr": 86,
+          "split": 7.496501632571437
+        },
+        {
+          "s": 633.6831584207896,
+          "eligible": true,
+          "audible": false,
+          "hr": 87,
+          "split": 12.493753123438296
+        },
+        {
+          "s": 628.1859070464768,
+          "eligible": true,
+          "audible": false,
+          "hr": 87,
+          "split": 17.491254372813614
+        },
+        {
+          "s": 629.3951008165305,
+          "eligible": true,
+          "audible": true,
+          "hr": 85,
+          "split": 20.496583902682914
+        },
+        {
+          "s": 634.9047642853571,
+          "eligible": true,
+          "audible": true,
+          "hr": 83,
+          "split": 21.99670049492579
+        },
+        {
+          "s": 644.9946250447913,
+          "eligible": true,
+          "audible": true,
+          "hr": 79,
+          "split": 20.999825001458362
+        },
+        {
+          "s": 656.4781173960869,
+          "eligible": true,
+          "audible": true,
+          "hr": 76,
+          "split": 17.999400019999314
+        },
+        {
+          "s": 667,
+          "eligible": true,
+          "audible": true,
+          "hr": 75,
+          "split": 14.5
+        },
+        {
+          "s": 672.8430032992302,
+          "eligible": true,
+          "audible": true,
+          "hr": 74,
+          "split": 10.497550571533338
+        },
+        {
+          "s": 673.5,
+          "eligible": true,
+          "audible": true,
+          "hr": 75,
+          "split": 8
+        },
+        {
+          "s": 670.2598235632232,
+          "eligible": true,
+          "audible": true,
+          "hr": 77,
+          "split": 6.497671667652412
+        },
+        {
+          "s": 663,
+          "eligible": true,
+          "audible": true,
+          "hr": 80,
+          "split": 7
+        },
+        {
+          "s": 653.4019897015447,
+          "eligible": true,
+          "audible": true,
+          "hr": 83,
+          "split": 8.498725191221354
+        },
+        {
+          "s": 643.3927678720213,
+          "eligible": true,
+          "audible": false,
+          "hr": 85,
+          "split": 11.498083652724517
+        },
+        {
+          "s": 631.8315115969076,
+          "eligible": true,
+          "audible": false,
+          "hr": 88,
+          "split": 15.49586776859502
+        },
+        {
+          "s": 622.6834692364714,
+          "eligible": true,
+          "audible": false,
+          "hr": 89,
+          "split": 18.99034657382498
+        },
+        {
+          "s": 618.3351106371634,
+          "eligible": true,
+          "audible": false,
+          "hr": 88,
+          "split": 21.494268195147924
+        },
+        {
+          "s": 620.2105684014126,
+          "eligible": true,
+          "audible": true,
+          "hr": 86,
+          "split": 22.98927167321915
+        },
+        {
+          "s": 628.9056641503774,
+          "eligible": true,
+          "audible": true,
+          "hr": 83,
+          "split": 22.49662550617404
+        },
+        {
+          "s": 641.994650044583,
+          "eligible": true,
+          "audible": true,
+          "hr": 79,
+          "split": 19.999833334722155
+        },
+        {
+          "s": 657,
+          "eligible": true,
+          "audible": true,
+          "hr": 75,
+          "split": 16.5
+        },
+        {
+          "s": 672.4327567243275,
+          "eligible": true,
+          "audible": true,
+          "hr": 73,
+          "split": 12.498750124987396
+        },
+        {
+          "s": 677.3419535441731,
+          "eligible": true,
+          "audible": true,
+          "hr": 74,
+          "split": 8.498017129336517
+        },
+        {
+          "s": 675.5,
+          "eligible": true,
+          "audible": true,
+          "hr": 75,
+          "split": 7
+        },
+        {
+          "s": 670.2654071075124,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 5.9979007347428706
+        },
+        {
+          "s": 661.2685560053981,
+          "eligible": true,
+          "audible": true,
+          "hr": 81,
+          "split": 7.497375918428588
+        },
+        {
+          "s": 650.8047585724283,
+          "eligible": true,
+          "audible": false,
+          "hr": 84,
+          "split": 9.997000899730097
+        },
+        {
+          "s": 639.68015992004,
+          "eligible": true,
+          "audible": false,
+          "hr": 87,
+          "split": 13.993003498250857
+        },
+        {
+          "s": 628.3324446814183,
+          "eligible": true,
+          "audible": false,
+          "hr": 88,
+          "split": 17.995201279658772
+        }
+      ],
+      [
+        {
+          "s": 624.1879060469764,
+          "eligible": true,
+          "audible": true,
+          "hr": 90,
+          "split": 13.493253373313337
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 97,
+          "split": 12.491048082207783
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 100,
+          "split": 15.5
+        },
+        {
+          "s": 555.5,
+          "eligible": true,
+          "audible": true,
+          "hr": 100,
+          "split": 17
+        },
+        {
+          "s": 543.7553101104503,
+          "eligible": true,
+          "audible": true,
+          "hr": 102,
+          "split": 14.493477934929274
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 106,
+          "split": 11.490615996935844
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 111,
+          "split": 10.990657940750339
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 113,
+          "split": 13.499325033748335
+        },
+        {
+          "s": 502.45812848929256,
+          "eligible": true,
+          "audible": true,
+          "hr": 110,
+          "split": 14.998750104157978
+        },
+        {
+          "s": 506.59472422062345,
+          "eligible": true,
+          "audible": true,
+          "hr": 108,
+          "split": 12.989608313349322
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 111,
+          "split": 9.491931857920747
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 115,
+          "split": 9.995002498750637
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 113,
+          "split": 12.499375031248405
+        },
+        {
+          "s": 508.59312549960026,
+          "eligible": true,
+          "audible": true,
+          "hr": 108,
+          "split": 11.990407673860943
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 109,
+          "split": 8.999325050621167
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 114,
+          "split": 8.497026040885714
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 112,
+          "split": 11.493869936034116
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 108,
+          "split": 10.991207034372508
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 109,
+          "split": 7.999400044996605
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 114,
+          "split": 8.497026040885657
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 111,
+          "split": 11.490233301693593
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 108,
+          "split": 10.49160671462829
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 111,
+          "split": 7.493630414148015
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 114,
+          "split": 8.996851102114249
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 110,
+          "split": 10.999083409715865
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 108,
+          "split": 8.992805755395693
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 113,
+          "split": 6.999650017499107
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 114,
+          "split": 10.496326285799967
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 109,
+          "split": 10.999175061870346
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 109,
+          "split": 7.999400044996662
+        }
+      ],
+      [
+        {
+          "s": 654.5,
+          "eligible": true,
+          "audible": true,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": 655,
+          "eligible": true,
+          "audible": true,
+          "hr": 80,
+          "split": 15
+        },
+        {
+          "s": 656.9945250456246,
+          "eligible": true,
+          "audible": true,
+          "hr": 79,
+          "split": 14.99987500104163
+        },
+        {
+          "s": 658.4945125457288,
+          "eligible": true,
+          "audible": true,
+          "hr": 79,
+          "split": 14.99987500104163
+        },
+        {
+          "s": 659.4945042124649,
+          "eligible": true,
+          "audible": true,
+          "hr": 79,
+          "split": 14.999875001041687
+        },
+        {
+          "s": 660.7687309441695,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 14.994751836857063
+        },
+        {
+          "s": 661.7683810666267,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 14.494926775628471
+        },
+        {
+          "s": 662.2682061278553,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 14.99475183685712
+        },
+        {
+          "s": 662.7680311890838,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 14.494926775628585
+        },
+        {
+          "s": 662.7680311890838,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 14.494926775628585
+        },
+        {
+          "s": 662.7680311890838,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 14.99475183685712
+        },
+        {
+          "s": 662.2682061278553,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 14.494926775628471
+        },
+        {
+          "s": 662.2682061278553,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 14.494926775628471
+        },
+        {
+          "s": 661.7683810666267,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 14.494926775628528
+        },
+        {
+          "s": 661.7683810666267,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 14.994751836857063
+        },
+        {
+          "s": 661.2685560053981,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 14.494926775628528
+        },
+        {
+          "s": 660.7687309441695,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 14.99475183685712
+        },
+        {
+          "s": 660.7687309441695,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 14.494926775628471
+        },
+        {
+          "s": 660.268905882941,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 14.994751836857063
+        },
+        {
+          "s": 660.268905882941,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 14.994751836857063
+        },
+        {
+          "s": 660.268905882941,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 14.494926775628528
+        },
+        {
+          "s": 659.7690808217125,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 14.494926775628528
+        },
+        {
+          "s": 659.7690808217125,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 14.994751836857063
+        },
+        {
+          "s": 659.7690808217125,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 14.994751836857063
+        },
+        {
+          "s": 659.7690808217125,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 14.994751836857063
+        },
+        {
+          "s": 659.7690808217125,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 14.994751836857063
+        },
+        {
+          "s": 659.7690808217125,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 14.994751836857063
+        },
+        {
+          "s": 659.7690808217125,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 14.994751836857063
+        },
+        {
+          "s": 659.7690808217125,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 14.494926775628528
+        },
+        {
+          "s": 659.7690808217125,
+          "eligible": true,
+          "audible": true,
+          "hr": 78,
+          "split": 14.494926775628528
+        }
+      ],
+      [
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        }
+      ],
+      [
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        },
+        {
+          "s": null,
+          "eligible": false,
+          "audible": false,
+          "hr": 80,
+          "split": 14.5
+        }
+      ]
+    ],
+    "boundary": [
+      {
+        "dt": 16,
+        "got": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "events": [
+          {
+            "id": 0,
+            "wallMs": 105.99999999999999
+          },
+          {
+            "id": 1,
+            "wallMs": 112.99999999999999
+          },
+          {
+            "id": 2,
+            "wallMs": 257.99999999999994
+          },
+          {
+            "id": 3,
+            "wallMs": 265.25000000000006
+          }
+        ],
+        "newLocal": 16.99999999999996
+      },
+      {
+        "dt": 109.5,
+        "got": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "events": [
+          {
+            "id": 0,
+            "wallMs": 111.5
+          },
+          {
+            "id": 1,
+            "wallMs": 118.50000000000001
+          },
+          {
+            "id": 2,
+            "wallMs": 257.99999999999994
+          },
+          {
+            "id": 3,
+            "wallMs": 265.25000000000006
+          },
+          {
+            "id": 4,
+            "wallMs": 334.75000000000006
+          }
+        ],
+        "newLocal": 204.00000000000003
+      }
+    ],
+    "long": [
+      {
+        "speed": 0.25,
+        "fps": 60,
+        "events": 80,
+        "wrong": 0
+      },
+      {
+        "speed": 0.25,
+        "fps": 30,
+        "events": 80,
+        "wrong": 0
+      },
+      {
+        "speed": 0.25,
+        "fps": 20,
+        "events": 80,
+        "wrong": 0
+      },
+      {
+        "speed": 0.25,
+        "fps": 12,
+        "events": 80,
+        "wrong": 0
+      },
+      {
+        "speed": 0.25,
+        "fps": 10,
+        "events": 80,
+        "wrong": 0
+      },
+      {
+        "speed": 0.25,
+        "fps": 8,
+        "events": 80,
+        "wrong": 0
+      },
+      {
+        "speed": 1,
+        "fps": 60,
+        "events": 82,
+        "wrong": 0
+      },
+      {
+        "speed": 1,
+        "fps": 30,
+        "events": 82,
+        "wrong": 0
+      },
+      {
+        "speed": 1,
+        "fps": 20,
+        "events": 82,
+        "wrong": 0
+      },
+      {
+        "speed": 1,
+        "fps": 12,
+        "events": 82,
+        "wrong": 0
+      },
+      {
+        "speed": 1,
+        "fps": 10,
+        "events": 82,
+        "wrong": 0
+      },
+      {
+        "speed": 1,
+        "fps": 8,
+        "events": 82,
+        "wrong": 0
+      },
+      {
+        "speed": 2,
+        "fps": 60,
+        "events": 84,
+        "wrong": 0
+      },
+      {
+        "speed": 2,
+        "fps": 30,
+        "events": 84,
+        "wrong": 0
+      },
+      {
+        "speed": 2,
+        "fps": 20,
+        "events": 84,
+        "wrong": 0
+      },
+      {
+        "speed": 2,
+        "fps": 12,
+        "events": 84,
+        "wrong": 0
+      },
+      {
+        "speed": 2,
+        "fps": 10,
+        "events": 84,
+        "wrong": 0
+      },
+      {
+        "speed": 2,
+        "fps": 8,
+        "events": 84,
+        "wrong": 0
+      }
+    ],
+    "mixed": {
+      "events": [
+        {
+          "id": 0,
+          "wallMs": 322
+        },
+        {
+          "id": 1,
+          "wallMs": 327
+        },
+        {
+          "id": 2,
+          "wallMs": 327
+        },
+        {
+          "id": 3,
+          "wallMs": 336
+        },
+        {
+          "id": 0,
+          "wallMs": 336
+        },
+        {
+          "id": 1,
+          "wallMs": 342.75000000000006
+        },
+        {
+          "id": 2,
+          "wallMs": 425.50000000000006
+        },
+        {
+          "id": 3,
+          "wallMs": 432.75
+        }
+      ],
+      "beats": 2,
+      "local": 249.99999999999991
+    },
+    "toggle": {
+      "requests": 1,
+      "canceled": true
+    }
+  }
+}

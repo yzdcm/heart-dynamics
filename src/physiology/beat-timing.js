@@ -26,7 +26,18 @@ function conduction(opts){
  // Only the baseline slider is bounded by 40–160. The model's permitted
  // inputs give positive rates even with maximal vagal stimulation.
  const baseHr=bpm,modulatedHr=Math.round(intrinsic);
- const hr=lock?baseHr:opts.rxBounds?clamp(modulatedHr,32,180):modulatedHr,rr=60000/hr;
+ // Apply the educational numerical guard to the additional drug effect,
+ // not to a different baseline. When the untreated input is already
+ // outside the guard, permit its existing rate (and return toward the
+ // interval) instead of creating a discontinuity at zero occupancy.
+ // These endpoints are solver safeguards, not physiological cutoffs.
+ let lo=32,hi=180;
+ if(opts.rxBounds && typeof opts.rxBounds==='object'){
+   const s0=opts.rxBounds.sym,sa0=opts.rxBounds.vagus*(1+.27*bias);
+   const untreated=Math.round(bpm+31*s0-21*sa0-6*s0*sa0);
+   lo=Math.min(lo,untreated);hi=Math.max(hi,untreated)
+ }
+ const hr=lock?baseHr:opts.rxBounds?clamp(modulatedHr,lo,hi):modulatedHr,rr=60000/hr;
  const rate=(hr-72)/88,stress=s*(1-.21*v);
  const erp=clamp(255-36*rate-32*s+49*node,174,342);
  const avIn=53-6*rate,hisTime=41-2*rate;

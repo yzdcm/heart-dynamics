@@ -33,14 +33,17 @@ function initEC(){
  $('ecSummary').innerHTML=['APD₉₀','Ca²⁺','TnC','σ','LV'].map(k=>'<button type="button"><small>'+k+'</small><b></b><span></span></button>').join('');
  all('#ecSummary button').forEach((btn,i)=>btn.onclick=()=>{
   const {ec:c}=tm;
-  const at=i===0?(c.apd==null?c.upstrokeTime:c.upstrokeTime+c.apd):ecPeakTime([null,c.cai,c.tn,c.force,tm.data.lv][i],tm);
+  const at=i===0?ecAPDEnd(tm):ecPeakTime([null,c.cai,c.tn,c.force,tm.data.lv][i],tm);
+  // The solver has not observed a complete APD90 if its endpoint is outside
+  // this beat. Never jump to the unrelated upstroke in that case.
+  if(at===null)return;
   ecUI.zoom=false;ecLanguage();seekAt(at/tm.rr)
  });
  $('ecGuide').onclick=()=>{openAtlasGuide();bookPage(all('#pages>section').findIndex(el=>el.id==='ecChapter'))};
  all('[data-ec]').forEach((el,i)=>el.onclick=()=>{ecUI.tab=i;ecUI.zoom=false;ecLanguage();invalidate()});
  const g=$('ecReadout');
  const go=e=>{
-  const d=ecUI.layout;if(!d)return;
+  const d=ecEnsureLayout(tm,g.clientWidth,g.clientHeight);if(!d)return;
   const x=e.clientX-g.getBoundingClientRect().left;
   seekAt(mix(d.lo,d.hi,clamp((x-d.L)/(d.R-d.L)))/tm.rr)
  };
@@ -48,11 +51,33 @@ function initEC(){
  g.onpointermove=e=>{if(g.hasPointerCapture(e.pointerId))go(e)};
  g.onkeydown=e=>{
    if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
-   e.preventDefault();e.stopPropagation();const {lo,hi}=ecUI.layout;
+   e.preventDefault();e.stopPropagation();
+   const d=ecEnsureLayout(tm,g.clientWidth,g.clientHeight);if(!d)return;
+   const {lo,hi}=d;
    seekAt(clamp(e.key==='Home'?lo:e.key==='End'?hi:mod(state.clock)*tm.rr+(e.key==='ArrowLeft'?-1:1)*(ecUI.zoom?.5:2),lo,hi)/tm.rr)
  };
  $('resetAll').addEventListener('click',()=>{Object.assign(ecUI,{tab:0,key:'ical',zoom:false,returnTo:0,layout:null});ecLanguage()});
  ecLanguage()
+}
+// Build the current layout synchronously for a trusted input arriving before
+// the next RAF (after a tab, viewport, language or beat change). The layout
+// only reads dimensions and beat data; it does not clear or draw the canvas.
+function ecEnsureLayout(m,w,h){
+ if(!m?.ec||!w||!h||state.panel!==8)return null;
+ let a=ecUI.layout;
+ if(!a||a.m!==m||a.w!==w||a.h!==h)ecUI.layout=a=ecChartLayout({w,h},m);
+ return a
+}
+function ecAPDEnd(m){
+ const c=m.ec;
+ if(!c?.capture||!Number.isFinite(c.apd)||!Number.isFinite(c.upstrokeTime))return null;
+ const t=c.upstrokeTime+c.apd;
+ return t>=0&&t<m.rr?t:null
+}
+function ecAPDHint(m){
+ return ecAPDEnd(m)!==null?'APD₉₀ '+Math.round(m.ec.apd)+' ms · '+epLang('定位到本搏复极终点','Seek to this beat’s 90% repolarization endpoint'):
+  m.ec?.capture?epLang('本搏未完成 APD₉₀，跨搏复极终点尚未测得，不能定位。','APD₉₀ incomplete in this beat; the endpoint in another beat has not been measured. Seeking is unavailable.'):
+  epLang('本搏未捕获动作电位，不能测定 APD₉₀ 或定位。','No captured action potential in this beat; APD₉₀ and its endpoint are unavailable.')
 }
 function ecPeakTime(a,m){
  let j=0;for(let i=1;i<m.n;i++)if(a[i]>a[j])j=i;
@@ -82,7 +107,12 @@ function ecLanguage(){
  read('ecCaption',[l('同一搏 · 点击峰值定位','One beat · select a peak'),'',l('肌浆网释放与回摄','SR release and uptake'),l('薄肌丝调控与横桥循环','Thin filaments and crossbridges')][t]);
  $('ecReadout').setAttribute('aria-label',l('从 P 波开始的模拟时间，左右方向键调整','Time from P onset. Use the arrow keys to move.'));
  const titles=[l('动作电位复极 90% 时程','Duration to 90% repolarization'),l('胞质游离钙峰值','Peak cytosolic calcium'),l('肌钙蛋白 C 结合峰值','Peak troponin C occupancy'),l('细胞主动应力峰值，示意标定','Peak active stress, illustrative calibration'),l('左心室收缩期峰压','Peak LV pressure')];
- all('#ecSummary button').forEach((e,i)=>{e.title=titles[i];writeText(e.lastElementChild,['ms','µM','%','kPa','mmHg'][i])})
+ all('#ecSummary button').forEach((e,i)=>{e.title=titles[i];writeText(e.lastElementChild,['ms','µM','%','kPa','mmHg'][i])});
+ if(typeof tm!=='undefined'&&tm?.ec){
+   const btn=$('ecSummary').firstElementChild,unavailable=ecAPDEnd(tm)===null;
+   btn.disabled=unavailable;btn.title=ecAPDHint(tm);
+   btn.setAttribute('aria-label',btn.title)
+ }
 }
 function ecDrawSketch(c,i){
  const z=chartBox('ecSketch');if(!z)return;
@@ -175,8 +205,13 @@ function ecChartLayout(z,m){
   for(let j=i0;j<=i1;j++)r.path.lineTo(X(j*m.dt),r.Y(a[j]*r.k))
  }
  const peak=a=>a[Math.round(ecPeakTime(a,m)/m.dt)];
- const vals=[!c.capture?'—':c.apd==null?l('跨搏','Next'):Math.round(c.apd),peak(c.cai).toFixed(2),Math.round(100*peak(c.tn)),Math.round(peak(c.force)),Math.round(peak(m.data.lv))];
+ const hasAPD=ecAPDEnd(m)!==null;
+ const vals=[hasAPD?Math.round(c.apd):'—',peak(c.cai).toFixed(2),Math.round(100*peak(c.tn)),Math.round(peak(c.force)),Math.round(peak(m.data.lv))];
  all('#ecSummary button').forEach((e,j)=>writeText(e.children[1],String(vals[j])));
+ const apdBtn=$('ecSummary').firstElementChild;
+ apdBtn.disabled=!hasAPD;apdBtn.title=ecAPDHint(m);
+ apdBtn.setAttribute('aria-label',apdBtn.title);
+ writeText(apdBtn.lastElementChild,hasAPD?'ms':c.capture?l('未完成','Incomplete'):l('未捕获','No AP'));
  $('ecReadout').setAttribute('aria-valuemax',m.rr.toFixed(1));
  const tips=[
   l('从 P 波起点计时。橙色为胞质游离钙，紫色为细胞主动应力。拖动各轨道可逐点对照。','From P onset. Orange is free cytosolic calcium. Violet is active cell stress. Drag a trace to compare.'),
@@ -189,8 +224,7 @@ function ecChartLayout(z,m){
 }
 function ecFrame(f){
  const z=chartBox('ecReadout'),m=f.tm,c=m.ec;if(!z||!c)return;
- const {w,h,g}=z;let a=ecUI.layout;
- if(!a||a.m!==m||a.w!==w||a.h!==h)ecUI.layout=a=ecChartLayout(z,m);
+ const {w,h,g}=z,a=ecEnsureLayout(m,w,h);if(!a)return;
  const {lo,hi,L,R,X,top,base,rows,dy}=a,inside=f.t>=lo&&f.t<=hi;
  const fs=w<375?10:11,j=clamp(Math.floor(f.t/m.dt),0,m.n-1);
  ecDrawSketch(c,j);

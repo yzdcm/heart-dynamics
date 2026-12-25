@@ -5,7 +5,7 @@ import argparse,hashlib,json,os,re,subprocess
 ROOT=Path(__file__).resolve().parent
 def release_filename():
     version=(ROOT/'VERSION').read_text(encoding='ascii').strip()
-    if not re.fullmatch(r'V[1-9][0-9]*(?:\.[1-9][0-9]*)?',version):
+    if not re.fullmatch(r'V[1-9][0-9]*(?:\.[0-9]+){0,2}',version):
         raise ValueError('Unexpected product version')
     return '心脏动力学-'+version+'.html'
 MARKER='/* @inline:beat-worker */'

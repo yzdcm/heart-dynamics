@@ -93,7 +93,10 @@ function tdiGeometry(shape,tone,basis=tdiBasis()){
  const p=applyDeformation(basis,0,shape,tone,V()),q=V().copy(p).sub(beam.o);
  const x=q.dot(beam.u)*beam.scale,y=q.dot(beam.d)*beam.scale,n=q.dot(beam.n);
  // Finite teaching gate; no point or trace is invented outside the scan.
- const valid=Math.abs(n)<.32*beam.scale&&inSector(x,y,5);
+ // n is in model space, NOT pixels. A fixed illustrative half-thickness
+ // of .40 model units is 0.96 cm at the atlas scale, retaining both A4C
+ // annular hinges without accepting an unrelated distant plane.
+ const valid=Math.abs(n)<.40&&inSector(x,y,5);
  return {p,point:valid?[x,y]:null}
 }
 function tdiGatePoint(){return tdiGeometry(shapeU.value,toneU.value).point}

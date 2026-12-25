@@ -140,6 +140,10 @@ function rxPD(list,s,v){
  const recruit=110*a1.delta;
  return {sites,sympathetic,vagal,resistance,recruit}
 }
-function rxCapture(m){
- return {hr:m.hr,map:m.hemo.map,co:m.hemo.co,pr:m.pr,svr:m.hemo.svr}
+function rxCapture(u){
+ // The completed beat is already in start.hemo / start.prev: at exact P
+ // onset tm is only the predicted next beat; after a mid-beat dose its
+ // predecessor has just been committed. PR is Q onset because RA/P is zero.
+ const b=u.hemo;
+ return {hr:b.hr,map:b.map,co:b.co,pr:u.prev?.q??null,svr:b.svr}
 }

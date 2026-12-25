@@ -69,7 +69,7 @@ function solveBeat(a,dominance,inspectOnly=false){
  const v=sim?lag(u.v,vTarget,.62,guess):h.vagus;
  const drive={...restDrive,bpm:sim?80:h.bpm,lock:!sim&&h.lock,sym:s,vagus:v,breath:activeBreath};
  const binding=u.rx?.length?rxPD(u.rx,s,v):null;
- const effective=binding?{...drive,sym:binding.sympathetic,vagus:binding.vagal,rxBounds:true}:drive;
+ const effective=binding?{...drive,sym:binding.sympathetic,vagus:binding.vagal,rxBounds:{sym:s,vagus:v}}:drive;
  const m=conduction(effective),dt=m.rr/1000;
  if(binding)m.rx=binding;
  const pool=lag(u.pool,posture,stand?4.2:2.4,dt);
@@ -95,6 +95,7 @@ function solveBeat(a,dominance,inspectOnly=false){
  if(a.mechanicsMode)m.mechanicsMode=a.mechanicsMode;
  if(corEnabled(a.coronaryMode)){
    m.coronaryMode=a.coronaryMode;m.coronaryDominance=dominance;
+   m.previousCoronaryDominance=u.coronaryReg?.dominance;
    m.coronaryTone=m.coronaryMode==='hyperemic'?corMinTone:m.coronaryMode==='fixed'?1:clamp(u.coronaryReg?.tone??1,corMinTone,corMaxTone);
  }
  processSolution(simulate(m,u.z),dominance,inspectOnly);

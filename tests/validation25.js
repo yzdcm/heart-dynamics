@@ -5,10 +5,17 @@ function peak(a){return Math.max(...a)}
 function tpeak(a,m){return a.indexOf(peak(a))*m.dt}
 const error={voltage:0,charge:0,calcium:0,lv:0,rv:0,volume:0,carry:0};
 function track(k,x){error[k]=Math.max(error[k],Math.abs(x))}
-let beats=0,samples=0;
+let beats=0,samples=0,transientNoncomparable=0;
 function check(m,seed){
  const c=m.ec,b=m.beats[0],d=m.data,l=m.load,dt=m.dt;
- assert(c.capture&&b.comparable&&m.contract[2]<m.contract[3],JSON.stringify([m.seq,m.hr,c.capture,b.comparable,m.contract,m.q]));
+ assert(c.capture&&m.contract[2]<m.contract[3],JSON.stringify([m.seq,m.hr,c.capture,b.comparable,m.contract,m.q]));
+ // Abrupt rate changes may carry a genuinely long preceding twitch into the
+ // next P window. Do not manufacture a comparable EDV/ESV/SV partition.
+ // Keep every transition in the state, mass and pressure checks below.
+ if(!b.comparable){
+   transientNoncomparable++;
+   assert(m.extrapolated&&[m.hemo.edv,m.hemo.esv,m.hemo.sv,m.hemo.co,m.hemo.ef].every(x=>x===null),JSON.stringify([m.seq,m.hr,m.hemo]));
+ }
  assert(c.end.every(Number.isFinite)&&m.endZ.every(Number.isFinite));
  assert(c.paced===0);
  for(const key of ecLabels)assert(c[key] instanceof Float64Array&&c[key].length===m.n&&c[key].every(Number.isFinite),key);
@@ -42,7 +49,10 @@ function exerciseCase(key,opts){
  while(a.start.sec<50){
    const m=solveBeat(a,0,true);check(m,a.start);a.start=m.nextBody;
    const h=m.hemo,f=m.beats[0].s3;
-   if(a.start.sec>34)rows.push({hr:m.hr,sbp:h.sbp,dbp:h.dbp,sv:h.sv,ef:h.ef,co:h.co,cai:peak(m.ec.cai),stress:peak(m.ec.force),S3eligible:+!f.reason,auto:+!!f.audible,delay:f.delta??null,score:f.score??null})
+    if(a.start.sec>34){
+      assert(h.comparable,'unsettled example window '+key+' '+m.seq);
+      rows.push({hr:m.hr,sbp:h.sbp,dbp:h.dbp,sv:h.sv,ef:h.ef,co:h.co,cai:peak(m.ec.cai),stress:peak(m.ec.force),S3eligible:+!f.reason,auto:+!!f.audible,delay:f.delta??null,score:f.score??null})
+    }
  }
  const avg=k=>{const x=rows.map(r=>r[k]).filter(a=>a!=null);return x.length?+(x.reduce((x,y)=>x+y)/x.length).toFixed(3):null};
  const r=report[key]={beats:rows.length};for(const k in rows[0])r[k]=avg(k);
@@ -57,7 +67,7 @@ for(const [name,h] of Object.entries({sym:{sym:.65},vagal:{vagus:.5},weak:{inotr
 assert(report.sym.hr===report.vagal.hr&&report.sym.cai>report.vagal.cai);
 assert(report.strong.sv>report.weak.sv&&report.strong.cai===report.weak.cai);
 for(const coronaryMode of ['fixed','auto','hyperemic'])exerciseCase('cor_'+coronaryMode,{coronaryMode});
-console.log('samples',samples,'beats',beats,error);
+console.log('samples',samples,'beats',beats,'transient non-comparable',transientNoncomparable,error);
 assert(report.rest.auto>report.stand.auto&&report.raise.auto>report.stand.auto);
 assert(report.olderSedentary.S3eligible===0&&report.olderEndurance.S3eligible===0);
 assert(report.exercise.co>report.rest.co&&report.iso.cai>report['iso+pro'].cai);
@@ -90,5 +100,5 @@ for(const [id,from,to] of [['noCaL','gCal=1+.28*beta','gCal=0'],['noStrong','str
  ecIntegrate=originalIntegrate;
 }
 console.log('counterfactuals',interventions);
-require('fs').writeFileSync('../qa/validation25.json',JSON.stringify({samples,beats,error,times,refined,interventions,report,baseline:{...base,apd:c.apd,ca:peak(c.cai),stress:peak(c.force),s3:m.beats[0].s3}},null,2));
+require('fs').writeFileSync('../qa/validation25.json',JSON.stringify({samples,beats,transientNoncomparable,error,times,refined,interventions,report,baseline:{...base,apd:c.apd,ca:peak(c.cai),stress:peak(c.force),s3:m.beats[0].s3}},null,2));
 console.log('PASS V2.5')

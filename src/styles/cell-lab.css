@@ -31,6 +31,8 @@
 #ecLab .ecSummary button{display:flex;flex-direction:column;align-items:center;background:none;padding:4px 0;border-color:transparent;gap:0;min-width:0}
 #ecLab .ecSummary button+button{box-shadow:-1px 0 #243445}
 #ecLab .ecSummary button:hover{background:#203348}
+#ecLab .ecSummary button:disabled{cursor:default;background:none;opacity:.7}
+#ecLab .ecSummary button:disabled b{color:#9cb0c2}
 .ecSummary button small,.ecSummary button span{font-size:10px;color:#98b3c9}
 .ecSummary button b{font-size:clamp(14px,3.7cqw,19px);font-weight:600;color:#d0bbfc}
 .ecSummary button:nth-child(2) b{color:#ffbd73}.ecSummary button:nth-child(3) b{color:#fca9bc}.ecSummary button:nth-child(5) b{color:#9bd3ff}

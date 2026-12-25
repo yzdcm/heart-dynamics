@@ -16,13 +16,28 @@ function corConfig(dominance){
  const right=[.32,.16,.24][dominance]??.32;
  return [{share:1-right,lv:1},{share:right,lv:[.40,.05,.24][dominance]??.40}]
 }
-function corSeed(z,enabled,dom){
+// Anatomical dominance is a comparison control, not an adult physiological transition.
+// A uniform fraction of the donor model territory (including its stored blood)
+// transfers to the other reservoir when the represented territory changes.
+// Preserve the donor's stressed volume per unit compliance and all other
+// compartments; the receiver mixes that transferred blood with its own stock.
+// Signed port flows still follow pressure gradients, including real reversals.
+function corRemap(z,previousDom,dom){
+ if(z.length!==14||!Number.isInteger(previousDom)||previousDom<0||previousDom>=coronaryModels.length||previousDom===dom)return;
+ const oldShare=corConfig(previousDom)[1].share,newShare=corConfig(dom)[1].share;
+ const donor=newShare<oldShare?13:12,receiver=donor===13?12:13;
+ const donorShare=donor===13?oldShare:1-oldShare;
+ const fraction=Math.abs(newShare-oldShare)/donorShare;
+ const moved=z[donor]*fraction;
+ z[donor]-=moved;z[receiver]+=moved
+}
+function corSeed(z,enabled,dom,previousDom){
  if(enabled&&z.length===12){
    const beds=corConfig(dom),vols=beds.map(b=>.005*b.share*55);
    z[7]-=vols[0]+vols[1];z.push(...vols)
  }else if(!enabled&&z.length===14){
    z[7]+=z[12]+z[13];z.length=12
- }
+ }else if(enabled)corRemap(z,previousDom,dom)
 }
 function corExternal(cfg,lv,rv,thor){
  return thor+cfg.lv*.65*Math.max(0,lv-thor)+(1-cfg.lv)*.50*Math.max(0,rv-thor)
@@ -55,7 +70,7 @@ function corNext(m){
  const {tone,target,left,right}=m.coronarySummary;
  // Excess delivery increases resistance; deficient delivery decreases it.
  // Updated once per beat using only the completed beat.
- return {tone:m.coronaryMode==='auto'?clamp(tone*Math.exp(clamp(Math.log(Math.max(1,left+right)/target),-1.3,1.3)*m.rr*.001/2.5),corMinTone,corMaxTone):tone}
+ return {dominance:m.coronaryDominance,tone:m.coronaryMode==='auto'?clamp(tone*Math.exp(clamp(Math.log(Math.max(1,left+right)/target),-1.3,1.3)*m.rr*.001/2.5),corMinTone,corMaxTone):tone}
 }
 // Pressure-replay reserve: the same stored pressure waveform drives two
 // independent paired steady RC beds. No input or redistribution in the live

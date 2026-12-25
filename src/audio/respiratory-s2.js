@@ -34,8 +34,8 @@ function s2LessonCopy(){
  read('s2LessonName',l('呼吸与第二心音','Breathing and S₂'));
  read('s2BeatTitle',l('本搏已发生的事件 · 从 P 波起点计时','Observed this beat · ms from P onset'));
  read('s2HistoryTitle',l('最近 8 搏 · 每搏一柱','Last 8 beats · one bar per beat'));
- read('s2LessonNote',l('正常自主呼吸时，分裂通常吸气增宽、呼气变窄。柱色按关瓣相位标注；本模型的峰值可能滞后到呼气期，部分频率不呈现预期趋势。缺少完整关瓣对时留空。示教值不是诊断阈值。',
-   'Normal spontaneous breathing tends to widen S₂ on inspiration and narrow it on expiration. Bar color marks the phase at closure. Simulated peaks can lag into expiration; some rates do not show the expected trend. Missing pairs are gaps, not zero. Not diagnostic.'))
+ read('s2LessonNote',l('正常自主呼吸时，分裂通常吸气增宽、呼气变窄。柱色按关瓣相位标注；真实变化可集中于吸气末至呼气初；本模型部分静息频率的整体吸呼气均值方向仍不符合典型生理，暂未校准。缺少完整关瓣对时留空。示教值不是诊断阈值。',
+   'Normal spontaneous breathing tends to widen S₂ on inspiration and narrow it on expiration. Bar color marks the phase at closure. Physiologic changes can span late inspiration and early expiration. At some resting rates the simulated phase-average direction remains atypical and uncalibrated. Missing pairs are gaps, not zero. Not diagnostic.'))
 }
 function drawS2Bars(rows){
  const svg=$('s2Plot'),ns='http://www.w3.org/2000/svg';

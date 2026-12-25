@@ -1,0 +1,97 @@
+{
+  "original": "心脏动力学-V2.5.1.html",
+  "native": {
+    "samples": 1446,
+    "valid": 1446,
+    "peaks": [
+      {
+        "tag": "s′",
+        "value": 4.923665415632949
+      },
+      {
+        "tag": "e′",
+        "value": -3.5491402496888877
+      },
+      {
+        "tag": "a′",
+        "value": -2.0635151330179817
+      }
+    ],
+    "angle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "depth": 17,
+    "slice": "a4"
+  },
+  "shifted": {
+    "samples": 1446,
+    "valid": 0,
+    "peaks": [],
+    "angle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      12
+    ],
+    "depth": 17,
+    "slice": "a4"
+  },
+  "restored": {
+    "samples": 1446,
+    "valid": 1446,
+    "peaks": [
+      {
+        "tag": "s′",
+        "value": 4.923665415632949
+      },
+      {
+        "tag": "e′",
+        "value": -3.5491402496888877
+      },
+      {
+        "tag": "a′",
+        "value": -2.0635151330179817
+      }
+    ],
+    "angle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "depth": 17,
+    "slice": "a4"
+  },
+  "s3": {
+    "mode": 1,
+    "label": "A₂ → S₃   154 ms",
+    "reason": "candidate",
+    "sound": false,
+    "gate": false
+  },
+  "labels": {
+    "p": "接近或跨越下一 P 波，未判定 S₃",
+    "u": "未识别到独立的快速充盈减速段"
+  },
+  "toggle": {
+    "enabled": false,
+    "requests": 1,
+    "aria": "false"
+  },
+  "state": {
+    "m": 4,
+    "clock": 0,
+    "bpm": 80,
+    "branch": "心脏动力学 V2.5 · 兴奋–收缩耦联"
+  },
+  "errors": []
+}

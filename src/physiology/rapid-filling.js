@@ -5,7 +5,8 @@ function fillingSoundCandidate(m,h){
  if(!h.comparable||!h.av.hasClose||!h.pv.hasClose||!h.av.paired||!h.pv.paired)return {reason:'pair'};
  const {n,dt}=m,start=h.j*n,a=h.av.off,open=h.mv.on;
  const x=m.data.mv,first=Math.round(open/dt),half=Math.max(1,Math.round(10/dt));
- if(open==null||open<=a||open+65>m.rr)return {reason:'fusion'};
+ if(open==null||open<=a)return {reason:'noOpening'};
+ if(open+65>m.rr)return {reason:'pWindow'};
  let peak=0,ip=first,dec=0,id=0;
  // Find the actual E peak, then the largest 20 ms mean slowing during forward flow.
  for(let i=first;i<Math.min(n,first+Math.round(110/dt));i++){
@@ -18,8 +19,9 @@ function fillingSoundCandidate(m,h){
   if(fall>dec){dec=fall;id=i}
  }
  const t=dt*id,delta=t-a;
- if(!id||peak<120||dec<1||t<Math.max(a,h.pv.off)+68||delta<105||delta>215||
-    t+42>m.rr||x[start+id]>.96*peak)return {reason:'fusion'};
+ if(!id||peak<120||dec<1||x[start+id]>.96*peak)return {reason:'unresolvedFilling'};
+ if(t<Math.max(a,h.pv.off)+68||delta<105||delta>215)return {reason:'s2Window'};
+ if(t+42>m.rr)return {reason:'pWindow'};
  // Teaching audibility index only. No diagnostic threshold or age inference.
  const score=peak*dec;
  return {off:t,delta,eTime:ip*dt,peak,dec,score,audible:score>=1940,

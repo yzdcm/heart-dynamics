@@ -54,7 +54,7 @@ function stopSounds(){
   }catch(_){}
   sound.nodes.clear();
  }
- sound.next=null;sound.loopLast=null
+ sound.next=null;sound.loopLast=null;sound.boundary=null;sound.crossed=[];sound.lastDue=null;sound.lastAt=null;sound.lastGroup=null
 }
 function pacingMs(fallback){
  if(!sound.enabled||!sound.ctx||sound.ctx.state!=='running')return clamp(fallback,0,360);
@@ -64,45 +64,85 @@ function pacingMs(fallback){
  if(step>360){stopSounds();return 0}
  return Math.max(0,step)
 }
-function scheduleSounds(){
- if(!sound.enabled||!sound.ctx)return;
- if(!state.run||document.hidden||document.querySelector('dialog[open]')||sound.ctx.state!=='running'){
-    if(sound.next!=null)stopSounds();
-    return
+function soundCanSchedule(){
+ return sound.enabled&&sound.ctx&&sound.ctx.state==='running'&&state.run&&!document.hidden&&!document.querySelector('dialog[open]')
+}
+// Only immutable event descriptors enter this queue. No sound is reconstructed
+// here. On a slow frame flush the completed beat before replacing tm.
+function soundEventsBetween(m,from,end,origin,rate){
+ const rr=m.rr,events=[];
+ if(end<=from)return events;
+ for(let j=Math.floor(from/rr);j<=Math.floor(end/rr);j++)for(const e of heartSounds(m,j,sound.site)){
+    const at=j*rr+e.off;
+    if(at>=from&&at<end)events.push({...e,when:origin+at/rate,group:j+':'+(e.id<2?0:e.id<4?1:2)})
  }
- const ctx=sound.ctx,now=sound.next==null?(sound.syncTime=ctx.currentTime):sound.syncTime,rate=state.speed*1000,rr=tm.rr;
- let time=state.clock*rr;
- const loop=state.loop>=0,beat=Math.floor(state.clock);
- const win=loop?windowFor(tm,tm.beats[mod(beat,tm.cycles)],state.loop):null;
- if(loop&&sound.loopLast!=null&&time<sound.loopLast)sound.next=null;
- sound.loopLast=time;
- if(sound.next==null)sound.origin=now-time/rate;
- const from=sound.next==null?time:Math.max(sound.next,time-.035*rate);
- const end=Math.min(time+.26*rate,loop?beat*rr+win.b:(beat+1)*rr);
- if(end<=from)return;
- let compensation=0;
- for(let j=Math.floor(from/rr);j<=Math.floor(end/rr);j++)for(let e of heartSounds(tm,j,sound.site)){
-    const at=j*rr+e.off;if(at<from||at>=end)continue;
+ return events
+}
+function soundBeatBoundary(overshoot){
+ if(!soundCanSchedule())return;
+ const old=tm,rr=old.rr,beat=Math.floor(state.clock),rate=state.speed*1000;
+ const end=(beat+1)*rr,now=sound.syncTime,wall=now-overshoot/rate;
+ if(sound.next==null&&sound.boundary==null)return;
+ const from=Math.max(beat*rr,sound.next??beat*rr);
+ const origin=sound.next==null?sound.boundary-beat*rr/rate:sound.origin;
+ (sound.crossed??=[]).push(...soundEventsBetween(old,from,end,origin,rate));
+ // The next beat may already be partially or entirely past the cursor.
+ // Its first event search must nevertheless start at its own P onset.
+ sound.next=null;sound.loopLast=null;sound.boundary=wall
+}
+function submitSoundEvents(events){
+ const ctx=sound.ctx;
+ events.sort((a,b)=>a.when-b.when);
+ // Web Audio cannot schedule in the past. Preserve intervals between paired
+ // closure components, and let later groups recover their original wall
+ // time whenever possible. Already-submitted events are never replayed.
+ for(const e of events){
     const src=ctx.createBufferSource(),g=ctx.createGain(),obj={src,g};
     src.buffer=sound.buffers[e.id];g.gain.value=e.amp;
     src.connect(g);g.connect(sound.master);sound.nodes.add(obj);
     src.onended=()=>{src.disconnect();g.disconnect();sound.nodes.delete(obj)};
-    let when=sound.origin+at/rate;
-    compensation=Math.max(compensation,ctx.currentTime+.002-when);
-    src.start(when+compensation)
+    const paired=sound.lastGroup===e.group&&sound.lastDue!=null&&e.when>=sound.lastDue;
+    const ordered=sound.lastAt==null?0:sound.lastAt+(paired?e.when-sound.lastDue:0);
+    const when=Math.max(e.when,ctx.currentTime+.002,ordered);
+    src.start(when);sound.lastAt=when;sound.lastDue=e.when;sound.lastGroup=e.group
  }
- sound.next=end
+}
+function scheduleSounds(){
+ if(!sound.enabled||!sound.ctx)return;
+ if(!soundCanSchedule()){
+    if(sound.next!=null||sound.boundary!=null)stopSounds();
+    return
+ }
+ const ctx=sound.ctx,now=sound.next==null&&sound.boundary==null?(sound.syncTime=ctx.currentTime):sound.syncTime,rate=state.speed*1000,rr=tm.rr;
+ let time=state.clock*rr;
+ const loop=state.loop>=0,beat=Math.floor(state.clock);
+ const win=loop?windowFor(tm,tm.beats[mod(beat,tm.cycles)],state.loop):null;
+ if(loop&&sound.loopLast!=null&&time<sound.loopLast){sound.next=null;sound.lastGroup=null}
+ sound.loopLast=time;
+ const boundary=!loop&&sound.boundary!=null?sound.boundary:null;
+ if(sound.next==null)sound.origin=boundary!=null?boundary-beat*rr/rate:now-time/rate;
+ const from=sound.next==null?(boundary!=null?beat*rr:time):sound.next;
+ const end=Math.min(time+.26*rate,loop?beat*rr+win.b:(beat+1)*rr);
+ const events=sound.crossed??[];sound.crossed=[];sound.boundary=null;
+ if(end>from){
+    events.push(...soundEventsBetween(tm,from,end,sound.origin,rate));
+    sound.next=end
+ }
+ if(events.length)submitSoundEvents(events)
 }
 function applySoundView(){
- const on=sound.enabled;
+ const on=sound.enabled,pending=sound.pending&&sound.pending===sound.revision;
  $('sound').setAttribute('aria-pressed',on);
- $('sound').setAttribute('aria-label',on?'静音心音':'开启心音');
- read('listenSwitch',on?'静音':'开启心音');read('level',Math.round(sound.volume*100)+'%');
+ $('sound').setAttribute('aria-label',on?'静音心音':pending?'取消开启心音':'开启心音');
+ read('listenSwitch',on?'静音':pending?'取消开启':'开启心音');read('level',Math.round(sound.volume*100)+'%');
  $('soundLevel').style.setProperty('--percent',sound.volume*100+'%');
  showPcg();invalidate()
 }
 async function toggleSound(){
- if(sound.enabled){sound.enabled=false;stopSounds();applySoundView();return}
+ const pending=sound.pending&&sound.pending===sound.revision;
+ const revision=sound.revision=(sound.revision||0)+1;
+ if(sound.enabled||pending){sound.enabled=false;sound.pending=null;stopSounds();applySoundView();return}
+ sound.pending=revision;applySoundView();
  try{
    if(!sound.ctx){
       const c=sound.ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
@@ -111,8 +151,11 @@ async function toggleSound(){
       const hi=c.createBiquadFilter();hi.type='highpass';hi.frequency.value=24;hi.Q.value=.68;
       out.connect(hi);hi.connect(c.destination);
    }
-   const revision=sound.revision;await sound.ctx.resume();if(revision!==sound.revision)return; sound.enabled=true;stopSounds();applySoundView();scheduleSounds()
+   await sound.ctx.resume();if(revision!==sound.revision)return;
+   sound.pending=null;sound.enabled=true;stopSounds();applySoundView();scheduleSounds()
  }catch(e){
+   if(revision!==sound.revision)return;
+   sound.pending=null;applySoundView();
    read('listenHint','浏览器未能播放声音。请检查网页的音频权限，或使用新版 Edge。');showSoundMenu(true)
  }
 }

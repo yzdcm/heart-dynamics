@@ -20,7 +20,7 @@ const rxList=()=>bodySim.start?.rx||[];
 const rxName=id=>rxNames[id][epLang(0,1)];
 const rxShown=()=>state.panel===3&&bodySim.page===3;
 const rxLimitLabel=()=>rxList().some(x=>x.rate)?epLang('直达平台','Equilibrate'):epLang('洗脱至稳态','Wash out');
-const rxJumpHint=()=>epLang('按现有泵速求药代极限，未输注的药物将洗脱。另起观察时间窗，逐搏检验循环稳态。','Apply the kinetic limit at current rates. Non-infused agents wash out. Start a new observation window and test circulatory stability.');
+const rxJumpHint=()=>epLang('按现有泵速求药代极限，未输注的药物将洗脱。另起观察时间窗，逐搏检验循环稳态，短暂外推不作为稳态样本。','Apply the kinetic limit at current rates. Non-infused agents wash out. Start a new observation window; exclude transient extrapolations from steady-state samples.');
 const rxNote=()=>rxNames[rxUI.key][epLang(4,5)];
 const rxFmt=n=>!Number.isFinite(n)?'—':n===0?'0':Math.abs(n)<.001?n.toExponential(2):Math.abs(n)<.1?n.toFixed(4):Math.abs(n)<100?n.toFixed(2):n.toPrecision(4);
 const rxPc=v=>v<=0?'0%':v>=1?'100%':v<.001?(100*v).toExponential(1)+'%':v>.99?(100*v).toFixed(v>.99999?5:v>.999?4:3)+'%':(100*v).toFixed(v<.1?1:0)+'%';
@@ -86,7 +86,7 @@ function rxBoundary(){
 }
 function rxSessionEvent(items,kind,id){
  const a=bodySim,sec=a.start.sec;
- if(!a.rxSession)a.rxSession={origin:sec,base:rxCapture(tm),events:[],revision:0};
+ if(!a.rxSession)a.rxSession={origin:sec,base:rxCapture(a.start),events:[],revision:0};
  const z=a.rxSession;
  z.atLimit=false;z.revision++;z.events.push({sec,kind,id,items:items.map(x=>({...x}))});
  if(z.events.length>100)z.events.shift();
@@ -299,7 +299,7 @@ function rxSync(){
    const delta=Number.isFinite(v)&&Number.isFinite(r)?Number(v.toFixed(d))-Number(r.toFixed(d)):0;
    writeText(el.children[1],Number.isFinite(v)?v.toFixed(d):'—');
    writeText(el.children[2],Number.isFinite(r)&&Number.isFinite(v)?'Δ '+signed(delta,d):'—');
-   el.title=l('给药前 ','Pre-drug ')+(Number.isFinite(r)?r.toFixed(d):'—')+l('。机械模式等设置变化也会影响 Δ。','. Changes to mechanics or other settings can also alter Δ.')+(k==='svr'&&tm.coronarySummary?l('。定量冠床开启，SVR 指非冠外周床；模式切换也会改变 Δ。','. Quantitative coronaries enabled: SVR is the noncoronary bed; changing modes can also alter Δ.'):'');
+   el.title=l('给药前最后完成搏 ','Last completed pre-dose beat ')+(Number.isFinite(r)?r.toFixed(d):'—')+l('。机械模式等设置变化也会影响 Δ。','. Changes to mechanics or other settings can also alter Δ.')+(k==='svr'&&tm.coronarySummary?l('。定量冠床开启，SVR 指非冠外周床；模式切换也会改变 Δ。','. Quantitative coronaries enabled: SVR is the noncoronary bed; changing modes can also alter Δ.'):'');
  });
  const ok=a.track?.ready&&rxEquilibrated(list),extended=rxUI.level>4||rxExtended(list);
  let note=rxUI.notice?l(...rxUI.notice):
@@ -311,7 +311,7 @@ function rxSync(){
  !z?(pump?txt:l('虚线预演单次注射。点「注射」后，从下一搏观察。','Dashed preview. Inject and watch the next beats.')):
  !x&&active.length?l('切换选项不改变已给的药。点药物标签可查看其浓度。','Selecting a drug does not administer it. Pick an active tag to inspect it.'):
  state.lock?l('固定心率对照，其他效应保留。','Rate locked. Other effects remain.'):
- l('Δ 相对首剂前一搏。占有和激活在每搏起点更新。','Δ from the pre-dose beat. Binding updates at P onset.');
+ l('Δ 相对首剂前最后完成搏；也含同期其他生理变化。占有和激活在每搏起点更新。','Δ from the last completed pre-dose beat; other simultaneous physiology may affect it. Binding updates at P onset.');
  if(extended)note=l('扩展教学暴露，不代表人体剂量或可靠的极端生理反应。','Extended model exposure: not a human dose or a reliable extreme physiological response.')+' '+note;
  read('rxStatus',note);
  $('rxStatus').classList.toggle('rxWarn',!!(blocked||tm.extrapolated||rxUI.notice||extended));
@@ -328,7 +328,7 @@ function rxSync(){
  const n=rxUI.site,r=binding.sites[n],epsilon=rxEfficacy(id,n),partial=epsilon>0&&epsilon<1;
  $('rxTarget').style.color=rxPalette[n];
  read('rxTarget',rxSiteNames[n]+'  '+rxLegend(n)+(partial?' · ISA ε='+epsilon.toFixed(2):'')+(rxUI.tab?'':'  ·  '+l('激活 ','Active ')+rxPc(r.active)));
- const effect=[l('左室收缩增益 ','LV gain ')+tm.lvStrength.toFixed(2)+'×',l('血管直接阻力系数 ','Direct vascular factor ')+binding.resistance.toFixed(2)+'×',l('血管直接阻力系数 ','Direct vascular factor ')+binding.resistance.toFixed(2)+'×',l('房室结传导 ','AV node ')+Math.round(tm.nodal)+' ms'][n];
+ const effect=[l('左室主动应力指数（固定标尺） ','LV active stress index (fixed scale) ')+tm.lvStrength.toFixed(2)+'×',l('血管直接阻力系数 ','Direct vascular factor ')+binding.resistance.toFixed(2)+'×',l('血管直接阻力系数 ','Direct vascular factor ')+binding.resistance.toFixed(2)+'×',l('房室结传导 ','AV node ')+Math.round(tm.nodal)+' ms'][n];
  const share=r.active&&r.external?r.external/r.active:0;
  const deltaText=l('净激活 ','Net ')+rxPP(r.delta)+' pp';
  const breakdown=partial?l('本药激活贡献 ','Drug activation ')+rxPc(r.activation[id]||0):
