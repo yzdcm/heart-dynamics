@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>心脏动力学 V2.5 · Heart Dynamics V2.5</title>
-<meta name="description" content="心脏动力学 V2.5。Heart Dynamics V2.5. Educational simulation only.">
+<title>心脏动力学 V2.5.1 · Heart Dynamics V2.5.1</title>
+<meta name="description" content="心脏动力学 V2.5.1。Heart Dynamics V2.5.1. Educational simulation only.">
 <link rel="canonical" href="https://yzdcm.github.io/heart-dynamics/">
 <style>
 body{margin:0;padding:clamp(1rem,5vw,4rem);background:#f4f7fa;color:#152335;font:1rem/1.6 system-ui,sans-serif}
@@ -17,9 +17,11 @@ h1,h2{line-height:1.25} h1{margin-top:0} a{color:#07549a;overflow-wrap:anywhere}
 <body>
 <main>
 <p><span class="badge">正式发布 · Released</span></p>
-<h1>心脏动力学 V2.5 <span lang="en">· Heart Dynamics</span></h1>
-<p>V2.5 新增代表性心室肌细胞的兴奋–收缩耦联、膜电流/钙循环/肌丝可视化、主动应力驱动双室压力，以及条件性第三心音示教。保留 V2.3 及历史版本。该版本已进行数值与交互测试，但独立审查发现快速变频、力–频关系、部分参考搏与交互/超声问题，修复正在进行；不用于临床。<span lang="en">V2.5 adds representative ventricular-cell excitation–contraction coupling, current/calcium/myofilament visualization, active-stress-driven biventricular pressure, and a conditional third-heart-sound demonstration. V2.3 and older versions remain available. Numerical and interaction tests have been run, but independent review identified rapid rate transitions, force–frequency behavior, some reference-beat, UI and ultrasound issues; fixes are underway. Not for clinical use.</span></p>
-<p><a class="launch" href="./心脏动力学-V2.5.html">打开 V2.5 / Launch V2.5</a></p>
+<h1>心脏动力学 V2.5.1 <span lang="en">· Heart Dynamics</span></h1>
+<p>V2.5.1 是 V2.5 的修复发行版，修复15项确认问题（另有2项相邻程序问题），包括变频历史、力–频响应、参考搏收敛、药理基准、冠脉切换守恒、超声切面及心音事件调度。233组血流动力学场景、13,202搏、18,807,499采样点完成数值验收。双GPU配对实测三个主要界面 rAF p95 变化不超过0.10ms；103 bpm 冷参考因严格收敛检查增加约35–37ms。保留安静呼吸S2及极端组合右室瓣口时相的校准局限，不强行钳制生理极端值。仅教学用。<span lang="en">V2.5.1 is the V2.5 maintenance release, addressing 15 confirmed findings plus two adjacent software issues: pacing history, force–frequency response, periodic reference convergence, drug baselines, coronary-switch conservation, ultrasound plane selection and heart-sound event scheduling. Numerical checks cover 233 hemodynamic scenarios, 13,202 beats and 18,807,499 samples. Paired tests across two GPUs found changes of no more than 0.10 ms in rAF p95 for three main views; the stricter 103 bpm cold reference adds about 35–37 ms. Quiet-breathing S2 and extreme-combination RV valve timing remain calibration limitations; physiological extremes are not forcibly clamped. Educational use only.</span></p>
+<p><a class="launch" href="./心脏动力学-V2.5.1.html">打开 V2.5 修复版（V2.5.1） / Launch V2.5.1</a></p>
+<p><a href="./心脏动力学-V2.5.html">原版 V2.5 / Original V2.5</a></p>
+<p><a href="https://github.com/yzdcm/heart-dynamics/blob/main/docs/V2.5_REPAIR_VERIFICATION.md">修复与验收报告 / Repair and verification report</a></p>
 <p><a href="./心脏动力学-V2.3.html">V2.3 旧版 / Previous V2.3</a></p>
 <p><a href="./心脏动力学-V2.2.html">V2.2 药理学扩展 / Pharmacology expansion</a></p><p><a href="./心脏动力学-V2.1.html">V2.1 生理与超声 / Physiology and Doppler labs</a></p>
 <p><a href="./%E5%BF%83%E8%84%8F%E5%8A%A8%E5%8A%9B%E5%AD%A6-V2.html">正式版 V2 / Stable V2</a></p>
