@@ -3,7 +3,7 @@ V2.5 新增代表性心室肌细胞的兴奋–收缩耦联、膜电流/钙循�
 
 V2.5 adds representative ventricular-cell excitation–contraction coupling, current/calcium/myofilament visualization, active-stress-driven biventricular pressure, and a conditional third-heart-sound demonstration. V2.3 and older versions remain available. Numerical and interaction tests have been run, but independent review identified rapid rate transitions, force–frequency behavior, some reference-beat, UI and ultrasound issues; fixes are underway. Not for clinical use.
 
-[完整原始中文技术记录 / Original Chinese technical record](TECHNICAL_REPORT_V2.5.zh.md) · [原始验证数据 / Original verification data](verification/v2.5/)
+[完整中文技术记录](TECHNICAL_REPORT_V2.5.zh.md) · [Full English technical record](TECHNICAL_REPORT_V2.5.en.md) · [原始验证数据 / Original verification data](verification/v2.5/)
 
 ## 1. 细胞和机械耦联 / Cell and mechanical coupling
 以 TP06 人心室肌离子电流为起点，简化为 21 个动态变量、12 项膜电流、三个钙池，Ca–TnC、薄肌丝开放和弱/强结合横桥。常规步长不超过 0.25 ms，刺激附近约 0.021 ms。固定 Na/K 浓度，代表性心室肌细胞，不是完整 TP06 或 Land 模型。主动应力经 110 kPa 固定标度得 α；LV 主动压力 2.45αL(VL−7)，RV 0.407αR(VR−7) mmHg。保留被动压、胸压、心包、室间隔和闭环容积。未实现完整肌节长度/缩短速度反馈。
