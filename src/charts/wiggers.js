@@ -96,6 +96,11 @@ function drawWiggers(f){
    for(let i=0;i<wave.length;i++)path.lineTo(X(i*.5),y(80)-amp*clamp(wave[i],-.99,.99))
  }));
  for(const [s,k] of [['S₁','mv'],['S₂','av']])if(beat[k].hasClose)stamp(X(beat[k].off)-3,y(77.5),s,C.sound,'right',fs,600);
+ const third=s3Event(beat);
+ if(third){
+   line(g,X(third.off),y(74),X(third.off),y(86),'#71edcf8a');
+   stamp(X(third.off)-3,y(77.5),'S₃','#85edcf','right',fs,620)
+ }
  const strips=[['mv','二尖瓣'],['av','主动脉瓣'],['tv','三尖瓣'],['pv','肺动脉瓣']];
  for(let i=0;i<4;i++){
    const [k,title]=strips[i],col=i<2?'#6edec2':'#85bdf1',yy=y(86+(i+.5)*3.5);

@@ -414,7 +414,7 @@ function compareTable(){
  $('comparisonTable').innerHTML=htmlTable(['参数','基准','交感增强','迷走增强','当前设定'],[
    row('PR 间期',m=>ms(m.pr)),row('房室结传导时间',m=>ms(m.nodal)),row('房室结有效不应期',m=>ms(m.erp)),
    row('心房主动弹性增益',m=>ratefmt(m.atrStrength)),row('左室主动弹性增益',m=>ratefmt(m.lvStrength)),row('右室主动弹性增益',m=>ratefmt(m.rvStrength)),
-   row('左室主动张力衰减时长',m=>ms(104*m.syst*m.lus)),
+   row('左室主动张力衰减时长',m=>ms(m.ec.relax)),
    row('左室最大升压速率 <small>mmHg/s</small>',(m,h)=>Math.round(h.lvRise)),row('左室最大降压速率 <small>mmHg/s</small>',(m,h)=>Math.round(h.lvFall)),
    row('左室舒张末容积 <small>mL</small>',(m,h)=>h.comparable?fixed(h.lvEDV):'—'),row('左室收缩末容积 <small>mL</small>',(m,h)=>h.comparable?fixed(h.lvESV):'—'),
    row('每搏输出量 <small>mL</small>',(m,h)=>h.comparable?fixed(h.av.sum):'—'),row('左室射血分数',(m,h)=>h.comparable?ratefmt(h.av.sum/h.lvEDV):'—'),
@@ -431,15 +431,16 @@ function neuroSettings(m){
   a(state.lock?'解除后预计':'实际心率',(state.lock?m.modulatedHr:m.hr)+' bpm'),a('房室结传导',ms(m.nodal)),
   a('心房收缩增益',ratefmt(m.atrStrength),gain(m.atrStrength)),a('结区不应期',ms(m.erp)),
   a('左室收缩增益',ratefmt(m.lvStrength),gain(m.lvStrength)),a('右室收缩增益',ratefmt(m.rvStrength),gain(m.rvStrength)),
-  a('左室张力衰减',ms(m.syst*m.lus*104)),a('每搏量',m.beats[0].comparable?fixed(m.beats[0].av.sum)+' mL':'—')
+  a('左室张力衰减',ms(m.ec.relax)),a('每搏量',m.beats[0].comparable?fixed(m.beats[0].av.sum)+' mL':'—')
  ].join('')
 }
 
 function setPanel(p){
  const lastPanel=state.panel;
  state.panel=p;apPanelMode(p);comboMonitor();rxVisibility();
+ $('monitor').classList.toggle('isEC',p===8);ecLanguage();
  if(p===6&&lastPanel===7&&apState.memoPanel===6)priorMonitor=0;
- ['signals','timingPanel','pressurePanel','nervePanel','metricPanel','perfPanel','wigPanel','apPanel'].forEach((id,i)=>$(id).hidden=i!==p);
+ ['signals','timingPanel','pressurePanel','nervePanel','metricPanel','perfPanel','wigPanel','apPanel','ecLab'].forEach((id,i)=>$(id).hidden=i!==p);
  if(p!==1&&state.loop<4)cancelRange();
  choose('[data-panel]','panel',p);syncPanels();resize()
 }
@@ -600,6 +601,7 @@ perfCanvas.onkeydown=e=>{
 }
 
 function drawLab(f){
+ if(state.panel===8)ecFrame(f);
  if(state.panel===7)apFrame(f);
  if(state.panel===6)drawWiggers(f);
  if(state.panel===5)drawPerfusion(f);
@@ -679,6 +681,8 @@ function note(f){
  else if((p.av>0)!==(p.pv>0))msg=p.pv>0?'肺动脉瓣仍有前向血流，主动脉瓣已关闭或尚未开放。两侧压力和射血时序不同。':'当前仅左室向主动脉射血，两侧动脉瓣分别受各自的跨瓣压差和血流惯性影响。';
  else if((p.mv>0)!==(p.tv>0))msg=p.tv>0?'三尖瓣有前向血流，二尖瓣已关闭或尚未开放。':'二尖瓣有前向血流，三尖瓣已关闭或尚未开放。';
  else msg=['心房肌激动后收缩，完成心室舒张末期的补充充盈。','心室肌张力上升，房室瓣已闭，动脉瓣等待开放。','右室向肺动脉射血，左室向主动脉射血。心室容积下降，肌壁增厚。','动脉瓣已闭，心室压力下降，房室瓣等待开放。','心房压高于舒张中的心室压，血液迅速流入心室。','房室压差减小，心室继续充盈。心率增快时减慢充盈可消失。'][f.phase];
+ if((state.panel===6||state.panel===1||state.panel===0&&state.mode===0)&&s3Event(h)&&t>=h.s3.off&&t<h.s3.off+95)
+  msg=epLang('S₃ · 二尖瓣 E 峰已过，左室快速充盈正在减速。','S₃ · Mitral E has peaked. Early filling of the left ventricle is slowing.');
  if(leftOverlap)msg+=(msg?' ':'')+overlapNote(p.mv,p.av,0);
  if(rightOverlap)msg+=(msg?' ':'')+overlapNote(p.tv,p.pv,1);
  const rightBeatNote=rightEjectionOverlapNote(f);

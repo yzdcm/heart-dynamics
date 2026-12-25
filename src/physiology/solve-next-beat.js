@@ -85,8 +85,8 @@ function solveBeat(a,dominance,inspectOnly=false){
     pvr:(sim?1:h.pvr)/(1+.27*exercise),ca,cd:sim?1:h.cd};
  if(binding){load.svr*=binding.resistance;load.recruit+=binding.recruit}
  const inotropy=sim?1:h.inotropy,relax=sim?1:h.relax;
- m.lvStrength*=inotropy;m.rvStrength*=inotropy;m.lus/=relax;
- // Deviations of preceding filling from the local mean modulate tension duration.
+ m.ecInotropy=inotropy;m.ecRelax=relax;
+ // Deviations of preceding filling from the local mean modulate late tension timing.
  // The actual closure times are still determined by pressure and forward flow.
  const fill=u.z[1]-u.z[5],base=u.fillMean??fill;
  m.splitLoad=activeBreath?clamp((fill-base)*.42,-10,10)*Math.min(1,m.syst)**2:0;
@@ -99,7 +99,7 @@ function solveBeat(a,dominance,inspectOnly=false){
  }
  processSolution(simulate(m,u.z),dominance,inspectOnly);
  const hemo=bodyValues(m);
- m.extrapolated=!m.beats[0].comparable||(!sim||!!binding)&&(m.hr<40||m.hr>160||hemo.map<60||hemo.map>130||hemo.sbp>190);
+ m.extrapolated=!m.ec.capture||!m.beats[0].comparable||(!sim||!!binding)&&(m.hr<40||m.hr>160||hemo.map<60||hemo.map>130||hemo.sbp>190);
  m.hemo=hemo;m.control={arterial,filling,set,work,command,rsa,early,t,sim,s,v,vaso,vein,pool,exercise};
  m.nextBody={z:m.endZ,prev:keepBeat(m),seq:u.seq+1,sec:u.sec+dt,hemo,s,v,vaso,vein,pool,work:exercise,muscle,sleep,ca,fillMean:lag(base,fill,3,dt),
    phase:activeBreath?(resp.steps?respiratoryPhaseAt(resp,dt):mod(u.phase+dt*resp.hz)):0};

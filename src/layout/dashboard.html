@@ -94,11 +94,11 @@
   </div>
  </section>
  <section class="monitor panel" id="monitor" aria-label="实时同步心电图">
-  <header><div class="sectionTitle"><svg><use href="#i-ecg"/></svg><h2 id="monitorTitle">同步监测</h2></div><div class="rightTools"><button id="apToggle" hidden>动作电位</button><button id="wigToggle" hidden>其他监测</button><span id="prRead"></span><small class="live" id="sync"><i></i>同步</small><button class="icon" id="expand" title="扩大监测区" aria-label="展开或收起监测区" aria-pressed="false"><svg><use href="#i-big"/></svg></button></div></header>
+  <header><div class="sectionTitle"><svg><use href="#i-ecg"/></svg><h2 id="monitorTitle">同步监测</h2></div><div class="rightTools"><button type="button" id="ecToggle" aria-controls="ecLab"></button><button id="apToggle" hidden>动作电位</button><button id="wigToggle" hidden>其他监测</button><span id="prRead"></span><small class="live" id="sync"><i></i>同步</small><button class="icon" id="expand" title="扩大监测区" aria-label="展开或收起监测区" aria-pressed="false"><svg><use href="#i-big"/></svg></button></div></header>
   <div class="panelnav" role="group" aria-label="同步监测项目">
    <button data-panel="0">12 导联</button><button data-panel="1">心动时序</button><button data-panel="2">压力容积</button><button data-panel="3">全身反应</button><button data-panel="4">血流参数</button><button data-panel="5">冠脉血流</button>
   </div>
-  <div class="display"><div id="apPanel" class="page" hidden>
+  <div class="display"><div class="page" hidden id="ecLab"></div><div id="apPanel" class="page" hidden>
  <div class="apPairs" id="apPairs"></div>
  <div id="apSites"></div>
  <div id="ionPanel" hidden>

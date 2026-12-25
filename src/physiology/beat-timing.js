@@ -33,12 +33,10 @@ function conduction(opts){
  const nodal=clamp(70-24*rate-14*stress+22*node+11*Math.exp(-(rr-erp)/60),33,122);
  const at=normalPath(avIn,nodal,hisTime,la,lag,stress);
  const q=at.lv,pr=q-at.ra,rv=at.rv;
- const atrStrength=1+.24*stress-.30*v,lvStrength=(1+.34*stress-.035*v)*(1+.25*s),rvStrength=(1+.31*stress-.032*v)*(1+.25*s);
- const lus=(1-.215*stress+.016*v)/(1+.18*s);
+ const atrStrength=1+.24*stress-.30*v;
  const aDur=clamp(1-.21*rate-.15*(1-stress)*Math.min(rate,0)-.052*stress+.047*v,.68,1.26);
  const aR=at.ra+31-4*s,aL=at.la+31-4*s;
  const qr=88-5*rate+(lag-7)*.29;
- const lvM=q+24-4*s,rvM=rv+28-4*s;
  const dScale=Math.min(Math.pow(rr/833,.39),Math.max(.46,(rr+12-q-39)/365));
  const syst=dScale*(1-.061*stress);
  const qt=Math.min(396*Math.pow(rr/1000,.34)*(1-.025*stress),rr-q+13);
@@ -50,8 +48,8 @@ function conduction(opts){
  // triggers Ta. The left contribution follows the atrial delay.
  const taStart=raEnd+15,taEnd=Math.min(rr-la-6,taStart+280*clamp((rr/750)**.35,.6,1.18));
  const ta=[[taStart,taEnd,.39],[taStart+la,taEnd+la,.39]];
- const m={ta,recovery,septMs,baseHr,modulatedHr,hr,rr,pr,q,qr,qt,tw,tStart,pe,raEnd,ra:0,la,rv,lv:q,lag,aR,aL,lvM,rvM,avIn,nodal,hisTime,erp,atrStrength,lvStrength,rvStrength,sa,node,lus,stress,aDur,syst,n:Math.ceil(rr*2),cycles:breath?Math.round(hr/14):1,breath,rate,pa:0,intrinsic};
- m.at=at;m.dt=rr/m.n;m.starts=[at.ra,at.la,q,rv];m.contract=[aR,aL,lvM,rvM];m.region=regions(m);return m
+ const m={ta,recovery,septMs,baseHr,modulatedHr,hr,rr,pr,q,qr,qt,tw,tStart,pe,raEnd,ra:0,la,rv,lv:q,lag,aR,aL,avIn,nodal,hisTime,erp,atrStrength,sa,node,stress,aDur,syst,n:Math.ceil(rr*2),cycles:breath?Math.round(hr/14):1,breath,rate,pa:0,intrinsic};
+ m.at=at;m.dt=rr/m.n;m.starts=[at.ra,at.la,q,rv];m.contract=[aR,aL,null,null];m.region=regions(m);return m
 }
 // Effective regional currents projected onto I, II, V1...V6. Remaining limb leads are derived.
 function regions({septMs,q,rv,la,qr,pe,raEnd,recovery,ta}){
@@ -110,32 +108,21 @@ function atrialAtAge(age,left,m){
  const u=age/(m.aDur*(left?.918:1));
  return u<157?smooth((u/157)**1.53):1-range(u,157,219)
 }
-function ventricularAtAge(u,m,right){
- const peak=(right?286:292)*m.syst+(right?.74:-.36)*(m.splitLoad||0);
- if(u<peak){
-   let x=u/peak;
-   return .312*(1-Math.exp(-((x/(right?.117:.167))**1.68)))+.688*x**1.53
- }
- const scale=(right?106:104)*m.syst*m.lus;
- return 1-range(u,peak,peak+scale)
-}
-function ventricular(t,on,m,right){return ventricularAtAge(mod(t-on,m.rr),m,right)}
-function gainFor(m,c){return c<2?m.atrStrength:c===2?m.lvStrength:m.rvStrength}
 function activation(m){
- const {n,dt}=m,drive=Array.from({length:4},()=>new Float64Array(n));
- for(let c=0;c<4;c++)for(let i=0;i<n;i++){
+ const {n,dt}=m,drive=[new Float64Array(n),new Float64Array(n)];
+ for(let c=0;c<2;c++)for(let i=0;i<n;i++){
    const t=i*dt,before=t<m.contract[c],src=before?(m.prev||m):m;
    const age=t+(before?src.rr:0)-src.contract[c];
-   drive[c][i]=age<0?0:c<2?atrialAtAge(age,c===1,src):ventricularAtAge(age,src,c===3)
+   drive[c][i]=age<0?0:atrialAtAge(age,c===1,src)
  }
  return drive
 }
 // A single, non-recursive snapshot: neither the controller nor its history
 // retains a chain of thousands of previous beats. All times are in ms.
 function keepBeat(m,seed=false){
- const {rr,n,dt,contract,aDur,syst,lus,splitLoad,atrStrength,lvStrength,rvStrength,
+ const {rr,n,dt,contract,aDur,syst,splitLoad,atrStrength,lvStrength,rvStrength,
    data,drives,tension,beats,q,cycles,region,recovery,ta}=m;
- return {rr,n,dt,contract,aDur,syst,lus,splitLoad,atrStrength,lvStrength,rvStrength,
+ return {ecCarry:m.ecCarry,rr,n,dt,contract,aDur,syst,splitLoad,atrStrength,lvStrength,rvStrength,
    data,drives,tension,beats,q,cycles,region,recovery,ta,seed,startMs:seed?-rr:m.startMs,seq:seed?-1:m.seq}
 }
 

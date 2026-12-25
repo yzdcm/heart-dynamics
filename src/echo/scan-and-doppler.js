@@ -519,6 +519,7 @@ function echoSpectrum(f){
  for(const [i,s] of marks){
    const y=d.v[i];txt(g,clamp(X(d.t[i]),W+6,R-8),clamp(pt(y)-Math.sign(y)*9,8,h-10),s,us.wave?'#8ffad3':'#ffe9af','center',11.5,650)
  }
+ s3DopplerMark(g,f,d,X,W,R,h);
  const physical=us.wave?f.p[probeKeys[us.gate]]:f.p[probeKeys[us.gate]]*us.projection/sampleArea(us.gate),live=d.limit?foldDoppler(physical,d.limit):physical;
  line(g,x,0,x,h-15,'#92f7dc',1.4);disk(g,x,pt(live),3,'#9affdb');
  const info=waiting&&!d.aliased?epLang('等待完整充盈','Waiting for complete filling'):msg;

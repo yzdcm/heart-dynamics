@@ -2,7 +2,7 @@
 
 **简体中文** | [English](#english)
 
-心脏网格、接合与剖面修形、36 张超声图谱预设缩略图均由本项目制作。缩略图作为一张图嵌在样式中，用于选窗；右侧活动超声画面由当前模型实时计算。心音由程序合成。界面使用系统字体，不分发字体文件。图谱中的外部医学文献是参考资料，不代表有关机构为软件背书。
+心脏网格、接合与剖面修形、36 张超声图谱预设缩略图均由本项目制作。缩略图作为一张图嵌在样式中，用于选窗；右侧活动超声画面由当前模型实时计算。第一、第二心音沿用原有程序合成。V2.5 新增的生理性第三心音由 Sound 生成独立的低频瞬态音样，经裁切、滤波和变速后内嵌。全程没有使用患者录音。界面使用系统字体，不分发字体文件。图谱中的外部医学文献是参考资料，不代表有关机构为软件背书。
 
 V2 的药理参数、受体示意和教学读数属于本项目的合成模型。本版随附截图从该模型离线生成，不含患者数据。界面所引产品资料和文献均为外部链接；没有随包分发药品说明书或第三方临床图像。
 
@@ -18,7 +18,7 @@ V2 的药理参数、受体示意和教学读数属于本项目的合成模型�
 <a name="english"></a>
 ## Assets and third-party notices
 
-The heart meshes, junction and cutaway refinements, and all 36 atlas thumbnails were made for this project. The thumbnails are embedded as one image in the stylesheet for choosing a window; the live ultrasound pane is computed from the current model. Heart sounds are synthesized in code. The UI uses system fonts and does not distribute font files. External medical references do not imply endorsement.
+The heart meshes, junction and cutaway refinements, and all 36 atlas thumbnails were made for this project. The thumbnails are embedded as one image in the stylesheet for choosing a window; the live ultrasound pane is computed from the current model. S₁ and S₂ use the existing procedural audio. The optional V2.5 physiologic S₃ uses a cropped, filtered and retimed low-frequency transient created with Sound. No patient recordings are included. The UI uses system fonts and does not distribute font files. External medical references do not imply endorsement.
 
 V2 pharmacology parameters, receptor diagrams and teaching readouts belong to the synthetic project model. The supplied screenshots were rendered offline from that model and contain no patient data. Product information and literature in the interface are external links; no third-party product labels or clinical images are distributed.
 
@@ -30,3 +30,9 @@ V2 pharmacology parameters, receptor diagrams and teaching readouts belong to th
 The project’s original model, atlas thumbnails, teaching material and code are licensed under [MIT](LICENSE), copyright yzdcm. Bundled dependencies retain their own licenses. A link to an external publication grants no permission to reuse its text, figures or other content.
 
 The standalone HTML is sufficient for local use. When redistributing the project or an artifact containing the bundled code, keep the root `LICENSE`, this notice, `licenses/three-MIT.txt` and `licenses/earcut-ISC.txt` with the distribution.
+
+## V2.5 models
+
+代表性心室肌细胞采用独立编写的简化电流和钙平衡求解器。参考 [ten Tusscher 与 Panfilov 的心室肌模型](https://pubmed.ncbi.nlm.nih.gov/16565318/)和 [Land 等的人心肌收缩研究](https://pubmed.ncbi.nlm.nih.gov/28392437/)。肌丝参数及压力衔接为本项目的教学标定。
+
+The reduced ventricular current and calcium solver was implemented for this project, informed by [ten Tusscher and Panfilov](https://pubmed.ncbi.nlm.nih.gov/16565318/) and [Land and colleagues](https://pubmed.ncbi.nlm.nih.gov/28392437/). The myofilament parameters and chamber conversion are educational calibrations.

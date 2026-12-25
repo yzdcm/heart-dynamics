@@ -21,7 +21,7 @@ function tonePcm(id){
  }
  return w
 }
-const soundPcm=[0,1,2,3].map(tonePcm);
+const soundPcm=[0,1,2,3].map(tonePcm).concat([s3Sample()]);
 function heartSounds(m,j,site=0){
  const h=m.beats[mod(j,m.cycles)],intensity=sites[site];
  return ['mv','tv','av','pv'].map((key,i)=>{
@@ -31,7 +31,7 @@ function heartSounds(m,j,site=0){
     let weight=clamp(Math.sqrt(load),.73,1.29);
     if(i===1||i===3)weight*=1-.075*m.data.thor[h.j*m.n+Math.min(m.n-1,Math.round(off/m.dt))];
     return {id:i,off,amp:intensity[i]*weight};
- }).filter(Boolean).sort((a,b)=>a.off-b.off)
+ }).concat([s3Event(h,site)]).filter(Boolean).sort((a,b)=>a.off-b.off)
 }
 function pcgSample(m,j,site){
  let samples=new Float32Array(Math.ceil(m.rr*2));
@@ -117,7 +117,7 @@ async function toggleSound(){
  }
 }
 function showPcg(){
- let bar=$('pcgBar'),hide=!(sound.enabled||state.panel===4||state.mode===4);
+ let bar=$('pcgBar'),hide=!(s3UI.mode||sound.enabled||state.panel===4||state.mode===4);
  if(hide!==bar.hidden){bar.hidden=hide;resizeChart()}
 }
 function monitorFrame(f){
@@ -125,7 +125,7 @@ function monitorFrame(f){
  if(state.panel===4)drawMetrics(f);
  if(!$('soundBox').hidden){
     read('snd1','T₁ − M₁   '+ms(f.h.s1));read('snd2','P₂ − A₂   '+ms(f.h.s2));
-    updateS2Lesson(f);
+    updateS2Lesson(f);s3Refresh(f.h);
  }
  if($('pcgBar').hidden)return;
  let a=chartBox('pcg');if(!a)return;
@@ -143,6 +143,11 @@ function monitorFrame(f){
    txt(g,clamp(x(ta)-5,35,w-16),7,tag,live?'#fff0ac':goldColor,'right',11,600);
    for(let t of [ta,tb])line(g,x(t),1,x(t),h-1,'#dfb66348')
  }
+ const third=s3Event(f.h);
+ if(third){
+   const sx=x(third.off);line(g,sx,1,sx,h-1,'#73e3d397');
+   txt(g,sx-3,8,'S₃',f.t>=third.off&&f.t<third.off+95?'#fff6ae':'#8ce4da','right',11,620)
+ }
  const col=p=>p?'#ffda8f':'#aa946e';
  const n=pc.length,pos=f.t*2;
  for(const [a,b] of [[0,Math.floor(pos)],[Math.floor(pos),n-1]]){
@@ -155,6 +160,7 @@ function showSoundMenu(yes){
  $('soundBox').hidden=!yes;$('siteToggle').setAttribute('aria-expanded',yes);invalidate()
 }
 function initSounds(){
+ initS3();
  $('s2Lesson').addEventListener('toggle',invalidate);
  $('resetAll').addEventListener('click',()=>{$('s2Lesson').open=false;s2ViewKey=null});
  $('siteToggle').onclick=()=>showSoundMenu($('soundBox').hidden);

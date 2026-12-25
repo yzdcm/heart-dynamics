@@ -178,7 +178,7 @@ function comboMonitor(){
  const enabled=comboOn()||state.mode===2||state.mode===3;
  $('apToggle').hidden=!enabled;
  $('monitor').classList.toggle('hasAP',enabled);
- if(on&&!enabled)priorMonitor=0;
+ if(on&&!enabled&&priorMonitor!==8)priorMonitor=0;
  $('monitor').classList.toggle('isWig',on);
  $('wigToggle').hidden=false; if(!on) priorMonitor=state.panel;
  read('wigToggle',on?'其他监测':'Wiggers 图');

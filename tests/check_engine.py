@@ -43,13 +43,13 @@ def check_report(r):
         return isinstance(x,(int,float)) and not isinstance(x,bool) and math.isfinite(x) and 0<=x<=lim
     for k in ('completeBeats','comparableBeats'):
         require(r.get(k)==288,'coverage: '+k)
-    require(r.get('rvPairedWindows')==288 and r.get('rvComparableBeats')==262,'RV window/overlap coverage')
+    require(r.get('rvPairedWindows')==288 and r.get('rvComparableBeats')==272,'RV window/overlap coverage')
     for k in ('maxLvStrokeVolumeErrorMl','maxRvStrokeVolumeErrorMl'):
         require(small(r.get(k),1e-8),'invalid closure: '+k)
     require(r['transferableBufferCount']>=288*16 and r['finiteEndStates']>=288*12,'transfer/state coverage')
     require(r['missingObservedAsNull']==8 and r['negativeControls']>=4,'negative control coverage')
     d=r['ledger']
-    require(d['transitions']==d['totalTransitions'] and d['transitions']==441860,'ledger time coverage')
+    require(d['transitions']==d['totalTransitions'] and d['transitions']==441286,'ledger time coverage')
     require(len(d['perCompartmentMaxMl'])==8 and all(small(x,1e-8) for x in d['perCompartmentMaxMl']),'8-compartment coverage')
     require(small(d['maxTotalDriftMl'],1e-8) and small(d['maxBeatExchangeErrorMl'],1e-8),'ledger closure')
     tr=d['maxTransientLrDifferenceMl']

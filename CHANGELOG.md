@@ -1,5 +1,13 @@
 # 心脏动力学更新日志 / Heart Dynamics changelog
 
+## V2.5 · 2026-12-25
+
+V2.5 新增代表性心室肌细胞的兴奋–收缩耦联、膜电流/钙循环/肌丝可视化、主动应力驱动双室压力，以及条件性第三心音示教。保留 V2.3 及历史版本。该版本已进行数值与交互测试，但独立审查发现快速变频、力–频关系、部分参考搏与交互/超声问题，修复正在进行；不用于临床。
+
+V2.5 adds representative ventricular-cell excitation–contraction coupling, current/calcium/myofilament visualization, active-stress-driven biventricular pressure, and a conditional third-heart-sound demonstration. V2.3 and older versions remain available. Numerical and interaction tests have been run, but independent review identified rapid rate transitions, force–frequency behavior, some reference-beat, UI and ultrasound issues; fixes are underway. Not for clinical use.
+
+[技术报告 / Technical report](docs/TECHNICAL_REPORT_V2.5.md) · SHA-256: `c1ac1694ff0ab47300d6090f9dce28a2013e175129851af331b3a9e6d93eb9ba`
+
 ## V2.3 · 2026-12-25
 
 心包与室间隔双室机械耦合默认启用，保留旧对照；增加成人变异与可选超声声窗。整合重复 DOM 更新优化和受严密门控的精确中性参考缓存。核显复验有慢帧改善信号，冷开未证实提速，最终优化未复测 RTX 或真实苹果设备。

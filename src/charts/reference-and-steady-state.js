@@ -163,8 +163,8 @@ function axisNotes(){
  [time,l('流量','Flow')+' (mL/s)'],[time,l('相对血流 (均值 1×)','Relative flow (mean 1×)')],
  [time,l('各行单位见左侧','Units at left')],[time,l('膜电位','Vm')+' (mV)']];
  const fmt=pair=>'X · '+pair[0]+'     Y · '+pair[1];
- read('axisRead',fmt(labels[state.panel]));
- $('axisRead').hidden=state.panel===3&&bodySim.page!==0||state.panel===6||state.panel===7;
+ read('axisRead',fmt(labels[state.panel===8?7:state.panel]));
+ $('axisRead').hidden=state.panel===3&&bodySim.page!==0||state.panel===6||state.panel===7||state.panel===8;
  for(const [id,i] of Object.entries({ecg:0,beat:0,septTrace:0,apRise:7,chron:1,wiggers:2,trendPlot:3,flowplot:4,perfCanvas:5,wigChart:6,apTrace:7})){
    const el=$(id);if(el&&el.title!==fmt(labels[i]))el.title=fmt(labels[i])
  }

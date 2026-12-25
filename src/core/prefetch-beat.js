@@ -35,11 +35,11 @@ const beatPreparation=(()=>{
  }
  function inputs(start,a){
    const {prev,...next}=start;
-   const {rr,dt,n,startMs,cycles,contract,aDur,syst,lus,splitLoad,atrStrength,lvStrength,rvStrength,beats,data,region}=prev;
+   const {rr,dt,n,startMs,cycles,contract,aDur,syst,splitLoad,atrStrength,lvStrength,rvStrength,beats,data,region}=prev;
    // Send exactly the old quantities read by the solver: prior contraction,
    // chamber limits and valve flows for events, plus ECG regions crossing the beat boundary.
    // Keep the original full previous-beat object in the main thread for display.
-   const carry={rr,dt,n,startMs,cycles,contract,aDur,syst,lus,splitLoad,atrStrength,lvStrength,rvStrength,beats,region,
+   const carry={ecCarry:prev.ecCarry,rr,dt,n,startMs,cycles,contract,aDur,syst,splitLoad,atrStrength,lvStrength,rvStrength,beats,region,
       data:{tv:data.tv,pv:data.pv,mv:data.mv,av:data.av}};
    const {auto,hand,scene,effort,vent,respRate,onset,ref,mechanicsMode,adultVariant,coronaryMode}=a;
    return {start:{...next,prev:carry},auto,hand,scene,effort,vent,respRate,onset,ref,mechanicsMode,adultVariant,coronaryMode}

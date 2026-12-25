@@ -142,7 +142,9 @@
    let rejected=false;try{near(x,y,1e-8,'intentional negative control')}catch(_){rejected=true}
    need(rejected,'invalid residual accepted');
  }
- need(tested===count&&lvCount===count&&rvPairs===count&&rvCount===262&&ct>=tested*16&&ledger.transitions===441860&&ledger.transitions===ledger.totalTransitions,'coverage/transfer regression');
+ // V2.5 fixed matrix. New pressure-dependent RR feedback and RV overlap count.
+ // V2 reference was 441860 samples and 262 RV comparable beats. Every flow is checked above.
+ need(tested===count&&lvCount===count&&rvPairs===count&&rvCount===272&&ct>=tested*16&&ledger.transitions===441286&&ledger.transitions===ledger.totalTransitions,'coverage/transfer regression');
  need(ledger.transitions>0&&ledger.maxTransientLrDifferenceMl>.01,'transient LR coverage missing');
  return JSON.stringify({completeBeats:tested,comparableBeats:lvCount,rvComparableBeats:rvCount,rvPairedWindows:rvPairs,
    maxLvStrokeVolumeErrorMl:Math.max(maxLV,maxLvHemo),maxRvStrokeVolumeErrorMl:maxRV,

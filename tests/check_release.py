@@ -28,6 +28,7 @@ def main():
     meta=json.loads((ROOT/'manifest.json').read_text('utf-8'))
     require(all(len(meta[k])==len(set(meta[k])) for k in ('parts','worker_parts')),'duplicate source entry')
     used=set(meta['parts'])|set(meta['worker_parts'])
+    # The neutral reference cache is an inline build input, never concatenated as JS.
     sys.path.insert(0,str(ROOT))
     from build import NEUTRAL_CACHE, load_neutral_cache
     from pack_worker import render_worker
