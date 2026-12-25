@@ -4,7 +4,7 @@
 const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url'),{chromium}=require('playwright');
 const entry=path.resolve(process.argv[2]),out=process.argv[3],ids=['signals','timingPanel','pressurePanel','nervePanel','metricPanel','perfPanel','wigPanel','apPanel','ecLab'];
 const starts=[0,5,1,3,4,6],spot=[null,5,1,3,4,null],result={entry:path.basename(entry),cases:[],errors:[]};
-const key=n=>n===6?'#wigToggle':n===7?'#apToggle':n===8?'#ecToggle':'#monitorNav [data-panel="'+n+'"]';
+const key=n=>n===6?'#wigToggle':n===7?'#apToggle':n===8?'#ecToggle':n===9?'#apOnlyToggle':'#monitorNav [data-panel="'+n+'"]';
 (async()=>{
  let browser;
  try{
@@ -21,8 +21,9 @@ const key=n=>n===6?'#wigToggle':n===7?'#apToggle':n===8?'#ecToggle':'#monitorNav
    async function select(n){
     const b=btn(key(n));
     if(!await b.isVisible()){A.ok(!await isOpen());await more.click()}
-    await b.click();
-    A.equal(await p.evaluate(()=>state.panel),n,'select '+n);A.ok(await btn('#'+ids[n]).isVisible());A.ok(!await isOpen());
+    if(!await b.evaluate(e=>e.getAttribute('aria-pressed')==='true'))await b.click();
+    if(await isOpen())await p.keyboard.press('Escape');
+    A.equal(await p.evaluate(()=>state.panel),n===9?7:n,'select '+n);A.ok(await btn('#'+ids[n===9?7:n]).isVisible());if(n===7||n===9)A.equal(await p.evaluate(()=>ionUI.on),n===7);A.ok(!await isOpen());
     A.ok(await btn(key(6)).isVisible());
    }
    for(const width of [1366,390,320]){
@@ -38,18 +39,18 @@ const key=n=>n===6?'#wigToggle':n===7?'#apToggle':n===8?'#ecToggle':'#monitorNav
       const buttons=[...nav.querySelectorAll(':scope>button')];const bounds=buttons.concat(document.querySelector('#monitorMoreToggle')).map(rect);
       return {main:buttons.map(map),bounds,total:document.documentElement.scrollWidth};
      });
-     A.deepEqual(row.main,[6,0,2,...(spot[mode]==null?[]:[spot[mode]])],context);
-     A.ok(row.bounds.every((b,i,a)=>b[0]>=-1&&b[1]<=width+1&&b[1]>b[0]&&b[3]>b[2]&&(i===0||b[0]>=a[i-1][1]-1)),context+JSON.stringify(row));
+     A.deepEqual(row.main,[6,0,2,4],context);
+     A.ok(row.bounds.every((b,i,a)=>b[0]>=-1&&b[1]<=width+1&&b[1]>b[0]&&b[3]>b[2]&&(i===0||b[2]>=a[i-1][3]-1||b[0]>=a[i-1][1]-1)),context+JSON.stringify(row));
      A.equal(await more.innerText(),lang==='zh'?'其他监测':'More',context);
      A.ok((await btn(key(6)).innerText()).includes('Wiggers'));
      const initial=await p.evaluate(()=>JSON.stringify([state.clock,bodySim.start.sec,tm.seq,tm.hr,rxList()]));
      await more.focus();await more.press('Enter');A.ok(await isOpen(),context);
      const menu=await p.evaluate(()=>{
       const el=document.querySelector('#monitorChoices'),r=el.getBoundingClientRect(),t=document.querySelector('#monitorMoreToggle').getBoundingClientRect();
-      return {ids:[...el.querySelectorAll('button')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.id==='apToggle'?7:e.id==='ecToggle'?8:+e.dataset.panel),
+      return {ids:[...el.querySelectorAll('button')].filter(e=>e.getBoundingClientRect().width>0).map(e=>e.id==='apToggle'?7:e.id==='ecToggle'?8:e.id==='apOnlyToggle'?9:+e.dataset.panel),
        within:r.left>=-1&&r.right<=innerWidth+1&&r.bottom>r.top&&r.top>=t.bottom-1};
      });
-     const ap=[2,3,5].includes(mode);const expected=[1,3,4,5].filter(x=>x!==spot[mode]).concat(ap?[7,8]:[8]);
+     const ap=true;const expected=[1,3,5,9,7,8];
      A.deepEqual(menu.ids,expected,context+JSON.stringify(menu));A.ok(menu.within,context);
      await p.keyboard.press('Tab');A.ok(await p.evaluate(()=>document.activeElement.parentElement.id==='monitorChoices'),context);
      await p.keyboard.press('Escape');A.ok(!await isOpen(),context);A.equal(await p.evaluate(()=>document.activeElement.id),'monitorMoreToggle');
@@ -61,7 +62,7 @@ const key=n=>n===6?'#wigToggle':n===7?'#apToggle':n===8?'#ecToggle':'#monitorNav
      await select(6);A.equal(await btn(key(6)).getAttribute('aria-pressed'),'true');
      await btn(key(6)).click();A.equal(await p.evaluate(()=>state.panel),8,context+' Wiggers return');
      A.equal(await btn(key(8)).getAttribute('aria-pressed'),'true');
-     if(ap){await select(7);await select(6);await btn(key(6)).click();A.equal(await p.evaluate(()=>state.panel),7,context+' Wiggers AP return')}
+     if(ap){for(const subtype of [7,9]){await select(subtype);await select(6);await btn(key(6)).click();A.equal(await p.evaluate(()=>state.panel),7,context+' Wiggers AP return');A.equal(await p.evaluate(()=>ionUI.on),subtype===7)}}
      A.equal(await p.evaluate(()=>JSON.stringify([state.clock,bodySim.start.sec,tm.seq,tm.hr,rxList()])),initial,context+' state modified');
      A.equal(await p.evaluate(()=>sound.enabled),false);
      result.cases.push({lang,width,mode,direct:row.main,secondary:menu.ids});console.log(context,'OK');

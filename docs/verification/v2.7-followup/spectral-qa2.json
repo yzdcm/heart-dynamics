@@ -1,0 +1,151 @@
+{
+  "cases": {
+    "defaultPW": {
+      "quality": 0.6569764034517118,
+      "partial": false,
+      "pair": {
+        "e": 232,
+        "a": 760,
+        "ratio": 2.096147406309823,
+        "eTime": -108.98365245212983,
+        "aTime": 154.97675348697695,
+        "eValue": 88.22288207921535,
+        "aValue": 42.088109745358
+      }
+    },
+    "offParity": {
+      "old": {
+        "pw": "cfbeba89ebe2306bff8a951f3ab8bba838ea3df177d31a1f93c743482489ed96",
+        "q": "aeadc4a7c3d97c55ce9bb419469011a4ba026f0cbf045669e8f2b42571ec9333",
+        "cw": "dca4c6ba1124668510e0b706a058356913027400b28fd8a05c5c4a67e948b5b8",
+        "tdi": "0bf533196a523b9ebe44f734bb955486e27fcec4c63986c417bc1ba6968e320e",
+        "m": "a2d6159ccce42c4b0bded567ea1720f0aaff91b1a1f62969bdf2df4e8e739e12"
+      },
+      "new": {
+        "pw": "cfbeba89ebe2306bff8a951f3ab8bba838ea3df177d31a1f93c743482489ed96",
+        "q": "aeadc4a7c3d97c55ce9bb419469011a4ba026f0cbf045669e8f2b42571ec9333",
+        "cw": "dca4c6ba1124668510e0b706a058356913027400b28fd8a05c5c4a67e948b5b8",
+        "tdi": "0bf533196a523b9ebe44f734bb955486e27fcec4c63986c417bc1ba6968e320e",
+        "m": "a2d6159ccce42c4b0bded567ea1720f0aaff91b1a1f62969bdf2df4e8e739e12"
+      }
+    },
+    "windowAliasing": {
+      "limit": 7.7,
+      "aliased": true,
+      "peak": -1,
+      "pair": null,
+      "vti": null,
+      "valid": 1896,
+      "min": -7.692106823012352,
+      "max": 7.686820461640483
+    },
+    "solverQ": {
+      "length": 1896,
+      "sha256": "cb9789963ad9bf40510d92694ec64081fbcf9b388290deff7057dcdaba457b17"
+    },
+    "rays": {
+      "good": 309,
+      "bad": 75
+    },
+    "blockedFixtures": {
+      "pw": {
+        "i": 4,
+        "pos": 2.3,
+        "g": 0
+      },
+      "tdi": {
+        "i": 4,
+        "pos": 2.3,
+        "side": 0
+      }
+    },
+    "blockedPW": {
+      "geometry": true,
+      "quality": 0,
+      "partial": true,
+      "pair": null,
+      "vti": null,
+      "peak": -1,
+      "value": "— cm/s",
+      "info": "No valid echo at cursor　|　Angle 11°",
+      "missing": 1446
+    },
+    "blockedTDI": {
+      "geometry": true,
+      "quality": 0,
+      "partial": true,
+      "value": "— cm/s",
+      "info": "TDI · Lateral · No valid sampling · echo gaps blank",
+      "missing": 1896
+    },
+    "partialCW": {
+      "angle": 14,
+      "depthBefore": "17",
+      "depthAfter": "8",
+      "lost": 502,
+      "visible": 1682,
+      "readout": "— cm/s",
+      "info": "CW · visible ray (no depth gate) · incomplete, no full-ray peak",
+      "hash": "6615de5602019e3020626c9aa7eb28a34e82315275bc95e83c9ed0aa41b9ef3a"
+    },
+    "partialM": {
+      "lowGain": {
+        "angle": 31,
+        "key": "a4|31|0.55|13|3",
+        "clear": 38,
+        "depthRows": 258,
+        "blockedRow": 257,
+        "pixel": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "adjacent": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "count": 1,
+        "previous": false,
+        "info": "M -mode · Custom line 　+31° · shadowed depths blank"
+      },
+      "highGain": {
+        "angle": 31,
+        "key": "a4|31|1.55|13|3",
+        "clear": 38,
+        "depthRows": 258,
+        "blockedRow": 257,
+        "pixel": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "adjacent": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "count": 1,
+        "previous": false,
+        "info": "M -mode · Custom line 　+31° · shadowed depths blank"
+      },
+      "frequencyReset": {
+        "key": "a4|31|1.55|13|5",
+        "previous": false,
+        "count": 1,
+        "clear": 38
+      }
+    }
+  },
+  "errors": [],
+  "requests": [
+    "file:",
+    "file:"
+  ],
+  "browser": "159.0.4402.78",
+  "status": "pass"
+}

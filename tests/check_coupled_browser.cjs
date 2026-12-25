@@ -16,7 +16,7 @@ const [file,exe]=process.argv.slice(2);if(!file||!fs.existsSync(file)||!exe||!fs
   if(await p.locator('#wtSkip').isVisible())await p.locator('#wtSkip').click();
   if(await p.evaluate(()=>state.run))await p.locator('#play').click();
   const click=x=>p.locator(x).first().click(), select=(x,v)=>p.locator(x).selectOption(v);
-  async function mechanics(){await click('#hdOpenSettings');await click('#mechanicsOpen');if(!await p.locator('#mechanicsPanel').evaluate(e=>e.open))await click('#mechanicsPanel>summary')}
+  async function mechanics(){await click('#hdOpenSettings');if(await p.locator('#hdTabPhys').count())await click('#hdTabPhys');await click('#mechanicsOpen');if(!await p.locator('#mechanicsPanel').evaluate(e=>e.open))await click('#mechanicsPanel>summary')}
   async function workerOn(label){
    const before=await p.evaluate(()=>beatPreparation.stats());
    assert.equal(before.blocked,false,'No real worker on this environment');

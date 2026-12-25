@@ -157,10 +157,10 @@ function echoOverlay(f,g,z){
    g.setLineDash([6,4]);line(g,x*23,y*23,x*453,y*453,'#86ffdfcf',1.3/z);
    g.setLineDash([]);disk(g,x*449,y*449,3/z,'#92ffe0')
  }else if(point&&us.wave===0){
-   const [x,y]=point;
-   g.setLineDash([5,5]);line(g,0,14,x*1.34,y*1.34,'#9effddce',1.35/z);g.setLineDash([]);
+   const [x,y]=point,blocked=acousticWindow.enabled&&!us.gateQuality;
+   g.setLineDash([5,5]);line(g,0,14,x*1.34,y*1.34,blocked?'#f5a777ce':'#9effddce',1.35/z);g.setLineDash([]);
    g.save();g.translate(x,y);g.rotate(-Math.atan2(x,y));
-   for(const side of [-1,1])line(g,-10,side*6,10,side*6,'#fff7a6',2/z);
+   for(const side of [-1,1])line(g,-10,side*6,10,side*6,blocked?'#f5a777':'#fff7a6',2/z);
    g.restore()
  }
 }

@@ -22,6 +22,15 @@ def main():
    if page.locator('#wtSkip').is_visible():page.locator('#wtSkip').click()
    if page.evaluate('state.run'):page.locator('#play').click()
    page.wait_for_function("us.ready && beam.hit && state.mode===4")
+   # The historical Doppler/alias and default pixel gate exercise the clear,
+   # unattenuated acquisition path; the new product starts with teaching
+   # windows on. Explicitly change the setting through the existing UI.
+   if page.evaluate("typeof acousticWindow!=='undefined' && acousticWindow.enabled"):
+    if page.locator('#hdEchoShortcut').count():page.locator('#hdEchoShortcut').click()
+    page.locator('#windowLessonOpen').click()
+    page.locator('#windowLessonToggle').set_checked(False)
+    page.locator('#windowLessonClose').click()
+    if page.locator('#hdPreferences[open]').count():page.locator('#hdCloseSettings').click()
    def open_lab():
     if page.locator('#hdEchoShortcut').count():page.locator('#hdEchoShortcut').click()
     page.locator('#dopplerLabOpen').click();page.locator('#dopplerLab[open]').wait_for()

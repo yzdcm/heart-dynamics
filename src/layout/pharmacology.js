@@ -147,10 +147,10 @@ function rxChooseMode(tab){
 }
 function rxShowLab(){
  if(rxShown()){
-   const [p,q]=rxUI.restore;
-   selectResponse(q);setPanel(p===7&&![2,3,5].includes(state.mode)?0:p)
+   const [p,q,paired]=rxUI.restore;
+   selectResponse(q);setPanel(p,paired)
  }else{
-   rxUI.restore=[state.panel,bodySim.page===3?0:bodySim.page];openResponse(3)
+   rxUI.restore=[state.panel,bodySim.page===3?0:bodySim.page,state.panel===7?ionUI.on:undefined];openResponse(3)
  }
 }
 function rxLegend(site){

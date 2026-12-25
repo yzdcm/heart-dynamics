@@ -446,12 +446,12 @@ function neuroSettings(m){
  ].join('')
 }
 
-function setPanel(p){
- state.panel=p;apPanelMode(p);comboMonitor();rxVisibility();
+function setPanel(p,ionView){
+ state.panel=p;apPanelMode(p,ionView);comboMonitor();rxVisibility();
  $('monitor').classList.toggle('isEC',p===8);ecLanguage();
  ['signals','timingPanel','pressurePanel','nervePanel','metricPanel','perfPanel','wigPanel','apPanel','ecLab'].forEach((id,i)=>$(id).hidden=i!==p);
  if(p!==1&&state.loop<4)cancelRange();
- choose('[data-panel]','panel',p);syncPanels();resize()
+ choose('[data-panel]','panel',p);syncMonitorSelection();syncPanels();resize()
 }
 function syncPanels(){
  choose('[data-event]','event',lab.focus);

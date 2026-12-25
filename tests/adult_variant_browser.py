@@ -20,7 +20,9 @@ def main():
             if page.locator('#wtSkip').is_visible():page.locator('#wtSkip').click()
             def js(s):return page.evaluate(s)
             def click(s):page.locator(s).click()
-            def settings():click('#hdOpenSettings');page.locator('#hdPreferences[open]').wait_for()
+            def settings(phys=True):
+                click('#hdOpenSettings');page.locator('#hdPreferences[open]').wait_for()
+                if phys and page.locator('#hdTabPhys').count():click('#hdTabPhys')
             def close():click('#hdCloseSettings')
             def choose(key):
                 settings();page.locator('#adultVariantSelect').select_option(key);close()
@@ -55,7 +57,8 @@ def main():
             choose('olderEndurance')
             assert js("tm.adultVariant==='olderEndurance' && (tm.load.lvPassiveScale??1)===1 && bodySim.rest.adultVariant==='olderEndurance'")
             assert live()==before
-            settings();click('#langChoice')
+            settings(False);click('#langChoice')
+            if page.locator('#hdTabPhys').count():click('#hdTabPhys')
             assert 'lifelong endurance' in page.locator('#adultVariantSelect option:checked').inner_text()
             assert 'retains the reference curve' in page.locator('#adultVariantStatus').inner_text()
             close()

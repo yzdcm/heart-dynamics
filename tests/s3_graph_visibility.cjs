@@ -33,7 +33,7 @@ const graphHas=(snap,id,pattern)=>Object.entries(snap.labels).some(([key,o])=>ke
   const v=s=>q.evaluate(s),click=id=>q.locator(id).first().click(),frames=()=>q.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
   const draw=async()=>{await v('window.__drawLabels=Object.create(null);draw()');await frames()},snap=()=>q.evaluate(snapshot);
   await v('setRunning(false);draw()');
-  let start=await snap();assert.equal(start.s3Mode,0);assert.equal(start.soundCtx,false);assert.equal(start.S3,null);
+  let start=await snap();assert.equal(start.s3Mode,Number(process.argv.find(x=>x.startsWith('--default-s3='))?.split('=')[1]??0));assert.equal(start.soundCtx,false);assert.equal(start.soundEnabled,false);if(!start.s3Mode)assert.equal(start.S3,null);else if(start.audible&&start.eligible)assert.ok(start.S3!==null);
   // Real controls, unaltered model beat, sounds kept globally muted.
   await click('#siteToggle');await click('[data-s3="1"]');await draw();let auto=await snap();
   if(!auto.jumpVisible){await click('[data-s3="2"]');await draw()}

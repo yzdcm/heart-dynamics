@@ -1,4 +1,4 @@
-"""Real offline Edge entry, acoustic lesson, original pixels and control guards."""
+"""Real offline Edge: default-on local acoustic window and exact disabled-path restoration."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from urllib.parse import urlsplit
@@ -27,7 +27,7 @@ def main():
         return {'channels':channels,'maxDelta':maxdelta}
     with sync_playwright() as pw:
         b=pw.chromium.launch(executable_path=str(args.browser.resolve()),headless=True,
-            args=['--enable-unsafe-swiftshader','--disable-dev-shm-usage'])
+            args=['--enable-unsafe-swiftshader','--disable-dev-shm-usage','--mute-audio'])
         ctx=b.new_context(viewport={'width':1440,'height':900},offline=True)
         page=ctx.new_page();page.set_default_timeout(45000)
         page.on('pageerror',lambda e:errors.append(str(e)))
@@ -37,11 +37,16 @@ def main():
             if page.locator('#wtSkip').is_visible():page.locator('#wtSkip').click()
             if page.evaluate('state.run'):page.locator('#play').click()
             page.evaluate("()=>{document.querySelector('#resetAll').click();setRunning(false)}")
+            if path==args.html:
+                assert page.evaluate("acousticWindow.enabled&&windowLessonToggle.checked"),'candidate reset defaults on'
+            page.evaluate("()=>{if(typeof acousticWindow!=='undefined'&&acousticWindow.enabled)setAcousticWindow(false)}")
             # Final candidate has mode 3 as the normal operating point. Compare
             # the acoustic shader in an explicitly matched legacy mechanical
             # mode and fresh replay; do not compare unlike physiological states.
             if page.evaluate("(bodySim.mechanicsMode??0)!==0"):
-                page.locator('#hdOpenSettings').click();page.locator('#mechanicsOpen').click()
+                page.locator('#hdOpenSettings').click()
+                if page.locator('#hdTabPhys').count():page.locator('#hdTabPhys').click()
+                page.locator('#mechanicsOpen').click()
                 if page.evaluate("!!(bodySim.mechanicsMode&1)"):page.locator('#periToggle').click()
                 if page.evaluate("!!(bodySim.mechanicsMode&2)"):page.locator('#septalToggle').click()
                 page.keyboard.press('Escape')
@@ -80,8 +85,7 @@ def main():
             open_window();page.locator('#windowMHz').select_option(str(value));close_window()
         toggle(True)
         page.wait_for_function("!windowLessonTag.hidden")
-        assert page.locator('#dopnow').inner_text()=='—'
-        assert page.locator('[data-color="1"]').is_disabled()
+        assert page.locator('[data-color="1"]').is_enabled()
         assert page.evaluate("()=>!Array.from(us.labelsDOM?Object.values(us.labelsDOM):[]).some(n=>!n.hidden)")
         r0=page.evaluate("()=>{const m=acousticRayMap();return [m.ribs,m.lungs,Array.from(m.bytes)]}")
         assert r0[0]+r0[1]>0,r0[:2]
@@ -110,17 +114,15 @@ def main():
         assert measure(i0)['mean']<measure(i1)['mean']
         report['blockedPixelUnchangedByGain']=[x,y,i0.getpixel((x,y))]
         gain(100)
-        # Check that all acoustic modes withhold readouts and seeker. Q stays
-        # a separately identified solver variable.
+        # All modes stay accessible. Numeric availability depends on real local
+        # sampling, tested separately; do not require a blanket missing value.
+        # Q stays a separately identified solver variable.
         for mode in [0,2,3,4,1]:
             page.evaluate("(k)=>{selectTrace(k);draw()}",mode)
-            if mode!=1:
-                assert page.locator('#dopnow').inner_text()=='—'
-                assert not page.evaluate("!!us.axis")
-            else:
+            if mode==1:
                 assert 'Solver flow' in page.locator('#dopinfo').inner_text()
                 assert 'mL/s' in page.locator('#dopnow').inner_text()
-        report['acousticModesSuspended']=True;report['solverQVisible']=True
+        report['traceSelectionNotGloballyDisabled']=True;report['solverQVisible']=True
         # Change the actual probe via its normal UI (translation and rotation).
         page.locator('[data-adjust="1"]').click()
         page.locator('#adj3').evaluate("el=>{el.value=1.6;el.dispatchEvent(new Event('input',{bubbles:true}))}")
@@ -143,7 +145,7 @@ def main():
         page.locator('[data-plane="plax"]').click()
         plax=page.evaluate("()=>{const m=acousticRayMap();return [m.ribs,m.lungs]}")
         assert plax[0]>0,plax
-        page.wait_for_function("document.querySelector('[data-color=\"1\"]').disabled")
+        page.wait_for_function("!document.querySelector('[data-color=\"1\"]').disabled")
         page.locator('#dpx').select_option('24')
         assert page.evaluate("beam.depth===24&&acousticWindowUniforms!==null")
         page.locator('#resetProbe').click()
@@ -168,7 +170,7 @@ def main():
         toggle(True)
         page.locator('[data-mode="0"]').click();page.locator('[data-mode="4"]').click()
         assert page.evaluate('acousticWindow.enabled') and page.locator('#windowLessonTag').is_visible()
-        page.wait_for_function("document.querySelector('[data-color=\"1\"]').disabled")
+        page.wait_for_function("!document.querySelector('[data-color=\"1\"]').disabled")
         page.locator('#hdOpenSettings').click();page.locator('#langChoice').click();page.locator('#hdCloseSettings').click()
         open_window();assert page.locator('#windowLessonTitle').inner_text()=='声窗遮挡与衰减'
         close_window()
@@ -177,7 +179,7 @@ def main():
         assert rect['x']>=0 and rect['x']+rect['width']<=391,rect
         close_window()
         page.locator('#resetAll').click()
-        assert page.evaluate("!acousticWindow.enabled&&acousticWindow.mhz===3&&!windowLessonToggle.checked")
+        assert page.evaluate("acousticWindow.enabled&&acousticWindow.mhz===3&&windowLessonToggle.checked")
         report['crossModeChineseMobileReset']=True
         ctx.close();b.close()
     assert not errors and not (set(urls)&{'http','https','ws','wss'}),(errors,urls)

@@ -22,7 +22,9 @@ with sync_playwright() as pw:
         def click(s):p.locator(s if s.startswith(('[','.')) else '#'+s).click()
         def test(s):assert p.evaluate('Boolean('+s+')'),s
         def open_lab():
-            click('hdOpenSettings');click('mechanicsOpen')
+            click('hdOpenSettings')
+            if p.locator('#hdTabPhys').count():click('hdTabPhys')
+            click('mechanicsOpen')
             if not p.locator('#mechanicsPanel').evaluate('(e)=>e.open'):p.locator('#mechanicsPanel>summary').click()
             test("$('settings').open&&$('mechanicsPanel').open")
         def close_lab():p.keyboard.press('Escape')

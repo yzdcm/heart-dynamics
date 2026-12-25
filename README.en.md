@@ -6,6 +6,10 @@
 
 Open [心脏动力学-V2.7.html](心脏动力学-V2.7.html) in a supported browser. No installation, sign-in or model download needed.
 
+V2.7 revised release: General first with language inside; only Wiggers, 12-lead, pressure–volume and flow metrics are pinned by default. All ten monitors can be pinned, restored to defaults or accessed under More. Separate action potentials, legacy membrane-current/ion-channel teaching and ventricular E–C coupling remain available. Filling-dependent S₃ and acoustic windows are on by default. Color, PW, CW, TDI and M-mode now use locally available beam returns, rather than global disabling; missing echoes do not mean zero velocity. Independent verification covered 58,343 samples; the original V2.7 numerical worker is unchanged. In a small paired two-GPU sanity check, sustained echo and integrated callbacks were close, with about 0.12 s added to first default echo. No claim of universally unchanged performance.
+
+The initial V2.7 is preserved at the [archived tag](https://github.com/yzdcm/heart-dynamics/tree/v2.7-original) (SHA-256 `95abea1eb1c85b20b6e772b2100f7037dc0247a8eb1134d2ea963ada6d9a8330`); current V2.7 is the revised official build.
+
 V2.7 reorganizes settings, monitoring and the atlas: Physiology, Echo and General settings; direct core monitors with Wiggers retained; eight onboarding steps including Settings; 15 atlas chapters in four groups. Adds four educational healthy-population examples (age 10, age 15, smaller adult, taller adult). Clarifies the infusion target and fixes narrow-screen S₃ navigation without changing existing PK or S₃ event algorithms. All 54 legacy adult numerical fingerprints matched; 152 dynamic beats passed conservation checks. Pediatric pharmacology, absolute coronary flow, age-specific anatomy and electrophysiology remain uncalibrated. Earlier paired GPU tests found near-stable RTX performance but a reproducible AMD E–C callback-tail increase; the later onboarding/atlas addendum was not independently rebenchmarked end to end. Educational only.
 
 V2.3 historical baseline: enables pericardial and septal coupling by default, retaining the legacy comparison; adds adult variants and optional acoustic windows. Reduces repeated DOM updates and adds a strictly guarded exact neutral-reference cache. Integrated GPU retesting suggests improved slow frames, not faster cold startup; final optimization not retested on RTX or real Apple devices.
@@ -18,7 +22,7 @@ V2.6 is the official historical designation. The brief V2.5.1 designation is sup
 
 | 版本 / Version | 变化 / Changes | SHA-256 |
 |---|---|---|
-| [心脏动力学-V2.7.html](心脏动力学-V2.7.html) | 设置、监测、图谱及健康人群 / Settings, monitors, atlas & healthy populations | `95abea1eb1c85b20b6e772b2100f7037dc0247a8eb1134d2ea963ada6d9a8330` |
+| [心脏动力学-V2.7.html](心脏动力学-V2.7.html) | 设置、监测、图谱及健康人群 / Settings, monitors, atlas & healthy populations | `88973de2d03ff0875625deb758c01914dd8e1b046762753edb7b15fc96b15d9e` |
 | [心脏动力学-V2.6.html](心脏动力学-V2.6.html) | V2.5 修复版 / Maintenance release | `75a20dfb8cb582c9812a03e7dc7e7e6a04f6aea85a6959f80538417919dd7b88` |
 | [心脏动力学-V2.5.html](心脏动力学-V2.5.html) | Original V2.5 (historical baseline) | `c1ac1694ff0ab47300d6090f9dce28a2013e175129851af331b3a9e6d93eb9ba` |
 | [心脏动力学-V2.3.html](心脏动力学-V2.3.html) | Default biventricular mechanics, adult variants, acoustic windows and performance | `60e62fe262c4da95c084255d94be3aa4c2852bccb3a854e4cce9964474ab7732` |
@@ -29,6 +33,8 @@ V2.6 is the official historical designation. The brief V2.5.1 designation is sup
 | [V1](https://github.com/yzdcm/heart-dynamics/tree/a2b9ac1d19fbc167366ee656328aa7775042609e) | Original release | — |
 
 ## 技术报告与验证 / Technical reports and verification
+
+- [V2.7 修订技术报告与验收 / Revised release technical report and verification](docs/ACOUSTIC_MONITOR_FOLLOWUP_VERIFICATION.md)
 
 - [V2.7 技术报告与验证 / Technical report and verification](docs/V2.7_INTEGRATED_VERIFICATION.md)
 - [健康人群 / Healthy populations](docs/HEALTHY_POPULATIONS_V2.7.md) · [设置 / Settings](docs/V2.7_SETTINGS.md) · [新手引导 / Onboarding](docs/V2.7_ONBOARDING.md) · [说明图谱 / Atlas](docs/V2.7_ATLAS_GUIDE.md)

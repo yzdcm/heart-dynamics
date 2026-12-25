@@ -19,7 +19,7 @@ function rows(){
  return matrix
 }
 function run(file){
- const src=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n'),worker=JSON.parse(src.match(/^const beatWorkerSource=(.*);$/m)[1]),gate=src.match(/const s3UI=\{mode:0\};[^\n]*\nfunction s3Event\(h,site=0\)\{[\s\S]*?\n\}/)[0];
+ const src=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n'),worker=JSON.parse(src.match(/^const beatWorkerSource=(.*);$/m)[1]),gate=src.match(/const s3UI=\{mode:[01]\};[^\n]*\nfunction s3Event\(h,site=0\)\{[\s\S]*?\n\}/)[0];
  return new Function('self','assert',worker+'\n'+gate+'\nreturn ('+rows.toString()+')()')({},assert);
 }
 const [old,cur]=names.map(run);assert.deepEqual(cur,old);

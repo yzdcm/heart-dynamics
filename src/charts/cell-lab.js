@@ -1,5 +1,5 @@
 // Inspector of the SAME solved beat that feeds the ventricular pressure terms.
-const ecUI={tab:0,key:'ical',zoom:false,returnTo:0,layout:null};
+const ecUI={tab:0,key:'ical',zoom:false,returnTo:'ecg',layout:null};
 const ecIonText=['I_Na','I_CaL','I_to','I_Kr','I_Ks','I_K1','I_NaK','I_NaCa','I_bNa','I_bCa','I_pCa','I_pK'];
 const ecIonInfo=[
  ['快钠电流','Fast sodium'],['L 型钙电流','L-type calcium'],['瞬时外向钾','Transient outward K⁺'],
@@ -17,9 +17,9 @@ function initEC(){
  <div id="ecNote"></div>`;
  $('ecToggle').onclick=()=>{
   if(state.panel===8){
-   const back=ecUI.returnTo;setPanel(back===7&&![2,3,5].includes(state.mode)?0:back)
+   openMonitor(ecUI.returnTo)
   }else{
-   ecUI.returnTo=state.panel;cancelRange();setPanel(8)
+   ecUI.returnTo=currentMonitorKey();cancelRange();setPanel(8)
   }
   invalidate()
  };
@@ -56,7 +56,7 @@ function initEC(){
    const {lo,hi}=d;
    seekAt(clamp(e.key==='Home'?lo:e.key==='End'?hi:mod(state.clock)*tm.rr+(e.key==='ArrowLeft'?-1:1)*(ecUI.zoom?.5:2),lo,hi)/tm.rr)
  };
- $('resetAll').addEventListener('click',()=>{Object.assign(ecUI,{tab:0,key:'ical',zoom:false,returnTo:0,layout:null});ecLanguage()});
+ $('resetAll').addEventListener('click',()=>{Object.assign(ecUI,{tab:0,key:'ical',zoom:false,returnTo:'ecg',layout:null});ecLanguage()});
  ecLanguage()
 }
 // Build the current layout synchronously for a trusted input arriving before
@@ -86,7 +86,7 @@ function ecPeakTime(a,m){
 function ecLanguage(){
  const l=epLang,t=ecUI.tab;
  ecUI.layout=null;
- read('ecToggle',state.panel===8?l('兴奋–收缩 · 返回','E–C coupling · back'):l('兴奋–收缩','E–C coupling'));
+ read('ecToggle',l('心室兴奋–收缩耦联','Ventricular E–C coupling'));
  $('ecToggle').title=l('心室肌 · 从跨膜电流到心室压力','Ventricular myocyte · from membrane currents to pressure');
  $('ecToggle').setAttribute('aria-label',state.panel===8?l('返回上一个监测面板','Return to previous panel'):$('ecToggle').title);
  $('ecToggle').setAttribute('aria-pressed',state.panel===8);

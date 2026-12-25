@@ -24,6 +24,7 @@ with sync_playwright() as w:
    # Locate the same physiological settings dialog used for advanced mechanics.
    if q.locator('#adultVariantSelect').is_visible():return False
    click('hdOpenSettings')
+   if q.locator('#hdTabPhys').count():click('hdTabPhys')
    if q.locator('#adultVariantSelect').is_visible():return True
    click('mechanicsOpen')
    assert q.locator('#adultVariantSelect').is_visible()
@@ -35,8 +36,7 @@ with sync_playwright() as w:
    if keep:assert snap()==before,'variant switch reset time/volume/drug'
    if opened:q.keyboard.press('Escape')
    return actual
-  assert state()['mechanics']==3 and state()['variant']=='reference' and not ev('acousticWindow.enabled')
-  assert ev("!document.querySelector('#s3Lesson')"),'S3 was excluded'
+  assert state()['mechanics']==3 and state()['variant']=='reference' and ev('acousticWindow.enabled&&windowLessonToggle.checked')
   # Compare replayed resting equations under the three preset names.
   def replay():
    click('replayCase')
@@ -63,25 +63,32 @@ with sync_playwright() as w:
   if ev('state.run'):click('play')
   assert ev("""()=>{const z=solveBeat(bodySim,state.dominance);return z.load.lvPassiveScale===1.4&&['hr','hemo','control','rx','data','endZ','mechanicsMode','coronaryMode'].every(k=>JSON.stringify(z[k])===JSON.stringify(tm[k]))}""")
   accepted=ev('beatPreparation.stats().accepted')
-  # Actual ultrasound scan from existing presets; optical teaching must not trigger
-  # a physical solve or produce Doppler/M/TDI numbers during blocked B-mode.
+  # Actual ultrasound scan; optical teaching must not trigger a physical solve.
+  # A window can hide individual returns, not globally disable trace selection.
   click('[data-mode="4"]');click('openAtlas');click('[data-plane="a4"]')
   q.wait_for_function("us.ready&&beam.hit&&us.slice==='a4'")
   click('[data-wave="0"]')
   def picture():
    return ev("""()=>{draw();us.render(frame(state.clock,tm));return {scan:$('scan').toDataURL(),g:us.g.canvas.toDataURL(),c:us.c.canvas.toDataURL(),wave:us.wave,color:us.color}}""")
-  def open_window():click('windowLessonOpen');assert ev("$('windowLessonDialog').open")
-  def close_window():click('windowLessonClose')
-  before=snap();baseimg=picture()
+  def open_window():
+   if q.locator('#hdEchoShortcut').is_visible():click('hdEchoShortcut')
+   click('windowLessonOpen');assert ev("$('windowLessonDialog').open")
+  def close_window():
+   click('windowLessonClose')
+   if ev("!!$('hdPreferences')?.open"):click('hdCloseSettings')
+  # Default-on does not change the independent baseline: explicitly disable
+  # before comparing source masks, flow state and restoration pixels.
+  before=snap();open_window();q.locator('#windowLessonToggle').uncheck();close_window();baseimg=picture()
+  assert snap()==before
   open_window();q.locator('#windowLessonToggle').check();close_window()
   assert ev("acousticWindow.enabled&&!$('windowLessonTag').hidden")
   ray=ev("""()=>{let x=acousticRayMap();return [x.ribs,x.lungs]}""")
   assert sum(ray)>0
   img3=picture();assert img3['scan']!=baseimg['scan'],'acoustic lesson not drawn'
-  assert 'no measurement' in q.locator('#dopinfo').inner_text().lower() or 'suspended' in q.locator('#dopinfo').inner_text().lower()
+  assert q.locator('[data-color="1"]').is_enabled()
   open_window();q.locator('#windowMHz').select_option('5');close_window()
   img5=picture();assert img5['scan']!=img3['scan'],'frequency has no visible effect'
-  # Keep all base color and Doppler settings. Result must be opt-in display only.
+  # Keep all base color and Doppler settings. Windowing is a display/acquisition lesson only.
   open_window();q.locator('#windowLessonToggle').uncheck();close_window()
   restored=picture()
   assert all(restored[k]==baseimg[k] for k in ['g','c','wave','color']),'disabled window changed masks or preferences'
@@ -116,7 +123,7 @@ with sync_playwright() as w:
   q.set_viewport_size({'width':1280,'height':850});click('resetAll')
   if ev('state.run'):click('play')
   assert state()['variant']=='reference' and state()['mechanics']==3 and state()['scale']==1
-  assert ev("!acousticWindow.enabled&&acousticWindow.mhz===3&&rxList().length===0&&!tm.rx&&!document.querySelector('#s3Lesson')")
+  assert ev("acousticWindow.enabled&&windowLessonToggle.checked&&acousticWindow.mhz===3&&rxList().length===0&&!tm.rx")
   assert not errors,errors;assert schemes<={'file','blob'},schemes
-  print(json.dumps({'candidateSha256':sha,'variantLiveScale':with_drug['scale'],'variantRestScale':with_drug['refScale'],'sedentaryReferenceCo':base['ref']['co'],'sedentaryRestCo':old['ref']['co'],'enduranceMatchesReference':True,'adultABReadOnly':True,'combinationsAcceptedWorker':accepted,'acousticRaysRibLung':ray,'oldUltrasoundRestored':True,'restoredScanDiff':scanDiff,'nonzeroFrequencyEffect':True,'poseChangesMask':True,'layouts':layouts,'s3Excluded':True,'reset':True,'requests':sorted(schemes),'errors':errors},ensure_ascii=False))
+  print(json.dumps({'candidateSha256':sha,'variantLiveScale':with_drug['scale'],'variantRestScale':with_drug['refScale'],'sedentaryReferenceCo':base['ref']['co'],'sedentaryRestCo':old['ref']['co'],'enduranceMatchesReference':True,'adultABReadOnly':True,'combinationsAcceptedWorker':accepted,'acousticRaysRibLung':ray,'oldUltrasoundRestored':True,'restoredScanDiff':scanDiff,'nonzeroFrequencyEffect':True,'poseChangesMask':True,'layouts':layouts,'windowDefaultsOn':True,'reset':True,'requests':sorted(schemes),'errors':errors},ensure_ascii=False))
  finally:b.close()

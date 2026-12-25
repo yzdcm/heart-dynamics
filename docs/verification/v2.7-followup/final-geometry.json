@@ -1,0 +1,2131 @@
+{
+  "file": "心脏动力学-V2.7-声窗监测补充候选.html",
+  "sha256": "88973de2d03ff0875625deb758c01914dd8e1b046762753edb7b15fc96b15d9e",
+  "errors": [],
+  "reqs": [
+    "file:",
+    "blob:"
+  ],
+  "controls": false,
+  "browser": "159.0.4402.78",
+  "probe": {
+    "totalRows": [
+      {
+        "key": "a4/0,0,0,0,0,0",
+        "cwChecks": {
+          "cw-20": {
+            "expected": 262,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": null,
+            "step": 5
+          },
+          "cw0": {
+            "expected": 53,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": null,
+            "step": 5
+          },
+          "cw20": {
+            "expected": 348,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": null,
+            "step": 5
+          }
+        },
+        "ribs": 0,
+        "lungs": 75,
+        "gaps": 0,
+        "rows": {
+          "pw0": {
+            "original": 817,
+            "returned": 817,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 817,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw1": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 1482,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw2": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 1482,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw3": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw-20": {
+            "original": 1305,
+            "returned": 1305,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw0": {
+            "original": 265,
+            "returned": 265,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw20": {
+            "original": 1739,
+            "returned": 1739,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "tdi0": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 1482,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "tdi1": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 1482,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "Q": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          }
+        },
+        "physiologyUnchanged": true,
+        "recovered": true
+      },
+      {
+        "key": "a4/0,0,0,18,18,18",
+        "cwChecks": {
+          "cw-20": {
+            "expected": 0,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": 0,
+            "step": 5
+          },
+          "cw0": {
+            "expected": 0,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": 0,
+            "step": 5
+          },
+          "cw20": {
+            "expected": 0,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": 0,
+            "step": 5
+          }
+        },
+        "ribs": 0,
+        "lungs": 0,
+        "gaps": 384,
+        "rows": {
+          "pw0": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw1": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw2": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw3": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw-20": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw0": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw20": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "tdi0": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "tdi1": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "Q": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          }
+        },
+        "physiologyUnchanged": true,
+        "recovered": true
+      },
+      {
+        "key": "a4/0,0,0,0,1,0",
+        "cwChecks": {
+          "cw-20": {
+            "expected": 262,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": null,
+            "step": 5
+          },
+          "cw0": {
+            "expected": 103,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": null,
+            "step": 5
+          },
+          "cw20": {
+            "expected": 348,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": null,
+            "step": 5
+          }
+        },
+        "ribs": 0,
+        "lungs": 27,
+        "gaps": 0,
+        "rows": {
+          "pw0": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 1482,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw1": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 1482,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw2": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 1482,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw3": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw-20": {
+            "original": 1305,
+            "returned": 1305,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw0": {
+            "original": 515,
+            "returned": 515,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw20": {
+            "original": 1739,
+            "returned": 1739,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "tdi0": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 1482,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "tdi1": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 1482,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "Q": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          }
+        },
+        "physiologyUnchanged": true,
+        "recovered": true
+      },
+      {
+        "key": "a4/0,-10,12,0,-1,0",
+        "cwChecks": {
+          "cw-20": {
+            "expected": 0,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": 4.303761817453306,
+            "step": 5
+          },
+          "cw0": {
+            "expected": 153,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": null,
+            "step": 5
+          },
+          "cw20": {
+            "expected": 0,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": null,
+            "step": 5
+          }
+        },
+        "ribs": 0,
+        "lungs": 155,
+        "gaps": 0,
+        "rows": {
+          "pw0": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw1": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw2": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw3": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw-20": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw0": {
+            "original": 761,
+            "returned": 761,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw20": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "tdi0": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "tdi1": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "Q": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          }
+        },
+        "physiologyUnchanged": true,
+        "recovered": true
+      },
+      {
+        "key": "a3/0,0,0,0,0,0",
+        "cwChecks": {
+          "cw-20": {
+            "expected": 0,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": null,
+            "step": 5
+          },
+          "cw0": {
+            "expected": 348,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": null,
+            "step": 5
+          },
+          "cw20": {
+            "expected": 109,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": null,
+            "step": 5
+          }
+        },
+        "ribs": 0,
+        "lungs": 75,
+        "gaps": 0,
+        "rows": {
+          "pw0": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 1482,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw1": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 1482,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw2": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw3": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 1482,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw-20": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw0": {
+            "original": 1739,
+            "returned": 1739,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw20": {
+            "original": 544,
+            "returned": 544,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "tdi0": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "tdi1": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 1482,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "Q": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          }
+        },
+        "physiologyUnchanged": true,
+        "recovered": true
+      },
+      {
+        "key": "plax/0,0,0,0,0,0",
+        "cwChecks": {
+          "cw-20": {
+            "expected": 354,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": null,
+            "step": 5
+          },
+          "cw0": {
+            "expected": 539,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": null,
+            "step": 5
+          },
+          "cw20": {
+            "expected": 450,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": null,
+            "step": 5
+          }
+        },
+        "ribs": 82,
+        "lungs": 0,
+        "gaps": 0,
+        "rows": {
+          "pw0": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw1": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 1482,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw2": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw3": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 1482,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw-20": {
+            "original": 1768,
+            "returned": 1768,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw0": {
+            "original": 2691,
+            "returned": 2691,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw20": {
+            "original": 2248,
+            "returned": 2248,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "tdi0": {
+            "original": 605,
+            "returned": 605,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 605,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "tdi1": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 1482,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "Q": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          }
+        },
+        "physiologyUnchanged": true,
+        "recovered": true
+      },
+      {
+        "key": "s4/0,0,0,0,0,0",
+        "cwChecks": {
+          "cw-20": {
+            "expected": 359,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": null,
+            "step": 5
+          },
+          "cw0": {
+            "expected": 532,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": null,
+            "step": 5
+          },
+          "cw20": {
+            "expected": 553,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": null,
+            "step": 5
+          }
+        },
+        "ribs": 0,
+        "lungs": 0,
+        "gaps": 0,
+        "rows": {
+          "pw0": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 1482,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw1": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 1482,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw2": {
+            "original": 541,
+            "returned": 541,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 541,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw3": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw-20": {
+            "original": 1791,
+            "returned": 1791,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw0": {
+            "original": 2648,
+            "returned": 2648,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw20": {
+            "original": 2763,
+            "returned": 2763,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "tdi0": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 1482,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "tdi1": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 1482,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "Q": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          }
+        },
+        "physiologyUnchanged": true,
+        "recovered": true
+      },
+      {
+        "key": "a4/0,0,0,1.9356597830861957,0.39696602630964684,-0.30925584569839865",
+        "cwChecks": {
+          "cw-20": {
+            "expected": 262,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": null,
+            "step": 5
+          },
+          "cw0": {
+            "expected": 0,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": 2.6500000000000017,
+            "step": 5
+          },
+          "cw20": {
+            "expected": 0,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": 2.820071097061168,
+            "step": 5
+          }
+        },
+        "ribs": 0,
+        "lungs": 233,
+        "gaps": 0,
+        "rows": {
+          "pw0": {
+            "original": 817,
+            "returned": 0,
+            "removed": 817,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 817,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw1": {
+            "original": 1482,
+            "returned": 0,
+            "removed": 1482,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 1482,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw2": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 1482,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw3": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw-20": {
+            "original": 1305,
+            "returned": 1305,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw0": {
+            "original": 1224,
+            "returned": 0,
+            "removed": 1224,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw20": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "tdi0": {
+            "original": 1482,
+            "returned": 0,
+            "removed": 1482,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 1482,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "tdi1": {
+            "original": 1482,
+            "returned": 0,
+            "removed": 1482,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 1482,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "Q": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          }
+        },
+        "physiologyUnchanged": true,
+        "recovered": true
+      },
+      {
+        "key": "plax/0,0,0,-0.008005905360047647,-1.6499715094795708,0.005470227149925793",
+        "cwChecks": {
+          "cw-20": {
+            "expected": 398,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": null,
+            "step": 5
+          },
+          "cw0": {
+            "expected": 0,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": 1.4999999999999993,
+            "step": 5
+          },
+          "cw20": {
+            "expected": 0,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": 1.5962666587138683,
+            "step": 5
+          }
+        },
+        "ribs": 131,
+        "lungs": 0,
+        "gaps": 0,
+        "rows": {
+          "pw0": {
+            "original": 1482,
+            "returned": 0,
+            "removed": 1482,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 1482,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw1": {
+            "original": 1482,
+            "returned": 0,
+            "removed": 1482,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 1482,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw2": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw3": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 1482,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw-20": {
+            "original": 1985,
+            "returned": 1985,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw0": {
+            "original": 3021,
+            "returned": 0,
+            "removed": 3021,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw20": {
+            "original": 1768,
+            "returned": 0,
+            "removed": 1768,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "tdi0": {
+            "original": 577,
+            "returned": 0,
+            "removed": 577,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 577,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "tdi1": {
+            "original": 1482,
+            "returned": 0,
+            "removed": 1482,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 1482,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "Q": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          }
+        },
+        "physiologyUnchanged": true,
+        "recovered": true
+      },
+      {
+        "key": "a4/0,0,0,-0.4189491178273844,1.6914581205741126,-0.45105549881976353",
+        "cwChecks": {
+          "cw-20": {
+            "expected": 0,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": 0,
+            "step": 5
+          },
+          "cw0": {
+            "expected": 0,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": 0,
+            "step": 5
+          },
+          "cw20": {
+            "expected": 0,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": 0,
+            "step": 5
+          }
+        },
+        "ribs": 0,
+        "lungs": 0,
+        "gaps": 384,
+        "rows": {
+          "pw0": {
+            "original": 817,
+            "returned": 0,
+            "removed": 817,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 817,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw1": {
+            "original": 1482,
+            "returned": 0,
+            "removed": 1482,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 1482,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw2": {
+            "original": 1482,
+            "returned": 0,
+            "removed": 1482,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 1482,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw3": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw-20": {
+            "original": 1305,
+            "returned": 0,
+            "removed": 1305,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw0": {
+            "original": 265,
+            "returned": 0,
+            "removed": 265,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw20": {
+            "original": 1739,
+            "returned": 0,
+            "removed": 1739,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "tdi0": {
+            "original": 1482,
+            "returned": 0,
+            "removed": 1482,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 1482,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "tdi1": {
+            "original": 1482,
+            "returned": 0,
+            "removed": 1482,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 1482,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "Q": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          }
+        },
+        "physiologyUnchanged": true,
+        "recovered": true
+      },
+      {
+        "key": "a4/0,0,0,1.4517448373146467,0.2977245197322351,-0.23194188427379897",
+        "cwChecks": {
+          "cw-20": {
+            "expected": 262,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": null,
+            "step": 5
+          },
+          "cw0": {
+            "expected": 245,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": null,
+            "step": 5
+          },
+          "cw20": {
+            "expected": 0,
+            "unexpected": 0,
+            "missed": 0,
+            "relativeChanged": 0,
+            "blockCm": 2.820071097061167,
+            "step": 5
+          }
+        },
+        "ribs": 0,
+        "lungs": 187,
+        "gaps": 0,
+        "rows": {
+          "pw0": {
+            "original": 817,
+            "returned": 817,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 817,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw1": {
+            "original": 1482,
+            "returned": 0,
+            "removed": 1482,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 1482,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw2": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 1482,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "pw3": {
+            "original": 0,
+            "returned": 0,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw-20": {
+            "original": 1305,
+            "returned": 1305,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw0": {
+            "original": 1224,
+            "returned": 1224,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "cw20": {
+            "original": 556,
+            "returned": 0,
+            "removed": 556,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "tdi0": {
+            "original": 1482,
+            "returned": 0,
+            "removed": 1482,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 1482,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "tdi1": {
+            "original": 1482,
+            "returned": 0,
+            "removed": 1482,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 1482,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          },
+          "Q": {
+            "original": 1482,
+            "returned": 1482,
+            "removed": 0,
+            "ghosts": 0,
+            "changed": 0,
+            "geomClear": 0,
+            "geomBlock": 0,
+            "blockedReturns": 0,
+            "unexpectedLoss": 0
+          }
+        },
+        "physiologyUnchanged": true,
+        "recovered": true
+      }
+    ],
+    "freq": [
+      {
+        "mhz": 2,
+        "at5": 0.8875,
+        "at10": 0.775,
+        "at15": 0.6625
+      },
+      {
+        "mhz": 3,
+        "at5": 0.83125,
+        "at10": 0.6625,
+        "at15": 0.49375
+      },
+      {
+        "mhz": 5,
+        "at5": 0.71875,
+        "at10": 0.4375,
+        "at15": 0.15625
+      }
+    ],
+    "scout": [
+      {
+        "view": "a4",
+        "adj": [
+          0,
+          0,
+          0,
+          -0.4189491178273844,
+          1.6914581205741126,
+          -0.45105549881976353
+        ],
+        "clear": 0,
+        "blocked": 33,
+        "tdiClear": 0,
+        "tdiBlocked": 26
+      },
+      {
+        "view": "a4",
+        "adj": [
+          0,
+          0,
+          0,
+          0.6516986277314868,
+          -2.6311570764486194,
+          0.7016418870529654
+        ],
+        "clear": 0,
+        "blocked": 33,
+        "tdiClear": 0,
+        "tdiBlocked": 26
+      },
+      {
+        "view": "a4",
+        "adj": [
+          0,
+          0,
+          0,
+          0.9678298915430978,
+          0.19848301315482342,
+          -0.15462792284919932
+        ],
+        "clear": 33,
+        "blocked": 0,
+        "tdiClear": 13,
+        "tdiBlocked": 13
+      },
+      {
+        "view": "a4",
+        "adj": [
+          0,
+          0,
+          0,
+          1.4517448373146467,
+          0.2977245197322351,
+          -0.23194188427379897
+        ],
+        "clear": 20,
+        "blocked": 13,
+        "tdiClear": 9,
+        "tdiBlocked": 17
+      },
+      {
+        "view": "a4",
+        "adj": [
+          0,
+          0,
+          0,
+          1.9356597830861957,
+          0.39696602630964684,
+          -0.30925584569839865
+        ],
+        "clear": 13,
+        "blocked": 20,
+        "tdiClear": 0,
+        "tdiBlocked": 26
+      },
+      {
+        "view": "a4",
+        "adj": [
+          0,
+          0,
+          0,
+          0.1290148509487403,
+          0.375994669778852,
+          1.2901485094874028
+        ],
+        "clear": 0,
+        "blocked": 32,
+        "tdiClear": 0,
+        "tdiBlocked": 26
+      },
+      {
+        "view": "a4",
+        "adj": [
+          0,
+          0,
+          0,
+          0.1576848178262381,
+          0.45954904084081905,
+          1.576848178262381
+        ],
+        "clear": 0,
+        "blocked": 15,
+        "tdiClear": 0,
+        "tdiBlocked": 7
+      },
+      {
+        "view": "a4",
+        "adj": [
+          0,
+          0,
+          0,
+          -1.2211686693986803,
+          0.11204417987242704,
+          1.5544108796054448
+        ],
+        "clear": 0,
+        "blocked": 28,
+        "tdiClear": 0,
+        "tdiBlocked": 23
+      },
+      {
+        "view": "a4",
+        "adj": [
+          0,
+          0,
+          0,
+          1.4887550269219936,
+          0.6677966167059326,
+          1.1214526956276867
+        ],
+        "clear": 0,
+        "blocked": 28,
+        "tdiClear": 0,
+        "tdiBlocked": 23
+      },
+      {
+        "view": "a3",
+        "adj": [
+          0,
+          0,
+          0,
+          -0.2795091671710766,
+          1.7759582467946866,
+          -0.08858290528806428
+        ],
+        "clear": 0,
+        "blocked": 39,
+        "tdiClear": 0,
+        "tdiBlocked": 13
+      },
+      {
+        "view": "a3",
+        "adj": [
+          0,
+          0,
+          0,
+          0.4347920378216747,
+          -2.762601717236179,
+          0.13779563044809998
+        ],
+        "clear": 0,
+        "blocked": 39,
+        "tdiClear": 0,
+        "tdiBlocked": 13
+      },
+      {
+        "view": "a3",
+        "adj": [
+          0,
+          0,
+          0,
+          -0.735228026345462,
+          -0.082154172497746,
+          0.6728227413051429
+        ],
+        "clear": 26,
+        "blocked": 13,
+        "tdiClear": 13,
+        "tdiBlocked": 0
+      },
+      {
+        "view": "a3",
+        "adj": [
+          0,
+          0,
+          0,
+          -1.102842039518193,
+          -0.123231258746619,
+          1.0092341119577144
+        ],
+        "clear": 26,
+        "blocked": 13,
+        "tdiClear": 13,
+        "tdiBlocked": 0
+      },
+      {
+        "view": "a3",
+        "adj": [
+          0,
+          0,
+          0,
+          -1.470456052690924,
+          -0.164308344995492,
+          1.3456454826102857
+        ],
+        "clear": 13,
+        "blocked": 26,
+        "tdiClear": 0,
+        "tdiBlocked": 13
+      },
+      {
+        "view": "a3",
+        "adj": [
+          0,
+          0,
+          0,
+          -1.088658670706282,
+          -0.2320896954739474,
+          -1.217972360914172
+        ],
+        "clear": 0,
+        "blocked": 13,
+        "tdiClear": 0,
+        "tdiBlocked": 0
+      },
+      {
+        "view": "a3",
+        "adj": [
+          0,
+          0,
+          0,
+          0.8907207305778672,
+          0.18989156902413878,
+          0.9965228407479589
+        ],
+        "clear": 0,
+        "blocked": 13,
+        "tdiClear": 0,
+        "tdiBlocked": 13
+      },
+      {
+        "view": "a3",
+        "adj": [
+          0,
+          0,
+          0,
+          1.088658670706282,
+          0.2320896954739474,
+          1.217972360914172
+        ],
+        "clear": 0,
+        "blocked": 4,
+        "tdiClear": 0,
+        "tdiBlocked": 13
+      },
+      {
+        "view": "a3",
+        "adj": [
+          0,
+          0,
+          0,
+          2.3941664399568605,
+          0.36123293509459886,
+          -0.31221438850129135
+        ],
+        "clear": 0,
+        "blocked": 13,
+        "tdiClear": 0,
+        "tdiBlocked": 13
+      },
+      {
+        "view": "a3",
+        "adj": [
+          0,
+          0,
+          0,
+          -0.5467456654249878,
+          0.03261624510361488,
+          2.37907657671928
+        ],
+        "clear": 0,
+        "blocked": 13,
+        "tdiClear": 0,
+        "tdiBlocked": 13
+      },
+      {
+        "view": "plax",
+        "adj": [
+          0,
+          0,
+          0,
+          1.4861757531733224,
+          -0.010577763367781648,
+          -1.0154652833070388
+        ],
+        "clear": 0,
+        "blocked": 26,
+        "tdiClear": 0,
+        "tdiBlocked": 18
+      },
+      {
+        "view": "plax",
+        "adj": [
+          0,
+          0,
+          0,
+          -2.3118289493807236,
+          0.016454298572104786,
+          1.5796126629220602
+        ],
+        "clear": 0,
+        "blocked": 22,
+        "tdiClear": 0,
+        "tdiBlocked": 18
+      },
+      {
+        "view": "plax",
+        "adj": [
+          0,
+          0,
+          0,
+          -1.1283142418118346,
+          0,
+          -1.651334905985029
+        ],
+        "clear": 0,
+        "blocked": 13,
+        "tdiClear": 0,
+        "tdiBlocked": 0
+      },
+      {
+        "view": "plax",
+        "adj": [
+          0,
+          0,
+          0,
+          1.1283142418118346,
+          0,
+          1.651334905985029
+        ],
+        "clear": 0,
+        "blocked": 0,
+        "tdiClear": 0,
+        "tdiBlocked": 4
+      },
+      {
+        "view": "plax",
+        "adj": [
+          0,
+          0,
+          0,
+          0.006550286203675348,
+          1.3499766895741945,
+          -0.004475640395393832
+        ],
+        "clear": 0,
+        "blocked": 5,
+        "tdiClear": 0,
+        "tdiBlocked": 18
+      },
+      {
+        "view": "plax",
+        "adj": [
+          0,
+          0,
+          0,
+          0.008005905360047647,
+          1.6499715094795708,
+          -0.005470227149925793
+        ],
+        "clear": 0,
+        "blocked": 11,
+        "tdiClear": 0,
+        "tdiBlocked": 18
+      },
+      {
+        "view": "plax",
+        "adj": [
+          0,
+          0,
+          0,
+          -0.006550286203675348,
+          -1.3499766895741945,
+          0.004475640395393832
+        ],
+        "clear": 34,
+        "blocked": 5,
+        "tdiClear": 18,
+        "tdiBlocked": 0
+      },
+      {
+        "view": "plax",
+        "adj": [
+          0,
+          0,
+          0,
+          -0.008005905360047647,
+          -1.6499715094795708,
+          0.005470227149925793
+        ],
+        "clear": 15,
+        "blocked": 24,
+        "tdiClear": 0,
+        "tdiBlocked": 18
+      },
+      {
+        "view": "plax",
+        "adj": [
+          0,
+          0,
+          0,
+          0.7966128586646882,
+          1.3999758262250903,
+          1.1512930293350379
+        ],
+        "clear": 0,
+        "blocked": 0,
+        "tdiClear": 0,
+        "tdiBlocked": 13
+      },
+      {
+        "view": "plax",
+        "adj": [
+          0,
+          0,
+          0,
+          1.1215213524154306,
+          -1.3999758262250903,
+          1.6559763108395116
+        ],
+        "clear": 0,
+        "blocked": 0,
+        "tdiClear": 0,
+        "tdiBlocked": 4
+      },
+      {
+        "view": "s4",
+        "adj": [
+          0,
+          0,
+          0,
+          1.5943118080816074,
+          0.7621767766117615,
+          -0.34242724746325515
+        ],
+        "clear": 0,
+        "blocked": 32,
+        "tdiClear": 0,
+        "tdiBlocked": 26
+      },
+      {
+        "view": "s4",
+        "adj": [
+          0,
+          0,
+          0,
+          -2.480040590349167,
+          -1.1856083191738511,
+          0.5326646071650635
+        ],
+        "clear": 0,
+        "blocked": 29,
+        "tdiClear": 0,
+        "tdiBlocked": 13
+      }
+    ],
+    "range": [
+      {
+        "d": 8,
+        "cwIdentical": true,
+        "cwIgnorePWGate": true,
+        "cwCount": 1739,
+        "pwCount": 0
+      },
+      {
+        "d": 17,
+        "cwIdentical": true,
+        "cwIgnorePWGate": true,
+        "cwCount": 1739,
+        "pwCount": 817
+      },
+      {
+        "d": 26,
+        "cwIdentical": true,
+        "cwIgnorePWGate": true,
+        "cwCount": 1739,
+        "pwCount": 817
+      }
+    ]
+  }
+}

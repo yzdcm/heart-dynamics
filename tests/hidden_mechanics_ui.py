@@ -17,7 +17,9 @@ with sync_playwright() as w:
   if ev('state.run'):click('play')
   def check():
    return ev("""()=>{let b=tm.data,fmt=a=>Math.min(...a).toFixed(2)+' – '+Math.max(...a).toFixed(2);return $('mechanicsStatus').innerText.includes(fmt(b.pericardial)+' mmHg')&&$('mechanicsStatus').innerText.includes(fmt(b.septalShift)+' mL')}""")
-  click('hdOpenSettings');click('mechanicsOpen');assert check()
+  click('hdOpenSettings')
+  if q.locator('#hdTabPhys').count():click('hdTabPhys')
+  click('mechanicsOpen');assert check()
   q.keyboard.press('Escape')
   # Count actual DOM changes using observers installed on the existing elements.
   ev("""()=>{window.countHidden={status:0,peri:0,sept:0,adult:0};
@@ -34,7 +36,9 @@ with sync_playwright() as w:
   click('periToggle')
   assert ev("!$('mechanicsStatus').innerText.includes('excess pressure')&&$('mechanicsStatus').innerText.includes('mL')")
   click('periToggle');assert check()
-  q.keyboard.press('Escape');click('hdOpenSettings');click('langChoice');click('hdCloseSettings');click('hdOpenSettings');click('mechanicsOpen')
+  q.keyboard.press('Escape');click('hdOpenSettings');click('langChoice');click('hdCloseSettings');click('hdOpenSettings')
+  if q.locator('#hdTabPhys').count():click('hdTabPhys')
+  click('mechanicsOpen')
   assert check() and '附加压' in q.locator('#mechanicsStatus').inner_text()
   q.keyboard.press('Escape');click('resetAll')
   if ev('state.run'):click('play')

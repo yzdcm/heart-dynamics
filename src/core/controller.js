@@ -296,7 +296,7 @@ function layerControls(deferLayout=false){
 }
 function switchMode(i){
  if(i!==4)a4LinkTicket=null;
- priorMonitor=0;
+ priorMonitor='ecg';$('moreMonitors').open=false;
  cancelRange();state.mode=i;
  state.view=[1,0,1,2,1,2][i];state.labels=true;state.flow=i<2;
  closeInfo();center();layerControls(true);if(i===3)selectResponse(2);setPanel([0,5,1,3,4,6][i]);invalidate()

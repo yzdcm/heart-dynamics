@@ -99,15 +99,16 @@
    <button type="button" id="wigToggle" aria-controls="wigPanel" aria-pressed="false">Wiggers 图</button>
    <button type="button" data-panel="0" aria-controls="signals">12 导联</button>
    <button type="button" data-panel="2" aria-controls="pressurePanel">压力容积</button>
+   <button type="button" data-panel="4" aria-controls="metricPanel">血流参数</button>
    <details id="moreMonitors">
     <summary id="monitorMoreToggle" aria-controls="monitorChoices" title="其他监测项目">其他监测</summary>
     <div id="monitorChoices" role="group" aria-label="其他监测项目">
      <button type="button" data-panel="1" aria-controls="timingPanel">心动时序</button>
      <button type="button" data-panel="3" aria-controls="nervePanel">全身反应</button>
-     <button type="button" data-panel="4" aria-controls="metricPanel">血流参数</button>
      <button type="button" data-panel="5" aria-controls="perfPanel">冠脉血流</button>
-     <button type="button" id="apToggle" aria-controls="apPanel" hidden>动作电位</button>
-     <button type="button" id="ecToggle" aria-controls="ecLab">兴奋–收缩</button>
+     <button type="button" id="apOnlyToggle" aria-controls="apPanel">动作电位</button>
+     <button type="button" id="apToggle" aria-controls="apPanel">膜电流与离子通道</button>
+     <button type="button" id="ecToggle" aria-controls="ecLab">心室兴奋–收缩耦联</button>
     </div>
    </details>
   </div>

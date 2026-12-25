@@ -1,5 +1,5 @@
 // S3 is a soft, low-frequency teaching sample, shared between PCG and speaker.
-const s3UI={mode:0}; // 0 silent, 1 filling-dependent, 2 enhanced teaching example
+const s3UI={mode:1}; // 0 off, 1 filling-dependent (default), 2 enhanced teaching example
 function s3Event(h,site=0){
  const f=h?.s3;
  if(!s3UI.mode||!f||f.reason||s3UI.mode===1&&!f.audible)return null;
@@ -25,7 +25,7 @@ function s3Language(){
  }
  read('s3About',l('参照年轻成人的左室示例。静音也能在 Wiggers 心音行和 PCG 看 S₃；增强示教仍需可辨认的 E 峰及减速段。','Reference young adult LV. Look for S₃ in the Wiggers heart-sound row or PCG, even on mute. Enhanced mode still requires distinct early filling and deceleration.'));
  read('listenHint',l('S₁、S₂ 随关瓣，S₃ 随快速充盈减速。慢放保留音高，暂停时静音。','S₁ and S₂ mark closures. S₃ follows early filling deceleration. Slow playback preserves pitch. Pause mutes audio.'));
- const help=l('S₃ 默认关闭。用「心音」旁的箭头选择模式并查看本搏判定；无需打开声音。','S₃ is off by default. Use the arrow next to Sound to select a mode and inspect this beat; audio can stay muted.');
+ const help=l('S₃ 默认随充盈。用「心音」旁的箭头或设置的生理页改模式并查看本搏判定；无需打开声音。','S₃ defaults to filling-dependent. Use the arrow next to Sound or Physiology settings to select a mode and inspect this beat; audio can stay muted.');
  for(const id of ['wigChart','pcg'])$(id).setAttribute('aria-description',help);
  $('s3Jump').title=l('暂停并定位到 Wiggers 图中的第三心音','Pause at S₃ on the Wiggers diagram');
  $('s3Desc').hidden=!s3UI.mode;
@@ -68,7 +68,7 @@ function initS3(){
    const event=s3Event(frame(state.clock,tm).h);if(!event)return;
    showSoundMenu(false);setPanel(6);seekAt(event.off/tm.rr);revealS3OnChart()
  };
- $('resetAll').addEventListener('click',()=>s3Set(0));
+ $('resetAll').addEventListener('click',()=>s3Set(1));
  s3Language()
 }
 function s3DopplerMark(g,f,d,X,W,R,h){

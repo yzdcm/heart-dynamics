@@ -414,3 +414,21 @@ html:lang(en) #apPairs button{padding-inline:0}
 @media(max-width:620px){.gateGrid{grid-template-columns:1fr}.gatePlot{min-height:135px}#gateBars{grid-template-columns:1fr 1fr;gap:8px 15px}}
 
 
+
+/* Stable pin order; wrap rather than overflow when many monitors are pinned. */
+#monitorNav{flex-wrap:wrap;justify-content:flex-start;gap:3px}
+#monitorNav>button,#monitorNav>#moreMonitors{flex:1 0 auto;max-width:100%;min-width:0}
+#monitorNav>button{height:auto;white-space:normal;overflow-wrap:anywhere;line-height:1.2;padding:5px 4px}
+#monitorNav #moreMonitors[hidden]{display:none!important}
+#monitorNav #moreMonitors>summary{min-height:28px;padding:4px 7px}
+#monitorNav #monitorChoices{white-space:normal}
+#monitorNav #monitorChoices>button{white-space:normal}
+#monitorNav #apToggle[aria-pressed=true],#monitorNav #apOnlyToggle[aria-pressed=true]{color:#96f6dc;background:#233e48}
+#hdMonitorPins{margin-top:16px}
+#hdMonitorPins .monitorPinsCard{padding:10px}
+#monitorPinsHelp{font-size:12px;color:#b5cbd9;margin:0 0 8px;line-height:1.5}
+#monitorPinsList{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 10px}
+#hdPreferences .monitorPinRow{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer;min-width:0;font-size:13px}
+#hdPreferences .monitorPinRow input[type=checkbox]{flex:none;width:17px;height:17px;accent-color:#7ddfcb}
+#hdPreferences .monitorPinRow span{overflow-wrap:anywhere}
+#monitorPinsReset{margin:8px 0 0;min-height:32px}

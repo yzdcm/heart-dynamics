@@ -92,8 +92,9 @@ const {pathToFileURL}=require('node:url'),{chromium}=require('playwright');
   A.equal(await v('bodySim.adultVariant'),'schoolChild');
   const width=await v("(()=>{const r=$('adultVariantSelect').getBoundingClientRect();return {left:r.left,right:r.right,width:innerWidth}})()");
   A.ok(width.left>=-1&&width.right<=width.width+1,JSON.stringify(width));
-  if(await loc('langChoice').isVisible())await click('langChoice');
-  else {await click('hdCloseSettings');await click('langChoice');await click('hdOpenSettings')}
+  if(!await loc('langChoice').isVisible()&&await loc('hdTabGeneral').count())await click('hdTabGeneral');
+  await click('langChoice');
+  if(!await loc('adultVariantSelect').isVisible()&&await loc('hdTabPhys').count())await click('hdTabPhys');
   A.match(await loc('adultVariantSelect').locator('option:checked').textContent(),/School-age child/);
   A.ok(await v("$('adultVariantHint').textContent.includes('not a pediatric')"));
   await click('hdCloseSettings');await choose('tallerAdult');

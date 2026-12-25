@@ -5,8 +5,8 @@
 (()=>{
  const id=x=>document.getElementById(x),d=id('hdPreferences'),open=id('hdOpenSettings'),guide=id('hdGuideSettings'),echo=id('hdEchoShortcut'),
        close=id('hdCloseSettings'),reset=id('hdResetLayout'),sourceReset=id('paneReset'),expand=id('expand'),
-       launchers=[open,guide,echo],tabs=['Phys','Echo','General'];
- let origin=null,downOutside=false,activeTab='Phys';
+       launchers=[open,guide,echo],tabs=['General','Phys','Echo'];
+ let origin=null,downOutside=false,activeTab='General';
  const english=()=>document.documentElement.lang.startsWith('en');
  function name(el,zh,en){const label=english()?en:zh;el.title=label;el.setAttribute('aria-label',label)}
  function options(control,pairs){
@@ -67,7 +67,7 @@
  }
  function show(e){
    if(d.open)return;
-   origin=e.currentTarget;locale();d.showModal();showTab(origin===echo?'Echo':'Phys');
+   origin=e.currentTarget;locale();d.showModal();showTab(origin===echo?'Echo':'General');
    for(const b of launchers)b.setAttribute('aria-expanded','true')
  }
  for(const el of launchers)el.addEventListener('click',show);

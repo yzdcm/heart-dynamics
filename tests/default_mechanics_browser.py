@@ -24,7 +24,9 @@ with sync_playwright() as w:
   def click(q,x):q.locator(x if x.startswith(('#','.','[')) else '#'+x).first.click()
   def ev(q,x):return q.evaluate(x)
   def open_lab(q):
-   click(q,'hdOpenSettings');click(q,'mechanicsOpen')
+   click(q,'hdOpenSettings')
+   if q.locator('#hdTabPhys').count():click(q,'hdTabPhys')
+   click(q,'mechanicsOpen')
    if not ev(q,"$('mechanicsPanel').open"):click(q,'#mechanicsPanel>summary')
    assert ev(q,"$('settings').open&&$('mechanicsPanel').open")
   def close_lab(q):q.keyboard.press('Escape')

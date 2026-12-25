@@ -175,7 +175,6 @@ body[data-resizing=y],body[data-resizing=y] *{cursor:row-resize!important}
 #hdPrefsTabs [role=tab]{flex:1;min-width:0;padding:4px 7px;min-height:40px;border:1px solid transparent;border-radius:7px;background:transparent;color:#bbccd5;font-weight:600}
 #hdPrefsTabs [aria-selected=true]{background:#21423f;border-color:#4b807a;color:#c5f5e8}
 #hdPrefsBody>[hidden]{display:none!important}
-#hdPreferences header #langChoice{flex:none;min-width:0;width:auto;padding:4px 10px;min-height:38px}
 #hdPreferences .hdLabs .hdSwitchRow,#hdPreferences .hdLabs .hdSelectRow{box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 13px;min-height:44px;color:#e6f1f7;font:500 14px/1.4 system-ui,sans-serif}
 #hdPreferences .hdLabs .hdSwitchRow,#hdPreferences .hdLabs select{cursor:pointer}
 #hdPreferences .hdLabs .hdSwitchRow:has(:disabled){opacity:.7;cursor:default}

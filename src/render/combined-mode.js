@@ -167,29 +167,97 @@ function initCombo(){
  $('layerDefaults').onclick=()=>{resetLayers();closeInfo();updateCombination()};
  $('comboLabel').onchange=e=>{labelGroup=e.target.value;updateCombination()};
  $('focusPick').onchange=e=>pickCombined(+e.target.value);
- $('wigToggle').onclick=()=>setPanel(state.panel===6?priorMonitor:6);
- initMonitorDisclosure();
+ $('wigToggle').onclick=()=>openMonitor(state.panel===6?priorMonitor:'wiggers');
+ initMonitorDisclosure();initMonitorPins();
 }
-let priorMonitor=0,monitorNavMode=-1;
-const monitorSpotlight=[-1,5,1,3,4,-1];
-const monitorNames=['12 导联','心动时序','压力容积','全身反应','血流参数','冠脉血流'];
-// One actual button per view. Promote the module's teaching view by moving its
-// original control; never mirror its handler, physiological state or selection.
+let priorMonitor='ecg';
+const monitorPinKey='cardiacMonitorPins.v1';
+const monitorEntries=[
+ ['wiggers','wigToggle',6,'Wiggers 图','Wiggers'],
+ ['ecg','signals',0,'12 导联','12-lead'],
+ ['pv','pressurePanel',2,'压力容积','P–V'],
+ ['flow','metricPanel',4,'血流参数','Flow metrics'],
+ ['timing','timingPanel',1,'心动时序','Event timing'],
+ ['body','nervePanel',3,'全身反应','Body response'],
+ ['coronary','perfPanel',5,'冠脉血流','Coronary flow'],
+ ['ap','apOnlyToggle',7,'动作电位','Action potentials'],
+ ['ion','apToggle',7,'膜电流与离子通道','Membrane currents & channels'],
+ ['ec','ecToggle',8,'心室兴奋–收缩耦联','Ventricular E–C coupling']
+];
+const monitorDefaultPins=monitorEntries.slice(0,4).map(x=>x[0]);
+const monitorByKey=new Map(monitorEntries.map(x=>[x[0],x]));
+function loadMonitorPins(){
+ try{
+  const list=JSON.parse(localStorage.getItem(monitorPinKey));
+  if(Array.isArray(list)&&list.every(k=>monitorByKey.has(k)))return new Set(list)
+ }catch{}
+ return new Set(monitorDefaultPins)
+}
+let monitorPins=loadMonitorPins(),monitorLastArrangement='';
+function monitorButton(key){
+ const e=monitorByKey.get(key);
+ return [6,7,8].includes(e[2])?$(e[1]):$('monitorNav').querySelector('[data-panel="'+e[2]+'"]')
+}
+function currentMonitorKey(){
+ return state.panel===7?(ionUI.on?'ion':'ap'):monitorEntries.find(e=>e[2]===state.panel)?.[0]??'ecg'
+}
+function openMonitor(key){
+ const e=monitorByKey.get(key)??monitorByKey.get('ecg');
+ setPanel(e[2],e[2]===7?e[0]==='ion':undefined);
+}
+function setMonitorPins(next){
+ monitorPins=new Set(next);try{localStorage.setItem(monitorPinKey,JSON.stringify([...monitorPins]))}catch{}
+ arrangeMonitorNavigation();syncMonitorPins();comboMonitor();resize();invalidate()
+}
+// Move the same live buttons; preferences change navigation only, never the
+// selected physiological beat, 3D model, AP/channel subtype or active panel.
 function arrangeMonitorNavigation(){
- if(monitorNavMode===state.mode)return;
- monitorNavMode=state.mode;
- const nav=$('monitorNav'),more=$('moreMonitors'),choices=$('monitorChoices'),spot=monitorSpotlight[state.mode],ap=$('apToggle');
- more.open=false;
- for(const p of [1,3,4,5]){
-   const b=nav.querySelector('[data-panel="'+p+'"]');
-   if(p===spot){if(b.parentElement!==nav)nav.insertBefore(b,more)}
-   else if(b.parentElement!==choices){
-     const next=Array.from(choices.querySelectorAll('[data-panel]')).find(x=>+x.dataset.panel>p);
-     choices.insertBefore(b,next||ap)
-   }
+ const tag=monitorEntries.map(([k])=>+monitorPins.has(k)).join('');
+ if(monitorLastArrangement===tag)return;
+ monitorLastArrangement=tag;
+ const nav=$('monitorNav'),other=$('moreMonitors'),choices=$('monitorChoices');
+ other.open=false;
+ const controls=monitorEntries.map(([k])=>[k,monitorButton(k)]);
+ for(const [key,btn] of controls){
+   btn.hidden=false;btn.dataset.monitorKey=key;
+   if(monitorPins.has(key))nav.insertBefore(btn,other);else choices.append(btn)
  }
- const enabled=[2,3,5].includes(state.mode);ap.hidden=!enabled;
- $('monitor').classList.toggle('hasAP',enabled);
+ other.hidden=monitorPins.size===monitorEntries.length;
+}
+function initMonitorPins(){
+ let root=$('hdMonitorPins');
+ // Current settings provide this explicit slot. The fallback lets standalone
+ // source tests build before the settings-layout patch is merged.
+ if(!root){root=document.createElement('div');root.id='hdMonitorPins';$('hdGroupGeneral').append(root)}
+ root.classList.add('hdPrefsGroup');
+ root.innerHTML='<h3 id="monitorPinsTitle" class="hdGroupTitle"></h3><div class="hdPrefsCard monitorPinsCard"><p id="monitorPinsHelp"></p><div id="monitorPinsList" role="group" aria-labelledby="monitorPinsTitle"></div><button type="button" id="monitorPinsReset"></button></div>';
+ const list=$('monitorPinsList');
+ for(const [key] of monitorEntries){
+  const label=document.createElement('label'),input=document.createElement('input'),title=document.createElement('span');
+  label.className='monitorPinRow';input.type='checkbox';input.id='monitorPin_'+key;input.dataset.monitorPin=key;
+  input.addEventListener('change',()=>{
+   const next=new Set(monitorPins);if(input.checked)next.add(key);else next.delete(key);
+   setMonitorPins(next)
+  });
+  label.append(input,title);list.append(label)
+ }
+ $('monitorPinsReset').onclick=()=>setMonitorPins(monitorDefaultPins);
+ arrangeMonitorNavigation();syncMonitorPins();
+ new MutationObserver(()=>{syncMonitorPins();comboMonitor()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+}
+function syncMonitorPins(){
+ const l=epLang,root=$('hdMonitorPins');
+ if(root){
+  read('monitorPinsTitle',l('常用监测项目','Pinned monitors'));
+  read('monitorPinsHelp',l('勾选显示在前排；未勾选仍可在「其他监测」打开。实验、数据和监测功能不变。','Checked monitors appear up front. Unchecked monitors stay accessible under More. The experiment and all views are unchanged.'));
+  for(const [key] of monitorEntries){
+   const el=$('monitorPin_'+key);if(!el)continue;
+   el.checked=monitorPins.has(key);
+   const [, , ,zh,en]=monitorByKey.get(key);writeText(el.nextElementSibling,l(zh,en))
+  }
+  read('monitorPinsReset',l('恢复默认四项','Restore the four defaults'))
+ }
+ read('monitorMoreToggle',l('其他监测','More'));
 }
 function initMonitorDisclosure(){
  const box=$('moreMonitors'),toggle=$('monitorMoreToggle');
@@ -204,16 +272,22 @@ function initMonitorDisclosure(){
  document.addEventListener('pointerdown',e=>{if(box.open&&!box.contains(e.target))close(false)},true);
  document.addEventListener('focusin',e=>{if(box.open&&!box.contains(e.target))close(false)});
 }
-function comboMonitor(){
- arrangeMonitorNavigation();
- const p=state.panel,on=p===6,secondary=p===7||p===8||([1,3,4,5].includes(p)&&p!==monitorSpotlight[state.mode]);
- if(!on)priorMonitor=p;
- else if(priorMonitor===7&&!([2,3,5].includes(state.mode)))priorMonitor=0;
+function syncMonitorSelection(){
+ const key=currentMonitorKey(),on=key==='wiggers',secondary=!monitorPins.has(key),l=epLang;
+ if(!on)priorMonitor=key;
  $('monitor').classList.toggle('isWig',on);
+ $('monitor').classList.toggle('hasAP',state.panel===7);
  $('moreMonitors').classList.toggle('hasSelection',secondary);
- $('wigToggle').setAttribute('aria-pressed',on);
- $('wigToggle').title=on?'返回刚才的监测':'查看 Wiggers 心动周期图';
- read('monitorTitle',on?'Wiggers 心动周期图':p===7?(ionUI.on?'电位与通道':'动作电位'):secondary&&p<6?monitorNames[p]:'同步监测');
+ for(const [k,,,zh,en] of monitorEntries){
+  const btn=monitorButton(k);btn.setAttribute('aria-pressed',key===k);
+  writeText(btn,l(zh,en));btn.title=l(zh,en)
+ }
+ $('wigToggle').title=on?l('返回刚才的监测','Return to the previous monitor'):l('查看 Wiggers 心动周期图','Show the Wiggers diagram');
+ const [, , ,zh,en]=monitorByKey.get(key);
+ read('monitorTitle',on?l('Wiggers 心动周期图','Wiggers diagram'):l(zh,en));
+}
+function comboMonitor(){
+ arrangeMonitorNavigation();syncMonitorSelection();
 }
 
 
