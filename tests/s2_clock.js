@@ -28,6 +28,9 @@ function verify(){
  function checkScheduler(m){
    tm=m;state.run=true;state.loop=-1;sound.enabled=true;sound.site=0;
    for(const speed of [.25,1,2]){
+     // Each mock starts a new zero-time audio device. Release the preceding
+     // mock's queued-event ordering just as native play/seek/reset does.
+     stopSounds();
      const calls=[],ctx={state:'running',currentTime:0,
        createBufferSource:()=>({connect(){},start(time){calls.push({id:this.buffer.id,time})}}),
        createGain:()=>({gain:{},connect(){}})};
@@ -57,8 +60,14 @@ function verify(){
      const h=m.beats[0],pair=s2Observation(m);
      for(let site=0;site<5;site++){
        const events=heartSounds(m,0,site);
-       check(events.every(e=>tag[e.id])&&events.length===tag.filter(k=>h[k].hasClose).length,'extra or missing component');
-       for(const e of events){
+       // S3 Auto became the release default; distinguish optional filling
+       // events from valve closures rather than treating a real S3 as a fake S2.
+       const valves=events.filter(e=>e.id<4),third=events.filter(e=>e.id===4);
+       const expectThird=!!(s3UI.mode&&h.s3&&!h.s3.reason&&(s3UI.mode===2||h.s3.audible));
+       check(events.length===valves.length+third.length&&third.length===Number(expectThird),'wrong filling-event count');
+       if(expectThird)check(third[0].off===h.s3.off&&Number.isFinite(third[0].amp)&&third[0].amp>=0,'invalid filling event');
+       check(valves.every(e=>tag[e.id])&&valves.length===tag.filter(k=>h[k].hasClose).length,'extra or missing closure');
+       for(const e of valves){
          const v=h[tag[e.id]];
          check(v.events.some(x=>!x.open&&x.local===e.off)&&e.off===v.off,'onset not a real closing edge');
          check(Number.isFinite(e.amp)&&e.amp>=0,'invalid component gain');report.eventChecks++

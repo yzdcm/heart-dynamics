@@ -418,7 +418,7 @@ function compareTable(){
    return refOK(ms0[0])&&Number.isFinite(base)&&base>0&&Number.isFinite(v)?ratefmt(v/base):'—'
  };
  const unavailable=ms0.flatMap((m,i)=>refOK(m)?[]:[names[i]+' ('+(m.referenceStatus?.reason==='cell-unsettled'?l('细胞未收敛','cell unsettled'):m.referenceStatus?.reason==='circulation-unsettled'?l('循环未收敛','circulation unsettled'):l('收敛未核实','convergence unverified'))+')']);
- $('compareTitle').textContent=l('各组固定在 '+hr+' 次/分，使用同一静息负荷、成人预设及所选机械机制。各收缩增益相对本表同频基准归一化为100%；不改变压力标尺。','All groups use '+hr+' bpm, matched resting loads, adult exemplar and mechanics. Each contraction gain is relative to its matched-rate reference (100%); pressure scaling is unchanged.');
+ $('compareTitle').textContent=l('各组固定在 '+hr+' 次/分，使用同一静息负荷、同一人群预设及所选机械机制。各收缩增益相对本表同频基准归一化为100%；不改变压力标尺。','All groups use '+hr+' bpm, the same resting loads and population preset, and the selected mechanics. Each contraction gain is relative to its matched-rate reference (100%); pressure scaling is unchanged.');
  if(tm.rx)$('compareTitle').textContent+=l(' 当前列含心脏受体效应，不含药物的血管负荷变化。',' Current includes cardiac receptor effects at fixed vascular load.');
  if(unavailable.length)$('compareTitle').textContent+=l(' — 未核实周期稳态的组不报告数值：',' — No values for references without verified periodic convergence: ')+unavailable.join(' · ');
  $('comparisonTable').innerHTML=htmlTable([l('参数','Metric'),...names],[

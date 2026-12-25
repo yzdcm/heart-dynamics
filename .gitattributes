@@ -9,3 +9,6 @@
 *.sha256 text eol=lf
 # The ready-to-run root HTML is an exact release artifact (CRLF); never normalize it.
 /*.html -text
+# Retain byte-identical hashed V2.8 evidence.
+/docs/verification/V2.8-physiology-final-audit.json -text
+/docs/verification/V2.8-final-*.json -text

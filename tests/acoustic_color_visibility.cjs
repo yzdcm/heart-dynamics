@@ -8,7 +8,7 @@ const pcm='const soundPcm=[0,1,2,3].map(tonePcm).concat([s3Sample()]);';
 function mirror(f,n){const s=fs.readFileSync(f,'utf8');assert.equal(s.split(pcm).length,2);const dest=path.join(dir,n+'.html');fs.writeFileSync(dest,s.replace(pcm,'const soundPcm=Array.from({length:5},()=>new Float32Array(0));'));return pathToFileURL(dest).href}
 function shader(f){return fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n').split('function createEchoRenderer(target){')[1].split('function teachingMaterial()')[0]}
 assert.equal(shader(base),shader(infile),'unwindowed shader must be literal-identical');
-const baseUrl=mirror(base,'old'),newUrl=mirror(infile,'new'),report={shaderUnchanged:true,entries:[base,infile],windows:[],errors:[],requests:[]};
+const baseUrl=mirror(base,'old'),newUrl=mirror(infile,'new'),report={shaderUnchanged:true,entries:[path.basename(base),path.basename(infile)],windows:[],errors:[],requests:[]};
 let browser;
 async function main(){
  browser=await chromium.launch({executablePath:process.env.EDGE_EXECUTABLE||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true,args:['--mute-audio','--enable-unsafe-swiftshader','--use-angle=d3d11','--disable-background-networking']});
@@ -25,7 +25,8 @@ async function main(){
   return {p,w,h}
  }
  const grab=async()=>{const hashInput=await page.evaluate(()=>{const f=frame(state.clock,tm);us.color=1;paintColorMask(f);us.render(f);return $('scan').toDataURL()});return crypto.createHash('sha256').update(hashInput).digest('hex')};
- await setup(baseUrl);const old=await grab();await setup(newUrl);
+ // Compare the same acquisition, whether the previous release defaulted to ON or OFF.
+ await setup(baseUrl);await page.evaluate(()=>{setAcousticWindow(false);draw()});const old=await grab();await setup(newUrl);
  assert.ok(await page.evaluate(()=>acousticWindow.enabled&&$('windowLessonToggle').checked&&!$('windowLessonTag').hidden),'new session must default to window on');
  await page.evaluate(()=>{setAcousticWindow(false);draw()});const unwindowed=await grab();report.unwindowedHashes={old,unwindowed};assert.equal(old,unwindowed,'default pixels differ');
  const hemo=await page.evaluate(()=>JSON.stringify([tm.hemo,bodySim.start,tm.data.av.slice(0,25)]));

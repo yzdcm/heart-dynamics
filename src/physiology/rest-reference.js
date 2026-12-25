@@ -34,7 +34,7 @@ function neutralReferenceFingerprint(m){
 function eligibleNeutralSeed(controls,mode,variant){
  const c=neutralMode3Seed;
  if(!c||mode!==3||variant!=='reference'||controls.dominance!==0||
-    controls.coronaryMode&&controls.coronaryMode!=='relative'||controls.rxBounds)return null;
+    controls.coronaryMode&&controls.coronaryMode!=='relative'||controls.rxBounds||(controls.betaChronotropy??1)!==1)return null;
  if(!Object.keys(restDrive).every(k=>Object.is(controls[k],restDrive[k])))return null;
  // This optimization was verified on Windows Chromium. Other engines,
  // including Safari and JSC, always execute their own convergence.
@@ -61,7 +61,10 @@ function timing(controls=state){
  // The page explicitly requests its selected mechanical mode. Independent
  // historical pure-kernel calls that omit it still use the original V2.
  const mode=controls.mechanicsMode??0,variant=adultVariantKey(controls.adultVariant);
- const key=['dominance','bpm','sym','vagus','bias','lock','breath'].map(x=>controls[x]).join(',')+','+mode+','+variant;
+ // Sinus gain changes the unlocked rate; the optional drug guard can also
+ // depend on a distinct, untreated drive. Neither is implied by the preset.
+ const rx=controls.rxBounds,guard=!rx?'free':typeof rx==='object'?'untreated:'+rx.sym+':'+rx.vagus:'bounded';
+ const key=['dominance','bpm','sym','vagus','bias','lock','breath'].map(x=>controls[x]).join(',')+','+mode+','+variant+','+(controls.betaChronotropy??1)+','+guard;
  if(!memo.has(key)){
    if(memo.size>=8)memo.delete(memo.keys().next().value);
    const model=()=>{const m=conduction(controls);applyAdultVariant(m,variant);if(mode)m.mechanicsMode=mode;return m};

@@ -215,3 +215,11 @@
 
 /* Never preview adult concentrations or doses under a pediatric subject. */
 #rxPane.populationDrugUnavailable > :not(#rxStatus){display:none!important}
+
+#rxPane #rxSizeRow,#rxPopulationPair{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:#a9dcd7;line-height:1.45;min-width:0}
+#rxPane #rxSizeRow[hidden]{display:none!important}
+#rxPane #rxMatchCp{padding:4px 7px;min-height:24px;line-height:1.15;color:#d9baff;font-size:11px}
+#rxPane #rxSizeText{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#rxPopulationPair{font-size:12px;margin:8px 0}
+#rxPopulationPair select{min-width:0;max-width:100%;flex:auto}
+#steadyRows td small,#steadyRows th small{overflow-wrap:anywhere}

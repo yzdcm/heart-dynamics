@@ -29,7 +29,11 @@ const record=(k,v)=>{report.cases[k]=v;console.log(k,JSON.stringify(v))};
    async function plane(key){const loc=btn('[data-quick="'+key+'"]');A.ok(await loc.count());await loc.click();await flush();A.equal(await p.evaluate(()=>us.slice),key)}
    const ev=(...a)=>p.evaluate(...a);
    const fixed=()=>ev(()=>{setRunning(false);seekAt(.375);draw()});
-   await fixed();
+   // Startup normally plays: a slow first UI click can land on a different
+   // respiratory beat between arms. Match both the phase AND the prior body
+   // history before comparing representations. Still use normal commit/solve.
+   await ev(()=>{setRunning(false);startExperiment(true);state.clock=0;recalc();
+    for(let i=0;i<4;i++)advanceBodyClock(tm.rr);seekAt(.375);draw()});
    return {p,context,btn,ev,wave,window,windowMHz,lab,plane,flush,fixed}
  }
  async function fingerprint(q){
@@ -43,10 +47,13 @@ const record=(k,v)=>{report.cases[k]=v;console.log(k,JSON.stringify(v))};
    await q.wave(2);await q.fixed();res.m=hash(await q.ev(()=>[us.mscan.current.img.toDataURL(),Array.from(us.mscan.current.filled),us.mscan.current.rr]));
    return res
  }
- // Released acquisition, prior default OFF.
+ // Previous canonical release: explicitly match the clear acquisition.
  const old=await setup(baseline);if(await old.ev(()=>acousticWindow.enabled))await old.window(false);
- const original=await fingerprint(old);await old.context.close();
+ const anchor=q=>q.ev(()=>({seq:tm.seq,sec:bodySim.start.sec,hr:tm.hr,rr:tm.rr,ec:Array.from(tm.ec.end),z:tm.endZ}));
+ const oldAnchor=await anchor(old);const original=await fingerprint(old);await old.context.close();
  const q=await setup(file),{p,btn,ev,wave,window,windowMHz,lab,plane,flush,fixed}=q;
+ const newAnchor=await anchor(q);A.deepEqual(newAnchor,oldAnchor,'resting inputs/beat do not match');
+ record('matchedState',{seq:newAnchor.seq,hr:newAnchor.hr,sec:newAnchor.sec,sha256:hash(newAnchor)});
  A.equal(await ev(()=>acousticWindow.enabled),true,'default window enabled');
  A.equal(await btn('#windowLessonTag').isVisible(),true);
  const initial=await ev(()=>{const d=spectrumData(frame(state.clock,tm));return {v:Array.from(d.v),any:d.any,partial:d.partial,quality:us.gateQuality,pair:d.pair,raw:Array.from(d.raw),flow:frame(state.clock,tm).p}});

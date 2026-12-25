@@ -15,7 +15,7 @@ const rxNames={
  ici:['ICI 118,551 · 研究','ICI 118,551 · research','ICI',2,'研究工具，偏 β₂ 拮抗，高暴露也可占据 β₁。仅建竞争作用，不模拟逆激动或实际用药。','Research tool, preferential β₂ antagonism with β₁ binding at high exposure. Competition only; no inverse agonism or clinical use.']
 };
 const rxSiteNames=['β₁','α₁','β₂','M₂'],rxPalette=['#cca6ff','#ffb36a','#72ccff','#60e4c1'];
-const rxUI={key:'ne',way:0,level:.5,site:1,tab:0,restore:[0,0],seen:0,notice:null,point:null,showMap:true,long:false};
+const rxUI={byTarget:false,key:'ne',way:0,level:.5,site:1,tab:0,restore:[0,0],seen:0,notice:null,point:null,showMap:true,long:false};
 const rxList=()=>bodySim.start?.rx||[];
 const rxName=id=>rxNames[id][epLang(0,1)];
 const rxShown=()=>state.panel===3&&bodySim.page===3;
@@ -49,7 +49,7 @@ function rxEditDose(){
  const {min,max}=rxDoseBounds(rxUI.key),l=epLang;
  $('rxExactValue').min=min;$('rxExactValue').max=max;$('rxExactValue').value=rxUI.level;
  read('rxExactTitle',l('精确设置教学暴露','Set exact model exposure'));
- read('rxExactLabel',rxUI.way?l('目标平台 Cp∞ · U/L*','Target plateau Cp∞ · U/L*'):l('单次注入量 · U','Bolus amount · U'));
+ read('rxExactLabel',rxUI.way?l('目标平台 Cp∞ · U/L*','Target plateau Cp∞ · U/L*'):rxUI.byTarget?l('目标 ΔCp · U/L*','Target ΔCp · U/L*'):l('单次注入量 · U','Bolus amount · U'));
  read('rxExactHelp',l('范围 ','Range ')+min+' – '+max+l('。仅为归一化教学单位；扩展大值只用于观察饱和，不是人体剂量。','. Normalized teaching units only. High values illustrate saturation, not human doses.'));
  read('rxExactApply',l('应用设置','Apply setting'));read('rxExactCancel',l('取消','Cancel'));
  $('rxExactDialog').showModal();$('rxExactValue').focus();$('rxExactValue').select()
@@ -58,7 +58,12 @@ const rxClock=t=>t<60?t.toFixed(1)+' s':Math.floor(t/60)+':'+String(Math.floor(t
 function rxCompareCaption(a){
  if(!a.start.rx?.length)return '';
  const pumps=a.start.rx.filter(x=>x.rate),ext=rxExtended(pumps.map(rxPlateau));
- return (ext?' · '+epLang('扩展教学暴露（非人体剂量）','Extended model exposure (not human dosing)'):'')+' · '+(pumps.length?epLang('可选输注平台 ','Available plateaus ')+pumps.map(x=>rxNames[x.id][2]+' '+rxFmt(rxPlateau(x).ce)).join(' + ')+' U/L*':epLang('单次注射及已停泵药物按洗脱后比较','Compare after washout of non-infused agents'))
+ const parts=[];
+ if(pumps.length)parts.push(epLang('当前人的输注目标 ','Current subject targets ')+pumps.map(x=>rxNames[x.id][2]+' '+rxFmt(rxPlateau(x).ce)).join(' + ')+' U/L*');
+ if(ext)parts.push(epLang('扩展教学暴露（非人体剂量）','Extended model exposure (not human dosing)'));
+ const wash=a.start.rx.filter(x=>!x.rate&&rxPresent(x));
+ if(wash.length)parts.push(epLang('按完全洗脱后比较：','Compared after complete washout: ')+wash.map(x=>rxNames[x.id][2]).join(' + '));
+ return parts.length?' · '+parts.join(' · '):''
 }
 function rxVisibility(){
  const on=rxShown();$('monitor').classList.toggle('rxOn',on);
@@ -69,7 +74,7 @@ function rxVisibility(){
  if($('rxDrug'))rxSync();
 }
 function rxCleanUI(full=false){
- if(full)Object.assign(rxUI,{key:'ne',level:.5,way:0,site:1,showMap:true,long:false,restore:[0,0],tab:0});
+ if(full)Object.assign(rxUI,{byTarget:false,key:'ne',level:.5,way:0,site:1,showMap:true,long:false,restore:[0,0],tab:0});
  Object.assign(rxUI,{point:null,notice:null,seen:0});rxLanguage()
 }
 function rxSelect(id){
@@ -82,7 +87,9 @@ function rxSelect(id){
 function rxBoundary(){
  cancelRange();stopSounds();sound.next=null;sound.loopLast=null;
  // Place an intervention at the next P onset instead of rewriting a portion of the current beat.
- if(mod(state.clock)>1e-7){commitBody(tm,trace);state.clock=Math.floor(state.clock)+1}
+ // mod() can turn 1 - 2^-53 into 0. An intervention just before P must
+ // finish the pending beat rather than overwrite its pre-dose history.
+ if(state.clock-Math.floor(state.clock)>1e-7){commitBody(tm,trace);state.clock=Math.floor(state.clock)+1}
  bodySim.track=null;bodySim.ghost=null;bodySim.pointer=null
 }
 function rxSessionEvent(items,kind,id){
@@ -102,8 +109,8 @@ function rxAct(kind){
    const id=rxUI.key;
    // If a partial beat will be completed, validate the exact prospective
    // state rather than committing an invalid dose or advancing time.
-   const list=mod(state.clock)>1e-7?(tm.nextBody.rx||[]):rxList();
-   const plan=rxDoseAction(list,id,kind,rxUI.level);
+   const list=state.clock-Math.floor(state.clock)>1e-7?(tm.nextBody.rx||[]):rxList();
+   const plan=rxDoseAction(list,id,kind,rxUI.level,bodySim.adultVariant,rxUI.byTarget);
    if(plan.error){
      if(plan.error==='inactive')return;
      const messages={
@@ -169,6 +176,7 @@ function initRx(){
    <div class="rxRow"><select id="rxDrug"></select><div class="rxSegment"><button id="rxBolus"></button><button id="rxPump"></button></div></div>
    <div class="rxRow"><label id="rxIntensity" for="rxLevel"></label><input id="rxLevel" min="1" max="40" value="5" step="1" type="range"><button type="button" id="rxDose" aria-haspopup="dialog"></button><button id="rxGive"></button></div>
    <div class="rxRow rxTools"><button id="rxAdvance">+10 s</button><button id="rxLimit"></button><button id="rxStop"></button><button id="rxClear"></button><span id="rxUnits"></span></div>
+   <div id="rxSizeRow" hidden><button id="rxMatchCp" type="button" aria-pressed="false"></button><span id="rxSizeText"></span></div>
    <div id="rxActive" hidden></div>
  </div>
  <dialog id="rxExactDialog" aria-labelledby="rxExactTitle">
@@ -200,6 +208,9 @@ function initRx(){
  $('rxDrug').innerHTML=Object.keys(rxNames).map(id=>'<option value="'+id+'"></option>').join('');
  $('rxSites').innerHTML=rxSiteNames.map((x,i)=>'<button class="rxGrid" data-rx-site="'+i+'" style="--c:'+rxPalette[i]+'"><b>'+x+'</b><span class="rxTrack"><i></i><i></i><i></i></span><span></span><strong></strong></button>').join('');
  $('rxMetrics').innerHTML=['HR','MAP','CO','SVR','PR'].map((key,i)=>'<div><small>'+key+' <em>'+['bpm','mmHg','L/min','WU','ms'][i]+'</em></small><b>—</b><span>—</span></div>').join('');
+ $('rxMatchCp').onclick=()=>{
+   rxUI.byTarget=!rxUI.byTarget;rxUI.notice=null;rxUI.point=null;rxSync();invalidate()
+ };
  $('rxOpen').onclick=rxShowLab;$('rxClose').onclick=rxShowLab;
  $('rxDrug').onchange=e=>rxSelect(e.target.value);
  $('rxLevel').oninput=e=>{const x=rxSlider(rxUI.key).at(Number(e.target.value));if(Number.isFinite(x)){rxUI.level=x;rxUI.notice=null;rxSync();invalidate()}};
@@ -273,25 +284,38 @@ function rxSync(){
    read('rxTime',l('儿童药理未建模','Pediatric drugs not modeled'));return
  }
  const x=list.find(item=>item.id===id);
- const pump=rxUI.way===1,rate=rxConstants(id).cl*rxUI.level;
+ const pump=rxUI.way===1,plan=rxSizePlan(id,rxUI.level,a.adultVariant,rxUI.byTarget);
+ const {rate,amount,delta,vc}=plan;
  const blocked=active.some(t=>t.id!==id&&!!rxAgents[t.id].block===!!rxAgents[id].block);
- const top=pump?rate:rxUI.level;
+ const top=pump?rate:amount;
  $('rxBolus').setAttribute('aria-pressed',!pump);$('rxPump').setAttribute('aria-pressed',pump);
  const slider=rxSlider(id),pos=slider.index(rxClampLevel(id,rxUI.level));
  $('rxLevel').min=slider.from;$('rxLevel').max=slider.to;$('rxLevel').value=pos;
  $('rxLevel').style.setProperty('--percent',100*(pos-slider.from)/(slider.to-slider.from)+'%');
- read('rxIntensity',pump?l('泵速','Rate'):l('注入量','Amount'));
+ read('rxIntensity',pump?l('泵速','Rate'):rxUI.byTarget?l('折算量','Amount'):l('注入量','Amount'));
  const fmtLevel=x=>x>=.1&&x<=4&&Math.abs(x*10-Math.round(x*10))<1e-9?x.toFixed(1):rxFmt(x);
  read('rxDose',(pump?top.toPrecision(3):fmtLevel(top))+(pump?' U/min':' U'));
  read('rxUnits',pump?l('目标 Cp∞ ','Target Cp∞ ')+fmtLevel(rxUI.level)+' U/L*':l('教学单位','Model units'));
- const txt=pump?l('目标平台 Cp ','Target Cp ')+fmtLevel(rxUI.level)+' U/L*':l('初始血浆浓度增量 ','Initial rise in Cp ')+fmtLevel(rxUI.level)+' U/L*';
+ const txt=pump?l('目标平台 Cp∞ ','Target Cp∞ ')+fmtLevel(rxUI.level)+' U/L*':l('初始血浆浓度增量 ','Initial rise in Cp ')+rxFmt(delta)+' U/L*';
+ const size=populationExample(a.adultVariant),senior=isOlderExample(a.adultVariant);
+ $('rxSizeRow').hidden=!size&&!senior;
+ $('rxMatchCp').hidden=pump||!size;
+ read('rxMatchCp',rxUI.byTarget?l('按 ΔCp','Set ΔCp'):l('按总量','Set amount'));
+ $('rxMatchCp').setAttribute('aria-pressed',rxUI.byTarget);
+ $('rxMatchCp').setAttribute('aria-label',rxUI.byTarget?l('当前按 ΔCp，点按切换为总量','Setting ΔCp. Switch to amount'):l('当前按总量，点按切换为 ΔCp','Setting amount. Switch to ΔCp'));
+ $('rxMatchCp').title=l('切换总量 U 或目标浓度增量 U/L*。保留输入数值，下一次注射生效。','Switch amount or target ΔCp. Keep the input number. Applies to the next bolus.');
+ read('rxSizeText',senior?l('等体型 · 窦房结正向 β 驱动 ×','Matched size · sinus β gain ×')+(a.olderResponse?'0.80':'1.00'):
+   size?size.weight+' kg · '+(pump?'CL ×'+Math.pow(vc,.75).toFixed(2)+' · Cp∞ '+rxFmt(rxUI.level):'Vc ×'+vc.toFixed(2)+' · ΔCp '+rxFmt(delta))+' U/L*':'');
+ $('rxSizeText').title=l('按预设体重缩放。修改测量体重不会改写药代。','Scaled to preset mass. Measurement edits do not change kinetics.');
+ $('rxDose').setAttribute('data-predicted-cp',String(pump?rxUI.level:delta));
  $('rxLevel').title=txt+' · '+l('两端为对数刻度；点击数值精确设置。','Log tails; click the value for exact input.');
  $('rxDose').title=txt+' · '+l('精确设置（教学单位）','Exact setting (model units)');
  $('rxDose').setAttribute('aria-label',$('rxDose').title);
- $('rxLevel').setAttribute('aria-valuetext',$('rxDose').textContent);
+ $('rxLevel').setAttribute('aria-valuetext',txt+' · '+$('rxDose').textContent);
  read('rxGive',pump?(x?.rate?l('调速','Update'):l('开泵','Start')):l('注射','Inject'));
  $('rxGive').title=txt+l('，从 P 波起点施加。',' at P onset.');
- $('rxGive').disabled=blocked;
+ const sizeOverflow=!pump&&rxAboveCeiling(id,delta);
+ $('rxGive').disabled=blocked||sizeOverflow;
  $('rxGive').setAttribute('aria-describedby','rxStatus');
  $('rxStop').disabled=!x?.rate;$('rxClear').disabled=!z;
  $('rxLimit').disabled=!list.length||(rxEquilibrated(list)&&!!a.track?.ready);
@@ -309,7 +333,7 @@ function rxSync(){
    writeText(el.children[2],Number.isFinite(r)&&Number.isFinite(v)?'Δ '+signed(delta,d):'—');
    el.title=l('给药前最后完成搏 ','Last completed pre-dose beat ')+(Number.isFinite(r)?r.toFixed(d):'—')+l('。机械模式等设置变化也会影响 Δ。','. Changes to mechanics or other settings can also alter Δ.')+(k==='svr'&&tm.coronarySummary?l('。定量冠床开启，SVR 指非冠外周床；模式切换也会改变 Δ。','. Quantitative coronaries enabled: SVR is the noncoronary bed; changing modes can also alter Δ.'):'');
  });
- const ok=a.track?.ready&&rxEquilibrated(list),extended=rxUI.level>4||rxExtended(list);
+ const ok=a.track?.ready&&rxEquilibrated(list),extended=(pump?rxUI.level:delta)>4||rxExtended(list);
  let note=rxUI.notice?l(...rxUI.notice):
  blocked?l('同类药须先清药。每轮可合用一种激动剂和一种阻断剂。','Clear the other drug first. One agonist and one blocker per run.'):
  tm.extrapolated?l('超出模型示例范围，数值仅供观察方向。','Outside the model range. Interpret direction only.'):
@@ -320,9 +344,10 @@ function rxSync(){
  !x&&active.length?l('切换选项不改变已给的药。点药物标签可查看其浓度。','Selecting a drug does not administer it. Pick an active tag to inspect it.'):
  state.lock?l('固定心率对照，其他效应保留。','Rate locked. Other effects remain.'):
  l('Δ 相对首剂前最后完成搏；也含同期其他生理变化。占有和激活在每搏起点更新。','Δ from the last completed pre-dose beat; other simultaneous physiology may affect it. Binding updates at P onset.');
- if(extended)note=l('扩展教学暴露，不代表人体剂量或可靠的极端生理反应。','Extended model exposure: not a human dose or a reliable extreme physiological response.')+' '+note;
+ if(sizeOverflow)note=l('该体型的初始浓度增量将超过模型上限。请减小总量或切至按 ΔCp。','The initial increment exceeds the model limit for this size. Reduce the amount or set ΔCp.');
+ else if(extended)note=l('扩展教学暴露，不代表人体剂量或可靠的极端生理反应。','Extended model exposure: not a human dose or a reliable extreme physiological response.')+' '+note;
  read('rxStatus',note);
- $('rxStatus').classList.toggle('rxWarn',!!(blocked||tm.extrapolated||rxUI.notice||extended));
+ $('rxStatus').classList.toggle('rxWarn',!!(sizeOverflow||blocked||tm.extrapolated||rxUI.notice||extended));
  const binding=tm.rx||rxPD([],tm.control.s,tm.control.v);
  const rows=$('rxSites').children;
  for(let j=0;j<4;j++){
@@ -369,15 +394,26 @@ function rxDrawPlot(now,live){
  const [,tb,f,te]=rxAgents[id].t;
  let events=(z?.events||[]).map(e=>({t:e.sec-z.origin,x:e.items.find(d=>d.id===id)}));
  const preview=!events.some(e=>e.x);
+ read('rxZoom',rxUI.long?l('看起效','Onset'):l('看全程','Long view'));
+ $('rxZoom').setAttribute('aria-pressed',!!rxUI.long);
+ $('rxZoom').disabled=false;
  if(preview){
-   const x=rxEmpty(id);
-   if(rxUI.way)x.rate=rxUI.level*rxConstants(id).cl;
-   else{x.fast=f*rxUI.level;x.slow=(1-f)*rxUI.level}
+   const plan=rxSizePlan(id,rxUI.level,bodySim.adultVariant,rxUI.byTarget);
+   if(!plan||(!rxUI.way&&rxAboveCeiling(id,plan.delta))){
+     // No invented trace or tooltip for an input the experiment rejects.
+     // If observations already exist the live trace below remains available.
+     $('rxProbe').hidden=true;$('rxZoom').disabled=true;
+     read('rxScale',l('浓度 (U/L*)','Conc. (U/L*)'));
+     read('rxPred',l('超出模型范围，不预演','Outside model range; no preview'));return
+   }
+   const x=rxEmpty(id,plan.vc);
+   if(rxUI.way)x.rate=plan.rate;
+   else{x.fast=f*plan.delta;x.slow=(1-f)*plan.delta}
    events=[{t:0,x}];now=0
  }else events=events.filter((e,i,a)=>e.x&&(i===0||!a[i-1].x||a[i-1].x.rate!==e.x.rate||z.events[i].id===id));
  const base=events[0].t;
  now=Math.max(0,now-base);
- const second=rxUI.long?Math.ceil(tb*5/60)*60:Math.min(300,Math.max(60,Math.ceil(te*5/30)*30));
+ const second=rxUI.long?Math.ceil(tb*5*Math.pow(rxBodyScale(bodySim.adultVariant),.25)/60)*60:Math.min(300,Math.max(60,Math.ceil(te*5/30)*30));
  const span=second*Math.max(1,Math.ceil((now+second*.12)/second));
  const mins=span>=240,unit=mins?60:1;
  const start=35,edge=w-7,top=10,btm=h-17;
@@ -442,9 +478,7 @@ function rxDrawPlot(now,live){
    output.style.left=X(t)>w*.55?'4px':'auto';output.style.right=X(t)>w*.55?'auto':'4px'
  }
  read('rxScale',l('时间','Time')+' ('+(mins?'min':'s')+') · '+l('浓度','Conc.')+' (U/L*)');
- read('rxPred',preview?l('虚线为预演','Dashed preview'):l('虚线为预测','Dashes predict'));
- read('rxZoom',rxUI.long?l('看起效','Onset'):l('看全程','Long view'));
- $('rxZoom').setAttribute('aria-pressed',!!rxUI.long)
+ read('rxPred',preview?l('虚线为预演','Dashed preview'):l('虚线为预测','Dashes predict'))
 }
 function rxDrawTarget(f,signal){
  const c=rxCanvas($('rxGlyph'));if(!c)return;

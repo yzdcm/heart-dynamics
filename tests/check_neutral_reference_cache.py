@@ -21,7 +21,11 @@ bad['seed'][0]+=1
 ua='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0'
 program=r"""
 const opts={...restDrive,mechanicsMode:3,adultVariant:'reference',dominance:0};
-const original=()=>{const m=conduction(opts);m.mechanicsMode=3;return processSolution(simulate(m),0)};
+const original=()=>{
+ // Include the same public metadata without skipping any fields in the exact comparison.
+ const m=conduction(opts);applyAdultVariant(m,'reference');m.mechanicsMode=3;
+ const ref=processSolution(simulate(m),0);ref.referenceStatus=referenceStatus(ref);return ref;
+};
 function exact(a,b,key){
  if(ArrayBuffer.isView(a)){
    if(!ArrayBuffer.isView(b)||a.constructor!==b.constructor||a.byteLength!==b.byteLength)throw Error(key+' view');
@@ -38,7 +42,7 @@ const ref=timing(opts);exact(original(),ref,'reference');
 const stats=restReferenceCacheStats();
 if(ref!==timing(opts)||JSON.stringify(stats)!==JSON.stringify(restReferenceCacheStats()))throw Error('unexpected memo rework');
 let excluded=0;
-for(const patch of [{mechanicsMode:0},{mechanicsMode:1},{mechanicsMode:2},{adultVariant:'olderSedentary'},{adultVariant:'olderEndurance'},{bpm:81},{breath:true},{sym:.1},{vagus:.1},{bias:.2},{lock:true},{dominance:1},{rxBounds:true},{coronaryMode:'auto'}]){
+for(const patch of [{mechanicsMode:0},{mechanicsMode:1},{mechanicsMode:2},{adultVariant:'olderSedentary'},{adultVariant:'olderEndurance'},{adultVariant:'schoolChild'},{adultVariant:'adolescent'},{adultVariant:'smallerAdult'},{adultVariant:'tallerAdult'},{bpm:81},{breath:true},{sym:.1},{vagus:.1},{bias:.2},{lock:true},{dominance:1},{rxBounds:true},{betaChronotropy:.8},{coronaryMode:'auto'}]){
  const q={...opts,...patch};
  if(eligibleNeutralSeed(q,q.mechanicsMode,adultVariantKey(q.adultVariant))!==null)throw Error('used nonneutral '+JSON.stringify(patch));
  excluded++
@@ -62,4 +66,4 @@ actualSpoof=run(cache,ua)
 # An Edge-generated seed on Node is either a provably matching reference
 # (canary and result) or falls back to native periodic convergence; above
 # exact comparison forbids silently changing the native reference.
-print(json.dumps({'nodeFixtureHit':hit,'corruptSeedFallback':failed,'actualNodeFallback':actualNode,'actualCacheUnderNodeWindows159UA':actualSpoof,'excludedControlCases':14,'workerSha256':cache['workerSha256']}))
+print(json.dumps({'nodeFixtureHit':hit,'corruptSeedFallback':failed,'actualNodeFallback':actualNode,'actualCacheUnderNodeWindows159UA':actualSpoof,'excludedControlCases':hit['excluded'],'workerSha256':cache['workerSha256']}))

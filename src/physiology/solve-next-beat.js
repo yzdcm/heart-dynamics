@@ -68,8 +68,11 @@ function solveBeat(a,dominance,inspectOnly=false){
  const guess=60/Math.max(u.hemo.hr,35);
  const s=sim?lag(u.s,sTarget,2.4,guess):h.sym;
  const v=sim?lag(u.v,vTarget,.62,guess):h.vagus;
- const drive={...restDrive,bpm:sim?(pop?.bpm??80):h.bpm,lock:!sim&&h.lock,sym:s,vagus:v,breath:activeBreath};
+ const drive={...restDrive,...(pop?.age?{adultVariant:a.adultVariant}:{}),bpm:sim?(pop?.bpm??80):h.bpm,lock:!sim&&h.lock,sym:s,vagus:v,breath:activeBreath};
  const binding=pop?.age==null&&u.rx?.length?rxPD(u.rx,s,v):null;
+ // Isolated age sensitivity experiment: attenuate positive beta chronotropy
+ // at the sinus node only. Keep central outputs and ligand binding observable.
+ if(a.olderResponse&&isOlderExample(a.adultVariant))drive.betaChronotropy=.8;
  const effective=binding?{...drive,sym:binding.sympathetic,vagus:binding.vagal,rxBounds:{sym:s,vagus:v}}:drive;
  const m=conduction(effective),dt=m.rr/1000;
  if(binding)m.rx=binding;

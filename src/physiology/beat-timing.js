@@ -21,8 +21,10 @@ function normalPath(avIn,nodal,hv,la,lag,stress){
 function conduction(opts){
  const {bpm,sym:s,vagus:v,bias,lock,breath}=opts;
  // Illustrative fixed interatrial and interventricular offsets. PR still responds to AV nodal tone.
- const la=28,lag=7;
- const sa=v*(1+.27*bias),node=v*(1-.31*bias),intrinsic=bpm+31*s-21*sa-6*s*sa;
+ const age=opts.adultVariant&&developmentalExamples[opts.adultVariant];
+ const la=28-(age?.atrial??0),lag=7;
+ const beta=x=>x>0&&opts.betaChronotropy!=null?x*opts.betaChronotropy:x;
+ const sp=beta(s),sa=v*(1+.27*bias),node=v*(1-.31*bias),intrinsic=bpm+31*sp-21*sa-6*sp*sa;
  // Only the baseline slider is bounded by 40–160. The model's permitted
  // inputs give positive rates even with maximal vagal stimulation.
  const baseHr=bpm,modulatedHr=Math.round(intrinsic);
@@ -33,25 +35,25 @@ function conduction(opts){
  // These endpoints are solver safeguards, not physiological cutoffs.
  let lo=32,hi=180;
  if(opts.rxBounds && typeof opts.rxBounds==='object'){
-   const s0=opts.rxBounds.sym,sa0=opts.rxBounds.vagus*(1+.27*bias);
+   const s0=beta(opts.rxBounds.sym),sa0=opts.rxBounds.vagus*(1+.27*bias);
    const untreated=Math.round(bpm+31*s0-21*sa0-6*s0*sa0);
    lo=Math.min(lo,untreated);hi=Math.max(hi,untreated)
  }
  const hr=lock?baseHr:opts.rxBounds?clamp(modulatedHr,lo,hi):modulatedHr,rr=60000/hr;
  const rate=(hr-72)/88,stress=s*(1-.21*v);
  const erp=clamp(255-36*rate-32*s+49*node,174,342);
- const avIn=53-6*rate,hisTime=41-2*rate;
- const nodal=clamp(70-24*rate-14*stress+22*node+11*Math.exp(-(rr-erp)/60),33,122);
+ const avIn=53-6*rate-(age?.atrial??0),hisTime=41-2*rate-(age?.hv??0);
+ const nodal=clamp(70-(age?.ah??0)-24*rate-14*stress+22*node+11*Math.exp(-(rr-erp)/60),33,122);
  const at=normalPath(avIn,nodal,hisTime,la,lag,stress);
  const q=at.lv,pr=q-at.ra,rv=at.rv;
  const atrStrength=1+.24*stress-.30*v;
  const aDur=clamp(1-.21*rate-.15*(1-stress)*Math.min(rate,0)-.052*stress+.047*v,.68,1.26);
  const aR=at.ra+31-4*s,aL=at.la+31-4*s;
- const qr=88-5*rate+(lag-7)*.29;
+ const qr=88-(age?.qrs??0)-5*rate+(lag-7)*.29;
  const dScale=Math.min(Math.pow(rr/833,.39),Math.max(.46,(rr+12-q-39)/365));
  const syst=dScale*(1-.061*stress);
  const qt=Math.min(396*Math.pow(rr/1000,.34)*(1-.025*stress),rr-q+13);
- const tStart=q+qr+.195*(qt-qr),tw=tStart+.645*(q+qt-tStart),pe=la+74-6*rate,raEnd=74-5*rate;
+ const tStart=q+qr+.195*(qt-qr),tw=tStart+.645*(q+qt-tStart),pe=la+74-(age?.atrial??0)-6*rate,raEnd=74-(age?.atrial??0)-5*rate;
  const septMs=qr*.23;
  // Same effective T components for the ECG projections and recovery overlay.
  const recovery=[[tStart,q+qt,.645],[tStart+4,q+qt-9,.632]];

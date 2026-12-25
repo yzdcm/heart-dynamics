@@ -2,7 +2,7 @@
 const steadLimits={hr:2,map:2,sv:2,co:.18,svr:.45,cvp:.45};
 const steadKeys=['hr','sbp','dbp','map','sv','co','ef','edv','cvp','svr','pap','pr'];
 const steadyCorKeys=['corLeft','corRight','corTone'];
-function steadyKey(a){return JSON.stringify([a.rxSession?.revision||0,a.mechanicsMode||0,adultVariantKey(a.adultVariant),a.coronaryMode||'relative',corEnabled(a.coronaryMode)?state.dominance:null,a.scene,a.auto,a.onset,a.vent,a.respRate,a.effort,a.auto?null:a.hand])}
+function steadyKey(a){return JSON.stringify([!!a.olderResponse&&isOlderExample(a.adultVariant),a.rxSession?.revision||0,a.mechanicsMode||0,adultVariantKey(a.adultVariant),a.coronaryMode||'relative',corEnabled(a.coronaryMode)?state.dominance:null,a.scene,a.auto,a.onset,a.vent,a.respRate,a.effort,a.auto?null:a.hand])}
 function steadyReset(a){
  a.track={key:steadyKey(a),rows:[],phase:0,born:a.start.sec,ready:false};
 }
@@ -55,8 +55,17 @@ function steadyLabel(){
  read('steadyState',label);read('steadyAction',epLang('稳态对比','Compare'));
  btn.title=epLang('查看稳态判据与不同状态的对照。暂停时判定也暂停。','Compare states and review criteria. Pausing also holds the assessment.')
 }
-function steadyTrial(a){
- const sustained=a.start.rx?.filter(x=>x.rate>0).map(rxPlateau);
+function steadyTrial(input){
+ // Even a direct caller cannot have its current subject, controls, clock or drug
+ // history replaced by startExperiment. A/B arms share only immutable inputs.
+ const a={...input,hand:{...input.hand},respRateByScene:{...input.respRateByScene}};
+ const items=a.start?.rx??[];
+ if(a.adultVariant!=null&&!Object.hasOwn(adultVariantProfiles,a.adultVariant))return null;
+ if(!Array.isArray(items)||items.length>2||items.some(x=>!x||!Object.hasOwn(rxAgents,x.id)||!['fast','slow','ce','rate'].every(k=>Number.isFinite(x[k])&&x[k]>=0)))return null;
+ const active=items.filter(rxPresent);
+ if(new Set(items.map(x=>x.id)).size!==items.length||(active.length===2&&!!rxAgents[active[0].id].block===!!rxAgents[active[1].id].block))return null;
+ const sustained=items.filter(x=>x.rate>0).map(x=>rxComparePump(x,a.adultVariant,a.pkFixedRate));
+ if(sustained?.some(x=>!x))return null;
  if(pediatricPopulation(a.adultVariant)&&(sustained?.length||corEnabled(a.coronaryMode)))return null;
  startExperiment(false,a);
  // A matched arm may only claim a settled initial reference if the combined
@@ -64,8 +73,11 @@ function steadyTrial(a){
  if(a.rest.referenceStatus?.converged!==true)return null;
  if(sustained?.length)a.start.rx=sustained;
  while(a.start.sec<100){
-  const m=solveBody(a,true);commitBody(m,null,a);
-  if(a.track.ready&&a.start.sec>=30)return a.track.avg
+  const m=solveBody(a,true),u=m?.nextBody;
+  if(!u||!Number.isFinite(u.sec)||u.sec<=a.start.sec||u.sec>100+1e-9||!Number.isFinite(u.hemo?.map)||!u.z?.length||!u.z.every?.(Number.isFinite)||
+    (m.ecCarry?.end&&(!m.ecCarry.end.length||!m.ecCarry.end.every?.(Number.isFinite))))return null;
+  commitBody(m,null,a);
+  if(a.track?.ready&&a.start.sec>=30)return a.track.avg
  }
  return null
 }
@@ -77,6 +89,10 @@ function steadyCompare(){
  // the selected limiting exposures without advancing the live patient or pump.
  const pumps=(a.start.rx||[]).filter(x=>x.rate>0),ids=pumps.map(x=>x.id);
  const allPumps=ids.join(','),arms=[$('rxArmA'),$('rxArmB')];
+ const method=$('rxMatchMethod');method.value='cp';
+ read('rxMethodName',lang('跨体型输注对照','Across body sizes'));
+ method.options[0].textContent=lang('相同目标 Cp∞ · 泵速随清除率变','Match Cp∞ · adjust rate');
+ method.options[1].textContent=lang('相同泵速 · 比较 Cp∞','Match pump rate · compare Cp∞');
  const armLabel=key=>key?key.split(',').map(id=>rxNames[id][2]).join(' + '):lang('无药','No drug');
  $('rxArms').hidden=!pumps.length;
  $('rxPaired').hidden=pumps.length<2;
@@ -104,7 +120,7 @@ function steadyCompare(){
  }
  read('steadyTitle',lang('生理状态的稳态对比','Steady-state comparison'));
  read('steadyContext',(a.auto?lang('自动调节','Auto'):lang('当前手动设定','Current manual settings'))+'  ·  '+lang('运动负荷 ','Effort ')+a.effort+'%  ·  '+lang('呼吸联动','Breathing')+' '+(a.vent?lang('开','on'):lang('关','off'))+' · '+settings+' · '+mechanicsCaption(a.mechanicsMode??0)+' · '+adultVariantName(a.adultVariant)+rxCompareCaption(a));
- read('steadyAbout',lang('两组分别从共用机械模式和各自人群预设的收敛静息状态独立推演，沿用当前调节模式和设置。显示末段时间加权均值，差值为 B − A。深呼吸始终开启呼吸联动。Valsalva 属于短暂刺激，仅观察恢复过程。','Each run starts independently from the converged resting circulation of its own population preset under the selected mechanics and retains current controls. Final time-weighted means and B − A are shown. Deep breathing always cycles. Valsalva is transient and excluded.'));
+ read('steadyAbout',lang('两组分别从共用机械模式和各自人群预设的收敛静息状态独立推演，沿用当前调节模式和设置。显示末段时间加权均值，差值按未取整的 B − A 计算。CI、SVI 采用各预设自身的体表面积，不受测量滑杆影响。深呼吸始终开启呼吸联动。Valsalva 属于短暂刺激，仅观察恢复过程。','Each run starts independently from the converged resting circulation of its own population preset under the selected mechanics and retains current controls. Final time-weighted means and B − A are shown; differences are computed before display rounding. CI and SVI use each preset’s own BSA, independent of measurement edits. Deep breathing always cycles. Valsalva is transient and excluded.'));
  read('steadyHow',lang('如何判断稳态','How stability is assessed'));
  read('steadyRules',lang('连续比较 3 段均值，每段 6 秒。开启呼吸时每段取 2 个完整呼吸周期，呼吸频率 ≤ 9 次/分时取 1 个。三段间 HR、MAP、SV 的极差分别不超过 2 bpm、2 mmHg、2 mL，CO、SVR、CVP 分别不超过 0.18 L/min、0.45 WU、0.45 mmHg。初始静息同时核实细胞与循环收敛；任一未核实则不报告该组。对比推演至少 30 秒，100 秒仍未收敛或超出范围则不报告。以上为教学模型的数值判据。','Compare three consecutive 6 s means, or two full breaths per block (one at ≤9 breaths/min). Max ranges for HR, MAP and SV are 2 bpm, 2 mmHg and 2 mL. CO, SVR and CVP limits are 0.18 L/min, 0.45 WU and 0.45 mmHg. Initial rest requires verified convergence of both the cell and circulation. Trials run for 30–100 s. Unverified initial references, unsettled or extrapolated results are withheld. These are numerical teaching criteria.'));
  if(corEnabled(a.coronaryMode)){
@@ -116,22 +132,45 @@ function steadyCompare(){
  function render(){
    const [x,y]=pick.map(el=>el.value);
    const get=(k,arm,variant)=>{
-     const key=k+'/'+arm.value+'/'+variant.value;
+     const key=k+'/'+arm.value+'/'+variant.value+'/'+method.value;
      if(!Object.hasOwn(cache,key)){
        const drugSet=arm.value.split(','),rx=pumps.filter(x=>drugSet.includes(x.id));
-       cache[key]=steadyTrial({...a,adultVariant:adultVariantKey(variant.value),start:{...a.start,rx},scene:k,respRate:respSetting(k),track:null})
+       cache[key]=steadyTrial({...a,pkFixedRate:method.value==='rate',adultVariant:adultVariantKey(variant.value),start:{...a.start,rx},scene:k,respRate:respSetting(k),track:null})
      }
      return cache[key]
    };
    const p=get(x,arms[0],variants[0]),q=get(y,arms[1],variants[1]);
+   read('steadyBetaNote',variants.some(v=>isOlderExample(v.value))?lang('老年组 · 正向窦房结 β 驱动 ×','Older presets · positive sinus β gain ×')+(a.olderResponse?'0.80':'1.00'):'');
+   $('steadyBetaNote').hidden=!variants.some(v=>isOlderExample(v.value));
    for(const el of variants)el.title=adultVariantName(el.value);
-   const header=(k,arm,variant)=>names(k)+'<br><small>'+adultVariantName(variant.value)+'</small>'+(pumps.length?'<br><small>'+armLabel(arm.value)+'</small>':'');
+   const missing=[];
+   const header=(k,arm,variant)=>{
+     const group=arm===arms[0]?'A':'B';
+     const pop=populationExample(variant.value);
+     const title=names(k)+'<br><small>'+adultVariantName(variant.value)+'</small>';
+     if(!pumps.length)return title;
+     if(!arm.value||pop?.age)return title+'<br><small>'+(arm.value?lang('药理未标定','PK not modeled'):armLabel(''))+'</small>';
+     return title+arm.value.split(',').map(id=>{
+       const x=rxComparePump(pumps.find(y=>y.id===id),variant.value,method.value==='rate');
+       if(!x){missing.push(group+' · '+rxNames[id][2]+lang('：此泵速在该体型下的 Cp∞ 超出模型上限；改选相同目标或降低原泵速。',': this rate exceeds the preset’s modeled Cp∞ limit; match Cp∞ or lower the source rate.'));return '<br><small>'+rxNames[id][2]+' · '+lang('超出上限','Above model limit')+'</small>'}
+       return '<br><small>'+rxNames[id][2]+' · '+x.rate.toPrecision(3)+' U/min<br>Cp∞ '+rxFmt(x.ce)+' U/L*'+(rxExtended([x])?'<br>'+lang('扩展教学暴露','Extended model exposure'):'')+'</small>'
+     }).join('')
+   };
+   const surface=variants.map(v=>Math.sqrt(170*65/3600)*(populationExample(v.value)?.volume??1));
+   const values=(l,u,x,y,n)=>[l+' <small>'+u+'</small>',Number.isFinite(x)?x.toFixed(n):'—',Number.isFinite(y)?y.toFixed(n):'—',Number.isFinite(x)&&Number.isFinite(y)?signed(y-x,n):'—'];
+   const indexed=(k,i,r)=>r?r[k]/surface[i]:NaN;
+   const indexRows=[values('BSA','m²',...surface,2),values('CI','L/min/m²',indexed('co',0,p),indexed('co',1,q),2),values('SVI','mL/m²',indexed('sv',0,p),indexed('sv',1,q),1)];
    $('steadyRows').innerHTML=htmlTable([lang('指标','Metric'),header(x,arms[0],variants[0]),header(y,arms[1],variants[1]),'Δ B − A'],steadKeys.map((k,i)=>{
     const n=k==='co'?2:1;
-    return [labels[i]+' <small>'+units[i]+'</small>',p?p[k].toFixed(n):'—',q?q[k].toFixed(n):'—',p&&q?signed(Number(q[k].toFixed(n))-Number(p[k].toFixed(n)),n):'—']
-   }));
-   const childPump=variants.some((v,i)=>pediatricPopulation(v.value)&&(!!arms[i].value||corEnabled(a.coronaryMode)));
-   read('steadyMissing',p&&q?'':childPump?lang('— 儿童与青少年未标定药理和定量冠脉；请选择无药、相对冠脉模式。','— Pediatric drugs and quantitative coronary flow are not calibrated; use a drug-free arm with relative coronary flow.'):lang('— 初始参考未核实、未达到稳态或超出范围','— Unverified initial reference, unsettled, or outside model range'))
+    return [labels[i]+' <small>'+units[i]+'</small>',p?p[k].toFixed(n):'—',q?q[k].toFixed(n):'—',p&&q?signed(q[k]-p[k],n):'—']
+   }).concat(indexRows));
+   for(const [i,r] of [p,q].entries()){
+     if(r)continue;
+     const group=i?'B':'A';
+     if(pediatricPopulation(variants[i].value)&&(!!arms[i].value||corEnabled(a.coronaryMode)))missing.push(group+lang('：儿童与青少年未标定药理和定量冠脉；请选择无药、相对冠脉。',': pediatric drugs and quantitative coronary flow are not modeled; use no drug and relative coronary flow.'));
+     else if(!missing.some(s=>s.startsWith(group+' · ')))missing.push(group+lang('：初始参考未核实、未达到稳态或超出生理模型范围。',': unverified resting reference, unsettled, or outside physiological model range.'))
+   }
+   read('steadyMissing',missing.sort().join(' '))
  }
  function pair(first){
    const k=a.scene==='strain'?'rest':a.scene;
@@ -140,7 +179,7 @@ function steadyCompare(){
  }
  $('rxMatched').onclick=()=>pair('');
  $('rxPaired').onclick=()=>pair(ids.find(id=>!rxAgents[id].block)||ids[0]);
- [...pick,...arms,...variants].forEach(el=>el.onchange=render);d.showModal();render()
+ [...pick,...arms,...variants,method].forEach(el=>el.onchange=render);d.showModal();render()
 }
 
 

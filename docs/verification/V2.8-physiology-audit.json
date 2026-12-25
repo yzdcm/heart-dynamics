@@ -1,0 +1,499 @@
+{
+  "schema": 1,
+  "node": "v24.22.3",
+  "officialV27Sha256": "88973de2d03ff0875625deb758c01914dd8e1b046762753edb7b15fc96b15d9e",
+  "candidateSha256": "f217d9f4c9447046ed9bb10f40deb80aa6d1c5d608cda62bcbaaae0aa6e3443d",
+  "v27": {
+    "reference": {
+      "hr": 80,
+      "pr": 161.0936303783637,
+      "qrs": 87.54545454545455,
+      "sbp": 120.24152351421989,
+      "dbp": 71.44656067086662,
+      "sv": 75.13794302716705,
+      "co": 6.011035442173364,
+      "aorticComplianceMultiplier": 1,
+      "s3": {
+        "off": 654.5,
+        "delta": 153.5,
+        "eTime": 617,
+        "peak": 496.0750208992951,
+        "dec": 4.195943198077091,
+        "score": 2081.502609678348,
+        "audible": true,
+        "weight": 0.6538254815826587
+      }
+    },
+    "olderSedentary": {
+      "hr": 80,
+      "pr": 161.0936303783637,
+      "qrs": 87.54545454545455,
+      "sbp": 115.86685257848845,
+      "dbp": 68.9055220316422,
+      "sv": 72.4336310069806,
+      "co": 5.794690480558448,
+      "aorticComplianceMultiplier": 1,
+      "s3": {
+        "reason": "age"
+      }
+    },
+    "olderEndurance": {
+      "hr": 80,
+      "pr": 161.0936303783637,
+      "qrs": 87.54545454545455,
+      "sbp": 120.24152351421989,
+      "dbp": 71.44656067086662,
+      "sv": 75.13794302716705,
+      "co": 6.011035442173364,
+      "aorticComplianceMultiplier": 1,
+      "s3": {
+        "reason": "age"
+      }
+    },
+    "schoolChild": {
+      "hr": 84,
+      "pr": 159.64116581868655,
+      "qrs": 87.31818181818181,
+      "sbp": 102.2746443272033,
+      "dbp": 61.96688428360565,
+      "sv": 48.229083076125164,
+      "co": 4.051242978394513,
+      "aorticComplianceMultiplier": 1,
+      "s3": {
+        "reason": "age"
+      }
+    },
+    "adolescent": {
+      "hr": 73,
+      "pr": 163.6372245184212,
+      "qrs": 87.94318181818181,
+      "sbp": 109.78529700383201,
+      "dbp": 61.79592848200484,
+      "sv": 70.90287335906397,
+      "co": 5.17590975521167,
+      "aorticComplianceMultiplier": 1,
+      "s3": {
+        "reason": "age"
+      }
+    },
+    "smallerAdult": {
+      "hr": 80,
+      "pr": 161.0936303783637,
+      "qrs": 87.54545454545455,
+      "sbp": 120.24152351421989,
+      "dbp": 71.44656067086662,
+      "sv": 65.19883352174178,
+      "co": 5.215906681739343,
+      "aorticComplianceMultiplier": 1,
+      "s3": {
+        "reason": "age"
+      }
+    },
+    "tallerAdult": {
+      "hr": 80,
+      "pr": 161.0936303783637,
+      "qrs": 87.54545454545455,
+      "sbp": 120.24152351421989,
+      "dbp": 71.44656067086662,
+      "sv": 86.95789543322219,
+      "co": 6.956631634657775,
+      "aorticComplianceMultiplier": 1,
+      "s3": {
+        "reason": "age"
+      }
+    }
+  },
+  "v28": {
+    "reference": {
+      "hr": 80,
+      "pr": 161.0936303783637,
+      "qrs": 87.54545454545455,
+      "sbp": 120.24152351421989,
+      "dbp": 71.44656067086662,
+      "sv": 75.13794302716705,
+      "co": 6.011035442173364,
+      "aorticComplianceMultiplier": 1,
+      "s3": {
+        "off": 654.5,
+        "delta": 153.5,
+        "eTime": 617,
+        "peak": 496.0750208992951,
+        "dec": 4.195943198077091,
+        "score": 2081.502609678348,
+        "audible": true,
+        "weight": 0.6538254815826587
+      }
+    },
+    "olderSedentary": {
+      "hr": 80,
+      "pr": 161.0936303783637,
+      "qrs": 87.54545454545455,
+      "sbp": 115.86685257848845,
+      "dbp": 68.9055220316422,
+      "sv": 72.4336310069806,
+      "co": 5.794690480558448,
+      "aorticComplianceMultiplier": 1,
+      "s3": {
+        "reason": "age"
+      }
+    },
+    "olderEndurance": {
+      "hr": 80,
+      "pr": 161.0936303783637,
+      "qrs": 87.54545454545455,
+      "sbp": 120.24152351421989,
+      "dbp": 71.44656067086662,
+      "sv": 75.13794302716705,
+      "co": 6.011035442173364,
+      "aorticComplianceMultiplier": 1,
+      "s3": {
+        "reason": "age"
+      }
+    },
+    "schoolChild": {
+      "hr": 84,
+      "pr": 136.64116581868655,
+      "qrs": 82.31818181818181,
+      "sbp": 99.19781782597616,
+      "dbp": 62.794796625048875,
+      "sv": 47.17041160365248,
+      "co": 3.9623145747068085,
+      "aorticComplianceMultiplier": 1.16,
+      "s3": {
+        "reason": "age"
+      }
+    },
+    "adolescent": {
+      "hr": 73,
+      "pr": 147.6372245184212,
+      "qrs": 86.94318181818181,
+      "sbp": 106.59657526625864,
+      "dbp": 63.9495582192594,
+      "sv": 69.85637617353179,
+      "co": 5.099515460667821,
+      "aorticComplianceMultiplier": 1.2,
+      "s3": {
+        "reason": "age"
+      }
+    },
+    "smallerAdult": {
+      "hr": 80,
+      "pr": 161.0936303783637,
+      "qrs": 87.54545454545455,
+      "sbp": 120.24152351421989,
+      "dbp": 71.44656067086662,
+      "sv": 65.19883352174178,
+      "co": 5.215906681739343,
+      "aorticComplianceMultiplier": 1,
+      "s3": {
+        "off": 654.5,
+        "delta": 153.5,
+        "eTime": 617,
+        "peak": 430.45512558433404,
+        "dec": 3.64091151575976,
+        "score": 2081.5026096783486,
+        "audible": true,
+        "weight": 0.6538254815826592
+      }
+    },
+    "tallerAdult": {
+      "hr": 80,
+      "pr": 161.0936303783637,
+      "qrs": 87.54545454545455,
+      "sbp": 120.24152351421989,
+      "dbp": 71.44656067086662,
+      "sv": 86.95789543322219,
+      "co": 6.956631634657775,
+      "aorticComplianceMultiplier": 1,
+      "s3": {
+        "off": 654.5,
+        "delta": 153.5,
+        "eTime": 617,
+        "peak": 574.1125995264142,
+        "dec": 4.85600716711402,
+        "score": 2081.502609678348,
+        "audible": true,
+        "weight": 0.6538254815826587
+      }
+    }
+  },
+  "checks": {
+    "ageRateCombinations": 72,
+    "matchedReferenceCache": [
+      {
+        "order": "1/0.8",
+        "gain": 1,
+        "bpm": 111
+      },
+      {
+        "order": "1/0.8",
+        "gain": 0.8,
+        "bpm": 105
+      },
+      {
+        "order": "0.8/1",
+        "gain": 0.8,
+        "bpm": 105
+      },
+      {
+        "order": "0.8/1",
+        "gain": 1,
+        "bpm": 111
+      }
+    ],
+    "guardCache": [
+      {
+        "bpm": 160,
+        "i": 0,
+        "effective": 185
+      },
+      {
+        "bpm": 160,
+        "i": 1,
+        "effective": 180
+      },
+      {
+        "bpm": 160,
+        "i": 2,
+        "effective": 180
+      },
+      {
+        "bpm": 160,
+        "i": 3,
+        "effective": 185
+      },
+      {
+        "bpm": 160,
+        "i": 3,
+        "effective": 185
+      },
+      {
+        "bpm": 160,
+        "i": 2,
+        "effective": 180
+      },
+      {
+        "bpm": 160,
+        "i": 1,
+        "effective": 180
+      },
+      {
+        "bpm": 160,
+        "i": 0,
+        "effective": 185
+      },
+      {
+        "bpm": 40,
+        "i": 0,
+        "effective": 19
+      },
+      {
+        "bpm": 40,
+        "i": 1,
+        "effective": 32
+      },
+      {
+        "bpm": 40,
+        "i": 2,
+        "effective": 32
+      },
+      {
+        "bpm": 40,
+        "i": 3,
+        "effective": 19
+      },
+      {
+        "bpm": 40,
+        "i": 3,
+        "effective": 19
+      },
+      {
+        "bpm": 40,
+        "i": 2,
+        "effective": 32
+      },
+      {
+        "bpm": 40,
+        "i": 1,
+        "effective": 32
+      },
+      {
+        "bpm": 40,
+        "i": 0,
+        "effective": 19
+      }
+    ],
+    "pediatricAblation": {
+      "schoolChild": [
+        {
+          "useAgeTiming": false,
+          "useCompliance": false,
+          "pr": 159.64116581868655,
+          "qrs": 87.31818181818181,
+          "sbp": 102.2746443272033,
+          "dbp": 61.96688428360565,
+          "co": 4.051242978394513
+        },
+        {
+          "useAgeTiming": false,
+          "useCompliance": true,
+          "pr": 159.64116581868655,
+          "qrs": 87.31818181818181,
+          "sbp": 100.18160746415215,
+          "dbp": 63.40791747746932,
+          "co": 4.003731277327051
+        },
+        {
+          "useAgeTiming": true,
+          "useCompliance": false,
+          "pr": 136.64116581868655,
+          "qrs": 82.31818181818181,
+          "sbp": 101.24213550239695,
+          "dbp": 61.35424717189959,
+          "co": 4.008344702581747
+        },
+        {
+          "useAgeTiming": true,
+          "useCompliance": true,
+          "pr": 136.64116581868655,
+          "qrs": 82.31818181818181,
+          "sbp": 99.19781782597616,
+          "dbp": 62.794796625048875,
+          "co": 3.9623145747068085
+        }
+      ],
+      "adolescent": [
+        {
+          "useAgeTiming": false,
+          "useCompliance": false,
+          "pr": 163.6372245184212,
+          "qrs": 87.94318181818181,
+          "sbp": 109.78529700383201,
+          "dbp": 61.79592848200484,
+          "co": 5.17590975521167
+        },
+        {
+          "useAgeTiming": false,
+          "useCompliance": true,
+          "pr": 163.6372245184212,
+          "qrs": 87.94318181818181,
+          "sbp": 107.08096578377821,
+          "dbp": 64.25581506913076,
+          "co": 5.123786496574608
+        },
+        {
+          "useAgeTiming": true,
+          "useCompliance": false,
+          "pr": 147.6372245184212,
+          "qrs": 86.94318181818181,
+          "sbp": 109.22631634956088,
+          "dbp": 61.46474557299382,
+          "co": 5.148347895472847
+        },
+        {
+          "useAgeTiming": true,
+          "useCompliance": true,
+          "pr": 147.6372245184212,
+          "qrs": 86.94318181818181,
+          "sbp": 106.59657526625864,
+          "dbp": 63.9495582192594,
+          "co": 5.099515460667821
+        }
+      ]
+    },
+    "sinusToggles": 112,
+    "ledger": {
+      "beats": 700,
+      "steps": 1123684,
+      "compartmentTransitions": 9081534,
+      "worstStepMl": 4.76597927789868e-13,
+      "worstTotalDriftMl": 1.4210854715202004e-11,
+      "worstPortTerminalMl": 2.8981261834815086e-12,
+      "maxCoronaryRebuildError": 4.263256414560601e-14,
+      "comparableLV": 653,
+      "incomparableLV": 47,
+      "comparableRV": 620,
+      "incomparableRV": 80,
+      "maxEjectionMismatchMl": 3.552713678800501e-13,
+      "maxRVNetEjectionErrorMl": 3.979039320256561e-13
+    },
+    "respiratoryMechanical": {
+      "cases": 224,
+      "segmented": 224,
+      "maxEarlyThorDiff": 0,
+      "maxPhaseError": 1.6653345369377348e-16,
+      "obs": {
+        "rest": 56,
+        "deep": 56,
+        "exercise": 56,
+        "sleep": 56
+      }
+    },
+    "S3SizePairs": {
+      "compared": 136,
+      "withWindow": 70,
+      "withAudible": 54,
+      "reasons": {
+        "pWindow": 30,
+        "s2Window": 14,
+        "pair": 20,
+        "noOpening": 2
+      },
+      "maxTimeDiffMs": 0,
+      "maxPeakPerK": 1.0231815394945443e-12,
+      "maxDecPerK": 2.842170943040401e-14,
+      "maxScoreDifference": 1.8189894035458565e-11
+    },
+    "extremes": {
+      "reference": {
+        "minHR": 19,
+        "maxHR": 191,
+        "minMAP": 32.608791991010186,
+        "maxMAP": 109.62872015567069,
+        "flagged": 15
+      },
+      "smallerAdult": {
+        "minHR": 19,
+        "maxHR": 191,
+        "minMAP": 32.6087919910102,
+        "maxMAP": 109.62872015567069,
+        "flagged": 15
+      },
+      "tallerAdult": {
+        "minHR": 19,
+        "maxHR": 191,
+        "minMAP": 32.6087919910102,
+        "maxMAP": 109.62872015567069,
+        "flagged": 15
+      },
+      "schoolChild": {
+        "minHR": 19,
+        "maxHR": 191,
+        "minMAP": 28.03709860997005,
+        "maxMAP": 88.48734343072493,
+        "flagged": 18
+      },
+      "adolescent": {
+        "minHR": 19,
+        "maxHR": 191,
+        "minMAP": 29.969886553827173,
+        "maxMAP": 96.59913155309158,
+        "flagged": 17
+      },
+      "olderSedentary": {
+        "minHR": 19,
+        "maxHR": 185,
+        "minMAP": 32.49780905203269,
+        "maxMAP": 111.14199247313485,
+        "flagged": 15
+      },
+      "olderEndurance": {
+        "minHR": 19,
+        "maxHR": 185,
+        "minMAP": 33.009114577017826,
+        "maxMAP": 111.58715025452575,
+        "flagged": 15
+      }
+    }
+  }
+}

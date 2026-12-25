@@ -1,5 +1,21 @@
 # 心脏动力学更新日志 / Heart Dynamics changelog
 
+## V2.8 · 2026-12-25
+### V2.7 → V2.8：同一把尺比较人群与给药方式 / Compare subjects and drug inputs on a common scale
+
+| 改了什么 | What changed |
+|---|---|
+| 七个原有人群可按同一三维比例观看。切换为各自适配仍可放大看细节；心超沿用自身厘米标尺，不重复缩放。稳态 A/B 对照列出各自的 BSA、CI 和 SVI，不拿测量页手填的体表面积当实验主体。 | View the existing seven subjects at one 3D scale, or fit each to the frame. Echo keeps its own centimetre scale. Steady-state A/B shows each subject’s body surface area, cardiac index and stroke volume index, independently of measurement edits. |
+| 10 岁与 15 岁示例现在有各自的房室传导时序、QRS 时限和主动脉顺应性。老年组另有开关，仅降低正向窦房结 β 增频驱动，可与原有左室被动充盈差异分开观察。 | The age-10 and age-15 examples now use distinct conduction timing, QRS durations and aortic compliance. An older-adult switch attenuates positive sinus beta drive separately from the existing passive LV filling difference. |
+| 较小和高大成人也可显示满足快速充盈条件的 S₃；判据按体型折算，不再让相同的单位体表面积充盈仅因绝对流量不同而得到不同标记。 | The smaller and taller adult examples are eligible for a conditional S₃. The rule normalizes filling for body size instead of treating different absolute flows at the same indexed filling as different events. |
+| 成人药代采用预设体重缩放。单次注入可保持总量或初始血浆浓度增量相同；持续输注的稳态 A/B 可保持目标平台或实际泵速相同。未成年示例不开放给药。 | Adult PK now depends on preset mass. A bolus can hold total amount or the initial plasma increment constant; steady-infusion A/B can instead match the target plateau or keep the actual pump rate. Pediatric dosing remains disabled. |
+
+**比较结果如何避免误读 / Reading the results.** 换体型时心超会重新取景，不沿用上一人的扇区范围；普通调深和自由扫查仍保留自己的视角。药理对照分臂显示外推、超限和洗脱。被拒的输入不会画成一条有效的预演曲线；老年 β 开关不会复用另一种增益的时序参考。 / Switching body size now re-fits the echo sector without resetting ordinary depth adjustment or free scanning. PK comparison reports extrapolation, invalid inputs and washout per arm rather than plotting a rejected input as a valid forecast. Timing references distinguish older-adult beta gain settings.
+
+**性能 / Performance.** RTX 3060 自然播放心超的 p95 帧间隔有一批从 24.40 升到 32.15 ms，同轨迹复测为 27.95→27.65 ms；AMD 核显自然播放为 24.50→24.45 ms。 / One RTX 3060 natural echo run set had a higher frame-interval p95; the fixed-trajectory retest did not reproduce a stable slowdown. [同机分项与局限 / Paired timings and limits](docs/verification/v2.8/PERFORMANCE.md)。
+
+[新版使用说明 / Release notes](docs/RELEASE_NOTES_V2.8.md) · [公式、来源与核验 / Methods, sources and verification](docs/TECHNICAL_REPORT_V2.8.md)
+
 ## V2.7 · 2026-12-25
 
 ### 相比 V2.6

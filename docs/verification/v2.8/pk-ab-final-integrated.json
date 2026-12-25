@@ -1,0 +1,424 @@
+{
+  "scope": "Retest of frozen integrated candidate; no network or audio; numerical solver and actual local Edge artifact. Not a human or medical validation.",
+  "candidateSHA256": "81493c5c4dc3b886481918da780eeacc8e9e0bb0d943fb57ce21bd543453ae9d",
+  "numericalPK": {
+    "modeledTwoDrugPairs": 160,
+    "siteChecks": 2560,
+    "drugs": 12,
+    "adults": 5,
+    "adultDrugChecks": 60,
+    "directedSizeDrugPairs": 300,
+    "pediatricDrugPairs": 24,
+    "numericalComparisons": 11200,
+    "maxRelativeError": 1.1784350861597978e-13,
+    "taller4ToSmallerCp": 5.525543138534452
+  },
+  "steadyGuards": {
+    "realSolverLocked": 5,
+    "hr": {
+      "smallerAdult": 90,
+      "reference": 90,
+      "tallerAdult": 90,
+      "olderSedentary": 90,
+      "olderEndurance": 90
+    },
+    "mixedBolusPumpIdenticalToWashedPump": true,
+    "repeatEquality": true,
+    "invalidFixtures": 5,
+    "numericalAcceptanceAndRejectionFixtures": 13,
+    "steadyRest": {
+      "hr": 76.51948051948052,
+      "co": 5.798675870349556
+    }
+  },
+  "standaloneBrowser": {
+    "zh": {
+      "lang": "zh",
+      "edge": "159.0.4402.78",
+      "blocked": {
+        "giveDisabled": true,
+        "zoomDisabled": true,
+        "probeHidden": true,
+        "pred": "超出模型范围，不预演",
+        "ink": 0
+      },
+      "valid": {
+        "giveDisabled": false,
+        "zoomDisabled": false,
+        "probeHidden": false,
+        "pred": "虚线为预演",
+        "ink": 6518
+      },
+      "history": {
+        "giveDisabled": true,
+        "zoomDisabled": false,
+        "probeHidden": false,
+        "pred": "虚线为预测",
+        "ink": 5808
+      },
+      "ext": {
+        "headers": [
+          "指标",
+          "静息平卧\n健康成人 · 高大体型\nNE · 1.89 U/min\nCp∞ 4.00 U/L*",
+          "静息平卧\n健康成人 · 较小体型\nNE · 1.89 U/min\nCp∞ 5.53 U/L*\n扩展教学暴露",
+          "Δ B − A"
+        ],
+        "context": "自动调节 · 运动负荷 65% · 呼吸联动 开 · 呼吸频率随场景 · 心包＋室间隔 · 健康成人 · 高大体型 · 当前人的输注目标 NE 4.00 U/L* · 按完全洗脱后比较：PRO",
+        "missing": "A：初始参考未核实、未达到稳态或超出生理模型范围。 B：初始参考未核实、未达到稳态或超出生理模型范围。",
+        "hr": [
+          "HR bpm",
+          "—",
+          "—",
+          "—"
+        ]
+      },
+      "overflow": {
+        "headers": [
+          "指标",
+          "静息平卧\n健康成人 · 高大体型\nNE · 472 U/min\nCp∞ 1000 U/L*\n扩展教学暴露",
+          "静息平卧\n健康成人 · 较小体型\nNE · 超出上限",
+          "Δ B − A"
+        ],
+        "context": "自动调节 · 运动负荷 65% · 呼吸联动 开 · 呼吸频率随场景 · 心包＋室间隔 · 健康成人 · 高大体型 · 当前人的输注目标 NE 1000 U/L* · 扩展教学暴露（非人体剂量） · 按完全洗脱后比较：PRO",
+        "missing": "A：初始参考未核实、未达到稳态或超出生理模型范围。 B · NE：此泵速在该体型下的 Cp∞ 超出模型上限；改选相同目标或降低原泵速。",
+        "hr": [
+          "HR bpm",
+          "—",
+          "—",
+          "—"
+        ]
+      },
+      "mixed": {
+        "headers": [
+          "指标",
+          "静息平卧\n健康学龄儿童 · 10 岁\n药理未标定",
+          "静息平卧\n健康成人 · 较小体型\nNE · 超出上限",
+          "Δ B − A"
+        ],
+        "context": "自动调节 · 运动负荷 65% · 呼吸联动 开 · 呼吸频率随场景 · 心包＋室间隔 · 健康成人 · 高大体型 · 当前人的输注目标 NE 1000 U/L* · 扩展教学暴露（非人体剂量） · 按完全洗脱后比较：PRO",
+        "missing": "A：儿童与青少年未标定药理和定量冠脉；请选择无药、相对冠脉。 B · NE：此泵速在该体型下的 Cp∞ 超出模型上限；改选相同目标或降低原泵速。",
+        "hr": [
+          "HR bpm",
+          "—",
+          "—",
+          "—"
+        ]
+      },
+      "matched": {
+        "headers": [
+          "指标",
+          "静息平卧\n健康学龄儿童 · 10 岁\n药理未标定",
+          "静息平卧\n健康成人 · 较小体型\nNE · 341 U/min\nCp∞ 1000 U/L*\n扩展教学暴露",
+          "Δ B − A"
+        ],
+        "context": "自动调节 · 运动负荷 65% · 呼吸联动 开 · 呼吸频率随场景 · 心包＋室间隔 · 健康成人 · 高大体型 · 当前人的输注目标 NE 1000 U/L* · 扩展教学暴露（非人体剂量） · 按完全洗脱后比较：PRO",
+        "missing": "A：儿童与青少年未标定药理和定量冠脉；请选择无药、相对冠脉。 B：初始参考未核实、未达到稳态或超出生理模型范围。",
+        "hr": [
+          "HR bpm",
+          "—",
+          "—",
+          "—"
+        ]
+      },
+      "unchanged": true,
+      "unchangedHigh": true,
+      "boundary": {
+        "clock": 1,
+        "elapsed": 0.75,
+        "expected": 0.75,
+        "priorHr": 80,
+        "storedHr": 80
+      },
+      "deltas": {
+        "settled": true,
+        "rows": [
+          {
+            "name": "HR bpm",
+            "got": "-0.3",
+            "exact": "-0.3",
+            "old": "-0.3"
+          },
+          {
+            "name": "SBP mmHg",
+            "got": "+0.8",
+            "exact": "+0.8",
+            "old": "+0.8"
+          },
+          {
+            "name": "DBP mmHg",
+            "got": "+0.7",
+            "exact": "+0.7",
+            "old": "+0.7"
+          },
+          {
+            "name": "MAP mmHg",
+            "got": "+0.8",
+            "exact": "+0.8",
+            "old": "+0.8"
+          },
+          {
+            "name": "SV mL",
+            "got": "-10.1",
+            "exact": "-10.1",
+            "old": "-10.0"
+          },
+          {
+            "name": "CO L/min",
+            "got": "-0.78",
+            "exact": "-0.78",
+            "old": "-0.79"
+          },
+          {
+            "name": "LVEF %",
+            "got": "-0.1",
+            "exact": "-0.1",
+            "old": "-0.2"
+          },
+          {
+            "name": "LVEDV mL",
+            "got": "-17.3",
+            "exact": "-17.3",
+            "old": "-17.3"
+          },
+          {
+            "name": "CVP mmHg",
+            "got": "0.0",
+            "exact": "0.0",
+            "old": "0.0"
+          },
+          {
+            "name": "SVR WU",
+            "got": "+2.6",
+            "exact": "+2.6",
+            "old": "+2.6"
+          },
+          {
+            "name": "mPAP mmHg",
+            "got": "0.0",
+            "exact": "0.0",
+            "old": "0.0"
+          },
+          {
+            "name": "PR ms",
+            "got": "+0.6",
+            "exact": "+0.6",
+            "old": "+0.6"
+          },
+          {
+            "name": "BSA m²",
+            "got": "-0.23",
+            "exact": "-0.23",
+            "old": "-0.23"
+          },
+          {
+            "name": "CI L/min/m²",
+            "got": "-0.01",
+            "exact": "-0.01",
+            "old": "-0.01"
+          },
+          {
+            "name": "SVI mL/m²",
+            "got": "0.0",
+            "exact": "0.0",
+            "old": "0.0"
+          }
+        ]
+      },
+      "errors": []
+    },
+    "en": {
+      "lang": "en",
+      "edge": "159.0.4402.78",
+      "blocked": {
+        "giveDisabled": true,
+        "zoomDisabled": true,
+        "probeHidden": true,
+        "pred": "Outside model range; no preview",
+        "ink": 0
+      },
+      "valid": {
+        "giveDisabled": false,
+        "zoomDisabled": false,
+        "probeHidden": false,
+        "pred": "Dashed preview",
+        "ink": 6826
+      },
+      "history": {
+        "giveDisabled": true,
+        "zoomDisabled": false,
+        "probeHidden": false,
+        "pred": "Dashes predict",
+        "ink": 4562
+      },
+      "ext": {
+        "headers": [
+          "Metric",
+          "Supine rest\nTaller adult\nNE · 1.89 U/min\nCp∞ 4.00 U/L*",
+          "Supine rest\nSmaller-bodied adult\nNE · 1.89 U/min\nCp∞ 5.53 U/L*\nExtended model exposure",
+          "Δ B − A"
+        ],
+        "context": "Auto · Effort 65% · Breathing on · Scenario-specific breathing rates · Pericardium + septum · Taller adult · Current subject targets NE 4.00 U/L* · Compared after complete washout: PRO",
+        "missing": "A: unverified resting reference, unsettled, or outside physiological model range. B: unverified resting reference, unsettled, or outside physiological model range.",
+        "hr": [
+          "HR bpm",
+          "—",
+          "—",
+          "—"
+        ]
+      },
+      "overflow": {
+        "headers": [
+          "Metric",
+          "Supine rest\nTaller adult\nNE · 472 U/min\nCp∞ 1000 U/L*\nExtended model exposure",
+          "Supine rest\nSmaller-bodied adult\nNE · Above model limit",
+          "Δ B − A"
+        ],
+        "context": "Auto · Effort 65% · Breathing on · Scenario-specific breathing rates · Pericardium + septum · Taller adult · Current subject targets NE 1000 U/L* · Extended model exposure (not human dosing) · Compared after complete washout: PRO",
+        "missing": "A: unverified resting reference, unsettled, or outside physiological model range. B · NE: this rate exceeds the preset’s modeled Cp∞ limit; match Cp∞ or lower the source rate.",
+        "hr": [
+          "HR bpm",
+          "—",
+          "—",
+          "—"
+        ]
+      },
+      "mixed": {
+        "headers": [
+          "Metric",
+          "Supine rest\nSchool-age child · 10 years\nPK not modeled",
+          "Supine rest\nSmaller-bodied adult\nNE · Above model limit",
+          "Δ B − A"
+        ],
+        "context": "Auto · Effort 65% · Breathing on · Scenario-specific breathing rates · Pericardium + septum · Taller adult · Current subject targets NE 1000 U/L* · Extended model exposure (not human dosing) · Compared after complete washout: PRO",
+        "missing": "A: pediatric drugs and quantitative coronary flow are not modeled; use no drug and relative coronary flow. B · NE: this rate exceeds the preset’s modeled Cp∞ limit; match Cp∞ or lower the source rate.",
+        "hr": [
+          "HR bpm",
+          "—",
+          "—",
+          "—"
+        ]
+      },
+      "matched": {
+        "headers": [
+          "Metric",
+          "Supine rest\nSchool-age child · 10 years\nPK not modeled",
+          "Supine rest\nSmaller-bodied adult\nNE · 341 U/min\nCp∞ 1000 U/L*\nExtended model exposure",
+          "Δ B − A"
+        ],
+        "context": "Auto · Effort 65% · Breathing on · Scenario-specific breathing rates · Pericardium + septum · Taller adult · Current subject targets NE 1000 U/L* · Extended model exposure (not human dosing) · Compared after complete washout: PRO",
+        "missing": "A: pediatric drugs and quantitative coronary flow are not modeled; use no drug and relative coronary flow. B: unverified resting reference, unsettled, or outside physiological model range.",
+        "hr": [
+          "HR bpm",
+          "—",
+          "—",
+          "—"
+        ]
+      },
+      "unchanged": true,
+      "unchangedHigh": true,
+      "boundary": {
+        "clock": 1,
+        "elapsed": 0.75,
+        "expected": 0.75,
+        "priorHr": 80,
+        "storedHr": 80
+      },
+      "deltas": {
+        "settled": true,
+        "rows": [
+          {
+            "name": "HR bpm",
+            "got": "-0.3",
+            "exact": "-0.3",
+            "old": "-0.3"
+          },
+          {
+            "name": "SBP mmHg",
+            "got": "+0.8",
+            "exact": "+0.8",
+            "old": "+0.8"
+          },
+          {
+            "name": "DBP mmHg",
+            "got": "+0.7",
+            "exact": "+0.7",
+            "old": "+0.7"
+          },
+          {
+            "name": "MAP mmHg",
+            "got": "+0.8",
+            "exact": "+0.8",
+            "old": "+0.8"
+          },
+          {
+            "name": "SV mL",
+            "got": "-10.1",
+            "exact": "-10.1",
+            "old": "-10.0"
+          },
+          {
+            "name": "CO L/min",
+            "got": "-0.78",
+            "exact": "-0.78",
+            "old": "-0.79"
+          },
+          {
+            "name": "LVEF %",
+            "got": "-0.1",
+            "exact": "-0.1",
+            "old": "-0.2"
+          },
+          {
+            "name": "LVEDV mL",
+            "got": "-17.3",
+            "exact": "-17.3",
+            "old": "-17.3"
+          },
+          {
+            "name": "CVP mmHg",
+            "got": "0.0",
+            "exact": "0.0",
+            "old": "0.0"
+          },
+          {
+            "name": "SVR WU",
+            "got": "+2.6",
+            "exact": "+2.6",
+            "old": "+2.6"
+          },
+          {
+            "name": "mPAP mmHg",
+            "got": "0.0",
+            "exact": "0.0",
+            "old": "0.0"
+          },
+          {
+            "name": "PR ms",
+            "got": "+0.6",
+            "exact": "+0.6",
+            "old": "+0.6"
+          },
+          {
+            "name": "BSA m²",
+            "got": "-0.23",
+            "exact": "-0.23",
+            "old": "-0.23"
+          },
+          {
+            "name": "CI L/min/m²",
+            "got": "-0.01",
+            "exact": "-0.01",
+            "old": "-0.01"
+          },
+          {
+            "name": "SVI mL/m²",
+            "got": "0.0",
+            "exact": "0.0",
+            "old": "0.0"
+          }
+        ]
+      },
+      "errors": []
+    }
+  }
+}

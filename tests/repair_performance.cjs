@@ -10,6 +10,7 @@ const flags=Object.fromEntries(process.argv.slice(2).map(s=>{const i=s.indexOf('
 const { '--baseline':baseline,'--candidate':candidate,'--out':outfile,'--browser':exe}=flags;
 assert(baseline&&candidate&&outfile&&exe,'baseline, candidate, out and browser are required');
 assert(!fs.existsSync(outfile),'Choose a new report path');
+const matchedKernel=flags['--matched-kernel']==='1';
 const pairs=Number(flags['--pairs']||4),frames=Number(flags['--frames']||120),gpu=flags['--gpu']||'default',seed=Number(flags['--seed']||251225);
 assert(Number.isInteger(pairs)&&pairs>=1&&pairs<=10&&frames>=24&&frames<=300&&['default','high','integrated'].includes(gpu));
 let x=seed>>>0;
@@ -21,8 +22,9 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1
 const plan=pairOrders.map(order=>({order,modes:[...shuffle(modes.slice(0,-1)),0],raf:shuffle(['combo','echo','ec'])}));
 const viewport={width:Number(flags['--width']||1280),height:Number(flags['--height']||850)},dpr=Number(flags['--dpr']||1);
 const report={schema:1,utc:new Date().toISOString(),os:os.release(),cpu:os.cpus()[0]?.model,
-  viewport,dpr,seed,pairs,frames,gpu,plan,runs:[],errors:[],signals:[],
+  viewport,dpr,seed,pairs,frames,gpu,matchedKernel,plan,runs:[],errors:[],signals:[],
   protocol:'Fresh headless Edge process/profile for each arm, no disk/driver flush; offline file://. Pair positions balanced and randomized; identical module/RAF order within each pair. Detail high, preparation demand for cold/first/frame phases. Natural playback 1x at healthy rest, phase initially .375, no audio. Callback timing (not actual display-present FPS). first.ec is the trusted E–C selection click through the first completed application draw. first.ecMenu is the separate trusted More click through the first verified menu paint opportunity (second rAF); null on builds with a direct E–C button. Not a human reaction-time measure. Browser Worker round trips include transfer/queue time; main kernel calls from identical controls within each arm. Renderer identity must match across arms. Heap estimates are JS only, not GPU/process RSS. Nonidentical corrected physics are expected; finite data and actual playback/safe model-state progression required, not pixel equality.'};
+if(matchedKernel)report.protocol+=' Matched numerical microbench: replay exactly four reference-adult beats before timing, assert identical full end volumes and cell endpoints across all arms, and clear the bounded reference memo before the cold-rate trials. Untimed replay does not affect the earlier rendering phases.';
 for(const [tag,file] of Object.entries(arms)){
  const data=fs.readFileSync(file);report[tag]={file:path.basename(file),bytes:data.length,sha256:createHash('sha256').update(data).digest('hex')}
 }
@@ -171,14 +173,18 @@ async function run(tag,pair,index){
   const html=fs.readFileSync(arms[tag],'utf8').replace(/\r\n/g,'\n');
   const begin=html.indexOf('function inputs(start,a){'),finish=html.indexOf('\n function schedule(',begin);
   assert(begin>=0&&finish>begin,'production worker input function not found');
-  row.kernel=await page.evaluate(async(source)=>{
+  row.kernel=await page.evaluate(async({source,matched})=>{
    setRunning(false);
+   if(matched){
+    startExperiment(true);state.clock=0;recalc();for(let k=0;k<4;k++)advanceBodyClock(tm.rr);seekAt(.375);
+   }
    const a=bodySim,pack=new Function(source+'\nreturn inputs')(),input=pack(a.start,a);
    const dom=state.dominance;
    const call=()=>{const m=solveBeat(a,dom);profiles(m);return m};
    const measures=[];
    const reference=call();for(let i=0;i<12;i++){const t=performance.now(),m=call();measures.push(performance.now()-t);if(!m.ec.capture)throw Error('resting kernel capture lost')}
-   const refs=[];
+   const anchor=matched?{seq:tm.seq,sec:bodySim.start.sec,hr:tm.hr,rr:tm.rr,z:tm.endZ,ec:Array.from(tm.ec.end)}:null;
+   const refs=[];if(matched)memo.clear();
    for(const bpm of [61,79,103]){const t=performance.now();const m=timing({...restDrive,bpm,lock:true,dominance:dom,mechanicsMode:a.mechanicsMode,adultVariant:a.adultVariant});refs.push({bpm,ms:performance.now()-t,loops:m.loops,paced:m.ec?.paced??null,residual:m.residual})}
    const url=URL.createObjectURL(new Blob([beatWorkerSource],{type:'text/javascript'}));const w=new Worker(url),roundTrips=[];
    try{
@@ -193,8 +199,8 @@ async function run(tag,pair,index){
      roundTrips.push(performance.now()-t)
     }
    }finally{w.terminate();URL.revokeObjectURL(url)}
-   return {mainMs:measures,workerStartupMs:roundTrips[0],workerRoundTripMs:roundTrips.slice(1),refs}
-  },html.slice(begin,finish));
+   return {anchor,mainMs:measures,workerStartupMs:roundTrips[0],workerRoundTripMs:roundTrips.slice(1),refs}
+  },{source:html.slice(begin,finish),matched:matchedKernel});
   row.memoryEnd=await memory();await cdp.send('HeapProfiler.collectGarbage');row.memoryAfterGC=await memory();
   // The real application scheduler is also checked under the default
   // background-preparation policy; no benchmark claim from acceptance alone.
@@ -243,6 +249,7 @@ function makeSummary(){
   for(let i=0;i<plan.length;i++)for(const tag of plan[i].order)await run(tag,plan[i],index++);
   const ref=report.runs[0].initial;
   for(const r of report.runs){
+   if(matchedKernel)assert.deepEqual(r.kernel.anchor,report.runs[0].kernel.anchor,'different numerical microbenchmark input');
    assert.equal(r.browser,report.runs[0].browser);assert.equal(r.initial.renderer,ref.renderer);assert.equal(r.initial.version,ref.version);
    assert.equal(r.initial.mode,ref.mode);assert.equal(r.initial.detail,ref.detail);assert.equal(r.initial.prep,ref.prep);
    assert.deepEqual(r.initial.glBuffer,ref.glBuffer,'Cold drawing buffer not matched');

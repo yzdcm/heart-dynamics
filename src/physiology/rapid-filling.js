@@ -1,7 +1,11 @@
 // Early filling in the left heart. The candidate is a property of the beat,
 // independent of the speaker and S3 controls. Never synthesize an extra closure.
 function fillingSoundCandidate(m,h){
- if(m.adultVariant&&m.adultVariant!=='reference')return {reason:'age'};
+ // The two adult size examples have identical physiology per model BSA.
+ // Normalize extensive flow before thresholding; retain physical peak and slope.
+ const pop=populationExample(m.adultVariant);
+ if(m.adultVariant&&m.adultVariant!=='reference'&&(!pop||pop.age!=null))return {reason:'age'};
+ const k=pop?.volume??1;
  if(!h.comparable||!h.av.hasClose||!h.pv.hasClose||!h.av.paired||!h.pv.paired)return {reason:'pair'};
  const {n,dt}=m,start=h.j*n,a=h.av.off,open=h.mv.on;
  const x=m.data.mv,first=Math.round(open/dt),half=Math.max(1,Math.round(10/dt));
@@ -19,11 +23,11 @@ function fillingSoundCandidate(m,h){
   if(fall>dec){dec=fall;id=i}
  }
  const t=dt*id,delta=t-a;
- if(!id||peak<120||dec<1||x[start+id]>.96*peak)return {reason:'unresolvedFilling'};
+ if(!id||peak/k<120||dec/k<1||x[start+id]>.96*peak)return {reason:'unresolvedFilling'};
  if(t<Math.max(a,h.pv.off)+68||delta<105||delta>215)return {reason:'s2Window'};
  if(t+42>m.rr)return {reason:'pWindow'};
  // Teaching audibility index only. No diagnostic threshold or age inference.
- const score=peak*dec;
+ const score=peak*dec/(k*k);
  return {off:t,delta,eTime:ip*dt,peak,dec,score,audible:score>=1940,
     weight:.57+.43*range(score,1940,2440)}
 }

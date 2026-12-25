@@ -32,7 +32,7 @@ Object.assign(exactEnglish,{
  '趋势指标':'Trend variables','泵血与血压':'Output & BP','充盈与负荷':'Filling & load','反射与心率':'Reflexes & HR',
  'Δ 静息':'Δ rest','逐搏趋势，虚线为静息参考':'Trends with dashed resting references',
  '相对静息的神经驱动':'Drive vs. rest','测量与明细 ↗':'Measures ↗','血流参数与测量设定':'Flow and measurements',
- '以本搏右房最早除极为 0 ms。房间与室间激动时差采用固定示例值 28 ms 和 7 ms。PR 间期仍受心率与房室结自主神经调节影响。':'Earliest right atrial activation marks 0 ms. Fixed illustrative offsets are 28 ms between atria and 7 ms between ventricles. PR still varies with rate and autonomic effects on the AV node.',
+ '以本搏右房最早除极为 0 ms。右房到左房的激动起始差在成人、10 岁和 15 岁示例中分别为 28、23 和 25 ms。各组左室均比右室早 7 ms。这些数值为教学设定。PR 间期仍受心率与房室结自主神经调节影响。':'Earliest right atrial activation marks 0 ms. The illustrative RA-to-LA onset delay is 28 ms in adults, 23 ms at age 10 and 25 ms at age 15. LV onset precedes RV onset by 7 ms in all presets. PR still varies with rate and autonomic effects on the AV node.',
  '每搏量 SV 取主动脉前向流积分。CO = SV × HR ÷ 1000，CI = CO ÷ BSA。LVOT 的 VTI 与截面积相乘得到同一 SV。':'SV is integrated forward aortic flow. CO = SV × HR ÷ 1000. CI = CO ÷ BSA. LVOT area × VTI gives the same SV.'
 });
 for(const [cn,en] of Object.values(bodyScenes))exactEnglish[cn]=en;
@@ -104,7 +104,7 @@ function changeLanguage(en){
  localeWatch.disconnect();
  us.spectral=null;us.metrics=null;lab.beat=-1;
  document.documentElement.lang=en?'en':'zh-CN';
- document.title=en?'Cardiac Dynamics V2.7':'心脏动力学 V2.7';
+ document.title=en?'Cardiac Dynamics V2.8':'心脏动力学 V2.8';
  langBtn.textContent=en?'中文':'English';langBtn.lang=en?'zh-CN':'en';
  localizeTree(document.body);cameraLabels();rxLanguage();s3Language();ecLanguage();
  if(en)localeWatch.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:transAttrs});
