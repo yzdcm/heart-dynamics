@@ -1,0 +1,5417 @@
+{
+  "schema": 2,
+  "utc": "2026-12-24T17:04:00.332Z",
+  "platform": "win32",
+  "osRelease": "10.0.26300",
+  "cpu": "AMD Ryzen 7 5800H with Radeon Graphics         ",
+  "viewport": {
+    "width": 1200,
+    "height": 800
+  },
+  "dpr": 1,
+  "gpuPreference": "default",
+  "order": "ABBA",
+  "frames": 90,
+  "arms": {
+    "A": {
+      "file": "心脏动力学-V2-双室默认耦合候选.html",
+      "bytes": 5522350,
+      "sha256": "49ece47ff2a5b9385aabcca4b03368c7fb9e343d140d0399d60a68488380efcc"
+    },
+    "B": {
+      "file": "心脏动力学-V2-双室默认耦合性能试验.html",
+      "bytes": 5528088,
+      "sha256": "60e62fe262c4da95c084255d94be3aa4c2852bccb3a854e4cce9964474ab7732"
+    }
+  },
+  "runs": [
+    {
+      "tag": "A",
+      "orderIndex": 0,
+      "browser": "159.0.4402.78",
+      "requests": {
+        "file:": 1
+      },
+      "errors": [],
+      "firstSwitchMs": {
+        "echo": 473.89999985694885,
+        "conduction": 167.09999990463257
+      },
+      "fingerprints": {
+        "conduction": {
+          "w": 721,
+          "h": 412,
+          "hash": "843445fea5400bd61c1305ad4a2d1a3d4e60015ac56288eb7fdd9877fe99b09d",
+          "vary": true,
+          "glError": 0,
+          "lost": false,
+          "phase": 0.375,
+          "seq": 35,
+          "rr": 714.2857142857143,
+          "pose": [
+            0,
+            0.088,
+            0,
+            0,
+            1
+          ],
+          "view": 1,
+          "mode": 2,
+          "detail": "high",
+          "mechanics": 3,
+          "plane": null,
+          "values": [
+            84,
+            72.61641610497058,
+            95.83355029108719
+          ]
+        },
+        "A4": {
+          "w": 924,
+          "h": 652,
+          "hash": "05eb2f5592180efa99c99530b132eb7f3948936cc6526d734f1f07e886760d37",
+          "vary": true,
+          "glError": 0,
+          "lost": false,
+          "phase": 0.375,
+          "seq": 35,
+          "rr": 714.2857142857143,
+          "pose": [
+            -0.53,
+            0.22,
+            0,
+            0,
+            1
+          ],
+          "view": 1,
+          "mode": 4,
+          "detail": "high",
+          "mechanics": 3,
+          "plane": "a4",
+          "values": [
+            84,
+            72.61641610497058,
+            95.83355029108719
+          ]
+        }
+      },
+      "coldMs": 2277.7999999523163,
+      "device": {
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "viewport": [
+          1200,
+          800,
+          1
+        ],
+        "glBuffer": [
+          721,
+          473
+        ],
+        "detail": "high",
+        "pref": "high",
+        "prep": "demand",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "coldDefault": {
+        "mode": 3,
+        "mechanics": 3,
+        "arrays": true,
+        "scene": "rest",
+        "auto": true,
+        "vent": true,
+        "ready": true,
+        "extrapolated": false,
+        "sec": 27.635896118392946,
+        "rr": 759.493670886076,
+        "ref": {
+          "hr": 80,
+          "map": 94.09194720053242,
+          "tmRA": 2.8028478030826545
+        },
+        "values": [
+          79,
+          92.72525357678025,
+          69.55177827222337,
+          5.494590483505646,
+          3.356182356473266,
+          0,
+          0.09405303425317964
+        ],
+        "pressed": [
+          "true",
+          "true"
+        ]
+      },
+      "switchStart": {
+        "mode": 3,
+        "mechanics": 3,
+        "arrays": true,
+        "scene": "rest",
+        "auto": true,
+        "vent": true,
+        "ready": true,
+        "extrapolated": false,
+        "sec": 27.635896118392946,
+        "rr": 759.493670886076,
+        "ref": {
+          "hr": 80,
+          "map": 94.09194720053242,
+          "tmRA": 2.8028478030826545
+        },
+        "values": [
+          79,
+          92.72525357678025,
+          69.55177827222337,
+          5.494590483505646,
+          3.356182356473266,
+          0,
+          0.09405303425317964
+        ],
+        "pressed": [
+          "true",
+          "true"
+        ]
+      },
+      "snapshotStart": {
+        "mode": 3,
+        "mechanics": 3,
+        "arrays": true,
+        "scene": "rest",
+        "auto": true,
+        "vent": true,
+        "ready": true,
+        "extrapolated": false,
+        "sec": 26.18990308703406,
+        "rr": 714.2857142857143,
+        "ref": {
+          "hr": 80,
+          "map": 94.09194720053242,
+          "tmRA": 2.8028478030826545
+        },
+        "values": [
+          84,
+          95.83355029108719,
+          72.61641610497058,
+          6.099778952817529,
+          2.6166011081025142,
+          0,
+          0.151285839080292
+        ],
+        "pressed": [
+          "true",
+          "true"
+        ]
+      },
+      "echoPresetCount": 36,
+      "missingPW": {
+        "misses": 2139,
+        "goodZero": 1746,
+        "positive": 1831,
+        "gappedOutputs": 2,
+        "flowGaps": 689
+      },
+      "drag": {
+        "before": [
+          0,
+          0.088
+        ],
+        "after": [
+          0.378,
+          0.18700000000000003
+        ]
+      },
+      "steadyStart": {
+        "mode": 3,
+        "mechanics": 3,
+        "arrays": true,
+        "scene": "rest",
+        "auto": true,
+        "vent": true,
+        "ready": true,
+        "extrapolated": false,
+        "sec": 26.18990308703406,
+        "rr": 714.2857142857143,
+        "ref": {
+          "hr": 80,
+          "map": 94.09194720053242,
+          "tmRA": 2.8028478030826545
+        },
+        "values": [
+          84,
+          95.83355029108719,
+          72.61641610497058,
+          6.099778952817529,
+          2.6166011081025142,
+          0,
+          0.151285839080292
+        ],
+        "pressed": [
+          "true",
+          "true"
+        ]
+      },
+      "steady": {
+        "ms": [
+          16,
+          16,
+          16.099999999999454,
+          15.900000000000546,
+          16.5,
+          15.099999999999454,
+          8,
+          16,
+          16,
+          16,
+          15.900000000000546,
+          8.099999999999454,
+          16,
+          16,
+          16,
+          24,
+          23.200000000000728,
+          23.599999999999454,
+          7.5,
+          16,
+          14.699999999999818,
+          15.600000000000364,
+          16,
+          24,
+          16,
+          15,
+          30.800000000000182,
+          15.599999999999454,
+          15.900000000000546,
+          16.199999999999818,
+          23.899999999999636,
+          16,
+          15.900000000000546,
+          16,
+          16.099999999999454,
+          16,
+          16,
+          16.100000000000364,
+          15.899999999999636,
+          8,
+          16,
+          8,
+          16.100000000000364,
+          16,
+          15.399999999999636,
+          8.100000000000364,
+          16,
+          16,
+          8,
+          16,
+          16,
+          8,
+          16,
+          15.899999999999636,
+          8.100000000000364,
+          16,
+          8,
+          16,
+          8,
+          16,
+          16,
+          8,
+          16,
+          8,
+          16,
+          8,
+          16,
+          8,
+          16,
+          8,
+          16,
+          7.899999999999636,
+          16.100000000000364,
+          16,
+          23.600000000000364,
+          8,
+          15.899999999999636,
+          16.100000000000364,
+          7.899999999999636,
+          16,
+          8.100000000000364,
+          16,
+          15.599999999999454,
+          15.300000000000182,
+          15.600000000000364,
+          7.899999999999636,
+          16,
+          16.100000000000364,
+          8
+        ],
+        "p50": 16,
+        "p95": 23.600000000000364,
+        "drawSubmitP95": 15.099999904632568,
+        "samples": 89
+      },
+      "frameBreakdown": {
+        "raw": [
+          {
+            "stamp": 6172.8,
+            "submit": 12.099999904632568,
+            "phase": 0.4982000000000002,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6188.8,
+            "submit": 12.399999856948853,
+            "phase": 0.5206000000000002,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6204.8,
+            "submit": 12.5,
+            "phase": 0.5430000000000001,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6220.9,
+            "submit": 12.799999952316284,
+            "phase": 0.5655399999999995,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6236.8,
+            "submit": 12.400000095367432,
+            "phase": 0.5878000000000001,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6253.3,
+            "submit": 11.900000095367432,
+            "phase": 0.6109,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6268.4,
+            "submit": 12.700000047683716,
+            "phase": 0.6320399999999993,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6276.4,
+            "submit": 13,
+            "phase": 0.6432399999999991,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6292.4,
+            "submit": 13.700000047683716,
+            "phase": 0.6656399999999991,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6308.4,
+            "submit": 13,
+            "phase": 0.6880399999999991,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6324.4,
+            "submit": 11.399999856948853,
+            "phase": 0.7104399999999991,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6340.3,
+            "submit": 9.900000095367432,
+            "phase": 0.7326999999999998,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6348.4,
+            "submit": 13.900000095367432,
+            "phase": 0.744039999999999,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6364.4,
+            "submit": 13.700000047683716,
+            "phase": 0.7664399999999991,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6380.4,
+            "submit": 12.200000047683716,
+            "phase": 0.7888399999999991,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6396.4,
+            "submit": 9.700000047683716,
+            "phase": 0.8112399999999991,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6420.4,
+            "submit": 15.099999904632568,
+            "phase": 0.8448399999999993,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6443.6,
+            "submit": 11.700000047683716,
+            "phase": 0.8773200000000001,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6467.2,
+            "submit": 11.400000095367432,
+            "phase": 0.9103599999999993,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6474.7,
+            "submit": 12.5,
+            "phase": 0.9208599999999993,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6490.7,
+            "submit": 11,
+            "phase": 0.9432599999999993,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6505.4,
+            "submit": 11.599999904632568,
+            "phase": 0.9638399999999989,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6521,
+            "submit": 11.400000095367432,
+            "phase": 0.9856799999999994,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6537,
+            "submit": 26.100000143051147,
+            "phase": 0.007887619047618477,
+            "beforeSeq": 35,
+            "afterSeq": 36,
+            "beatChanged": true
+          },
+          {
+            "stamp": 6561,
+            "submit": 11.900000095367432,
+            "phase": 0.04068761904761842,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6577,
+            "submit": 12.299999952316284,
+            "phase": 0.06255428571428512,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6592,
+            "submit": 27,
+            "phase": 0.08305428571428508,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6622.8,
+            "submit": 14.300000190734863,
+            "phase": 0.12514761904761862,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6638.4,
+            "submit": 15.200000047683716,
+            "phase": 0.14646761904761796,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6654.3,
+            "submit": 14,
+            "phase": 0.16819761904761865,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6670.5,
+            "submit": 14.799999952316284,
+            "phase": 0.1903376190476185,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6694.4,
+            "submit": 13.799999952316284,
+            "phase": 0.2230009523809513,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6710.4,
+            "submit": 13.600000143051147,
+            "phase": 0.244867619047618,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6726.3,
+            "submit": 12.400000095367432,
+            "phase": 0.2665976190476187,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6742.3,
+            "submit": 11.899999856948853,
+            "phase": 0.2884642857142854,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6758.4,
+            "submit": 11,
+            "phase": 0.3104676190476181,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6774.4,
+            "submit": 12.899999856948853,
+            "phase": 0.3323342857142848,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6790.4,
+            "submit": 9.700000047683716,
+            "phase": 0.3542009523809515,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6806.5,
+            "submit": 9.899999856948853,
+            "phase": 0.3762042857142853,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6822.4,
+            "submit": 10.200000047683716,
+            "phase": 0.3979342857142849,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6830.4,
+            "submit": 10.399999856948853,
+            "phase": 0.4088676190476183,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6846.4,
+            "submit": 11.099999904632568,
+            "phase": 0.43073428571428507,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6854.4,
+            "submit": 11.600000143051147,
+            "phase": 0.4416676190476183,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6870.5,
+            "submit": 11.400000095367432,
+            "phase": 0.4636709523809522,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6886.5,
+            "submit": 12.5,
+            "phase": 0.48553761904761883,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6901.9,
+            "submit": 10.899999856948853,
+            "phase": 0.506584285714285,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6910,
+            "submit": 11.100000143051147,
+            "phase": 0.5176542857142856,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6926,
+            "submit": 10.700000047683716,
+            "phase": 0.5395209523809523,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6942,
+            "submit": 10.899999856948853,
+            "phase": 0.561387619047619,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6950,
+            "submit": 10.400000095367432,
+            "phase": 0.5723209523809523,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6966,
+            "submit": 11.599999904632568,
+            "phase": 0.5941876190476187,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6982,
+            "submit": 11.199999809265137,
+            "phase": 0.6160542857142854,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6990,
+            "submit": 10.400000095367432,
+            "phase": 0.6269876190476187,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7006,
+            "submit": 12.300000190734863,
+            "phase": 0.6488542857142854,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7021.9,
+            "submit": 10.5,
+            "phase": 0.670584285714285,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7030,
+            "submit": 9.600000143051147,
+            "phase": 0.6816542857142855,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7046,
+            "submit": 10.5,
+            "phase": 0.7035209523809522,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7054,
+            "submit": 10,
+            "phase": 0.7144542857142856,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7070,
+            "submit": 10.899999856948853,
+            "phase": 0.7363209523809522,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7078,
+            "submit": 11.799999952316284,
+            "phase": 0.7472542857142854,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7094,
+            "submit": 10.899999856948853,
+            "phase": 0.7691209523809519,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7110,
+            "submit": 10.299999952316284,
+            "phase": 0.7909876190476186,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7118,
+            "submit": 10.200000047683716,
+            "phase": 0.801920952380952,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7134,
+            "submit": 10.599999904632568,
+            "phase": 0.8237876190476185,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7142,
+            "submit": 10.5,
+            "phase": 0.8347209523809518,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7158,
+            "submit": 9.899999856948853,
+            "phase": 0.8565876190476183,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7166,
+            "submit": 9.900000095367432,
+            "phase": 0.8675209523809517,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7182,
+            "submit": 9.600000143051147,
+            "phase": 0.8893876190476184,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7190,
+            "submit": 9.799999952316284,
+            "phase": 0.9003209523809516,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7206,
+            "submit": 10.799999952316284,
+            "phase": 0.9221876190476181,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7214,
+            "submit": 10,
+            "phase": 0.9331209523809514,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7230,
+            "submit": 10.100000143051147,
+            "phase": 0.9549876190476181,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7237.9,
+            "submit": 11.799999952316284,
+            "phase": 0.9657842857142844,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7254,
+            "submit": 10.199999809265137,
+            "phase": 0.9877876190476182,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7270,
+            "submit": 21.700000047683716,
+            "phase": 0.009301080139372253,
+            "beforeSeq": 36,
+            "afterSeq": 37,
+            "beatChanged": true
+          },
+          {
+            "stamp": 7293.6,
+            "submit": 10.799999952316284,
+            "phase": 0.040374413472706205,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7301.6,
+            "submit": 10.100000143051147,
+            "phase": 0.05090774680603971,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7317.5,
+            "submit": 10.899999856948853,
+            "phase": 0.07184274680603941,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7333.6,
+            "submit": 10.100000143051147,
+            "phase": 0.09304108013937329,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7341.5,
+            "submit": 10.700000047683716,
+            "phase": 0.10344274680603949,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7357.5,
+            "submit": 10.200000047683716,
+            "phase": 0.12450941347270605,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7365.6,
+            "submit": 9.799999952316284,
+            "phase": 0.13517441347270642,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7381.6,
+            "submit": 14.800000190734863,
+            "phase": 0.156241080139373,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7397.2,
+            "submit": 13.400000095367432,
+            "phase": 0.17678108013937213,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7412.5,
+            "submit": 10.799999952316284,
+            "phase": 0.1969260801393724,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7428.1,
+            "submit": 11.5,
+            "phase": 0.21746608013937282,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7436,
+            "submit": 10.699999809265137,
+            "phase": 0.22786774680603905,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7452,
+            "submit": 11.099999904632568,
+            "phase": 0.24893441347270562,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7468.1,
+            "submit": 12.700000047683716,
+            "phase": 0.2701327468060395,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7476.1,
+            "submit": 10.5,
+            "phase": 0.280666080139373,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          }
+        ],
+        "byTransition": {
+          "withinBeat": {
+            "submitCount": 88,
+            "submitP50": 11.149999976158142,
+            "submitP95": 14.799999952316284,
+            "submitMax": 27,
+            "followingIntervalCount": 87,
+            "followingIntervalP95": 23.200000000000728
+          },
+          "beatPublish": {
+            "submitCount": 2,
+            "submitP50": 23.90000009536743,
+            "submitP95": 26.100000143051147,
+            "submitMax": 26.100000143051147,
+            "followingIntervalCount": 2,
+            "followingIntervalP95": 24
+          }
+        }
+      },
+      "audio": {
+        "off": true,
+        "paused": true,
+        "context": "running",
+        "level": 0.5
+      },
+      "sixModes": [
+        {
+          "mode": 0,
+          "width": 721,
+          "height": 473,
+          "calls": 132,
+          "glOK": true
+        },
+        {
+          "mode": 1,
+          "width": 721,
+          "height": 426,
+          "calls": 145,
+          "glOK": true
+        },
+        {
+          "mode": 2,
+          "width": 721,
+          "height": 412,
+          "calls": 126,
+          "glOK": true
+        },
+        {
+          "mode": 3,
+          "width": 721,
+          "height": 473,
+          "calls": 160,
+          "glOK": true
+        },
+        {
+          "mode": 5,
+          "width": 721,
+          "height": 427,
+          "calls": 177,
+          "glOK": true
+        },
+        {
+          "mode": 4,
+          "width": 336,
+          "height": 243,
+          "calls": 130,
+          "glOK": true
+        }
+      ],
+      "ui": {
+        "sceneRows": [
+          {
+            "mode": 3,
+            "mechanics": 3,
+            "arrays": true,
+            "scene": "stand",
+            "auto": true,
+            "vent": true,
+            "ready": false,
+            "extrapolated": false,
+            "sec": 27.635896118392946,
+            "rr": 740.7407407407408,
+            "ref": {
+              "hr": 80,
+              "map": 94.09194720053242,
+              "tmRA": 2.8028478030826545
+            },
+            "values": [
+              81,
+              93.17053541582571,
+              69.39481713713093,
+              5.620980188107605,
+              3.463516531398085,
+              0,
+              0.09405303425317964
+            ],
+            "pressed": [
+              "true",
+              "true"
+            ]
+          },
+          {
+            "mode": 3,
+            "mechanics": 3,
+            "arrays": true,
+            "scene": "raise",
+            "auto": true,
+            "vent": true,
+            "ready": false,
+            "extrapolated": false,
+            "sec": 27.635896118392946,
+            "rr": 759.493670886076,
+            "ref": {
+              "hr": 80,
+              "map": 94.09194720053242,
+              "tmRA": 2.8028478030826545
+            },
+            "values": [
+              79,
+              92.7542143467934,
+              69.48686268614892,
+              5.489462152205765,
+              3.4363320756971247,
+              0,
+              0.09405303425317964
+            ],
+            "pressed": [
+              "true",
+              "true"
+            ]
+          },
+          {
+            "mode": 3,
+            "mechanics": 3,
+            "arrays": true,
+            "scene": "exercise",
+            "auto": true,
+            "vent": true,
+            "ready": false,
+            "extrapolated": false,
+            "sec": 27.635896118392946,
+            "rr": 681.8181818181819,
+            "ref": {
+              "hr": 80,
+              "map": 94.09194720053242,
+              "tmRA": 2.8028478030826545
+            },
+            "values": [
+              88,
+              93.78127139837287,
+              72.25891030046212,
+              6.358784106440667,
+              3.5516398538730236,
+              0,
+              0.09405303425317964
+            ],
+            "pressed": [
+              "true",
+              "true"
+            ]
+          },
+          {
+            "mode": 3,
+            "mechanics": 3,
+            "arrays": true,
+            "scene": "rest",
+            "auto": true,
+            "vent": true,
+            "ready": false,
+            "extrapolated": false,
+            "sec": 27.635896118392946,
+            "rr": 759.493670886076,
+            "ref": {
+              "hr": 80,
+              "map": 94.09194720053242,
+              "tmRA": 2.8028478030826545
+            },
+            "values": [
+              79,
+              92.72525357678025,
+              69.55177827222337,
+              5.494590483505646,
+              3.356182356473266,
+              0,
+              0.09405303425317964
+            ],
+            "pressed": [
+              "true",
+              "true"
+            ]
+          }
+        ],
+        "english": {
+          "title": "Biventricular mechanics · teaching comparison",
+          "peri": "Pericardial restraint",
+          "septum": "Septal transfer",
+          "status": "Pericardial excess pressure 0.00 – 0.88 mmHg · Virtual septal volume shift (positive toward RV) -0.02 – 4.96 mL"
+        },
+        "toggleSequence": [
+          {
+            "mode": 2,
+            "mechanics": 2,
+            "arrays": true,
+            "scene": "rest",
+            "auto": true,
+            "vent": true,
+            "ready": false,
+            "extrapolated": false,
+            "sec": 27.635896118392946,
+            "rr": 759.493670886076,
+            "ref": {
+              "hr": 80,
+              "map": 94.15835513804755,
+              "tmRA": 2.8173460261342576
+            },
+            "values": [
+              79,
+              92.89136037975742,
+              69.92617784806119,
+              5.524168049996834,
+              3.4160504453836196,
+              0,
+              0.09405303425317964
+            ],
+            "pressed": [
+              "false",
+              "true"
+            ]
+          },
+          {
+            "mode": 0,
+            "mechanics": 0,
+            "arrays": false,
+            "scene": "rest",
+            "auto": true,
+            "vent": true,
+            "ready": false,
+            "extrapolated": false,
+            "sec": 27.635896118392946,
+            "rr": 750,
+            "ref": {
+              "hr": 80,
+              "map": 94.42786566208963,
+              "tmRA": 2.951819319491577
+            },
+            "values": [
+              80,
+              94.80302740508937,
+              73.74438691116725,
+              5.89955095289338,
+              3.4332343481902234,
+              null,
+              null
+            ],
+            "pressed": [
+              "false",
+              "false"
+            ]
+          }
+        ],
+        "chinese": {
+          "title": "双心室机械耦合 · 教学对照",
+          "peri": "心包约束",
+          "septum": "室间隔传力"
+        },
+        "afterReset": {
+          "mode": 3,
+          "mechanics": 3,
+          "arrays": true,
+          "scene": "rest",
+          "auto": true,
+          "vent": true,
+          "ready": true,
+          "extrapolated": false,
+          "sec": 26.18990308703406,
+          "rr": 714.2857142857143,
+          "ref": {
+            "hr": 80,
+            "map": 94.09194720053242,
+            "tmRA": 2.8028478030826545
+          },
+          "values": [
+            84,
+            95.83355029108719,
+            72.61641610497058,
+            6.099778952817529,
+            2.6166011081025142,
+            0,
+            0.151285839080292
+          ],
+          "pressed": [
+            "true",
+            "true"
+          ]
+        }
+      }
+    },
+    {
+      "tag": "B",
+      "orderIndex": 1,
+      "browser": "159.0.4402.78",
+      "requests": {
+        "file:": 1
+      },
+      "errors": [],
+      "firstSwitchMs": {
+        "echo": 477.5,
+        "conduction": 177.5
+      },
+      "fingerprints": {
+        "conduction": {
+          "w": 721,
+          "h": 412,
+          "hash": "843445fea5400bd61c1305ad4a2d1a3d4e60015ac56288eb7fdd9877fe99b09d",
+          "vary": true,
+          "glError": 0,
+          "lost": false,
+          "phase": 0.375,
+          "seq": 35,
+          "rr": 714.2857142857143,
+          "pose": [
+            0,
+            0.088,
+            0,
+            0,
+            1
+          ],
+          "view": 1,
+          "mode": 2,
+          "detail": "high",
+          "mechanics": 3,
+          "plane": null,
+          "values": [
+            84,
+            72.61641610497058,
+            95.83355029108719
+          ]
+        },
+        "A4": {
+          "w": 924,
+          "h": 652,
+          "hash": "05eb2f5592180efa99c99530b132eb7f3948936cc6526d734f1f07e886760d37",
+          "vary": true,
+          "glError": 0,
+          "lost": false,
+          "phase": 0.375,
+          "seq": 35,
+          "rr": 714.2857142857143,
+          "pose": [
+            -0.53,
+            0.22,
+            0,
+            0,
+            1
+          ],
+          "view": 1,
+          "mode": 4,
+          "detail": "high",
+          "mechanics": 3,
+          "plane": "a4",
+          "values": [
+            84,
+            72.61641610497058,
+            95.83355029108719
+          ]
+        }
+      },
+      "coldMs": 2266.5,
+      "device": {
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "viewport": [
+          1200,
+          800,
+          1
+        ],
+        "glBuffer": [
+          721,
+          473
+        ],
+        "detail": "high",
+        "pref": "high",
+        "prep": "demand",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "coldDefault": {
+        "mode": 3,
+        "mechanics": 3,
+        "arrays": true,
+        "scene": "rest",
+        "auto": true,
+        "vent": true,
+        "ready": true,
+        "extrapolated": false,
+        "sec": 26.904188801319776,
+        "rr": 731.7073170731708,
+        "ref": {
+          "hr": 80,
+          "map": 94.09194720053242,
+          "tmRA": 2.8028478030826545
+        },
+        "values": [
+          82,
+          94.66879839700604,
+          68.50220190127062,
+          5.617180555904191,
+          3.267389471862706,
+          0,
+          0.11448028752082379
+        ],
+        "pressed": [
+          "true",
+          "true"
+        ]
+      },
+      "switchStart": {
+        "mode": 3,
+        "mechanics": 3,
+        "arrays": true,
+        "scene": "rest",
+        "auto": true,
+        "vent": true,
+        "ready": true,
+        "extrapolated": false,
+        "sec": 26.904188801319776,
+        "rr": 731.7073170731708,
+        "ref": {
+          "hr": 80,
+          "map": 94.09194720053242,
+          "tmRA": 2.8028478030826545
+        },
+        "values": [
+          82,
+          94.66879839700604,
+          68.50220190127062,
+          5.617180555904191,
+          3.267389471862706,
+          0,
+          0.11448028752082379
+        ],
+        "pressed": [
+          "true",
+          "true"
+        ]
+      },
+      "snapshotStart": {
+        "mode": 3,
+        "mechanics": 3,
+        "arrays": true,
+        "scene": "rest",
+        "auto": true,
+        "vent": true,
+        "ready": true,
+        "extrapolated": false,
+        "sec": 26.18990308703406,
+        "rr": 714.2857142857143,
+        "ref": {
+          "hr": 80,
+          "map": 94.09194720053242,
+          "tmRA": 2.8028478030826545
+        },
+        "values": [
+          84,
+          95.83355029108719,
+          72.61641610497058,
+          6.099778952817529,
+          2.6166011081025142,
+          0,
+          0.151285839080292
+        ],
+        "pressed": [
+          "true",
+          "true"
+        ]
+      },
+      "echoPresetCount": 36,
+      "missingPW": {
+        "misses": 2139,
+        "goodZero": 1746,
+        "positive": 1831,
+        "gappedOutputs": 2,
+        "flowGaps": 689
+      },
+      "drag": {
+        "before": [
+          0,
+          0.088
+        ],
+        "after": [
+          0.378,
+          0.18700000000000003
+        ]
+      },
+      "steadyStart": {
+        "mode": 3,
+        "mechanics": 3,
+        "arrays": true,
+        "scene": "rest",
+        "auto": true,
+        "vent": true,
+        "ready": true,
+        "extrapolated": false,
+        "sec": 26.18990308703406,
+        "rr": 714.2857142857143,
+        "ref": {
+          "hr": 80,
+          "map": 94.09194720053242,
+          "tmRA": 2.8028478030826545
+        },
+        "values": [
+          84,
+          95.83355029108719,
+          72.61641610497058,
+          6.099778952817529,
+          2.6166011081025142,
+          0,
+          0.151285839080292
+        ],
+        "pressed": [
+          "true",
+          "true"
+        ]
+      },
+      "steady": {
+        "ms": [
+          16.199999999999818,
+          16.300000000000182,
+          16.299999999999272,
+          16.300000000000182,
+          15.600000000000364,
+          7.899999999999636,
+          15.199999999999818,
+          15.700000000000728,
+          15.899999999999636,
+          15.699999999999818,
+          8.199999999999818,
+          16.200000000000728,
+          16.199999999999818,
+          16.300000000000182,
+          16.199999999999818,
+          24.399999999999636,
+          16.300000000000182,
+          16.300000000000182,
+          16.300000000000182,
+          8.799999999999272,
+          15.600000000000364,
+          16.600000000000364,
+          8.099999999999454,
+          16.400000000000546,
+          24.399999999999636,
+          8.100000000000364,
+          16.299999999999272,
+          16.400000000000546,
+          8,
+          16.099999999999454,
+          16.200000000000728,
+          8.099999999999454,
+          16.300000000000182,
+          16.199999999999818,
+          8.100000000000364,
+          16.300000000000182,
+          8.199999999999818,
+          16.199999999999818,
+          16.199999999999818,
+          8.199999999999818,
+          16.200000000000728,
+          16.199999999999818,
+          8.099999999999454,
+          16.600000000000364,
+          15,
+          16.300000000000182,
+          8.099999999999454,
+          14.900000000000546,
+          16.300000000000182,
+          8.099999999999454,
+          16.199999999999818,
+          16.200000000000728,
+          8.199999999999818,
+          16.300000000000182,
+          15.699999999999818,
+          16.199999999999818,
+          16.300000000000182,
+          16.399999999999636,
+          8.100000000000364,
+          16.199999999999818,
+          8.100000000000364,
+          16.299999999999272,
+          7.400000000000546,
+          15.5,
+          16.300000000000182,
+          8.099999999999454,
+          16.199999999999818,
+          8.200000000000728,
+          16,
+          8.199999999999818,
+          16.300000000000182,
+          8.099999999999454,
+          16,
+          8.199999999999818,
+          16.200000000000728,
+          15.299999999999272,
+          8,
+          16,
+          8,
+          32,
+          8,
+          16,
+          8,
+          16,
+          15.5,
+          8.100000000000364,
+          16.600000000000364,
+          8.099999999999454,
+          16.300000000000182
+        ],
+        "p50": 16,
+        "p95": 16.600000000000364,
+        "drawSubmitP95": 13.200000047683716,
+        "samples": 89
+      },
+      "frameBreakdown": {
+        "raw": [
+          {
+            "stamp": 6079.1,
+            "submit": 11,
+            "phase": 0.4956800000000013,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6095.3,
+            "submit": 12.200000047683716,
+            "phase": 0.518360000000001,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6111.6,
+            "submit": 11.899999856948853,
+            "phase": 0.5411800000000011,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6127.9,
+            "submit": 12.299999952316284,
+            "phase": 0.5640000000000001,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6144.2,
+            "submit": 11.700000047683716,
+            "phase": 0.5868200000000003,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6159.8,
+            "submit": 11.599999904632568,
+            "phase": 0.6086600000000009,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6167.7,
+            "submit": 13.200000047683716,
+            "phase": 0.6197200000000005,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6182.9,
+            "submit": 11.899999856948853,
+            "phase": 0.6410000000000002,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6198.6,
+            "submit": 12.200000047683716,
+            "phase": 0.6629800000000012,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6214.5,
+            "submit": 10.700000047683716,
+            "phase": 0.6852400000000007,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6230.2,
+            "submit": 10.700000047683716,
+            "phase": 0.7072200000000004,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6238.4,
+            "submit": 10.700000047683716,
+            "phase": 0.7187000000000001,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6254.6,
+            "submit": 12.200000047683716,
+            "phase": 0.7413800000000014,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6270.8,
+            "submit": 15.400000095367432,
+            "phase": 0.7640600000000011,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6287.1,
+            "submit": 10.5,
+            "phase": 0.7868800000000014,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6303.3,
+            "submit": 9.599999904632568,
+            "phase": 0.8095600000000013,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6327.7,
+            "submit": 12.299999952316284,
+            "phase": 0.8437200000000007,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6344,
+            "submit": 11.700000047683716,
+            "phase": 0.866540000000001,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6360.3,
+            "submit": 10.799999952316284,
+            "phase": 0.8893600000000013,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6376.6,
+            "submit": 13,
+            "phase": 0.9121800000000014,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6385.4,
+            "submit": 10.799999952316284,
+            "phase": 0.9245000000000007,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6401,
+            "submit": 10.200000047683716,
+            "phase": 0.9463400000000012,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6417.6,
+            "submit": 10.700000047683716,
+            "phase": 0.9695800000000017,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6425.7,
+            "submit": 10,
+            "phase": 0.9809200000000009,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6442.1,
+            "submit": 21.100000143051147,
+            "phase": 0.003787619047620705,
+            "beforeSeq": 35,
+            "afterSeq": 36,
+            "beatChanged": true
+          },
+          {
+            "stamp": 6466.5,
+            "submit": 11.699999809265137,
+            "phase": 0.037134285714286897,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6474.6,
+            "submit": 11.199999809265137,
+            "phase": 0.04820428571428748,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6490.9,
+            "submit": 10.700000047683716,
+            "phase": 0.07048095238095309,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6507.3,
+            "submit": 11.099999904632568,
+            "phase": 0.09289428571428715,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6515.3,
+            "submit": 10.5,
+            "phase": 0.10382761904762039,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6531.4,
+            "submit": 10.5,
+            "phase": 0.12583095238095288,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6547.6,
+            "submit": 11.099999904632568,
+            "phase": 0.1479709523809538,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6555.7,
+            "submit": 10.799999952316284,
+            "phase": 0.15904095238095306,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6572,
+            "submit": 11.299999952316284,
+            "phase": 0.18131761904762,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6588.2,
+            "submit": 10.599999904632568,
+            "phase": 0.20345761904761986,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6596.3,
+            "submit": 10.200000047683716,
+            "phase": 0.2145276190476204,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6612.6,
+            "submit": 11.100000143051147,
+            "phase": 0.23680428571428738,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6620.8,
+            "submit": 11.699999809265137,
+            "phase": 0.24801095238095372,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6637,
+            "submit": 11.799999952316284,
+            "phase": 0.27015095238095355,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6653.2,
+            "submit": 10.900000095367432,
+            "phase": 0.2922909523809534,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6661.4,
+            "submit": 10.100000143051147,
+            "phase": 0.30349761904761974,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6677.6,
+            "submit": 11.800000190734863,
+            "phase": 0.3256376190476207,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6693.8,
+            "submit": 11.799999952316284,
+            "phase": 0.3477776190476205,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6701.9,
+            "submit": 12.900000095367432,
+            "phase": 0.3588476190476198,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6718.5,
+            "submit": 12.199999809265137,
+            "phase": 0.38153428571428694,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6733.5,
+            "submit": 11,
+            "phase": 0.40203428571428684,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6749.8,
+            "submit": 10.800000190734863,
+            "phase": 0.42431095238095384,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6757.9,
+            "submit": 11.399999856948853,
+            "phase": 0.4353809523809531,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6772.8,
+            "submit": 11.5,
+            "phase": 0.45574428571428727,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6789.1,
+            "submit": 10.399999856948853,
+            "phase": 0.47802095238095416,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6797.2,
+            "submit": 12.200000047683716,
+            "phase": 0.48909095238095346,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6813.4,
+            "submit": 11,
+            "phase": 0.5112309523809531,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6829.6,
+            "submit": 11.400000095367432,
+            "phase": 0.533370952380954,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6837.8,
+            "submit": 12.5,
+            "phase": 0.5445776190476206,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6854.1,
+            "submit": 11.600000143051147,
+            "phase": 0.5668542857142875,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6869.8,
+            "submit": 12,
+            "phase": 0.588310952380954,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6886,
+            "submit": 14.200000047683716,
+            "phase": 0.6104509523809538,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6902.3,
+            "submit": 12.200000047683716,
+            "phase": 0.6327276190476208,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6918.7,
+            "submit": 11.599999904632568,
+            "phase": 0.6551409523809535,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6926.8,
+            "submit": 10.899999856948853,
+            "phase": 0.6662109523809541,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6943,
+            "submit": 10.100000143051147,
+            "phase": 0.6883509523809539,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6951.1,
+            "submit": 9.599999904632568,
+            "phase": 0.6994209523809545,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6967.4,
+            "submit": 10,
+            "phase": 0.7216976190476201,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6974.8,
+            "submit": 11.099999904632568,
+            "phase": 0.7318109523809542,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6990.3,
+            "submit": 11.799999952316284,
+            "phase": 0.7529942857142875,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7006.6,
+            "submit": 10.799999952316284,
+            "phase": 0.7752709523809544,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7014.7,
+            "submit": 9.899999856948853,
+            "phase": 0.7863409523809537,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7030.9,
+            "submit": 9.5,
+            "phase": 0.8084809523809535,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7039.1,
+            "submit": 9.5,
+            "phase": 0.8196876190476212,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7055.1,
+            "submit": 9.5,
+            "phase": 0.8415542857142879,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7063.3,
+            "submit": 9.599999904632568,
+            "phase": 0.8527609523809543,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7079.6,
+            "submit": 10.299999952316284,
+            "phase": 0.8750376190476212,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7087.7,
+            "submit": 10.5,
+            "phase": 0.8861076190476205,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7103.7,
+            "submit": 10.299999952316284,
+            "phase": 0.9079742857142872,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7111.9,
+            "submit": 10.799999952316284,
+            "phase": 0.9191809523809535,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7128.1,
+            "submit": 10.099999904632568,
+            "phase": 0.9413209523809547,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7143.4,
+            "submit": 10.099999904632568,
+            "phase": 0.9622309523809536,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7151.4,
+            "submit": 10.100000143051147,
+            "phase": 0.973164285714287,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7167.4,
+            "submit": 11.100000143051147,
+            "phase": 0.9950309523809537,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7175.4,
+            "submit": 26.399999856948853,
+            "phase": 0.005746080139374055,
+            "beforeSeq": 36,
+            "afterSeq": 37,
+            "beatChanged": true
+          },
+          {
+            "stamp": 7207.4,
+            "submit": 10.399999856948853,
+            "phase": 0.04787941347270719,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7215.4,
+            "submit": 10.700000047683716,
+            "phase": 0.058412746806040694,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7231.4,
+            "submit": 10.299999952316284,
+            "phase": 0.07947941347270726,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7239.4,
+            "submit": 10.200000047683716,
+            "phase": 0.09001274680604077,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7255.4,
+            "submit": 10.199999809265137,
+            "phase": 0.11107941347270733,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7270.9,
+            "submit": 10.299999952316284,
+            "phase": 0.13148774680604047,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7279,
+            "submit": 10.700000047683716,
+            "phase": 0.14215274680604084,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7295.6,
+            "submit": 10.400000095367432,
+            "phase": 0.16400941347270814,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7303.7,
+            "submit": 10.399999856948853,
+            "phase": 0.17467441347270762,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7320,
+            "submit": 10.899999856948853,
+            "phase": 0.19613608013937434,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          }
+        ],
+        "byTransition": {
+          "withinBeat": {
+            "submitCount": 88,
+            "submitP50": 10.850000023841858,
+            "submitP95": 12.900000095367432,
+            "submitMax": 15.400000095367432,
+            "followingIntervalCount": 87,
+            "followingIntervalP95": 16.400000000000546
+          },
+          "beatPublish": {
+            "submitCount": 2,
+            "submitP50": 23.75,
+            "submitP95": 26.399999856948853,
+            "submitMax": 26.399999856948853,
+            "followingIntervalCount": 2,
+            "followingIntervalP95": 32
+          }
+        }
+      },
+      "audio": {
+        "off": true,
+        "paused": true,
+        "context": "running",
+        "level": 0.5
+      },
+      "sixModes": [
+        {
+          "mode": 0,
+          "width": 721,
+          "height": 473,
+          "calls": 136,
+          "glOK": true
+        },
+        {
+          "mode": 1,
+          "width": 721,
+          "height": 426,
+          "calls": 145,
+          "glOK": true
+        },
+        {
+          "mode": 2,
+          "width": 721,
+          "height": 412,
+          "calls": 126,
+          "glOK": true
+        },
+        {
+          "mode": 3,
+          "width": 721,
+          "height": 473,
+          "calls": 160,
+          "glOK": true
+        },
+        {
+          "mode": 5,
+          "width": 721,
+          "height": 427,
+          "calls": 183,
+          "glOK": true
+        },
+        {
+          "mode": 4,
+          "width": 336,
+          "height": 243,
+          "calls": 130,
+          "glOK": true
+        }
+      ],
+      "ui": {
+        "sceneRows": [
+          {
+            "mode": 3,
+            "mechanics": 3,
+            "arrays": true,
+            "scene": "stand",
+            "auto": true,
+            "vent": true,
+            "ready": false,
+            "extrapolated": false,
+            "sec": 27.635896118392946,
+            "rr": 740.7407407407408,
+            "ref": {
+              "hr": 80,
+              "map": 94.09194720053242,
+              "tmRA": 2.8028478030826545
+            },
+            "values": [
+              81,
+              93.17053541582571,
+              69.39481713713093,
+              5.620980188107605,
+              3.463516531398085,
+              0,
+              0.09405303425317964
+            ],
+            "pressed": [
+              "true",
+              "true"
+            ]
+          },
+          {
+            "mode": 3,
+            "mechanics": 3,
+            "arrays": true,
+            "scene": "raise",
+            "auto": true,
+            "vent": true,
+            "ready": false,
+            "extrapolated": false,
+            "sec": 27.635896118392946,
+            "rr": 759.493670886076,
+            "ref": {
+              "hr": 80,
+              "map": 94.09194720053242,
+              "tmRA": 2.8028478030826545
+            },
+            "values": [
+              79,
+              92.7542143467934,
+              69.48686268614892,
+              5.489462152205765,
+              3.4363320756971247,
+              0,
+              0.09405303425317964
+            ],
+            "pressed": [
+              "true",
+              "true"
+            ]
+          },
+          {
+            "mode": 3,
+            "mechanics": 3,
+            "arrays": true,
+            "scene": "exercise",
+            "auto": true,
+            "vent": true,
+            "ready": false,
+            "extrapolated": false,
+            "sec": 27.635896118392946,
+            "rr": 681.8181818181819,
+            "ref": {
+              "hr": 80,
+              "map": 94.09194720053242,
+              "tmRA": 2.8028478030826545
+            },
+            "values": [
+              88,
+              93.78127139837287,
+              72.25891030046212,
+              6.358784106440667,
+              3.5516398538730236,
+              0,
+              0.09405303425317964
+            ],
+            "pressed": [
+              "true",
+              "true"
+            ]
+          },
+          {
+            "mode": 3,
+            "mechanics": 3,
+            "arrays": true,
+            "scene": "rest",
+            "auto": true,
+            "vent": true,
+            "ready": false,
+            "extrapolated": false,
+            "sec": 27.635896118392946,
+            "rr": 759.493670886076,
+            "ref": {
+              "hr": 80,
+              "map": 94.09194720053242,
+              "tmRA": 2.8028478030826545
+            },
+            "values": [
+              79,
+              92.72525357678025,
+              69.55177827222337,
+              5.494590483505646,
+              3.356182356473266,
+              0,
+              0.09405303425317964
+            ],
+            "pressed": [
+              "true",
+              "true"
+            ]
+          }
+        ],
+        "english": {
+          "title": "Biventricular mechanics · teaching comparison",
+          "peri": "Pericardial restraint",
+          "septum": "Septal transfer",
+          "status": "Pericardial excess pressure 0.00 – 0.88 mmHg · Virtual septal volume shift (positive toward RV) -0.02 – 4.96 mL"
+        },
+        "toggleSequence": [
+          {
+            "mode": 2,
+            "mechanics": 2,
+            "arrays": true,
+            "scene": "rest",
+            "auto": true,
+            "vent": true,
+            "ready": false,
+            "extrapolated": false,
+            "sec": 27.635896118392946,
+            "rr": 759.493670886076,
+            "ref": {
+              "hr": 80,
+              "map": 94.15835513804755,
+              "tmRA": 2.8173460261342576
+            },
+            "values": [
+              79,
+              92.89136037975742,
+              69.92617784806119,
+              5.524168049996834,
+              3.4160504453836196,
+              0,
+              0.09405303425317964
+            ],
+            "pressed": [
+              "false",
+              "true"
+            ]
+          },
+          {
+            "mode": 0,
+            "mechanics": 0,
+            "arrays": false,
+            "scene": "rest",
+            "auto": true,
+            "vent": true,
+            "ready": false,
+            "extrapolated": false,
+            "sec": 27.635896118392946,
+            "rr": 750,
+            "ref": {
+              "hr": 80,
+              "map": 94.42786566208963,
+              "tmRA": 2.951819319491577
+            },
+            "values": [
+              80,
+              94.80302740508937,
+              73.74438691116725,
+              5.89955095289338,
+              3.4332343481902234,
+              null,
+              null
+            ],
+            "pressed": [
+              "false",
+              "false"
+            ]
+          }
+        ],
+        "chinese": {
+          "title": "双心室机械耦合 · 教学对照",
+          "peri": "心包约束",
+          "septum": "室间隔传力"
+        },
+        "afterReset": {
+          "mode": 3,
+          "mechanics": 3,
+          "arrays": true,
+          "scene": "rest",
+          "auto": true,
+          "vent": true,
+          "ready": true,
+          "extrapolated": false,
+          "sec": 26.18990308703406,
+          "rr": 714.2857142857143,
+          "ref": {
+            "hr": 80,
+            "map": 94.09194720053242,
+            "tmRA": 2.8028478030826545
+          },
+          "values": [
+            84,
+            95.83355029108719,
+            72.61641610497058,
+            6.099778952817529,
+            2.6166011081025142,
+            0,
+            0.151285839080292
+          ],
+          "pressed": [
+            "true",
+            "true"
+          ]
+        }
+      }
+    },
+    {
+      "tag": "B",
+      "orderIndex": 2,
+      "browser": "159.0.4402.78",
+      "requests": {
+        "file:": 1
+      },
+      "errors": [],
+      "firstSwitchMs": {
+        "conduction": 169.70000004768372,
+        "echo": 393.2999999523163
+      },
+      "fingerprints": {
+        "conduction": {
+          "w": 721,
+          "h": 412,
+          "hash": "843445fea5400bd61c1305ad4a2d1a3d4e60015ac56288eb7fdd9877fe99b09d",
+          "vary": true,
+          "glError": 0,
+          "lost": false,
+          "phase": 0.375,
+          "seq": 35,
+          "rr": 714.2857142857143,
+          "pose": [
+            0,
+            0.088,
+            0,
+            0,
+            1
+          ],
+          "view": 1,
+          "mode": 2,
+          "detail": "high",
+          "mechanics": 3,
+          "plane": null,
+          "values": [
+            84,
+            72.61641610497058,
+            95.83355029108719
+          ]
+        },
+        "A4": {
+          "w": 924,
+          "h": 652,
+          "hash": "05eb2f5592180efa99c99530b132eb7f3948936cc6526d734f1f07e886760d37",
+          "vary": true,
+          "glError": 0,
+          "lost": false,
+          "phase": 0.375,
+          "seq": 35,
+          "rr": 714.2857142857143,
+          "pose": [
+            -0.53,
+            0.22,
+            0,
+            0,
+            1
+          ],
+          "view": 1,
+          "mode": 4,
+          "detail": "high",
+          "mechanics": 3,
+          "plane": "a4",
+          "values": [
+            84,
+            72.61641610497058,
+            95.83355029108719
+          ]
+        }
+      },
+      "coldMs": 2271.7000000476837,
+      "device": {
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "viewport": [
+          1200,
+          800,
+          1
+        ],
+        "glBuffer": [
+          721,
+          473
+        ],
+        "detail": "high",
+        "pref": "high",
+        "prep": "demand",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "coldDefault": {
+        "mode": 3,
+        "mechanics": 3,
+        "arrays": true,
+        "scene": "rest",
+        "auto": true,
+        "vent": true,
+        "ready": true,
+        "extrapolated": false,
+        "sec": 27.635896118392946,
+        "rr": 759.493670886076,
+        "ref": {
+          "hr": 80,
+          "map": 94.09194720053242,
+          "tmRA": 2.8028478030826545
+        },
+        "values": [
+          79,
+          92.72525357678025,
+          69.55177827222337,
+          5.494590483505646,
+          3.356182356473266,
+          0,
+          0.09405303425317964
+        ],
+        "pressed": [
+          "true",
+          "true"
+        ]
+      },
+      "switchStart": {
+        "mode": 3,
+        "mechanics": 3,
+        "arrays": true,
+        "scene": "rest",
+        "auto": true,
+        "vent": true,
+        "ready": true,
+        "extrapolated": false,
+        "sec": 27.635896118392946,
+        "rr": 759.493670886076,
+        "ref": {
+          "hr": 80,
+          "map": 94.09194720053242,
+          "tmRA": 2.8028478030826545
+        },
+        "values": [
+          79,
+          92.72525357678025,
+          69.55177827222337,
+          5.494590483505646,
+          3.356182356473266,
+          0,
+          0.09405303425317964
+        ],
+        "pressed": [
+          "true",
+          "true"
+        ]
+      },
+      "snapshotStart": {
+        "mode": 3,
+        "mechanics": 3,
+        "arrays": true,
+        "scene": "rest",
+        "auto": true,
+        "vent": true,
+        "ready": true,
+        "extrapolated": false,
+        "sec": 26.18990308703406,
+        "rr": 714.2857142857143,
+        "ref": {
+          "hr": 80,
+          "map": 94.09194720053242,
+          "tmRA": 2.8028478030826545
+        },
+        "values": [
+          84,
+          95.83355029108719,
+          72.61641610497058,
+          6.099778952817529,
+          2.6166011081025142,
+          0,
+          0.151285839080292
+        ],
+        "pressed": [
+          "true",
+          "true"
+        ]
+      },
+      "echoPresetCount": 36,
+      "missingPW": {
+        "misses": 2139,
+        "goodZero": 1746,
+        "positive": 1831,
+        "gappedOutputs": 2,
+        "flowGaps": 689
+      },
+      "drag": {
+        "before": [
+          0,
+          0.088
+        ],
+        "after": [
+          0.378,
+          0.18700000000000003
+        ]
+      },
+      "steadyStart": {
+        "mode": 3,
+        "mechanics": 3,
+        "arrays": true,
+        "scene": "rest",
+        "auto": true,
+        "vent": true,
+        "ready": true,
+        "extrapolated": false,
+        "sec": 26.18990308703406,
+        "rr": 714.2857142857143,
+        "ref": {
+          "hr": 80,
+          "map": 94.09194720053242,
+          "tmRA": 2.8028478030826545
+        },
+        "values": [
+          84,
+          95.83355029108719,
+          72.61641610497058,
+          6.099778952817529,
+          2.6166011081025142,
+          0,
+          0.151285839080292
+        ],
+        "pressed": [
+          "true",
+          "true"
+        ]
+      },
+      "steady": {
+        "ms": [
+          15.400000000000546,
+          8.099999999999454,
+          15.900000000000546,
+          16.099999999999454,
+          15.900000000000546,
+          16.099999999999454,
+          8,
+          16,
+          16,
+          16,
+          8,
+          15.400000000000546,
+          15.399999999999636,
+          8.100000000000364,
+          15.300000000000182,
+          15.5,
+          24.099999999999454,
+          15.900000000000546,
+          8,
+          15.199999999999818,
+          16.099999999999454,
+          16,
+          8.5,
+          15.900000000000546,
+          16,
+          8,
+          16,
+          16,
+          16,
+          8,
+          16,
+          16,
+          8.099999999999454,
+          16,
+          15.900000000000546,
+          16.099999999999454,
+          15.900000000000546,
+          16,
+          16.099999999999454,
+          23.100000000000364,
+          15.899999999999636,
+          16.100000000000364,
+          15,
+          16,
+          15.800000000000182,
+          15.199999999999818,
+          15.899999999999636,
+          23.800000000000182,
+          14.800000000000182,
+          15.399999999999636,
+          15.900000000000546,
+          8.099999999999454,
+          15.900000000000546,
+          15.5,
+          15.699999999999818,
+          8,
+          15,
+          16,
+          15.5,
+          15.899999999999636,
+          8,
+          16,
+          16,
+          8,
+          16,
+          7.300000000000182,
+          15.600000000000364,
+          15.5,
+          16,
+          8,
+          16,
+          8,
+          16,
+          15.899999999999636,
+          7.600000000000364,
+          16,
+          8,
+          32,
+          8,
+          15.899999999999636,
+          16.100000000000364,
+          8,
+          16,
+          8,
+          16,
+          8,
+          16,
+          8.099999999999454,
+          15.5
+        ],
+        "p50": 15.899999999999636,
+        "p95": 16.100000000000364,
+        "drawSubmitP95": 14.299999952316284,
+        "samples": 89
+      },
+      "frameBreakdown": {
+        "raw": [
+          {
+            "stamp": 6078.4,
+            "submit": 12,
+            "phase": 0.49553999999999965,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6093.8,
+            "submit": 11.700000047683716,
+            "phase": 0.5171000000000006,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6101.9,
+            "submit": 11.099999904632568,
+            "phase": 0.5284399999999998,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6117.8,
+            "submit": 11.700000047683716,
+            "phase": 0.5507000000000004,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6133.9,
+            "submit": 11.799999952316284,
+            "phase": 0.5732399999999997,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6149.8,
+            "submit": 11.899999856948853,
+            "phase": 0.5955000000000004,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6165.9,
+            "submit": 10.799999952316284,
+            "phase": 0.6180399999999997,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6173.9,
+            "submit": 11.5,
+            "phase": 0.6292399999999998,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6189.9,
+            "submit": 11.299999952316284,
+            "phase": 0.6516399999999998,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6205.9,
+            "submit": 13.299999952316284,
+            "phase": 0.6740399999999998,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6221.9,
+            "submit": 11.5,
+            "phase": 0.6964399999999997,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6229.9,
+            "submit": 11,
+            "phase": 0.7076399999999996,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6245.3,
+            "submit": 10.299999952316284,
+            "phase": 0.7292000000000003,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6260.7,
+            "submit": 10.799999952316284,
+            "phase": 0.7507599999999996,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6268.8,
+            "submit": 12.400000095367432,
+            "phase": 0.7621000000000001,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6284.1,
+            "submit": 9.899999856948853,
+            "phase": 0.7835200000000004,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6299.6,
+            "submit": 9.399999856948853,
+            "phase": 0.8052200000000003,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6323.7,
+            "submit": 11.100000143051147,
+            "phase": 0.8389599999999995,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6339.6,
+            "submit": 10.399999856948853,
+            "phase": 0.8612200000000002,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6347.6,
+            "submit": 10.100000143051147,
+            "phase": 0.8724200000000002,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6362.8,
+            "submit": 10.799999952316284,
+            "phase": 0.8936999999999999,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6378.9,
+            "submit": 11.799999952316284,
+            "phase": 0.9162399999999992,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6394.9,
+            "submit": 11.799999952316284,
+            "phase": 0.9386399999999993,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6403.4,
+            "submit": 11,
+            "phase": 0.9505399999999992,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6419.3,
+            "submit": 10.700000047683716,
+            "phase": 0.9727999999999998,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6435.3,
+            "submit": 10.200000047683716,
+            "phase": 0.9951999999999999,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6443.3,
+            "submit": 16.90000009536743,
+            "phase": 0.006247619047618835,
+            "beforeSeq": 35,
+            "afterSeq": 36,
+            "beatChanged": true
+          },
+          {
+            "stamp": 6459.3,
+            "submit": 11.599999904632568,
+            "phase": 0.028114285714285536,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6475.3,
+            "submit": 11,
+            "phase": 0.04998095238095224,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6491.3,
+            "submit": 10.099999904632568,
+            "phase": 0.07184761904761894,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6499.3,
+            "submit": 11,
+            "phase": 0.08278095238095218,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6515.3,
+            "submit": 11.099999904632568,
+            "phase": 0.10464761904761888,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6531.3,
+            "submit": 10.799999952316284,
+            "phase": 0.12651428571428558,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6539.4,
+            "submit": 12.5,
+            "phase": 0.13758428571428483,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6555.4,
+            "submit": 11.899999856948853,
+            "phase": 0.15945095238095153,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6571.3,
+            "submit": 10.299999952316284,
+            "phase": 0.18118095238095222,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6587.4,
+            "submit": 14.200000047683716,
+            "phase": 0.20318428571428493,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6603.3,
+            "submit": 12.299999952316284,
+            "phase": 0.22491428571428565,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6619.3,
+            "submit": 13.700000047683716,
+            "phase": 0.2467809523809523,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6635.4,
+            "submit": 24.40000009536743,
+            "phase": 0.2687842857142848,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6658.5,
+            "submit": 13.700000047683716,
+            "phase": 0.30035428571428535,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6674.4,
+            "submit": 12.900000095367432,
+            "phase": 0.32208428571428493,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6690.5,
+            "submit": 13.200000047683716,
+            "phase": 0.34408761904761875,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6705.5,
+            "submit": 12.400000095367432,
+            "phase": 0.36458761904761866,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6721.5,
+            "submit": 12.400000095367432,
+            "phase": 0.3864542857142854,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6737.3,
+            "submit": 14.299999952316284,
+            "phase": 0.408047619047619,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6752.5,
+            "submit": 14.5,
+            "phase": 0.4288209523809521,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6768.4,
+            "submit": 11.099999904632568,
+            "phase": 0.45055095238095166,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6792.2,
+            "submit": 11.399999856948853,
+            "phase": 0.48307761904761876,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6807,
+            "submit": 10.700000047683716,
+            "phase": 0.5033042857142855,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6822.4,
+            "submit": 11,
+            "phase": 0.5243509523809518,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6838.3,
+            "submit": 11.5,
+            "phase": 0.5460809523809524,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6846.4,
+            "submit": 10.799999952316284,
+            "phase": 0.5571509523809517,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6862.3,
+            "submit": 10.900000095367432,
+            "phase": 0.5788809523809524,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6877.8,
+            "submit": 12.799999952316284,
+            "phase": 0.6000642857142857,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6893.5,
+            "submit": 12.599999904632568,
+            "phase": 0.6215209523809522,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6901.5,
+            "submit": 11.399999856948853,
+            "phase": 0.6324542857142856,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6916.5,
+            "submit": 11.099999904632568,
+            "phase": 0.6529542857142856,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6932.5,
+            "submit": 11,
+            "phase": 0.6748209523809523,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6948,
+            "submit": 12.200000047683716,
+            "phase": 0.6960042857142856,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6963.9,
+            "submit": 10.299999952316284,
+            "phase": 0.7177342857142852,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6971.9,
+            "submit": 11,
+            "phase": 0.7286676190476187,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6987.9,
+            "submit": 11.299999952316284,
+            "phase": 0.7505342857142854,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7003.9,
+            "submit": 10.600000143051147,
+            "phase": 0.7724009523809521,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7011.9,
+            "submit": 10,
+            "phase": 0.7833342857142853,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7027.9,
+            "submit": 10,
+            "phase": 0.805200952380952,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7035.2,
+            "submit": 11.099999904632568,
+            "phase": 0.815177619047619,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7050.8,
+            "submit": 10.900000095367432,
+            "phase": 0.8364976190476194,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7066.3,
+            "submit": 13.5,
+            "phase": 0.8576809523809528,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7082.3,
+            "submit": 11.600000143051147,
+            "phase": 0.8795476190476195,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7090.3,
+            "submit": 10,
+            "phase": 0.8904809523809529,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7106.3,
+            "submit": 10.299999952316284,
+            "phase": 0.9123476190476196,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7114.3,
+            "submit": 11.5,
+            "phase": 0.923280952380953,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7130.3,
+            "submit": 10.200000047683716,
+            "phase": 0.9451476190476196,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7146.2,
+            "submit": 10.599999904632568,
+            "phase": 0.9668776190476192,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7153.8,
+            "submit": 11,
+            "phase": 0.9772642857142864,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7169.8,
+            "submit": 10.400000095367432,
+            "phase": 0.9991309523809531,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7177.8,
+            "submit": 21.899999856948853,
+            "phase": 0.009696080139373286,
+            "beforeSeq": 36,
+            "afterSeq": 37,
+            "beatChanged": true
+          },
+          {
+            "stamp": 7209.8,
+            "submit": 11.099999904632568,
+            "phase": 0.05182941347270642,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7217.8,
+            "submit": 10.399999856948853,
+            "phase": 0.06236274680603993,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7233.7,
+            "submit": 11.599999904632568,
+            "phase": 0.08329774680603963,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7249.8,
+            "submit": 10.400000095367432,
+            "phase": 0.10449608013937349,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7257.8,
+            "submit": 10.799999952316284,
+            "phase": 0.11502941347270702,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7273.8,
+            "submit": 10.700000047683716,
+            "phase": 0.13609608013937358,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7281.8,
+            "submit": 10.5,
+            "phase": 0.14662941347270708,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7297.8,
+            "submit": 10.599999904632568,
+            "phase": 0.16769608013937365,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7305.8,
+            "submit": 10.699999809265137,
+            "phase": 0.17822941347270715,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7321.8,
+            "submit": 10.200000047683716,
+            "phase": 0.19929608013937372,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7329.9,
+            "submit": 9.700000047683716,
+            "phase": 0.2099610801393732,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7345.4,
+            "submit": 11.199999809265137,
+            "phase": 0.23036941347270634,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          }
+        ],
+        "byTransition": {
+          "withinBeat": {
+            "submitCount": 88,
+            "submitP50": 11.099999904632568,
+            "submitP95": 13.700000047683716,
+            "submitMax": 24.40000009536743,
+            "followingIntervalCount": 87,
+            "followingIntervalP95": 16.100000000000364
+          },
+          "beatPublish": {
+            "submitCount": 2,
+            "submitP50": 19.399999976158142,
+            "submitP95": 21.899999856948853,
+            "submitMax": 21.899999856948853,
+            "followingIntervalCount": 2,
+            "followingIntervalP95": 32
+          }
+        }
+      },
+      "audio": {
+        "off": true,
+        "paused": true,
+        "context": "running",
+        "level": 0.5
+      },
+      "sixModes": [
+        {
+          "mode": 0,
+          "width": 721,
+          "height": 473,
+          "calls": 136,
+          "glOK": true
+        },
+        {
+          "mode": 1,
+          "width": 721,
+          "height": 426,
+          "calls": 145,
+          "glOK": true
+        },
+        {
+          "mode": 2,
+          "width": 721,
+          "height": 412,
+          "calls": 126,
+          "glOK": true
+        },
+        {
+          "mode": 3,
+          "width": 721,
+          "height": 473,
+          "calls": 160,
+          "glOK": true
+        },
+        {
+          "mode": 5,
+          "width": 721,
+          "height": 427,
+          "calls": 179,
+          "glOK": true
+        },
+        {
+          "mode": 4,
+          "width": 336,
+          "height": 243,
+          "calls": 130,
+          "glOK": true
+        }
+      ],
+      "ui": {
+        "sceneRows": [
+          {
+            "mode": 3,
+            "mechanics": 3,
+            "arrays": true,
+            "scene": "stand",
+            "auto": true,
+            "vent": true,
+            "ready": false,
+            "extrapolated": false,
+            "sec": 27.635896118392946,
+            "rr": 740.7407407407408,
+            "ref": {
+              "hr": 80,
+              "map": 94.09194720053242,
+              "tmRA": 2.8028478030826545
+            },
+            "values": [
+              81,
+              93.17053541582571,
+              69.39481713713093,
+              5.620980188107605,
+              3.463516531398085,
+              0,
+              0.09405303425317964
+            ],
+            "pressed": [
+              "true",
+              "true"
+            ]
+          },
+          {
+            "mode": 3,
+            "mechanics": 3,
+            "arrays": true,
+            "scene": "raise",
+            "auto": true,
+            "vent": true,
+            "ready": false,
+            "extrapolated": false,
+            "sec": 27.635896118392946,
+            "rr": 759.493670886076,
+            "ref": {
+              "hr": 80,
+              "map": 94.09194720053242,
+              "tmRA": 2.8028478030826545
+            },
+            "values": [
+              79,
+              92.7542143467934,
+              69.48686268614892,
+              5.489462152205765,
+              3.4363320756971247,
+              0,
+              0.09405303425317964
+            ],
+            "pressed": [
+              "true",
+              "true"
+            ]
+          },
+          {
+            "mode": 3,
+            "mechanics": 3,
+            "arrays": true,
+            "scene": "exercise",
+            "auto": true,
+            "vent": true,
+            "ready": false,
+            "extrapolated": false,
+            "sec": 27.635896118392946,
+            "rr": 681.8181818181819,
+            "ref": {
+              "hr": 80,
+              "map": 94.09194720053242,
+              "tmRA": 2.8028478030826545
+            },
+            "values": [
+              88,
+              93.78127139837287,
+              72.25891030046212,
+              6.358784106440667,
+              3.5516398538730236,
+              0,
+              0.09405303425317964
+            ],
+            "pressed": [
+              "true",
+              "true"
+            ]
+          },
+          {
+            "mode": 3,
+            "mechanics": 3,
+            "arrays": true,
+            "scene": "rest",
+            "auto": true,
+            "vent": true,
+            "ready": false,
+            "extrapolated": false,
+            "sec": 27.635896118392946,
+            "rr": 759.493670886076,
+            "ref": {
+              "hr": 80,
+              "map": 94.09194720053242,
+              "tmRA": 2.8028478030826545
+            },
+            "values": [
+              79,
+              92.72525357678025,
+              69.55177827222337,
+              5.494590483505646,
+              3.356182356473266,
+              0,
+              0.09405303425317964
+            ],
+            "pressed": [
+              "true",
+              "true"
+            ]
+          }
+        ],
+        "english": {
+          "title": "Biventricular mechanics · teaching comparison",
+          "peri": "Pericardial restraint",
+          "septum": "Septal transfer",
+          "status": "Pericardial excess pressure 0.00 – 0.88 mmHg · Virtual septal volume shift (positive toward RV) -0.02 – 4.96 mL"
+        },
+        "toggleSequence": [
+          {
+            "mode": 2,
+            "mechanics": 2,
+            "arrays": true,
+            "scene": "rest",
+            "auto": true,
+            "vent": true,
+            "ready": false,
+            "extrapolated": false,
+            "sec": 27.635896118392946,
+            "rr": 759.493670886076,
+            "ref": {
+              "hr": 80,
+              "map": 94.15835513804755,
+              "tmRA": 2.8173460261342576
+            },
+            "values": [
+              79,
+              92.89136037975742,
+              69.92617784806119,
+              5.524168049996834,
+              3.4160504453836196,
+              0,
+              0.09405303425317964
+            ],
+            "pressed": [
+              "false",
+              "true"
+            ]
+          },
+          {
+            "mode": 0,
+            "mechanics": 0,
+            "arrays": false,
+            "scene": "rest",
+            "auto": true,
+            "vent": true,
+            "ready": false,
+            "extrapolated": false,
+            "sec": 27.635896118392946,
+            "rr": 750,
+            "ref": {
+              "hr": 80,
+              "map": 94.42786566208963,
+              "tmRA": 2.951819319491577
+            },
+            "values": [
+              80,
+              94.80302740508937,
+              73.74438691116725,
+              5.89955095289338,
+              3.4332343481902234,
+              null,
+              null
+            ],
+            "pressed": [
+              "false",
+              "false"
+            ]
+          }
+        ],
+        "chinese": {
+          "title": "双心室机械耦合 · 教学对照",
+          "peri": "心包约束",
+          "septum": "室间隔传力"
+        },
+        "afterReset": {
+          "mode": 3,
+          "mechanics": 3,
+          "arrays": true,
+          "scene": "rest",
+          "auto": true,
+          "vent": true,
+          "ready": true,
+          "extrapolated": false,
+          "sec": 26.18990308703406,
+          "rr": 714.2857142857143,
+          "ref": {
+            "hr": 80,
+            "map": 94.09194720053242,
+            "tmRA": 2.8028478030826545
+          },
+          "values": [
+            84,
+            95.83355029108719,
+            72.61641610497058,
+            6.099778952817529,
+            2.6166011081025142,
+            0,
+            0.151285839080292
+          ],
+          "pressed": [
+            "true",
+            "true"
+          ]
+        }
+      }
+    },
+    {
+      "tag": "A",
+      "orderIndex": 3,
+      "browser": "159.0.4402.78",
+      "requests": {
+        "file:": 1
+      },
+      "errors": [],
+      "firstSwitchMs": {
+        "conduction": 165,
+        "echo": 389.10000014305115
+      },
+      "fingerprints": {
+        "conduction": {
+          "w": 721,
+          "h": 412,
+          "hash": "843445fea5400bd61c1305ad4a2d1a3d4e60015ac56288eb7fdd9877fe99b09d",
+          "vary": true,
+          "glError": 0,
+          "lost": false,
+          "phase": 0.375,
+          "seq": 35,
+          "rr": 714.2857142857143,
+          "pose": [
+            0,
+            0.088,
+            0,
+            0,
+            1
+          ],
+          "view": 1,
+          "mode": 2,
+          "detail": "high",
+          "mechanics": 3,
+          "plane": null,
+          "values": [
+            84,
+            72.61641610497058,
+            95.83355029108719
+          ]
+        },
+        "A4": {
+          "w": 924,
+          "h": 652,
+          "hash": "05eb2f5592180efa99c99530b132eb7f3948936cc6526d734f1f07e886760d37",
+          "vary": true,
+          "glError": 0,
+          "lost": false,
+          "phase": 0.375,
+          "seq": 35,
+          "rr": 714.2857142857143,
+          "pose": [
+            -0.53,
+            0.22,
+            0,
+            0,
+            1
+          ],
+          "view": 1,
+          "mode": 4,
+          "detail": "high",
+          "mechanics": 3,
+          "plane": "a4",
+          "values": [
+            84,
+            72.61641610497058,
+            95.83355029108719
+          ]
+        }
+      },
+      "coldMs": 1755.9000000953674,
+      "device": {
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "viewport": [
+          1200,
+          800,
+          1
+        ],
+        "glBuffer": [
+          721,
+          473
+        ],
+        "detail": "high",
+        "pref": "high",
+        "prep": "demand",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "coldDefault": {
+        "mode": 3,
+        "mechanics": 3,
+        "arrays": true,
+        "scene": "rest",
+        "auto": true,
+        "vent": true,
+        "ready": true,
+        "extrapolated": false,
+        "sec": 27.635896118392946,
+        "rr": 759.493670886076,
+        "ref": {
+          "hr": 80,
+          "map": 94.09194720053242,
+          "tmRA": 2.8028478030826545
+        },
+        "values": [
+          79,
+          92.72525357678025,
+          69.55177827222337,
+          5.494590483505646,
+          3.356182356473266,
+          0,
+          0.09405303425317964
+        ],
+        "pressed": [
+          "true",
+          "true"
+        ]
+      },
+      "switchStart": {
+        "mode": 3,
+        "mechanics": 3,
+        "arrays": true,
+        "scene": "rest",
+        "auto": true,
+        "vent": true,
+        "ready": true,
+        "extrapolated": false,
+        "sec": 27.635896118392946,
+        "rr": 759.493670886076,
+        "ref": {
+          "hr": 80,
+          "map": 94.09194720053242,
+          "tmRA": 2.8028478030826545
+        },
+        "values": [
+          79,
+          92.72525357678025,
+          69.55177827222337,
+          5.494590483505646,
+          3.356182356473266,
+          0,
+          0.09405303425317964
+        ],
+        "pressed": [
+          "true",
+          "true"
+        ]
+      },
+      "snapshotStart": {
+        "mode": 3,
+        "mechanics": 3,
+        "arrays": true,
+        "scene": "rest",
+        "auto": true,
+        "vent": true,
+        "ready": true,
+        "extrapolated": false,
+        "sec": 26.18990308703406,
+        "rr": 714.2857142857143,
+        "ref": {
+          "hr": 80,
+          "map": 94.09194720053242,
+          "tmRA": 2.8028478030826545
+        },
+        "values": [
+          84,
+          95.83355029108719,
+          72.61641610497058,
+          6.099778952817529,
+          2.6166011081025142,
+          0,
+          0.151285839080292
+        ],
+        "pressed": [
+          "true",
+          "true"
+        ]
+      },
+      "echoPresetCount": 36,
+      "missingPW": {
+        "misses": 2139,
+        "goodZero": 1746,
+        "positive": 1831,
+        "gappedOutputs": 2,
+        "flowGaps": 689
+      },
+      "drag": {
+        "before": [
+          0,
+          0.088
+        ],
+        "after": [
+          0.378,
+          0.18700000000000003
+        ]
+      },
+      "steadyStart": {
+        "mode": 3,
+        "mechanics": 3,
+        "arrays": true,
+        "scene": "rest",
+        "auto": true,
+        "vent": true,
+        "ready": true,
+        "extrapolated": false,
+        "sec": 26.18990308703406,
+        "rr": 714.2857142857143,
+        "ref": {
+          "hr": 80,
+          "map": 94.09194720053242,
+          "tmRA": 2.8028478030826545
+        },
+        "values": [
+          84,
+          95.83355029108719,
+          72.61641610497058,
+          6.099778952817529,
+          2.6166011081025142,
+          0,
+          0.151285839080292
+        ],
+        "pressed": [
+          "true",
+          "true"
+        ]
+      },
+      "steady": {
+        "ms": [
+          16,
+          15.300000000000182,
+          16,
+          8,
+          16,
+          16,
+          8,
+          16,
+          16,
+          15.5,
+          8,
+          16,
+          8,
+          16.100000000000364,
+          15.899999999999636,
+          8,
+          32,
+          8,
+          16.100000000000364,
+          15.899999999999636,
+          8.100000000000364,
+          15.899999999999636,
+          16,
+          8,
+          16,
+          7.199999999999818,
+          16.100000000000364,
+          23.899999999999636,
+          16,
+          16,
+          8,
+          16.100000000000364,
+          15.899999999999636,
+          8,
+          16,
+          8,
+          16,
+          8.100000000000364,
+          15.899999999999636,
+          16,
+          16.100000000000364,
+          15.300000000000182,
+          8,
+          16,
+          16,
+          15.399999999999636,
+          8,
+          16,
+          15.800000000000182,
+          14.899999999999636,
+          8.200000000000728,
+          16.299999999999272,
+          15.600000000000364,
+          8.199999999999818,
+          16.199999999999818,
+          16.200000000000728,
+          8.199999999999818,
+          15.300000000000182,
+          15.799999999999272,
+          15.300000000000182,
+          7.600000000000364,
+          15.800000000000182,
+          15.899999999999636,
+          8.100000000000364,
+          16.199999999999818,
+          7.899999999999636,
+          16.100000000000364,
+          16.099999999999454,
+          16.200000000000728,
+          8.099999999999454,
+          8.300000000000182,
+          16.199999999999818,
+          8.300000000000182,
+          16.199999999999818,
+          16.199999999999818,
+          8.200000000000728,
+          16.099999999999454,
+          8,
+          16.199999999999818,
+          16.300000000000182,
+          8,
+          16.199999999999818,
+          16.300000000000182,
+          16.199999999999818,
+          8.100000000000364,
+          16.399999999999636,
+          7.700000000000728,
+          15.5,
+          16.299999999999272
+        ],
+        "p50": 15.899999999999636,
+        "p95": 16.300000000000182,
+        "drawSubmitP95": 12.899999856948853,
+        "samples": 89
+      },
+      "frameBreakdown": {
+        "raw": [
+          {
+            "stamp": 6511.4,
+            "submit": 10.700000047683716,
+            "phase": 0.4878400000667569,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6527.4,
+            "submit": 12.200000047683716,
+            "phase": 0.5102400000667568,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6542.7,
+            "submit": 11.599999904632568,
+            "phase": 0.5316600000667571,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6558.7,
+            "submit": 11.399999856948853,
+            "phase": 0.554060000066757,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6566.7,
+            "submit": 11.200000047683716,
+            "phase": 0.5652600000667571,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6582.7,
+            "submit": 11.599999904632568,
+            "phase": 0.5876600000667571,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6598.7,
+            "submit": 10.799999952316284,
+            "phase": 0.6100600000667571,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6606.7,
+            "submit": 11.700000047683716,
+            "phase": 0.6212600000667572,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6622.7,
+            "submit": 12.099999904632568,
+            "phase": 0.6436600000667572,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6638.7,
+            "submit": 12.799999952316284,
+            "phase": 0.6660600000667571,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6654.2,
+            "submit": 11,
+            "phase": 0.6877600000667572,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6662.2,
+            "submit": 10,
+            "phase": 0.6989600000667573,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6678.2,
+            "submit": 9.799999952316284,
+            "phase": 0.7213600000667573,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6686.2,
+            "submit": 9.099999904632568,
+            "phase": 0.7325600000667571,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6702.3,
+            "submit": 12.899999856948853,
+            "phase": 0.7551000000667576,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6718.2,
+            "submit": 9.900000095367432,
+            "phase": 0.7773600000667571,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6726.2,
+            "submit": 8.700000047683716,
+            "phase": 0.7885600000667573,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6758.2,
+            "submit": 11.700000047683716,
+            "phase": 0.8333600000667571,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6766.2,
+            "submit": 10.700000047683716,
+            "phase": 0.8445600000667572,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6782.3,
+            "submit": 10.299999952316284,
+            "phase": 0.8671000000667579,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6798.2,
+            "submit": 10.799999952316284,
+            "phase": 0.8893600000667574,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6806.3,
+            "submit": 10.400000095367432,
+            "phase": 0.9007000000667578,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6822.2,
+            "submit": 11.599999904632568,
+            "phase": 0.9229600000667573,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6838.2,
+            "submit": 10.100000143051147,
+            "phase": 0.9453600000667572,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6846.2,
+            "submit": 11.299999952316284,
+            "phase": 0.9565600000667575,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6862.2,
+            "submit": 11,
+            "phase": 0.9789600000667575,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6869.4,
+            "submit": 11.700000047683716,
+            "phase": 0.9890400000667575,
+            "beforeSeq": 35,
+            "afterSeq": 35,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6885.5,
+            "submit": 19.299999952316284,
+            "phase": 0.011304285779454304,
+            "beforeSeq": 35,
+            "afterSeq": 36,
+            "beatChanged": true
+          },
+          {
+            "stamp": 6909.4,
+            "submit": 11.800000190734863,
+            "phase": 0.043967619112787126,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6925.4,
+            "submit": 11.600000143051147,
+            "phase": 0.06583428577945383,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6941.4,
+            "submit": 11.5,
+            "phase": 0.08770095244612053,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6949.4,
+            "submit": 10.899999856948853,
+            "phase": 0.09863428577945377,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6965.5,
+            "submit": 11.300000190734863,
+            "phase": 0.12063761911278759,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6981.4,
+            "submit": 10.599999904632568,
+            "phase": 0.14236761911278717,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 6989.4,
+            "submit": 10.299999952316284,
+            "phase": 0.1533009524461204,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7005.4,
+            "submit": 10.5,
+            "phase": 0.1751676191127871,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7013.4,
+            "submit": 10.299999952316284,
+            "phase": 0.18610095244612032,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7029.4,
+            "submit": 10.700000047683716,
+            "phase": 0.20796761911278705,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7037.5,
+            "submit": 10.200000047683716,
+            "phase": 0.2190376191127876,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7053.4,
+            "submit": 10.399999856948853,
+            "phase": 0.24076761911278724,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7069.4,
+            "submit": 12.900000095367432,
+            "phase": 0.2626342857794539,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7085.5,
+            "submit": 14.399999856948853,
+            "phase": 0.28463761911278773,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7100.8,
+            "submit": 10.900000095367432,
+            "phase": 0.30554761911278794,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7108.8,
+            "submit": 12.399999856948853,
+            "phase": 0.3164809524461214,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7124.8,
+            "submit": 11.899999856948853,
+            "phase": 0.3383476191127881,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7140.8,
+            "submit": 11.199999809265137,
+            "phase": 0.36021428577945486,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7156.2,
+            "submit": 10.799999952316284,
+            "phase": 0.381260952446121,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7164.2,
+            "submit": 10.600000143051147,
+            "phase": 0.39219428577945425,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7180.2,
+            "submit": 10.100000143051147,
+            "phase": 0.4140609524461209,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7196,
+            "submit": 11.299999952316284,
+            "phase": 0.4356542857794545,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7210.9,
+            "submit": 11.099999904632568,
+            "phase": 0.45601761911278743,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7219.1,
+            "submit": 11.300000190734863,
+            "phase": 0.4672242857794551,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7235.4,
+            "submit": 11.299999952316284,
+            "phase": 0.4895009524461207,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7251,
+            "submit": 11.5,
+            "phase": 0.5108209524461211,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7259.2,
+            "submit": 11.400000095367432,
+            "phase": 0.5220276191127877,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7275.4,
+            "submit": 11,
+            "phase": 0.5441676191127875,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7291.6,
+            "submit": 12.799999952316284,
+            "phase": 0.5663076191127887,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7299.8,
+            "submit": 12.100000143051147,
+            "phase": 0.5775142857794551,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7315.1,
+            "submit": 11.200000047683716,
+            "phase": 0.5984242857794553,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7330.9,
+            "submit": 11.400000095367432,
+            "phase": 0.6200176191127875,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7346.2,
+            "submit": 10.5,
+            "phase": 0.6409276191127877,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7353.8,
+            "submit": 12.600000143051147,
+            "phase": 0.6513142857794549,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7369.6,
+            "submit": 10.099999904632568,
+            "phase": 0.6729076191127885,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7385.5,
+            "submit": 10,
+            "phase": 0.6946376191127879,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7393.6,
+            "submit": 9.600000143051147,
+            "phase": 0.7057076191127885,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7409.8,
+            "submit": 10.600000143051147,
+            "phase": 0.7278476191127882,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7417.7,
+            "submit": 10.599999904632568,
+            "phase": 0.7386442857794544,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7433.8,
+            "submit": 11.700000047683716,
+            "phase": 0.7606476191127882,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7449.9,
+            "submit": 10.5,
+            "phase": 0.7826509524461209,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7466.1,
+            "submit": 10,
+            "phase": 0.8047909524461221,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7474.2,
+            "submit": 9.599999904632568,
+            "phase": 0.8158609524461213,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7482.5,
+            "submit": 10.199999809265137,
+            "phase": 0.8272042857794548,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7498.7,
+            "submit": 10.300000190734863,
+            "phase": 0.8493442857794546,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7507,
+            "submit": 11,
+            "phase": 0.8606876191127881,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7523.2,
+            "submit": 10.299999952316284,
+            "phase": 0.8828276191127881,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7539.4,
+            "submit": 11.799999952316284,
+            "phase": 0.9049676191127878,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7547.6,
+            "submit": 10.5,
+            "phase": 0.9161742857794555,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7563.7,
+            "submit": 10.199999809265137,
+            "phase": 0.9381776191127882,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7571.7,
+            "submit": 10.900000095367432,
+            "phase": 0.9491109524461216,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7587.9,
+            "submit": 10.400000095367432,
+            "phase": 0.9712509524461215,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7604.2,
+            "submit": 10.599999904632568,
+            "phase": 0.9935276191127885,
+            "beforeSeq": 36,
+            "afterSeq": 36,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7612.2,
+            "submit": 16.40000009536743,
+            "phase": 0.004297746868824781,
+            "beforeSeq": 36,
+            "afterSeq": 37,
+            "beatChanged": true
+          },
+          {
+            "stamp": 7628.4,
+            "submit": 10.699999809265137,
+            "phase": 0.02562774686882463,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7644.7,
+            "submit": 10.399999856948853,
+            "phase": 0.047089413535491335,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7660.9,
+            "submit": 10.799999952316284,
+            "phase": 0.06841941353549119,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7669,
+            "submit": 10.699999809265137,
+            "phase": 0.07908441353549156,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7685.4,
+            "submit": 10.599999904632568,
+            "phase": 0.10067774686882425,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7693.1,
+            "submit": 10.700000047683716,
+            "phase": 0.1108160802021585,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7708.6,
+            "submit": 10.700000047683716,
+            "phase": 0.13122441353549164,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          },
+          {
+            "stamp": 7724.9,
+            "submit": 10.5,
+            "phase": 0.15268608020215746,
+            "beforeSeq": 37,
+            "afterSeq": 37,
+            "beatChanged": false
+          }
+        ],
+        "byTransition": {
+          "withinBeat": {
+            "submitCount": 88,
+            "submitP50": 10.799999952316284,
+            "submitP95": 12.799999952316284,
+            "submitMax": 14.399999856948853,
+            "followingIntervalCount": 87,
+            "followingIntervalP95": 16.299999999999272
+          },
+          "beatPublish": {
+            "submitCount": 2,
+            "submitP50": 17.850000023841858,
+            "submitP95": 19.299999952316284,
+            "submitMax": 19.299999952316284,
+            "followingIntervalCount": 2,
+            "followingIntervalP95": 23.899999999999636
+          }
+        }
+      },
+      "audio": {
+        "off": true,
+        "paused": true,
+        "context": "running",
+        "level": 0.5
+      },
+      "sixModes": [
+        {
+          "mode": 0,
+          "width": 721,
+          "height": 473,
+          "calls": 116,
+          "glOK": true
+        },
+        {
+          "mode": 1,
+          "width": 721,
+          "height": 426,
+          "calls": 145,
+          "glOK": true
+        },
+        {
+          "mode": 2,
+          "width": 721,
+          "height": 412,
+          "calls": 126,
+          "glOK": true
+        },
+        {
+          "mode": 3,
+          "width": 721,
+          "height": 473,
+          "calls": 160,
+          "glOK": true
+        },
+        {
+          "mode": 5,
+          "width": 721,
+          "height": 427,
+          "calls": 167,
+          "glOK": true
+        },
+        {
+          "mode": 4,
+          "width": 336,
+          "height": 243,
+          "calls": 130,
+          "glOK": true
+        }
+      ],
+      "ui": {
+        "sceneRows": [
+          {
+            "mode": 3,
+            "mechanics": 3,
+            "arrays": true,
+            "scene": "stand",
+            "auto": true,
+            "vent": true,
+            "ready": false,
+            "extrapolated": false,
+            "sec": 27.635896118392946,
+            "rr": 740.7407407407408,
+            "ref": {
+              "hr": 80,
+              "map": 94.09194720053242,
+              "tmRA": 2.8028478030826545
+            },
+            "values": [
+              81,
+              93.17053541582571,
+              69.39481713713093,
+              5.620980188107605,
+              3.463516531398085,
+              0,
+              0.09405303425317964
+            ],
+            "pressed": [
+              "true",
+              "true"
+            ]
+          },
+          {
+            "mode": 3,
+            "mechanics": 3,
+            "arrays": true,
+            "scene": "raise",
+            "auto": true,
+            "vent": true,
+            "ready": false,
+            "extrapolated": false,
+            "sec": 27.635896118392946,
+            "rr": 759.493670886076,
+            "ref": {
+              "hr": 80,
+              "map": 94.09194720053242,
+              "tmRA": 2.8028478030826545
+            },
+            "values": [
+              79,
+              92.7542143467934,
+              69.48686268614892,
+              5.489462152205765,
+              3.4363320756971247,
+              0,
+              0.09405303425317964
+            ],
+            "pressed": [
+              "true",
+              "true"
+            ]
+          },
+          {
+            "mode": 3,
+            "mechanics": 3,
+            "arrays": true,
+            "scene": "exercise",
+            "auto": true,
+            "vent": true,
+            "ready": false,
+            "extrapolated": false,
+            "sec": 27.635896118392946,
+            "rr": 681.8181818181819,
+            "ref": {
+              "hr": 80,
+              "map": 94.09194720053242,
+              "tmRA": 2.8028478030826545
+            },
+            "values": [
+              88,
+              93.78127139837287,
+              72.25891030046212,
+              6.358784106440667,
+              3.5516398538730236,
+              0,
+              0.09405303425317964
+            ],
+            "pressed": [
+              "true",
+              "true"
+            ]
+          },
+          {
+            "mode": 3,
+            "mechanics": 3,
+            "arrays": true,
+            "scene": "rest",
+            "auto": true,
+            "vent": true,
+            "ready": false,
+            "extrapolated": false,
+            "sec": 27.635896118392946,
+            "rr": 759.493670886076,
+            "ref": {
+              "hr": 80,
+              "map": 94.09194720053242,
+              "tmRA": 2.8028478030826545
+            },
+            "values": [
+              79,
+              92.72525357678025,
+              69.55177827222337,
+              5.494590483505646,
+              3.356182356473266,
+              0,
+              0.09405303425317964
+            ],
+            "pressed": [
+              "true",
+              "true"
+            ]
+          }
+        ],
+        "english": {
+          "title": "Biventricular mechanics · teaching comparison",
+          "peri": "Pericardial restraint",
+          "septum": "Septal transfer",
+          "status": "Pericardial excess pressure 0.00 – 0.88 mmHg · Virtual septal volume shift (positive toward RV) -0.02 – 4.96 mL"
+        },
+        "toggleSequence": [
+          {
+            "mode": 2,
+            "mechanics": 2,
+            "arrays": true,
+            "scene": "rest",
+            "auto": true,
+            "vent": true,
+            "ready": false,
+            "extrapolated": false,
+            "sec": 27.635896118392946,
+            "rr": 759.493670886076,
+            "ref": {
+              "hr": 80,
+              "map": 94.15835513804755,
+              "tmRA": 2.8173460261342576
+            },
+            "values": [
+              79,
+              92.89136037975742,
+              69.92617784806119,
+              5.524168049996834,
+              3.4160504453836196,
+              0,
+              0.09405303425317964
+            ],
+            "pressed": [
+              "false",
+              "true"
+            ]
+          },
+          {
+            "mode": 0,
+            "mechanics": 0,
+            "arrays": false,
+            "scene": "rest",
+            "auto": true,
+            "vent": true,
+            "ready": false,
+            "extrapolated": false,
+            "sec": 27.635896118392946,
+            "rr": 750,
+            "ref": {
+              "hr": 80,
+              "map": 94.42786566208963,
+              "tmRA": 2.951819319491577
+            },
+            "values": [
+              80,
+              94.80302740508937,
+              73.74438691116725,
+              5.89955095289338,
+              3.4332343481902234,
+              null,
+              null
+            ],
+            "pressed": [
+              "false",
+              "false"
+            ]
+          }
+        ],
+        "chinese": {
+          "title": "双心室机械耦合 · 教学对照",
+          "peri": "心包约束",
+          "septum": "室间隔传力"
+        },
+        "afterReset": {
+          "mode": 3,
+          "mechanics": 3,
+          "arrays": true,
+          "scene": "rest",
+          "auto": true,
+          "vent": true,
+          "ready": true,
+          "extrapolated": false,
+          "sec": 26.18990308703406,
+          "rr": 714.2857142857143,
+          "ref": {
+            "hr": 80,
+            "map": 94.09194720053242,
+            "tmRA": 2.8028478030826545
+          },
+          "values": [
+            84,
+            95.83355029108719,
+            72.61641610497058,
+            6.099778952817529,
+            2.6166011081025142,
+            0,
+            0.151285839080292
+          ],
+          "pressed": [
+            "true",
+            "true"
+          ]
+        }
+      }
+    }
+  ],
+  "failures": [],
+  "signals": [],
+  "protocol": "Optimization-only same-default-mode3 A/B. Fresh headless isolated process, 1200×800 DPR1 high detail on-demand, physical adapter. True cold defaults and same steady reference/phase/camera, require identical physical and image output across versions. Record every timed draw with beforeSeq/afterSeq to separate beat-publish frames from frames that remain in one beat; not display-present or GPU execution times. No system-setting changes, muted isolated test audio.",
+  "summary": {
+    "A": {
+      "coldMs": 2016.8500000238419,
+      "firstEchoMs": 431.5,
+      "firstConductionMs": 166.04999995231628,
+      "frameP95Ms": 19.950000000000273,
+      "drawSubmitP95Ms": 13.99999988079071
+    },
+    "B": {
+      "coldMs": 2269.100000023842,
+      "firstEchoMs": 435.39999997615814,
+      "firstConductionMs": 173.60000002384186,
+      "frameP95Ms": 16.350000000000364,
+      "drawSubmitP95Ms": 13.75
+    }
+  },
+  "status": "paired_checks_passed"
+}

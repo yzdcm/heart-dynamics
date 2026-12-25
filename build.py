@@ -9,6 +9,32 @@ def release_filename():
         raise ValueError('Unexpected product version')
     return '心脏动力学-'+version+'.html'
 MARKER='/* @inline:beat-worker */'
+NEUTRAL_MARKER='/* @inline:neutral-mode3-seed */null'
+NEUTRAL_CACHE=ROOT/'src/physiology/neutral-mode3-seed.json'
+
+def neutral_source_hash(worker):
+    return hashlib.sha256(worker.encode('utf-8')).hexdigest()
+
+def neutral_reference_hash():
+    return hashlib.sha256((ROOT/'src/physiology/rest-reference.js').read_text(encoding='utf-8').encode('utf-8')).hexdigest()
+
+def load_neutral_cache(worker):
+    # Build is still stdlib-only. A changed numerical kernel or reference
+    # algorithm, missing/malformed artifact, or older source always falls
+    # back to native convergence; regenerate explicitly with the Node tool.
+    try:
+        c=json.loads(NEUTRAL_CACHE.read_text(encoding='utf-8'))
+        if c['schema']!=1 or c['engine']!='edge' or not c['engineVersion'].startswith('159.') or c['workerSha256']!=neutral_source_hash(worker) or c['referenceSha256']!=neutral_reference_hash():
+            return None
+        import math
+        if not isinstance(c['loops'],int) or not 1<=c['loops']<=80:return None
+        if any(len(c[k])!=n for k,n in [('seed',12),('endZ',12),('mathProbe',45),('fingerprint',2)]):return None
+        if not all(math.isfinite(v) for k in ['seed','endZ','mathProbe','fingerprint'] for v in c[k]):return None
+        if not math.isfinite(c['residual']) or not 0<=c['residual']<=.0003:return None
+        if any(not isinstance(v,int) or not 0<=v<2**32 for v in c['fingerprint']):return None
+        return c
+    except (FileNotFoundError,ValueError,TypeError,KeyError):
+        return None
 
 def source_text():
     layout=json.loads((ROOT/'manifest.json').read_text(encoding='utf-8'))
@@ -24,8 +50,16 @@ def source_text():
     if MARKER in src:
         if src.count(MARKER)!=1:raise ValueError('ambiguous worker marker')
         from pack_worker import render_worker
-        embedded=json.dumps(render_worker(src),ensure_ascii=False).replace('<','\\u003c')
+        worker=render_worker(src)
+        embedded=json.dumps(worker,ensure_ascii=False).replace('<','\\u003c')
         src=src.replace(MARKER,embedded)
+        if NEUTRAL_MARKER in src:
+            if src.count(NEUTRAL_MARKER)!=1:raise ValueError('ambiguous neutral seed marker')
+            cache=load_neutral_cache(worker)
+            if cache is None:
+                import sys
+                print('Neutral reference cache absent/stale; using ordinary periodic solver. Regenerate with: python tests/generate_neutral_reference.py --engine edge --write',file=sys.stderr)
+            src=src.replace(NEUTRAL_MARKER,json.dumps(cache,allow_nan=False,separators=(',',':')))
     if layout['line_ending'] != 'CRLF':
         raise ValueError('unexpected line-ending convention')
     return src

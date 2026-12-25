@@ -1,0 +1,5 @@
+# Preserve raw evidence exactly, including original line endings.
+*.json binary
+*.txt binary
+MECHANICS_DEFAULT_DEVICE_QA.md -text whitespace=cr-at-eol
+MECHANICS_OPTIMIZER_AMD_QA.md -text whitespace=cr-at-eol

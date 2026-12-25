@@ -1,6 +1,6 @@
 // Optional mechanical-coupling numerical assertions. Run via python tests/run_rx.py mechanics.js.
 const assert=require('node:assert/strict');
-const state={dominance:0},timing=o=>processSolution(simulate(conduction(o)),state.dominance);
+const state={dominance:0},timing=o=>{const m=conduction(o);if(o.mechanicsMode)m.mechanicsMode=o.mechanicsMode;return processSolution(simulate(m),state.dominance)};
 const mass=z=>z.slice(0,8).reduce((a,b)=>a+b,0);
 const close=(a,b,tol=1e-9)=>assert.ok(Math.abs(a-b)<=tol,a+' != '+b);
 const out=new Float64Array(4);

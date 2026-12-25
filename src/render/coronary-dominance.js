@@ -25,7 +25,7 @@ function applyDominance(index){
    Object.assign(s.opt,{r,channel:channels[name]});
    corNames[name]=path.getPointAt(.5).toArray();
  }
- if(state.dominance!==index){state.dominance=index;recalc()}
+ if(state.dominance!==index){state.dominance=index;setMechanicalReference(bodySim,index);recalc()}
  donorU.value.set(+(pda==='LCx'),+(plb==='LCx'));
  shadeAnatomicalContacts();
  // Keep label anchors on the visible portions of the variable-length trunks.

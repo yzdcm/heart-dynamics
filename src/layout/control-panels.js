@@ -78,7 +78,7 @@ function advanceBody(){
  publishBeat(m);previous=performance.now();invalidate()
 }
 function initDeck(){
- initRespControl();initMechanicalControls();
+ initRespControl();initMechanicalControls();initAdultVariantControls();
  $('jumpSteady').onclick=jumpSteady;
  $('steadyBtn').onclick=steadyCompare;
  for(const [k,names] of Object.entries(bodyScenes))$('scenario').add(new Option(names[0],k));
@@ -105,7 +105,7 @@ function initDeck(){
  syncMeasures()
 }
 function syncDeck(){
- syncRespControl();syncMechanicalControls();
+ syncRespControl();syncMechanicalControls();syncAdultVariantControls();
  steadyLabel();intervalLabels(tm);
  const a=bodySim,h=tm.hemo,c=tm.control,auto=a.auto;
  $('autoMode').setAttribute('aria-pressed',auto);$('handMode').setAttribute('aria-pressed',!auto);
@@ -270,8 +270,29 @@ function selectMeasures(i){
 }
 function setPVGuide(){
  const i=bodySim.pv;
- read('pvGuide',epLang(['静息对照',bodySim.mechanicsMode?'未耦联参考':'充盈与张力','隐藏参考'][i],['Rest overlay',bodySim.mechanicsMode?'Uncoupled guides':'P–V guides','Hide guides'][i]));
+ read('pvGuide',epLang(['静息对照',bodySim.mechanicsMode?'条件性导线':'充盈与张力','隐藏参考'][i],['Rest overlay',bodySim.mechanicsMode?'Conditional guides':'P–V guides','Hide guides'][i]));
+ $('pvGuide').title=i===1?epLang('灰线为所选机械模式的无药静息环。','Grey loop: drug-free rest with the selected mechanics.'):i===2&&bodySim.mechanicsMode?epLang('导线随所选机械耦合变化；另一室取本搏平均容积并保持舒张，两房取平均容积。不等于临床 EDPVR / ESPVR。','Conditional guides use the selected mechanical coupling at mean atrial and opposite ventricular volumes, with the other ventricle passive. Not clinical EDPVR / ESPVR.'):'';
+
  $('pvGuide').setAttribute('aria-pressed',!!i)
+}
+const conditionalGuideMemo=new WeakMap();
+function conditionalPVGuides(m,side){
+ let pair=conditionalGuideMemo.get(m);
+ if(!pair){pair=[];conditionalGuideMemo.set(m,pair)}
+ if(pair[side])return pair[side];
+ const b=m.data,mean=k=>b[k].reduce((x,y)=>x+y,0)/b[k].length,cd=m.load.cd,thor=m.hemo.thor,lvPassiveScale=m.load.lvPassiveScale??1;
+ const ra=mean('vra'),la=mean('vla'),other=mean(side?'vlv':'vrv'),out=new Float64Array(4);
+ // Conditional pressure-volume relation, not a fitted independent chamber
+ // elastance curve. Keep other chambers at their beat-mean volume and the
+ // opposite ventricle passive while exploring this chamber.
+ return pair[side]=[0,1].map(active=>Float64Array.from({length:294},(_,i)=>{
+   const V=i+7,rv=side?V:other,lv=side?other:V;
+   const rt=side?active*m.rvStrength:0,lt=side?0:active*m.lvStrength;
+   const prv=passivePressure(rv,true,cd)+.407*rt*(rv-7)+thor;
+   const plv=passivePressure(lv,false,cd)*lvPassiveScale+2.45*lt*(lv-7)+thor;
+   mechanicalLoads(m.mechanicsMode,ra,rv,la,lv,prv,plv,cd,rt,lt,out,lvPassiveScale);
+   return side?prv+out[0]+out[3]:plv+out[0]+out[2]
+ }))
 }
 function drawPVGuide(g,m,side,v,x,y,L,R,top,bot){
  g.save();g.beginPath();g.rect(L,top,R-L,bot-top);g.clip();
@@ -285,7 +306,8 @@ function drawPVGuide(g,m,side,v,x,y,L,R,top,bot){
    for(const active of [0,1]){
      g.strokeStyle=active?'#ffcb78':'#7be5c2';g.beginPath();
      for(let V=7;V<=300;V++){
-       const P=passivePressure(V,side,m.load.cd)+active*(side?.407*m.rvStrength:2.45*m.lvStrength)*(V-7)+m.hemo.thor;
+       const P=m.mechanicsMode?conditionalPVGuides(m,side)[active][V-7]:
+          passivePressure(V,side,m.load.cd)*(side?1:(m.load.lvPassiveScale??1))+active*(side?.407*m.rvStrength:2.45*m.lvStrength)*(V-7)+m.hemo.thor;
        g.lineTo(x(V),y(P))
      }
      g.stroke()

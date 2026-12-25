@@ -104,8 +104,8 @@ function createEchoRenderer(target){
  for(const im of [grey,paint]){im.generateMipmaps=false;im.minFilter=T.LinearFilter;im.magFilter=T.LinearFilter}
  const camera=new T.OrthographicCamera(-1,1,1,-1,.1,3),scene=new T.Scene();
  camera.position.z=1;
- let renderer,material,plane;
- target.cleanup=()=>{plane?.dispose();material?.dispose();grey.dispose();paint.dispose();renderer?.dispose()};
+ let renderer,material,plane,windowMaterial=null,windowMask=null,windowU=null;
+ target.cleanup=()=>{plane?.dispose();material?.dispose();windowMaterial?.dispose();grey.dispose();paint.dispose();windowMask?.dispose();renderer?.dispose()};
  renderer=new T.WebGLRenderer({canvas:$('scan'),alpha:false,antialias:false,powerPreference:'low-power'});
  if(renderer.getContext().isContextLost())throw Error('Echo WebGL context is lost');
  renderer.setSize(924,652,false);
@@ -171,6 +171,35 @@ function createEchoRenderer(target){
    gl_FragColor=vec4(col,1.);
  }`
  });
+ function teachingMaterial(){
+   // Preserve the literal V2 gray/color shader and original GPU path. Build
+   // a separate teaching shader on first opt-in only; never recompile V2 to
+   // carry a branch that could alter its floating-point pixels.
+   if(!windowMaterial){
+     windowMask=new T.DataTexture(new Uint8Array(WINDOW_RAYS*4),WINDOW_RAYS,1,T.RGBAFormat);
+     windowMask.generateMipmaps=false;windowMask.minFilter=windowMask.magFilter=T.NearestFilter;windowMask.needsUpdate=true;
+     windowU={...u,windowMask:uniform(windowMask),windowDepth:uniform(17),windowFreq:uniform(3)};
+     const source=material.fragmentShader.replace('uniform vec4 motion;',
+       'uniform vec4 motion; uniform sampler2D windowMask; uniform float windowDepth,windowFreq;');
+     const fragmentShader=source.split('   vec2 flow=texture2D(jets,')[0]+`
+       float cm=rad*windowDepth/455.;
+       float loss=clamp(1.-.9*cm*windowFreq/80.,0.,1.);
+       vec4 mask=texture2D(windowMask,vec2(ang/(2.*.792)+.5,.5));
+       if(mask.a<.5){gl_FragColor=vec4(.009,.009,.009,1.);return;}
+       float blocker=mask.r*40.,blocked=max(mask.g,mask.b);
+       col=vec3(.009)+max(vec3(0.),col-vec3(.009))*loss;
+       if(blocked>.5){
+         float linec=1.-smoothstep(.05,.16,abs(cm-blocker));
+         if(cm>blocker+.14)col=vec3(.009);
+         col=max(col,vec3(linec*clamp(gain*.78,0.,1.)));
+       }
+       gl_FragColor=vec4(col,1.);
+     }`;
+     windowMaterial=new T.ShaderMaterial({uniforms:windowU,depthTest:false,depthWrite:false,
+       vertexShader:material.vertexShader,fragmentShader})
+   }
+   acousticWindowUniforms(windowU);return windowMaterial
+ }
  plane=new T.PlaneGeometry(2,2);
  const quad=new T.Mesh(plane,material);scene.add(quad);
  target.canQueueA4Links=()=>renderer.canQueueFrameLinks?.();
@@ -187,6 +216,7 @@ function createEchoRenderer(target){
    if(tissueUpload!==tissue.version){grey.needsUpdate=true;tissueUpload=tissue.version}
    if(jetUpload!==jets.version){paint.needsUpdate=true;jetUpload=jets.version}
    u.phase.value=f.t/1000;u.gain.value=us.gain;
+   quad.material=acousticWindow.enabled?teachingMaterial():material;
    u.motion.value.set(f.rv,f.lv,f.ra,f.la);renderer.render(scene,camera)
  };
 }
@@ -202,17 +232,17 @@ function overlayEcho(f){
    us.overlay=canvasSetup(c,w,h);
  }
  let g=us.overlay;g.clearRect(0,0,w,h);g.save();g.translate(x0,y0);g.scale(z,z);
- if(us.pick&&us.labels&&us.areas[us.pick]){
+ if(!acousticWindow.enabled&&us.pick&&us.labels&&us.areas[us.pick]){
     const area=us.areas[us.pick],stroke=area.w,path=outlinePath(area);
     if(!stroke){g.fillStyle='#ffbc3735';g.fill(path)}
     g.strokeStyle='#ffda70';g.lineWidth=stroke||2.7;g.stroke(path)
  }
- if(us.labels)for(const a of Object.values(us.areas)){
+ if(!acousticWindow.enabled&&us.labels)for(const a of Object.values(us.areas)){
    if(a.lx===a.x&&a.ly===a.y)continue;
    line(g,a.x,a.y,a.lx,a.ly,'#cfe7eeac',.95/z);
    disk(g,a.x,a.y,1.4/z,'#ffdb80')
  }
- echoOverlay(f,g,z);
+ if(!acousticWindow.enabled)echoOverlay(f,g,z);
  line(g,0,9,11,17,'#b4ffd4',2.3/z);disk(g,12,17,3.4/z,'#a0f5d2');
  const N=beam.depth;
    for(let n=1;n<=N;n++){
@@ -226,7 +256,7 @@ function overlayEcho(f){
    }
  g.restore();
  for(let [id,el] of Object.entries(us.labelsDOM)){
-   const a=us.areas[id],hidden=!a||!us.labels;
+   const a=us.areas[id],hidden=acousticWindow.enabled||!a||!us.labels;
    if(el.hidden!==hidden)el.hidden=hidden;
    if(hidden)continue;
    const x=Math.round(x0+a.lx*z)+'px',y=Math.round(y0+a.ly*z)+'px',pressed=String(id===us.pick);
@@ -235,7 +265,7 @@ function overlayEcho(f){
    if(el.getAttribute('aria-pressed')!==pressed)el.setAttribute('aria-pressed',pressed)
  }
  const sel=us.areas[us.pick]?us.pick:'';
- const tip=$('echoTip'),hideTip=!sel||!us.labels;
+ const tip=$('echoTip'),hideTip=acousticWindow.enabled||!sel||!us.labels;
  if(tip.hidden!==hideTip)tip.hidden=hideTip;
  if(sel){
    read('echoTip',echoLabelTip(sel,f))
@@ -254,7 +284,7 @@ function initEcho(){
       echoSettings()
     }
  }
- initDopplerLab();initCatalog();
+ initDopplerLab();initCatalog();initAcousticWindow();
  all('[data-gate]').forEach(b=>b.onclick=()=>selectProbe(+b.dataset.gate));
  all('[data-wave]').forEach(b=>b.onclick=()=>selectTrace(+b.dataset.wave));
  all('[data-color]').forEach(b=>b.onclick=()=>{us.prefColor=us.color=+b.dataset.color;echoSettings()});
@@ -492,12 +522,14 @@ function echoSpectrum(f){
  const physical=us.wave?f.p[probeKeys[us.gate]]:f.p[probeKeys[us.gate]]*us.projection/sampleArea(us.gate),live=d.limit?foldDoppler(physical,d.limit):physical;
  line(g,x,0,x,h-15,'#92f7dc',1.4);disk(g,x,pt(live),3,'#9affdb');
  const info=waiting&&!d.aliased?epLang('等待完整充盈','Waiting for complete filling'):msg;
- read('dopinfo',info+(!us.wave&&w>535?'　|　'+epLang('偏角 ','Angle ')+Math.round(Math.acos(Math.abs(us.projection))/radian)+'°':''));
+ read('dopinfo',info+(acousticWindow.enabled&&us.wave===1?epLang(' · 模型流量（非超声）',' · Solver flow (not ultrasound)'):'')+(!us.wave&&w>535?'　|　'+epLang('偏角 ','Angle ')+Math.round(Math.acos(Math.abs(us.projection))/radian)+'°':''));
  read('dopnow',live.toFixed(1)+' '+unit)
 }
 function echoFrame(f){
  if(!us.ready)setupUltrasound();
  if(a4LinkTicket!==null)startA4Links();
- paintPlane(f);us.render(f);overlayEcho(f);updateEchoInfo(f);if(us.wave===2)motionPlot(f);else if(us.wave>=3)advancedDopplerPlot(f);else echoSpectrum(f)
+ paintPlane(f);us.render(f);overlayEcho(f);updateEchoInfo(f);
+ if(acousticSpectrum(f))return;
+ if(us.wave===2)motionPlot(f);else if(us.wave>=3)advancedDopplerPlot(f);else echoSpectrum(f)
 }
 

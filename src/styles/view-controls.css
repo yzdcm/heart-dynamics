@@ -123,6 +123,14 @@ body[data-resizing=y],body[data-resizing=y] *{cursor:row-resize!important}
 #hdPreferences #hdModelQualityAbout,#hdPreferences #prepAbout,#hdPreferences .hdPrefsHint{display:block;grid-column:1/-1;grid-row:3;margin:2px 0 0;padding:0;font-size:12px;line-height:1.55;color:#afc4d3;overflow-wrap:anywhere}
 #hdPreferences #hdModelQualitySelect,#hdPreferences #prepPolicy,#hdPreferences #langChoice,#hdPreferences #hdResetLayout{box-sizing:border-box;grid-column:2;grid-row:1/3;min-height:44px;height:auto;min-width:96px;max-width:100%;padding:5px 9px;font:500 13px/1.35 system-ui,sans-serif;white-space:normal;border:1px solid #47696b;border-radius:7px;background:#163638;color:#c2f2e8}
 #hdPreferences .hdPrefsRow .hdPrefsName{align-self:center;grid-row:1/3}
+#hdPreferences #adultVariantRow{grid-template-columns:minmax(0,1fr);gap:5px}
+#hdPreferences #adultVariantRow .hdPrefsName{grid-row:1;grid-column:1}
+#adultVariantSelect{box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:6px 9px;border:1px solid #47696b;border-radius:7px;background:#163638;color:#c2f2e8;font:500 13px/1.35 system-ui,sans-serif;grid-row:2}
+#adultVariantStatus{grid-row:3;color:#9be2ce;font-size:12px}
+#hdPreferences #adultVariantHint{grid-row:4}
+#adultVariantSources{grid-row:5;font-size:11px;color:#afc4d3}
+#adultVariantSources summary{cursor:pointer;color:#9be2ce}
+#adultVariantSources p{margin:5px 0;line-height:1.5;overflow-wrap:anywhere}
 #hdPreferences #hdResetLayout:disabled{opacity:.70;cursor:default;border-color:#3b5261;background:#223541;color:#aac0cd}
 #hdPreferences button:focus-visible,#hdPreferences select:focus-visible,#hdOpenSettings:focus-visible,#hdGuideSettings:focus-visible{outline:2px solid #8cf6da;outline-offset:2px}
 @media(max-width:400px){#hdPrefsBody{padding:10px}#hdPreferences #hdModelQualityBar,#hdPreferences #prepBar,#hdPreferences .hdPrefsRow{gap:2px 8px;padding:10px}#hdPreferences #hdModelQualitySelect,#hdPreferences #prepPolicy,#hdPreferences #langChoice,#hdPreferences #hdResetLayout{min-width:84px}}
@@ -136,3 +144,10 @@ body[data-resizing=y],body[data-resizing=y] *{cursor:row-resize!important}
 #s2BeatPhase{font-size:12px;color:#dbe9ee}
 #s2Plot{display:block;width:100%;max-width:280px;height:auto}
 #s2LessonNote{margin:5px 0 0;color:#afc3d0;font-size:11px;line-height:1.45}
+#windowLessonOpen{padding:5px 7px;font-size:11px;border:1px solid #334e60;border-radius:7px}
+#windowLessonOpen[aria-pressed=true]{background:#183f3b;border-color:#5fceb5;color:#aaf8e2}
+#windowLessonTag{font-size:10px;line-height:1.35;padding:3px 5px;color:#f2d6a0;background:#192f39;white-space:normal}
+#windowLessonDialog{max-width:min(480px,calc(100vw - 24px))}
+#windowLessonDialog .windowLessonField{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 8px;border-bottom:1px solid #36515e;font-size:14px}
+#windowLessonToggle{accent-color:#68dfc6;width:20px;height:20px}
+#windowLessonDialog .windowLessonField select,#windowLessonClose{background:#233a49;color:#bce4ef;border:1px solid #334f5d;padding:6px 10px;border-radius:7px}

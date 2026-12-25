@@ -91,6 +91,7 @@ function solveBeat(a,dominance,inspectOnly=false){
  const fill=u.z[1]-u.z[5],base=u.fillMean??fill;
  m.splitLoad=activeBreath?clamp((fill-base)*.42,-10,10)*Math.min(1,m.syst)**2:0;
  Object.assign(m,{load,resp,cycles:1,prev:u.prev,seq:u.seq,startMs:u.sec*1000,driveInput:drive});
+ applyAdultVariant(m,a.adultVariant);
  if(a.mechanicsMode)m.mechanicsMode=a.mechanicsMode;
  if(corEnabled(a.coronaryMode)){
    m.coronaryMode=a.coronaryMode;m.coronaryDominance=dominance;

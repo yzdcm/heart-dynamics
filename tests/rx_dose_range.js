@@ -1,6 +1,6 @@
 
 // Model input and saturation tests; synthetic concentrations, never doses for humans.
-const state={dominance:0},timing=o=>processSolution(simulate(conduction(o)),state.dominance);
+const state={dominance:0},timing=o=>{const m=conduction(o);if(o.mechanicsMode)m.mechanicsMode=o.mechanicsMode;return processSolution(simulate(m),state.dominance)};
 const assert=(v,m)=>{if(!v)throw Error(m)},near=(x,y,e=1e-10)=>assert(Math.abs(x-y)<=e*Math.max(1,Math.abs(y)),x+' vs '+y);
 const mass=z=>z.slice(0,8).reduce((a,b)=>a+b,0)+(z.length===14?z[12]+z[13]:0);
 let checks=0,beats=0,extrapolated=0,maxMass=0,rows=[];

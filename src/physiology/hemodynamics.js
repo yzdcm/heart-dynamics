@@ -19,7 +19,7 @@ function simulate(m,seed=null){
  }
  setTension();
  const load=m.load||{},svC=78,pvC=19,aoC=1.29*(load.ca??1),paC=4.9,cd=load.cd??1;
- const recruited=load.recruit||0;
+ const recruited=load.recruit||0,lvPassiveScale=load.lvPassiveScale??1;
  const z=seed?seed.slice():[45,120,paC*14,pvC*10.3,55,118,1.29*93,svC*4.44,0,0,0,0];
  const useCor=corEnabled(m.coronaryMode),beds=useCor?corConfig(m.coronaryDominance):null;
  corSeed(z,useCor,m.coronaryDominance);
@@ -51,10 +51,10 @@ function simulate(m,seed=null){
      let prv=passivePressure(rv,true,cd)+.407*tension[3][j]*(rv-7)+pt;
      const ppa=pa/paC+pt*.65, ppv=vp/pvC+pt*1.26;
      let pls=(la-9)*(.16+.217*tension[1][j])+pt;
-     let plv=passivePressure(lv,false,cd)+2.45*tension[2][j]*(lv-7)+pt;
+     let plv=passivePressure(lv,false,cd)*lvPassiveScale+2.45*tension[2][j]*(lv-7)+pt;
      const pao=ao/aoC+pt*(m.resp?.strain ? .95 : .35),psv=(vs+recruited)/svC;
      if(mechanical){
-       mechanicalLoads(mechanicalMode,ra,rv,la,lv,prv,plv,cd,tension[3][j],tension[2][j],mechanical);
+       mechanicalLoads(mechanicalMode,ra,rv,la,lv,prv,plv,cd,tension[3][j],tension[2][j],mechanical,lvPassiveScale);
        const [peri,shift,dL,dR]=mechanical;
        prs+=peri;pls+=peri;prv+=peri+dR;plv+=peri+dL;
        if(save){b.pericardial[j]=peri;b.septalShift[j]=shift;b.septalLV[j]=dL;b.septalRV[j]=dR}

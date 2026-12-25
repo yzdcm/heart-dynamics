@@ -57,7 +57,7 @@ with sync_playwright() as w:
   drug('iso');exact(.3);click('rxGive');click('rxAdvance')
   click('rxClose');click('hdOpenSettings');click('mechanicsOpen')
   if not ev("$('mechanicsPanel').open"):click('#mechanicsPanel>summary')
-  click('periToggle');click('septalToggle');page.keyboard.press('Escape')
+  assert ev("bodySim.mechanicsMode===3&&bodySim.rest.mechanicsMode===3");page.keyboard.press('Escape')
   click('[data-mode="1"]');page.locator('#corMode').select_option('auto')
   assert ev("tm.mechanicsMode===3&&tm.coronaryMode==='auto'&&rxList().length===2")
   n=ev('beatPreparation.stats().accepted');assert not ev('beatPreparation.stats().blocked')
@@ -78,7 +78,7 @@ with sync_playwright() as w:
   click('hdOpenSettings');click('langChoice');click('hdCloseSettings');click('rxDose')
   assert ev("document.documentElement.lang==='zh-CN'&&$('rxExactTitle').textContent.includes('教学')")
   click('rxExactCancel');click('resetAll')
-  assert ev("!rxList().length&&!tm.rx&&!bodySim.rxSession&&!(tm.mechanicsMode||0)&&(tm.coronaryMode||'relative')==='relative'&&rxUI.level===.5")
+  assert ev("!rxList().length&&!tm.rx&&!bodySim.rxSession&&tm.mechanicsMode===3&&(tm.coronaryMode||'relative')==='relative'&&rxUI.level===.5")
   assert not errors,errors
   assert requests<={'file','blob'},requests
   print(json.dumps({'agents':ids,'bounds':bounds,'minAndMaxActualControls':True,'refusedRepeatedMaxWithoutCommit':True,'sameClassResidual':True,'acceptedWorker':ev('beatPreparation.stats().accepted'),'workerMatchesSyncFields':exactWorker,'narrowCSS':narrow,'reset':True,'bilingual':True,'errors':errors,'schemes':sorted(requests)},ensure_ascii=False))

@@ -28,6 +28,11 @@ def main():
     meta=json.loads((ROOT/'manifest.json').read_text('utf-8'))
     require(all(len(meta[k])==len(set(meta[k])) for k in ('parts','worker_parts')),'duplicate source entry')
     used=set(meta['parts'])|set(meta['worker_parts'])
+    sys.path.insert(0,str(ROOT))
+    from build import NEUTRAL_CACHE, load_neutral_cache
+    from pack_worker import render_worker
+    require(load_neutral_cache(render_worker()) is not None,'reference seed missing or stale')
+    used.add(NEUTRAL_CACHE.relative_to(ROOT).as_posix())
     actual={p.relative_to(ROOT).as_posix() for p in (ROOT/'src').rglob('*') if p.is_file()}
     require(used==actual,'unaccounted or missing runtime fragment')
     with TemporaryDirectory(prefix='cardiac-release-')as tmp:

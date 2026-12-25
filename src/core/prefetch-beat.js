@@ -8,7 +8,7 @@ const beatPreparation=(()=>{
  let worker=null,workerURL=null,blocked=!supported,active=null,ready=null,last=null,stamp=0;
  let requested=0,accepted=0,stale=0,sync=0;
  const handKeys=['bpm','lock','sym','vagus','recruit','svr','pvr','ca','cd','inotropy','relax'];
- const signature=a=>JSON.stringify([state.dominance,a.auto,a.scene,a.effort,a.vent,a.respRate,a.onset,a.rxSession?.revision||0,a.mechanicsMode||0,a.coronaryMode||'relative',a.ref.map,a.ref.tmRA,
+ const signature=a=>JSON.stringify([state.dominance,a.auto,a.scene,a.effort,a.vent,a.respRate,a.onset,a.rxSession?.revision||0,a.mechanicsMode||0,adultVariantKey(a.adultVariant),a.coronaryMode||'relative',a.ref.map,a.ref.tmRA,
     a.auto?null:handKeys.map(key=>a.hand[key])]);
  const want=()=>setting.value!=='demand'&&state.run&&state.loop<0&&!document.hidden&&!document.querySelector('dialog[open]');
  function cleanup(){
@@ -41,8 +41,8 @@ const beatPreparation=(()=>{
    // Keep the original full previous-beat object in the main thread for display.
    const carry={rr,dt,n,startMs,cycles,contract,aDur,syst,lus,splitLoad,atrStrength,lvStrength,rvStrength,beats,region,
       data:{tv:data.tv,pv:data.pv,mv:data.mv,av:data.av}};
-   const {auto,hand,scene,effort,vent,respRate,onset,ref,mechanicsMode,coronaryMode}=a;
-   return {start:{...next,prev:carry},auto,hand,scene,effort,vent,respRate,onset,ref,mechanicsMode,coronaryMode}
+   const {auto,hand,scene,effort,vent,respRate,onset,ref,mechanicsMode,adultVariant,coronaryMode}=a;
+   return {start:{...next,prev:carry},auto,hand,scene,effort,vent,respRate,onset,ref,mechanicsMode,adultVariant,coronaryMode}
  }
  function schedule(model){
    if(blocked||active||(last===model)||!want()||mod(state.clock)>.92)return;

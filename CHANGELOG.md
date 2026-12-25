@@ -1,5 +1,13 @@
 # 心脏动力学更新日志 / Heart Dynamics changelog
 
+## V2.3 · 2026-12-25
+
+心包与室间隔双室机械耦合默认启用，保留旧对照；增加成人变异与可选超声声窗。整合重复 DOM 更新优化和受严密门控的精确中性参考缓存。核显复验有慢帧改善信号，冷开未证实提速，最终优化未复测 RTX 或真实苹果设备。
+
+Enables pericardial and septal coupling by default, retaining the legacy comparison; adds adult variants and optional acoustic windows. Reduces repeated DOM updates and adds a strictly guarded exact neutral-reference cache. Integrated GPU retesting suggests improved slow frames, not faster cold startup; final optimization not retested on RTX or real Apple devices.
+
+[技术报告 / Technical report](docs/V2_BIVENTRICULAR_CANDIDATE.md) · SHA-256: `60e62fe262c4da95c084255d94be3aa4c2852bccb3a854e4cce9964474ab7732`
+
 ## V2.2 · 2026-12-25
 
 扩展归一化剂量范围、竞争占有与内在效能（包括部分激动）、12种教学药物选项（含非临床 β2 研究工具）。模型单位不可换算临床剂量。

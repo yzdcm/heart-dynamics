@@ -19,7 +19,7 @@
    <div id="soundField">
     <div class="miniHead"><strong id="planeTitle"></strong><div class="scanTools">
     <div class="seg"><button data-color="0">灰阶</button><button data-color="1">彩色血流</button></div>
-   <button id="echoLabel" aria-pressed="true">标注</button><button id="dopplerLabOpen" title="多普勒教学实验" aria-label="多普勒教学实验">D+</button>
+   <button id="echoLabel" aria-pressed="true">标注</button><button id="dopplerLabOpen" title="多普勒教学实验" aria-label="多普勒教学实验">D+</button><button id="windowLessonOpen" type="button" aria-haspopup="dialog" aria-controls="windowLessonDialog" aria-pressed="false"><span>声窗</span></button>
   </div></div>
  <div id="sector">
     <canvas id="scan" aria-label="经胸超声动态模拟扫描与彩色多普勒"></canvas><div id="usLabels"></div>
@@ -29,6 +29,7 @@
     <label id="gainWrap">增益<input id="gain" type="range" aria-label="超声图像增益" min="55" max="155" step="5" value="100"></label>
     <button id="respEcho" hidden>呼吸联动</button>
  </div>
+    <div id="windowLessonTag" hidden></div>
    </div>
  </div>
  <div id="probePanel">

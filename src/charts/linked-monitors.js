@@ -406,10 +406,10 @@ function adjustTable(){
 }
 function compareTable(){
  const hr=tm.hr;
- const get=(sym,vagus,bias=0)=>timing({...state,bpm:hr,sym,vagus,bias,lock:true,breath:false});
+ const get=(sym,vagus,bias=0)=>timing({...state,bpm:hr,sym,vagus,bias,lock:true,breath:false,mechanicsMode:bodySim.mechanicsMode??0,adultVariant:adultVariantKey(bodySim.adultVariant)});
  const ms0=[get(0,0),get(1,0),get(0,1),get(tm.rx?.sympathetic??state.sym,tm.rx?.vagal??state.vagus,state.bias)];
  const row=(title,fn)=>[title,...ms0.map(m=>fn(m,m.beats[0]))];
- $('compareTitle').textContent=epLang('各组固定在 '+hr+' 次/分，统一使用静息负荷。心肌增益以基准为 100%。','All groups use '+hr+' bpm and resting loads. Reference myocardial gain is 100%.');
+ $('compareTitle').textContent=epLang('各组固定在 '+hr+' 次/分，使用同一静息负荷与所选机械机制。心肌增益以基准为 100%。','All groups use '+hr+' bpm, matched resting loads and the selected mechanics. Reference myocardial gain is 100%.');
  if(tm.rx)$('compareTitle').textContent+=epLang(' 当前列含心脏受体效应，不含药物的血管负荷变化。',' Current includes cardiac receptor effects at fixed vascular load.');
  $('comparisonTable').innerHTML=htmlTable(['参数','基准','交感增强','迷走增强','当前设定'],[
    row('PR 间期',m=>ms(m.pr)),row('房室结传导时间',m=>ms(m.nodal)),row('房室结有效不应期',m=>ms(m.erp)),

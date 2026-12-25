@@ -42,7 +42,7 @@ for(const id of ['pin','ace','fixture']){
  // Antagonist-class occupancy still holds one class even with partial activity.
  assert.equal(rxAgents[id].block,true)
 }
-const state={dominance:0},timing=o=>processSolution(simulate(conduction(o)),0);
+const state={dominance:0},timing=o=>{const m=conduction(o);if(o.mechanicsMode)m.mechanicsMode=o.mechanicsMode;return processSolution(simulate(m),0)};
 let beats=0,maxMass=0,maxSv=0,extrap=0;
 for(const id of ['pin','ace'])for(const auto of [true,false])for(const mech of [0,3])for(const cor of ['relative','auto']){
  const a={auto,scene:'exercise',effort:50,vent:true,respRate:18,hand:{...handDefaults},mechanicsMode:mech,coronaryMode:cor};
