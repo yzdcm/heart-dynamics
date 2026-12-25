@@ -1,6 +1,6 @@
 # V2.5 技术报告 / Technical report
 V2.5 新增代表性心室肌细胞的兴奋–收缩耦联、膜电流/钙循环/肌丝可视化、主动应力驱动双室压力，以及条件性第三心音示教。保留 V2.3 及历史版本。该版本已进行数值与交互测试，但独立审查发现快速变频、力–频关系、部分参考搏与交互/超声问题，修复正在进行；不用于临床。
-> V2.5.1 修复版见 [独立验收与技术增补 / maintenance technical report and independent verification](V2.5_REPAIR_VERIFICATION.md)。原版报告保留 / Original report retained.
+> V2.6 修复版见 [独立验收与技术增补 / maintenance technical report and independent verification](V2.5_REPAIR_VERIFICATION.md)。原版报告保留 / Original report retained.
 
 V2.5 adds representative ventricular-cell excitation–contraction coupling, current/calcium/myofilament visualization, active-stress-driven biventricular pressure, and a conditional third-heart-sound demonstration. V2.3 and older versions remain available. Numerical and interaction tests have been run, but independent review identified rapid rate transitions, force–frequency behavior, some reference-beat, UI and ultrasound issues; fixes are underway. Not for clinical use.
 
