@@ -1,4 +1,5 @@
 """User-facing product checks from the offline file, with no build/test hooks in the app."""
+from monitor_controls import click_control
 from argparse import ArgumentParser
 from collections import Counter
 from pathlib import Path
@@ -54,7 +55,7 @@ def check_file(browser, filename, strict=False, desktop_only=False):
         p.keyboard.press("Space")
     p.locator("#wtNext").press("Enter")
     d["tourFirstFocus"] = p.evaluate("document.activeElement.id")
-    for _ in range(6):
+    for _ in range(p.locator("#wtLine i").count() - 1):
         p.keyboard.press("ArrowRight")
     d["tourLast"] = p.locator("#wtLabel").inner_text().strip()
     p.keyboard.press("Escape")
@@ -65,7 +66,7 @@ def check_file(browser, filename, strict=False, desktop_only=False):
     atlas(p)
     d["chaptersEn"] = p.locator("#contents button").count()
     d["atlasDialog"] = ax(p, "#help")
-    p.locator("#contents button").nth(9).click()
+    p.locator('#contents [data-chapter="echoChapter"]').click() if p.locator('#contents [data-chapter="echoChapter"]').count() else p.locator("#contents button").nth(9).click()
     d["atlasChapterRead"] = p.locator("#contents button[aria-pressed=true]").inner_text()
     d["atlasReadingRegion"] = ax(p, "#pages")
     d["atlasScrollSet"] = p.locator("#pages").evaluate("(el)=>{el.scrollTop=90;return el.scrollTop}")
@@ -90,7 +91,7 @@ def check_file(browser, filename, strict=False, desktop_only=False):
     d["respValue"] = p.locator("#respRate").input_value()
     p.keyboard.press("Escape")
     d["respRestoreFocus"] = p.evaluate("document.activeElement.id")
-    p.locator('[data-panel="4"]').click()
+    click_control(p, '[data-panel="4"]')
     p.locator("#measures").click()
     d["measureDialog"] = ax(p, "#settings")
     shut(p)
@@ -126,7 +127,8 @@ def check_file(browser, filename, strict=False, desktop_only=False):
         p.keyboard.press("Shift+ArrowRight")
         d["keyboardOrbit"]=[p.evaluate("cameraState.yaw")-yaw,p.evaluate("state.clock")-clock]
         atlas(p)
-        p.locator("#contents button").nth(5).press("Enter")
+        chapter = p.locator('#contents [data-chapter="anatomyChapter"]')
+        (chapter if chapter.count() else p.locator("#contents button").nth(5)).press("Enter")
         p.locator("#pages>section:not([hidden]) .article[lang=en] .guidePractice summary").press("Enter")
         d["sameBeatPractice"]=[]
         for purpose, panel in (("wig",6),("pv",2)):
@@ -177,16 +179,22 @@ def check_file(browser, filename, strict=False, desktop_only=False):
                     values["manual"+bank]=widths(p)
                 p.locator("#autoMode").tap()
                 atlas(p)
-                p.locator("#contents button").last.tap()
+                picker=p.locator("#guideChapterPicker")
+                if picker.is_visible():
+                    picker.select_option("14")
+                    chapter=picker
+                else:
+                    p.locator("#contents button").last.tap()
+                    chapter=p.locator("#contents button[aria-pressed=true]")
                 values["atlas"]=widths(p)
-                values["chapterTabVisible"] = p.locator("#contents button[aria-pressed=true]").evaluate("(el)=>{const a=el.getBoundingClientRect(),b=el.parentElement.getBoundingClientRect();return a.left>=b.left-1&&a.right<=b.right+1}")
+                values["chapterTabVisible"] = chapter.evaluate("(el)=>{const a=el.getBoundingClientRect(),b=el.parentElement.getBoundingClientRect();return a.left>=b.left-1&&a.right<=b.right+1}")
                 shut(p)
                 m[str(width)+code]=values
         local.close()
     report["requests"] = dict(req)
     assert not report["errors"], report["errors"]
     assert not ({"http","https","ws","wss"} & set(req)), req
-    assert d["chaptersEn"] == d["chaptersZh"] == 14
+    assert d["chaptersEn"] == d["chaptersZh"] == 15
     assert d["echoPresets"] == 36 and d["echoScan"] == [924,652,0]
     assert d["tourInitial"] and d["tourReplay"] and not d["tourAfterReload"]
     assert d["tourFirstFocus"] == "wtNext" and d["tourExitFocus"] == d["atlasReturnFocus"] == "manual"

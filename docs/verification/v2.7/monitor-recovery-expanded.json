@@ -1,0 +1,682 @@
+{
+  "file": "monitor-first.html",
+  "browser": "159.0.4402.78",
+  "rows": [
+    {
+      "lang": "zh",
+      "mode": 0,
+      "first": {
+        "panel": 7,
+        "ion": true,
+        "pins": true,
+        "phase": 0.5665402799717061,
+        "samples": [
+          "le",
+          "re"
+        ],
+        "kinds": [
+          "endo",
+          "endo"
+        ],
+        "probes": [
+          17,
+          17
+        ],
+        "pairs": 7,
+        "metrics": 10,
+        "channels": [
+          [
+            "na",
+            "to",
+            "cal",
+            "kr",
+            "ks",
+            "k1"
+          ],
+          [
+            "na",
+            "to",
+            "cal",
+            "kr",
+            "ks",
+            "k1"
+          ]
+        ],
+        "units": "↑ 外向　↓ 内向 · 分行定标",
+        "gate": "点击查看门控详解，箭头表示群体通量 · 选择性滤器失活"
+      },
+      "allSites": [
+        "sa",
+        "av",
+        "ra",
+        "la",
+        "bridge",
+        "his",
+        "lb",
+        "rb",
+        "sp",
+        "lp",
+        "rp",
+        "sl",
+        "sr",
+        "le",
+        "lx",
+        "re",
+        "rx"
+      ],
+      "tissueKinds": [
+        "sinus",
+        "av",
+        "atr",
+        "his",
+        "bundle",
+        "pf",
+        "sept",
+        "endo",
+        "epi"
+      ],
+      "ec": true
+    },
+    {
+      "lang": "zh",
+      "mode": 1,
+      "first": {
+        "panel": 7,
+        "ion": true,
+        "pins": true,
+        "phase": 0.24615050478893785,
+        "samples": [
+          "sa",
+          "le"
+        ],
+        "kinds": [
+          "sinus",
+          "endo"
+        ],
+        "probes": [
+          17,
+          17
+        ],
+        "pairs": 7,
+        "metrics": 10,
+        "channels": [
+          [
+            "f",
+            "cat",
+            "cal",
+            "kr",
+            "ks",
+            "ach"
+          ],
+          [
+            "na",
+            "to",
+            "cal",
+            "kr",
+            "ks",
+            "k1"
+          ]
+        ],
+        "units": "↑ 外向　↓ 内向 · 分行定标　虚线 A · AT 对齐",
+        "gate": "点击查看门控详解，箭头表示群体通量 · 快速失活"
+      },
+      "allSites": [],
+      "tissueKinds": [],
+      "ec": true
+    },
+    {
+      "lang": "zh",
+      "mode": 2,
+      "first": {
+        "panel": 7,
+        "ion": true,
+        "pins": true,
+        "phase": 0.24615050478893785,
+        "samples": [
+          "sa",
+          "le"
+        ],
+        "kinds": [
+          "sinus",
+          "endo"
+        ],
+        "probes": [
+          17,
+          17
+        ],
+        "pairs": 7,
+        "metrics": 10,
+        "channels": [
+          [
+            "f",
+            "cat",
+            "cal",
+            "kr",
+            "ks",
+            "ach"
+          ],
+          [
+            "na",
+            "to",
+            "cal",
+            "kr",
+            "ks",
+            "k1"
+          ]
+        ],
+        "units": "↑ 外向　↓ 内向 · 分行定标　虚线 A · AT 对齐",
+        "gate": "点击查看门控详解，箭头表示群体通量 · 快速失活"
+      },
+      "allSites": [
+        "sa",
+        "av",
+        "ra",
+        "la",
+        "bridge",
+        "his",
+        "lb",
+        "rb",
+        "sp",
+        "lp",
+        "rp",
+        "sl",
+        "sr",
+        "le",
+        "lx",
+        "re",
+        "rx"
+      ],
+      "tissueKinds": [
+        "sinus",
+        "av",
+        "atr",
+        "his",
+        "bundle",
+        "pf",
+        "sept",
+        "endo",
+        "epi"
+      ],
+      "ec": true
+    },
+    {
+      "lang": "zh",
+      "mode": 3,
+      "first": {
+        "panel": 7,
+        "ion": true,
+        "pins": true,
+        "phase": 0.24615050478893785,
+        "samples": [
+          "sa",
+          "av"
+        ],
+        "kinds": [
+          "sinus",
+          "av"
+        ],
+        "probes": [
+          17,
+          17
+        ],
+        "pairs": 7,
+        "metrics": 10,
+        "channels": [
+          [
+            "f",
+            "cat",
+            "cal",
+            "kr",
+            "ks",
+            "ach"
+          ],
+          [
+            "f",
+            "cat",
+            "cal",
+            "kr",
+            "ks",
+            "ach"
+          ]
+        ],
+        "units": "↑ 外向　↓ 内向 · 分行定标",
+        "gate": "点击查看门控详解，箭头表示群体通量 · 超极化激活"
+      },
+      "allSites": [],
+      "tissueKinds": [],
+      "ec": true
+    },
+    {
+      "lang": "zh",
+      "mode": 4,
+      "first": {
+        "panel": 7,
+        "ion": true,
+        "pins": true,
+        "phase": 0.24615050478893785,
+        "samples": [
+          "sa",
+          "av"
+        ],
+        "kinds": [
+          "sinus",
+          "av"
+        ],
+        "probes": [
+          17,
+          17
+        ],
+        "pairs": 7,
+        "metrics": 10,
+        "channels": [
+          [
+            "f",
+            "cat",
+            "cal",
+            "kr",
+            "ks",
+            "ach"
+          ],
+          [
+            "f",
+            "cat",
+            "cal",
+            "kr",
+            "ks",
+            "ach"
+          ]
+        ],
+        "units": "↑ 外向　↓ 内向 · 分行定标",
+        "gate": "点击查看门控详解，箭头表示群体通量 · 超极化激活"
+      },
+      "allSites": [],
+      "tissueKinds": [],
+      "ec": true
+    },
+    {
+      "lang": "zh",
+      "mode": 5,
+      "first": {
+        "panel": 7,
+        "ion": true,
+        "pins": true,
+        "phase": 0.24615050478893785,
+        "samples": [
+          "sa",
+          "av"
+        ],
+        "kinds": [
+          "sinus",
+          "av"
+        ],
+        "probes": [
+          17,
+          17
+        ],
+        "pairs": 7,
+        "metrics": 10,
+        "channels": [
+          [
+            "f",
+            "cat",
+            "cal",
+            "kr",
+            "ks",
+            "ach"
+          ],
+          [
+            "f",
+            "cat",
+            "cal",
+            "kr",
+            "ks",
+            "ach"
+          ]
+        ],
+        "units": "↑ 外向　↓ 内向 · 分行定标",
+        "gate": "点击查看门控详解，箭头表示群体通量 · 超极化激活"
+      },
+      "allSites": [],
+      "tissueKinds": [],
+      "ec": true
+    },
+    {
+      "lang": "en",
+      "mode": 0,
+      "first": {
+        "panel": 7,
+        "ion": true,
+        "pins": true,
+        "phase": 0.5665402799717061,
+        "samples": [
+          "le",
+          "re"
+        ],
+        "kinds": [
+          "endo",
+          "endo"
+        ],
+        "probes": [
+          17,
+          17
+        ],
+        "pairs": 7,
+        "metrics": 10,
+        "channels": [
+          [
+            "na",
+            "to",
+            "cal",
+            "kr",
+            "ks",
+            "k1"
+          ],
+          [
+            "na",
+            "to",
+            "cal",
+            "kr",
+            "ks",
+            "k1"
+          ]
+        ],
+        "units": "↑ Out  ↓ In · row scales",
+        "gate": "Review gating and population flux · Filter inactivation"
+      },
+      "allSites": [
+        "sa",
+        "av",
+        "ra",
+        "la",
+        "bridge",
+        "his",
+        "lb",
+        "rb",
+        "sp",
+        "lp",
+        "rp",
+        "sl",
+        "sr",
+        "le",
+        "lx",
+        "re",
+        "rx"
+      ],
+      "tissueKinds": [
+        "sinus",
+        "av",
+        "atr",
+        "his",
+        "bundle",
+        "pf",
+        "sept",
+        "endo",
+        "epi"
+      ],
+      "ec": true
+    },
+    {
+      "lang": "en",
+      "mode": 1,
+      "first": {
+        "panel": 7,
+        "ion": true,
+        "pins": true,
+        "phase": 0.24615050478893785,
+        "samples": [
+          "sa",
+          "le"
+        ],
+        "kinds": [
+          "sinus",
+          "endo"
+        ],
+        "probes": [
+          17,
+          17
+        ],
+        "pairs": 7,
+        "metrics": 10,
+        "channels": [
+          [
+            "f",
+            "cat",
+            "cal",
+            "kr",
+            "ks",
+            "ach"
+          ],
+          [
+            "na",
+            "to",
+            "cal",
+            "kr",
+            "ks",
+            "k1"
+          ]
+        ],
+        "units": "↑ Out  ↓ In · row scales   Dashed A · AT aligned",
+        "gate": "Review gating and population flux · Fast inactivation"
+      },
+      "allSites": [],
+      "tissueKinds": [],
+      "ec": true
+    },
+    {
+      "lang": "en",
+      "mode": 2,
+      "first": {
+        "panel": 7,
+        "ion": true,
+        "pins": true,
+        "phase": 0.24615050478893785,
+        "samples": [
+          "sa",
+          "le"
+        ],
+        "kinds": [
+          "sinus",
+          "endo"
+        ],
+        "probes": [
+          17,
+          17
+        ],
+        "pairs": 7,
+        "metrics": 10,
+        "channels": [
+          [
+            "f",
+            "cat",
+            "cal",
+            "kr",
+            "ks",
+            "ach"
+          ],
+          [
+            "na",
+            "to",
+            "cal",
+            "kr",
+            "ks",
+            "k1"
+          ]
+        ],
+        "units": "↑ Out  ↓ In · row scales   Dashed A · AT aligned",
+        "gate": "Review gating and population flux · Fast inactivation"
+      },
+      "allSites": [
+        "sa",
+        "av",
+        "ra",
+        "la",
+        "bridge",
+        "his",
+        "lb",
+        "rb",
+        "sp",
+        "lp",
+        "rp",
+        "sl",
+        "sr",
+        "le",
+        "lx",
+        "re",
+        "rx"
+      ],
+      "tissueKinds": [
+        "sinus",
+        "av",
+        "atr",
+        "his",
+        "bundle",
+        "pf",
+        "sept",
+        "endo",
+        "epi"
+      ],
+      "ec": true
+    },
+    {
+      "lang": "en",
+      "mode": 3,
+      "first": {
+        "panel": 7,
+        "ion": true,
+        "pins": true,
+        "phase": 0.24615050478893785,
+        "samples": [
+          "sa",
+          "av"
+        ],
+        "kinds": [
+          "sinus",
+          "av"
+        ],
+        "probes": [
+          17,
+          17
+        ],
+        "pairs": 7,
+        "metrics": 10,
+        "channels": [
+          [
+            "f",
+            "cat",
+            "cal",
+            "kr",
+            "ks",
+            "ach"
+          ],
+          [
+            "f",
+            "cat",
+            "cal",
+            "kr",
+            "ks",
+            "ach"
+          ]
+        ],
+        "units": "↑ Out  ↓ In · row scales",
+        "gate": "Review gating and population flux · Hyperpolarization gating"
+      },
+      "allSites": [],
+      "tissueKinds": [],
+      "ec": true
+    },
+    {
+      "lang": "en",
+      "mode": 4,
+      "first": {
+        "panel": 7,
+        "ion": true,
+        "pins": true,
+        "phase": 0.24615050478893785,
+        "samples": [
+          "sa",
+          "av"
+        ],
+        "kinds": [
+          "sinus",
+          "av"
+        ],
+        "probes": [
+          17,
+          17
+        ],
+        "pairs": 7,
+        "metrics": 10,
+        "channels": [
+          [
+            "f",
+            "cat",
+            "cal",
+            "kr",
+            "ks",
+            "ach"
+          ],
+          [
+            "f",
+            "cat",
+            "cal",
+            "kr",
+            "ks",
+            "ach"
+          ]
+        ],
+        "units": "↑ Out  ↓ In · row scales",
+        "gate": "Review gating and population flux · Hyperpolarization gating"
+      },
+      "allSites": [],
+      "tissueKinds": [],
+      "ec": true
+    },
+    {
+      "lang": "en",
+      "mode": 5,
+      "first": {
+        "panel": 7,
+        "ion": true,
+        "pins": true,
+        "phase": 0.24615050478893785,
+        "samples": [
+          "sa",
+          "av"
+        ],
+        "kinds": [
+          "sinus",
+          "av"
+        ],
+        "probes": [
+          17,
+          17
+        ],
+        "pairs": 7,
+        "metrics": 10,
+        "channels": [
+          [
+            "f",
+            "cat",
+            "cal",
+            "kr",
+            "ks",
+            "ach"
+          ],
+          [
+            "f",
+            "cat",
+            "cal",
+            "kr",
+            "ks",
+            "ach"
+          ]
+        ],
+        "units": "↑ Out  ↓ In · row scales",
+        "gate": "Review gating and population flux · Hyperpolarization gating"
+      },
+      "allSites": [],
+      "tissueKinds": [],
+      "ec": true
+    }
+  ]
+}

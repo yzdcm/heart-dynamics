@@ -1,0 +1,531 @@
+{
+  "htmlSHA256": "f266bf3d9a8a8803f79950c23b8a50ec0e2ec6db90c66e71c785c68f23eb4d0d",
+  "browser": "159.0.4402.78",
+  "preset": "Default adult neutral rest, no drug at start; default ventilation and closed loop",
+  "units": "model U/min pump; U/L* exogenous Cp, Ce",
+  "input": "constant pump; target Cp∞ 1 U/L*, not a human dose",
+  "rows": [
+    {
+      "id": "ne",
+      "t": 0,
+      "sec": 32.907277921419386,
+      "cp": 0,
+      "ce": 0,
+      "rate": 0.4036183116614589,
+      "occAlpha1": 0,
+      "display": {
+        "cp": "0",
+        "ce": "0",
+        "clock": "t 0.0 s",
+        "setting": "目标 Cp∞ 1.0 U/L*",
+        "pump": "0.404 U/min",
+        "start": "调速",
+        "skip": "直达平台",
+        "pred": "虚线为预测"
+      },
+      "actors": 1,
+      "atLimit": false,
+      "paused": true,
+      "audioEnabled": false
+    },
+    {
+      "id": "ne",
+      "t": 10.528148974427758,
+      "sec": 43.435426895847144,
+      "cp": 0.06515805031341167,
+      "ce": 0.02806630637257007,
+      "rate": 0.4036183116614589,
+      "occAlpha1": 0.0243619411850563,
+      "display": {
+        "cp": "0.0652",
+        "ce": "0.0281",
+        "clock": "t 10.5 s",
+        "setting": "目标 Cp∞ 1.0 U/L*",
+        "pump": "0.404 U/min",
+        "start": "调速",
+        "skip": "直达平台",
+        "pred": "虚线为预测"
+      },
+      "actors": 1,
+      "atLimit": false,
+      "paused": true,
+      "audioEnabled": false
+    },
+    {
+      "id": "ne",
+      "t": 21.122284428271342,
+      "sec": 54.02956234969073,
+      "cp": 0.12166007228287075,
+      "ce": 0.0785953846187149,
+      "rate": 0.4036183116614589,
+      "occAlpha1": 0.06637840563556771,
+      "display": {
+        "cp": "0.12",
+        "ce": "0.0786",
+        "clock": "t 21.1 s",
+        "setting": "目标 Cp∞ 1.0 U/L*",
+        "pump": "0.404 U/min",
+        "start": "调速",
+        "skip": "直达平台",
+        "pred": "虚线为预测"
+      },
+      "actors": 1,
+      "atLimit": false,
+      "paused": true,
+      "audioEnabled": false
+    },
+    {
+      "id": "ne",
+      "t": 31.162872143698586,
+      "sec": 64.07015006511797,
+      "cp": 0.1691815816596103,
+      "ce": 0.1278338394215941,
+      "rate": 0.4036183116614589,
+      "occAlpha1": 0.10354823711595379,
+      "display": {
+        "cp": "0.17",
+        "ce": "0.13",
+        "clock": "t 31.2 s",
+        "setting": "目标 Cp∞ 1.0 U/L*",
+        "pump": "0.404 U/min",
+        "start": "调速",
+        "skip": "直达平台",
+        "pred": "虚线为预测"
+      },
+      "actors": 1,
+      "atLimit": false,
+      "paused": true,
+      "audioEnabled": false
+    },
+    {
+      "id": "ne",
+      "t": 41.21236150544643,
+      "sec": 74.11963942686582,
+      "cp": 0.21235292515864262,
+      "ce": 0.174077724670203,
+      "rate": 0.4036183116614589,
+      "occAlpha1": 0.13664645318251983,
+      "display": {
+        "cp": "0.21",
+        "ce": "0.17",
+        "clock": "t 41.2 s",
+        "setting": "目标 Cp∞ 1.0 U/L*",
+        "pump": "0.404 U/min",
+        "start": "调速",
+        "skip": "直达平台",
+        "pred": "虚线为预测"
+      },
+      "actors": 1,
+      "atLimit": false,
+      "paused": true,
+      "audioEnabled": false
+    },
+    {
+      "id": "ne",
+      "t": 51.36120018319914,
+      "sec": 84.26847810461852,
+      "cp": 0.25247366618305556,
+      "ce": 0.21717271334100485,
+      "rate": 0.4036183116614589,
+      "occAlpha1": 0.16647012044800494,
+      "display": {
+        "cp": "0.25",
+        "ce": "0.22",
+        "clock": "t 51.4 s",
+        "setting": "目标 Cp∞ 1.0 U/L*",
+        "pump": "0.404 U/min",
+        "start": "调速",
+        "skip": "直达平台",
+        "pred": "虚线为预测"
+      },
+      "actors": 1,
+      "atLimit": false,
+      "paused": true,
+      "audioEnabled": false
+    },
+    {
+      "id": "ne",
+      "t": 61.61495149145748,
+      "sec": 94.52222941287687,
+      "cp": 0.29014064137323753,
+      "ce": 0.2574183740940288,
+      "rate": 0.4036183116614589,
+      "occAlpha1": 0.19057475191690731,
+      "display": {
+        "cp": "0.29",
+        "ce": "0.26",
+        "clock": "t 1:01",
+        "setting": "目标 Cp∞ 1.0 U/L*",
+        "pump": "0.404 U/min",
+        "start": "调速",
+        "skip": "直达平台",
+        "pred": "虚线为预测"
+      },
+      "actors": 1,
+      "atLimit": false,
+      "paused": true,
+      "audioEnabled": false
+    }
+  ],
+  "preview": {
+    "id": "ne",
+    "t": 0,
+    "sec": 32.13804715218862,
+    "cp": 0,
+    "ce": 0,
+    "rate": 0,
+    "occAlpha1": 0,
+    "display": {
+      "cp": "0",
+      "ce": "0",
+      "clock": "静脉给药",
+      "setting": "目标 Cp∞ 1.0 U/L*",
+      "pump": "0.404 U/min",
+      "start": "开泵",
+      "skip": "直达平衡态",
+      "pred": "虚线为预演"
+    },
+    "actors": 0,
+    "atLimit": false,
+    "paused": true,
+    "audioEnabled": false
+  },
+  "worker": {
+    "count": 18,
+    "maxAbsoluteWorkerVsPageDifference": 0,
+    "first": {
+      "t": 0.779220779220779,
+      "cp": 0.0052071240880522535,
+      "ce": 0.0002279882696433616,
+      "occAlpha1_at_beat_start": 0
+    },
+    "last": {
+      "t": 13.550485734874854,
+      "cp": 0.08206959772285036,
+      "ce": 0.04165163181817631,
+      "occAlpha1_at_beat_start": 0.0330288630354454
+    }
+  },
+  "parameters": {
+    "ka": 0.04332169878499658,
+    "kb": 0.004813522087221842,
+    "ke": 0.11552453009332421,
+    "f": 0.32,
+    "k10": 0.006726971861024315,
+    "k12": 0.010409166769485445,
+    "k21": 0.03099908224170866,
+    "cl": 0.4036183116614589
+  },
+  "rk4": {
+    "maxCpDiff": 1.0547118733938987e-15,
+    "maxCeDiff": 6.081940506774686e-15,
+    "stepSecondsAtMost": 0.02
+  },
+  "exactIllustration": [
+    {
+      "timeSeconds": 0,
+      "centralPlasma": 0,
+      "effectSite": 0,
+      "peripheralAmountModelU": 0
+    },
+    {
+      "timeSeconds": 1,
+      "centralPlasma": 0.006670018445498684,
+      "effectSite": 0.00037188703430860955,
+      "peripheralAmountModelU": 0.00003445542919395856
+    },
+    {
+      "timeSeconds": 10,
+      "centralPlasma": 0.06212975287841878,
+      "effectSite": 0.02582689199559237,
+      "peripheralAmountModelU": 0.002995895890592064
+    },
+    {
+      "timeSeconds": 60,
+      "centralPlasma": 0.28437829230703454,
+      "effectSite": 0.25127842897673847,
+      "peripheralAmountModelU": 0.05590658676100286
+    },
+    {
+      "timeSeconds": 300,
+      "centralPlasma": 0.775756455863755,
+      "effectSite": 0.7660066738294729,
+      "peripheralAmountModelU": 0.246649363465616
+    },
+    {
+      "timeSeconds": 600,
+      "centralPlasma": 0.9470855963213772,
+      "effectSite": 0.9447849700743388,
+      "peripheralAmountModelU": 0.31475521717926486
+    },
+    {
+      "timeSeconds": 1800,
+      "centralPlasma": 0.9998359445701889,
+      "effectSite": 0.9998288117254154,
+      "peripheralAmountModelU": 0.3357242997126362
+    }
+  ],
+  "stop": {
+    "id": "ne",
+    "t": 61.61495149145748,
+    "sec": 94.52222941287687,
+    "cp": 0.29014064137323753,
+    "ce": 0.2574183740940288,
+    "rate": 0,
+    "occAlpha1": 0.19057475191690731,
+    "display": {
+      "cp": "0.29",
+      "ce": "0.26",
+      "clock": "t 1:01",
+      "setting": "目标 Cp∞ 1.0 U/L*",
+      "pump": "0.404 U/min",
+      "start": "开泵",
+      "skip": "洗脱至稳态",
+      "pred": "虚线为预测"
+    },
+    "actors": 1,
+    "atLimit": false,
+    "paused": true,
+    "audioEnabled": false
+  },
+  "afterStop": {
+    "id": "ne",
+    "t": 71.80527600082041,
+    "sec": 104.7125539222398,
+    "cp": 0.2619606010895974,
+    "ce": 0.26800139199985645,
+    "rate": 0,
+    "occAlpha1": 0.19827034956105208,
+    "display": {
+      "cp": "0.26",
+      "ce": "0.27",
+      "clock": "t 1:11",
+      "setting": "目标 Cp∞ 1.0 U/L*",
+      "pump": "0.404 U/min",
+      "start": "开泵",
+      "skip": "洗脱至稳态",
+      "pred": "虚线为预测"
+    },
+    "actors": 1,
+    "atLimit": false,
+    "paused": true,
+    "audioEnabled": false
+  },
+  "restart": {
+    "id": "ne",
+    "t": 71.80527600082041,
+    "sec": 104.7125539222398,
+    "cp": 0.2619606010895974,
+    "ce": 0.26800139199985645,
+    "rate": 0.4036183116614589,
+    "occAlpha1": 0.19827034956105208,
+    "display": {
+      "cp": "0.26",
+      "ce": "0.27",
+      "clock": "t 1:11",
+      "setting": "目标 Cp∞ 1.0 U/L*",
+      "pump": "0.404 U/min",
+      "start": "调速",
+      "skip": "直达平台",
+      "pred": "虚线为预测"
+    },
+    "actors": 1,
+    "atLimit": false,
+    "paused": true,
+    "audioEnabled": false
+  },
+  "rateChange": {
+    "oldRate": 0.4036183116614589,
+    "pendingRate": 0.4036183116614589,
+    "appliedRate": 0.20180915583072945,
+    "restoredRate": 0.4036183116614589,
+    "pendingLabel": "目标 Cp∞ 0.5 U/L*",
+    "cpUnchangedAtApplication": 0.2619606010895974,
+    "ceUnchangedAtApplication": 0.26800139199985645
+  },
+  "shortcut": {
+    "id": "ne",
+    "t": 31.027947949475333,
+    "sec": 135.74050187171514,
+    "cp": 1.0000000000000002,
+    "ce": 1.0000000000000002,
+    "rate": 0.4036183116614589,
+    "occAlpha1": 0.4877505380560751,
+    "display": {
+      "cp": "1.00",
+      "ce": "1.00",
+      "clock": "平台后 +31.0 s",
+      "setting": "目标 Cp∞ 1.0 U/L*",
+      "pump": "0.404 U/min",
+      "start": "调速",
+      "skip": "直达平台",
+      "pred": "虚线为预测"
+    },
+    "actors": 1,
+    "atLimit": true,
+    "paused": true,
+    "audioEnabled": false
+  },
+  "singleInjection": {
+    "id": "ne",
+    "t": 0,
+    "sec": 135.74050187171514,
+    "cp": 1,
+    "ce": 0,
+    "rate": 0,
+    "occAlpha1": 0,
+    "display": {
+      "cp": "1.00",
+      "ce": "0",
+      "clock": "t 0.0 s",
+      "setting": "教学单位",
+      "pump": "1.0 U",
+      "start": "注射",
+      "skip": "洗脱至稳态",
+      "pred": "虚线为预测"
+    },
+    "actors": 1,
+    "atLimit": false,
+    "paused": true,
+    "audioEnabled": false
+  },
+  "allTwelve": [
+    {
+      "id": "epi",
+      "startCp": 0,
+      "startCe": 0,
+      "oneCp": 0.005945942870371243,
+      "oneCe": 0.00025099705867903666,
+      "tenCp": 0.055388851846856664,
+      "tenCe": 0.018751546808243758,
+      "limitCp": 1,
+      "limitCe": 1
+    },
+    {
+      "id": "ne",
+      "startCp": 0,
+      "startCe": 0,
+      "oneCp": 0.006670018445498707,
+      "oneCe": 0.0003718870343067948,
+      "tenCp": 0.062129752878418924,
+      "tenCe": 0.02582689199558641,
+      "limitCp": 1.0000000000000002,
+      "limitCe": 1.0000000000000002
+    },
+    {
+      "id": "iso",
+      "startCp": 0,
+      "startCe": 0,
+      "oneCp": 0.009020821877893027,
+      "oneCe": 0.0005993853898465934,
+      "tenCp": 0.08271705312301941,
+      "tenCe": 0.03891455972664126,
+      "limitCp": 0.9999999999999999,
+      "limitCe": 0.9999999999999999
+    },
+    {
+      "id": "phe",
+      "startCp": 0,
+      "startCe": 0,
+      "oneCp": 0.003731793892359059,
+      "oneCe": 0.0001403293088087093,
+      "tenCp": 0.03564338554845789,
+      "tenCe": 0.01094836083311057,
+      "limitCp": 1,
+      "limitCe": 1
+    },
+    {
+      "id": "atr",
+      "startCp": 0,
+      "startCe": 0,
+      "oneCp": 0.0002729718379691354,
+      "oneCe": 0.000002848099237628271,
+      "tenCp": 0.0026975041726862714,
+      "tenCe": 0.0002655864864679891,
+      "limitCp": 1,
+      "limitCe": 1
+    },
+    {
+      "id": "pro",
+      "startCp": 0,
+      "startCe": 0,
+      "oneCp": 0.00024253713054174508,
+      "oneCe": 0.0000017800803234109541,
+      "tenCp": 0.0024109187037354984,
+      "tenCe": 0.0001697183682873027,
+      "limitCp": 1,
+      "limitCe": 1
+    },
+    {
+      "id": "met",
+      "startCp": 0,
+      "startCe": 0,
+      "oneCp": 0.00017462197190941386,
+      "oneCe": 0.0000013383790742164947,
+      "tenCp": 0.001732787696504097,
+      "tenCe": 0.00012721073084071,
+      "limitCp": 1.0000000000000002,
+      "limitCe": 1.0000000000000002
+    },
+    {
+      "id": "esm",
+      "startCp": 0,
+      "startCe": 0,
+      "oneCp": 0.003753805592961623,
+      "oneCe": 0.00014117660718866026,
+      "tenCp": 0.035695555541475577,
+      "tenCe": 0.010981309426703167,
+      "limitCp": 1,
+      "limitCe": 1
+    },
+    {
+      "id": "car",
+      "startCp": 0,
+      "startCe": 0,
+      "oneCp": 0.00011687947382964248,
+      "oneCe": 7.335628041237746e-7,
+      "tenCp": 0.0011623623093732702,
+      "tenCe": 0.00007040270846563057,
+      "limitCp": 1,
+      "limitCe": 1
+    },
+    {
+      "id": "pin",
+      "startCp": 0,
+      "startCe": 0,
+      "oneCp": 0.0001630335239462613,
+      "oneCe": 0.000001404844998189464,
+      "tenCp": 0.0016181242682704114,
+      "tenCe": 0.00013279901972224062,
+      "limitCp": 1.0000000000000002,
+      "limitCe": 1.0000000000000002
+    },
+    {
+      "id": "ace",
+      "startCp": 0,
+      "startCe": 0,
+      "oneCp": 0.00012166192825577987,
+      "oneCe": 8.743899877813183e-7,
+      "tenCp": 0.0012102657318166787,
+      "tenCe": 0.00008348370720601128,
+      "limitCp": 1,
+      "limitCe": 1
+    },
+    {
+      "id": "ici",
+      "startCp": 0,
+      "startCe": 0,
+      "oneCp": 0.0011085072450025824,
+      "oneCe": 0.000019002042204552955,
+      "tenCp": 0.010881411275043523,
+      "tenCe": 0.0016963473822547703,
+      "limitCp": 1,
+      "limitCe": 1
+    }
+  ],
+  "pageErrors": [],
+  "requestProtocols": [
+    "file:",
+    "blob:"
+  ]
+}

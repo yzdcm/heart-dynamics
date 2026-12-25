@@ -1,0 +1,78 @@
+#soundBox{width:min(342px,94vw)}
+#soundBox .soundrow span b{margin-inline-start:3px}
+#s3Lab{padding:10px 0;border-block:1px solid #304653;margin:5px 0 10px;font-size:12px}
+.s3Top,.s3Top>div{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#s3Lab button{border-radius:5px;padding:4px 7px;font-size:11px;line-height:1.5;border:1px solid #34495e;background:#142335;color:#bbccdc}
+#s3Lab button[aria-pressed=true]{color:#8df0d7;background:#19423c;border-color:#3a7466}
+#s3Lab button:hover{border-color:#73d5c0}
+#s3Desc{margin-top:7px}
+#s3Lab #s3Reading{font-size:12px;color:#f1ca8b}
+#s3Lab #s3Reading.present{color:#81f2d7;font-variant-numeric:tabular-nums}
+#s3Lab #s3Jump{background:none;border:0;color:#89cff6}
+#s3Flow,#s3Lab #s3About{font-size:11px;color:#aac1d4;line-height:1.5;margin:3px 0 0}
+#s3Lab #s3Flow{color:#c9deef}
+@media(max-width:420px){#s3Lab .s3Top{flex-wrap:wrap}#soundBox{max-width:calc(100vw - 22px)}}
+
+
+#ecToggle,#ecLab button,#ecCurrent{font:inherit;font-size:12px;line-height:1.35;white-space:nowrap;border-radius:6px;background:#16293c;border:1px solid #35485d;padding:5px 9px;color:#c5dbef}
+#ecToggle{border-color:#625038;background:#302a24;color:#ffcd87;padding:5px 8px}
+#ecToggle:hover,#ecLab button:hover{border-color:#6edeca}
+#ecToggle[aria-pressed=true],#ecLab button[aria-pressed=true]{color:#a4f2da;background:#194439;border-color:#376d65}
+#monitor.isEC :is(.single,.stageInfo,#axisRead,#prRead){display:none!important}
+#monitor.isEC .panelnav{margin-bottom:6px}
+#monitor.isEC .pcgBar{margin:0 0 5px}
+#monitor .rightTools{gap:6px}
+#ecLab{font-size:12px;color:#c4d7e9;font-variant-numeric:tabular-nums;gap:6px;padding:0 0 6px;overflow:auto;scrollbar-width:thin}
+.ecRow,#ecTabs{display:flex;align-items:center;gap:5px;min-width:0;justify-content:space-between}
+#ecLab .ecRow{flex-shrink:0}
+#ecTabs{gap:3px}
+#ecLab #ecGuide{padding:3px 1px;background:none;border:0;color:#93cfed}
+#ecLab .ecSummary{display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:#0a1722;border-radius:8px}
+#ecLab .ecSummary button{display:flex;flex-direction:column;align-items:center;background:none;padding:4px 0;border-color:transparent;gap:0;min-width:0}
+#ecLab .ecSummary button+button{box-shadow:-1px 0 #243445}
+#ecLab .ecSummary button:hover{background:#203348}
+#ecLab .ecSummary button:disabled{cursor:default;background:none;opacity:.7}
+#ecLab .ecSummary button:disabled b{color:#9cb0c2}
+.ecSummary button small,.ecSummary button span{font-size:10px;color:#98b3c9}
+.ecSummary button b{font-size:clamp(14px,3.7cqw,19px);font-weight:600;color:#d0bbfc}
+.ecSummary button:nth-child(2) b{color:#ffbd73}.ecSummary button:nth-child(3) b{color:#fca9bc}.ecSummary button:nth-child(5) b{color:#9bd3ff}
+.ecPlot,.ecSchema{position:relative;border-radius:7px;overflow:hidden;flex:1 0 214px}
+.ecSchema{flex:0 0 clamp(57px,8vh,89px)}
+.ecSchema canvas,.ecPlot canvas{position:absolute;inset:0;width:100%;height:100%}
+#ecReadout{cursor:crosshair;touch-action:none;outline-offset:-2px}
+#ecLab .ecActions{color:#adbfd2;font-size:11.5px;gap:6px;min-height:20px}
+#ecLab #ecPoint{margin-left:auto;font-size:11.5px;color:#8ae0ce;white-space:nowrap}
+#ecLab #ecCurrent{min-width:0;flex:1;background:#0d1c2b;border-color:#435679;padding:4px 6px}
+#ecLab #ecZoom{padding:3px 6px;font-size:11px}
+#ecLab #ecNote{font-size:11.5px;line-height:1.4;color:#aec5d7;padding:0 3px;min-height:32px;flex-shrink:0}
+#ecChapter .ecFormula{padding:10px 14px;border-radius:8px;background:#0b1c2c;color:#91e5d1;font-family:Consolas,monospace;overflow-wrap:anywhere}
+@container(max-width:560px){#monitor:not(.rxOn) #prRead{display:none}}
+@container(max-width:474px){
+ #monitor.hasAP #sync,#monitor.isEC #sync,#monitor.isWig #sync{display:none}
+ #monitor .sectionTitle svg{display:none}
+ #monitor .sectionTitle h2{font-size:14px}
+ #monitor .rightTools{gap:4px}
+ #monitor #ecToggle,#monitor #wigToggle,#monitor #apToggle{font-size:11px;padding:4px 6px}
+ #ecLab button,#ecCurrent{font-size:11px;padding:4px 6px}
+}
+@container(max-width:375px){
+ #monitor #sync{display:none}
+ #monitor :is(#ecToggle,#wigToggle,#apToggle){font-size:10px;padding:4px}
+ #monitor .sectionTitle h2{font-size:12px}
+ #ecLab .ecActions,#ecLab #ecNote{font-size:10.5px}
+ #ecLab button{padding-inline:4px}
+}
+@media(min-width:931px) and (max-height:850px){
+ #ecLab{gap:3px}
+ #ecLab .ecSummary button{flex-direction:row;flex-wrap:wrap;justify-content:center;column-gap:3px;padding:2px 0}
+ #ecLab .ecSummary small{width:100%;text-align:center}
+ #ecLab .ecSummary button b{font-size:14px}
+ #ecLab .ecSchema{flex-basis:50px}
+ #ecLab .ecPlot{flex-basis:190px}
+ #ecLab #ecNote{font-size:10.5px;min-height:28px}
+ #ecLab .ecRow button,#ecCurrent{padding-block:3px}
+ #monitor.isEC>header{height:37px}
+ #monitor.isEC .panelnav button{height:24px}
+ #monitor.isEC .panelnav{margin-bottom:4px}
+}
+

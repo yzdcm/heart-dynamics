@@ -1,7 +1,8 @@
 """Exercise real controls on a file:// build, offline. No injected product hooks."""
+from monitor_controls import click_control
 from play_rx import *
 def click(s):
-    p.locator(s if s.startswith(('.','[')) else '#'+s).click(timeout=16000)
+    click_control(p, s if s.startswith(('.','[')) else '#'+s, timeout=16000)
 def stateof(k):
     return p.evaluate(k)
 def choose(id,val):
@@ -23,8 +24,8 @@ def run():
     p.set_default_timeout(25000)
     if stateof('state.run'):click('play')
     check("tm.baseHr===80 && bodySim.auto && bodySim.vent && !bodySim.rxSession && state.mode===0")
-    click('rxOpen');check("rxShown() && $('rxDrug').options.length===6 && $('rxGive').disabled===false")
-    click('rxHelp');check("$('help').open && !$('rxChapter').hidden && $('contents').children.length===14")
+    click('rxOpen');check("rxShown() && $('rxDrug').options.length===12 && $('rxGive').disabled===false")
+    click('rxHelp');check("$('help').open && !$('rxChapter').hidden && $('contents').querySelectorAll('button').length===15 && !!$('ecChapter')")
     shot('guide','#help');p.keyboard.press('Escape')
     check("rxUI.level===.5")
     level(1);click('rxGive')

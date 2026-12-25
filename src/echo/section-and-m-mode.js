@@ -625,6 +625,20 @@ function projectedAxis(a,b,p){
  direction.copy(b).sub(a).normalize();ray.copy(beam.o).sub(p).normalize();
  return clamp(direction.dot(ray),-1,1)
 }
+// Finite aperture matches the drawn sample gate in scan pixels. A mixed
+// shadow/clear sample volume is not a valid velocity measurement. Nine points
+// are a conservative teaching approximation, not an RF aperture model.
+function acousticGateQuality(x,y,halfDepth,halfWidth){
+ if(!acousticWindow.enabled)return 1;
+ const r=Math.hypot(x,y);if(!r)return 0;
+ const a=x/r,b=y/r;
+ let q=1;
+ for(const j of [-halfDepth,0,halfDepth])for(const i of [-halfWidth,0,halfWidth]){
+   q=Math.min(q,acousticQuality(x+j*a+i*b,y+j*b-i*a));
+   if(!q)return 0
+ }
+ return q
+}
 function gateAt(i,shape=shapeU.value,tone=toneU.value){
  const {track,j,k}=pwStations[i],val=valves[[3,2,0,1][i]];
  const bound=track.bound??=bindFlowPoints(track);
@@ -635,21 +649,26 @@ function gateAt(i,shape=shapeU.value,tone=toneU.value){
  const x=local.dot(beam.u)*beam.scale,y=local.dot(beam.d)*beam.scale,n=local.dot(beam.n);
  const cos=projectedAxis(a,b,p);
  const valid=Math.abs(n)<val.r*.82&&inSector(x,y,5)&&Math.abs(cos)>.17;
- return {point:valid?[x,y]:null,cos}
+ const point=valid?[x,y]:null;
+ // Geometric availability stays separate from acoustic availability so a user
+ // may deliberately select a shadowed gate and move the probe to recover it.
+ return acousticWindow.enabled?{point,cos,quality:point?acousticGateQuality(x,y,6,10):0}:{point,cos}
 }
 // Use the same source volumes and activation as frame()/updatePose() for
 // every sample. Never reuse the current cursor's angle for an entire sweep.
 function recordedGate(m,i,gate){
  const d=m.data,u=m.tension;
- const shape={x:clamp((137-d.vrv[i])/77,-.26,1.26),y:clamp((134-d.vlv[i])/78,-.26,1.26),
-    z:.74*u[0][i]+.26*clamp((55-d.vra[i])/28,-.42,1.4),
-    w:.74*u[1][i]+.26*clamp((59-d.vla[i])/30,-.42,1.4)};
+ const kV=populationExample(m.adultVariant)?.volume??1;
+ const shape={x:clamp((137-d.vrv[i]/kV)/77,-.26,1.26),y:clamp((134-d.vlv[i]/kV)/78,-.26,1.26),
+    z:.74*u[0][i]+.26*clamp((55-d.vra[i]/kV)/28,-.42,1.4),
+    w:.74*u[1][i]+.26*clamp((59-d.vla[i]/kV)/30,-.42,1.4)};
  return gateAt(gate,shape,{x:u[3][i],y:u[2][i]})
 }
 function sampleProbes(){
  const gates=pwStations.map((_,i)=>gateAt(i));
  us.points=gates.map(g=>g.point);us.cosines=gates.map(g=>g.cos);
  us.gatePoint=us.points[us.gate];us.projection=us.cosines[us.gate];
+ us.gateQuality=acousticWindow.enabled?gates[us.gate].quality:1;
 
  const key=us.points.map(x=>+!!x).join('')+us.gate+us.wave+beam.custom+us.slice;
  if(beam.lastGates!==key){
@@ -669,13 +688,16 @@ function venousSignal(f,type){
 function flowSection(f,g){
  if(!us.color)return false;
  let hasJet=false;
+ const limit=colorNyquistLimit();
  // Slice the flow tubes, projecting each tangent on the local diverging ray.
  // A transverse component alone does not give a signed Doppler signal.
  for(const track of flowTracks){
     const {route,type,opt,line3}=track;
     const fill=route==='fill',venous=route==='return';
     const gate=fill?(type?1:2):(type?0:3),flowId=probeKeys[gate];
-    const speed=venous?venousSignal(f,type):clamp(f.p[flowId]/(sampleArea(gate)*90));
+     // No calibrated area for venous and distal branch displays.
+     if(limit&&(venous||!(opt.left||opt.right)))continue;
+     const speed=venous?venousSignal(f,type):limit?f.p[flowId]/sampleArea(gate):clamp(f.p[flowId]/(sampleArea(gate)*90));
     if(!speed)continue;
     const width=fill?.303:venous?.148:(opt.left||opt.right) ? .223 : .16;
     const bound=track.bound??=bindFlowPoints(track),{a,b,local}=pulseVectors;
@@ -685,8 +707,8 @@ function flowSection(f,g){
       local.copy(p).sub(beam.o);
       const x=local.dot(beam.u)*beam.scale,y=local.dot(beam.d)*beam.scale,n=local.dot(beam.n),d=Math.abs(n);
       if(prev&&d<width&&inSector(x,y)){
-        const ax=projectedAxis(prev,p,p)*Math.sign(speed);
-        const amp=clamp(Math.abs(speed*ax)*1.35),sz=Math.sqrt(width*width-n*n)*beam.scale*(.44+.56*range(Math.min(i,64-i),0,16));
+        const ax=limit?foldDoppler(speed*projectedAxis(prev,p,p),limit):projectedAxis(prev,p,p)*Math.sign(speed);
+        const amp=limit?Math.abs(ax)/limit:clamp(Math.abs(speed*ax)*1.35),sz=Math.sqrt(width*width-n*n)*beam.scale*(.44+.56*range(Math.min(i,64-i),0,16));
         if(amp>.045&&sz>.35){
           const opacity=Math.round(amp*255);
           g.fillStyle=ax>0?'rgb('+opacity+',0,0)':'rgb(0,0,'+opacity+')';
@@ -765,7 +787,7 @@ function paintColorMask(f){
  const intact=source&&usableMaskContext(c);
  // The flow raster has no independent time or leaf-geometry input:
  // exactly these six rates, the beam, chamber deformation and LVOT area.
- if(intact&&(!on&&!m.hasJet||on&&m.visible&&m.diameter===person.diam&&sameBeamPose(m)&&
+ if(intact&&(!on&&!m.hasJet||on&&m.visible&&m.nyquist===colorNyquistLimit()&&m.diameter===person.diam&&sameBeamPose(m)&&
     m.av===p.av&&m.mv===p.mv&&m.pv===p.pv&&m.tv===p.tv&&m.rs===p.rs&&m.rp===p.rp)){
    us.hasJet=m.hasJet;
    if(!on)m.visible=false;
@@ -778,7 +800,7 @@ function paintColorMask(f){
  m.visible=on;us.hasJet=m.hasJet=drawn;
  rememberSource(m,c);
  if(on){
-   m.diameter=person.diam;m.av=p.av;m.mv=p.mv;m.pv=p.pv;m.tv=p.tv;m.rs=p.rs;m.rp=p.rp;
+   m.nyquist=colorNyquistLimit();m.diameter=person.diam;m.av=p.av;m.mv=p.mv;m.pv=p.pv;m.tv=p.tv;m.rs=p.rs;m.rp=p.rp;
    rememberBeamPose(m)
  }
 }
@@ -841,7 +863,24 @@ function motionBuffer(m){
 function markM(buf,a,b){
  for(let i=Math.max(a,0);i<Math.min(b,buf.filled.length);i++)if(!buf.filled[i]){buf.filled[i]=1;buf.count++}
 }
-function mSweep(f,key){return {key,current:motionBuffer(f.tm),previous:null,covered:0,interrupted:false}}
+function mWindowMask(h){
+ const c=document.createElement('canvas');c.width=1;c.height=h;
+ const g=c.getContext('2d'),img=g.createImageData(1,h),a=scanAngle(),sx=Math.sin(a),sy=Math.cos(a);
+ let clear=0,quality=0;
+ for(let i=0;i<h;i++){
+   const r=(i+.5)*455/h,q=acousticQuality(r*sx,r*sy);
+   // A fully shadowed row becomes opaque black. Gain is applied to tissue
+   // first; this mask is applied afterwards and never brightened.
+   img.data[i*4+3]=Math.round((1-q)*255);
+   clear+=q>0;quality+=q
+ }
+ g.putImageData(img,0,0);
+ return {c,clear,h,quality}
+}
+function mSweep(f,key){
+ const current=motionBuffer(f.tm);
+ return {key,current,previous:null,covered:0,interrupted:false,window:acousticWindow.enabled?mWindowMask(current.img.height):null}
+}
 function interruptMotionTrace(){
  // Keep measured columns and both strips; only suspend interpolation.
  if(us.mscan)us.mscan.interrupted=true;
@@ -871,23 +910,28 @@ function mSample(f,m){
  g.save();g.beginPath();g.rect(left,0,n,h);g.clip();
  g.translate(left+n*.5,0);g.scale(n*.58,h/455);g.rotate(scanAngle());g.translate(-330,0);
  g.filter='brightness('+us.gain+')';g.drawImage(us.g.canvas,0,0);g.restore();
+ if(m.window){
+   g.save();g.imageSmoothingEnabled=false;g.drawImage(m.window.c,left,0,n,h);g.restore()
+ }
  markM(cur,left,i+1);cur.last={i,time:now};m.interrupted=false;
  m.covered=cur.count/w+(m.previous?m.previous.count/m.previous.img.width:0)
 }
 function motionPlot(f){
  const b=chartBox('doppler');if(!b)return;
  const {w,h,g}=b;
- const v=currentSlice(),key=[us.slice,us.angle,us.gain,beam.rev].join('|');
+ const v=currentSlice(),key=[us.slice,us.angle,us.gain,beam.rev,acousticWindow.enabled?acousticWindow.mhz:'off'].join('|');
  if(us.mscan?.key!==key)us.mscan=mSweep(f,key);
  mSample(f,us.mscan);
  const X=w<470?28:39,Y=5,W=w-X-12,H=h-21;
  const {previous:old,current:cur}=us.mscan,start=old?-old.rr:0,span=cur.rr-start;
  const pos=t=>X+(t-start)*W/span;
- us.axis={m:f.tm,W:X,start,span};
+ const mask=us.mscan.window;
+ us.axis=mask&&!mask.clear?null:{m:f.tm,W:X,start,span};
+ if(!us.axis)us.dragAxis=null;
  g.fillStyle='#070e15';g.fillRect(0,0,w,h);
  if(old)g.drawImage(old.img,X,Y,pos(0)-X,H);
  g.drawImage(cur.img,pos(0),Y,X+W-pos(0),H);
- if(!us.grain){
+ if(!mask&&!us.grain){
    const im=document.createElement('canvas');im.width=425;im.height=124;
    const ctx=im.getContext('2d'),p=ctx.createImageData(im.width,im.height);let z=7227;
    for(let i=0;i<p.data.length;i+=4){
@@ -896,7 +940,9 @@ function motionPlot(f){
    }
    ctx.putImageData(p,0,0);us.grain=im
  }
- g.save();g.globalCompositeOperation='overlay';g.globalAlpha=.68;g.drawImage(us.grain,X,Y,W,H);g.restore();
+ // The old decorative grain is not a measured return. On the window lesson
+ // it must not paint apparent speckle into blocked depth or missing time.
+ if(!mask){g.save();g.globalCompositeOperation='overlay';g.globalAlpha=.68;g.drawImage(us.grain,X,Y,W,H);g.restore()}
  if(us.mscan.covered<.98)txt(g,X+7,Y+10,state.run?epLang('实时采集中','Acquiring'):epLang('播放后沿当前声束采集','Play to acquire M-mode'),'#a8baca','left',11);
  if(old){line(g,pos(0),Y,pos(0),Y+H,'#8dbeef99');txt(g,pos(0)+6,Y+10,'P','#9abaff','left',10)}
  for(let i=0;i<=4;i++){
@@ -912,7 +958,8 @@ function motionPlot(f){
  txt(g,w-1,h-7,'ms','#9ab2c3','right',10);
  const x=pos(f.t);
  line(g,x,Y,x,Y+H,'#89ffdc',1.45);disk(g,x,Y+1,2.5,'#97ffe0');
- read('dopinfo','M 型 · '+(!beam.custom&&us.angle===v.angle?v.track:'自选取样线')+'　'+(us.angle>0?'+':'')+us.angle+'°');
- read('dopnow',Math.round(f.t)+' ms')
+ const label='M 型 · '+(!beam.custom&&us.angle===v.angle?v.track:'自选取样线')+'　'+(us.angle>0?'+':'')+us.angle+'°';
+ read('dopinfo',label+(mask?mask.clear===0?epLang(' · 无有效回声',' · no valid echo'):mask.clear<mask.h?epLang(' · 遮挡深度留空',' · shadowed depths blank'):epLang(' · 可见回波',' · visible returns'):''));
+ read('dopnow',mask&&!mask.clear?'—':Math.round(f.t)+' ms')
 }
 

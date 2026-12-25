@@ -290,6 +290,31 @@ function draw(){
  hud(f);rxFrame(f);
  dirty=false;
 }
+// Live transport advances the coupled circulation, drug exposure and cell-state
+// together. A positive manual step uses the same boundary transaction as play.
+// Rewinding does not have a reversible body/controller/PK history, so stop at P.
+function advanceBodyClock(deltaMs){
+ // Do not use mod here: ((x % 1)+1)%1 can round a phase just below
+ // one to zero. Roundoff-scale boundary tolerance prevents a skipped commit.
+ const beat=Math.floor(state.clock);
+ let t=Math.max(0,(state.clock-beat)*tm.rr+deltaMs);
+ while(t>=tm.rr-1e-8){
+   t=Math.max(0,t-tm.rr);
+   if(state.run)soundBeatBoundary(t);commitBody(tm,trace);
+   const prepared=beatPreparation.take(tm);
+   if(prepared)publishBeat(prepared.beat,prepared.trace);
+   else publishBeat(solveBody());
+   state.clock=Math.floor(state.clock)+1
+ }
+ state.clock=Math.floor(state.clock)+t/tm.rr
+}
+// A loop is an explicit repeated inspection of the same solved beat, not a
+// transport command. This also permits recovery windows crossing the next P.
+function advancePreviewClock(deltaMs){
+ const {a,b}=windowFor(tm,tm.beats[mod(Math.floor(state.clock),tm.cycles)],state.loop);
+ const t=mod(state.clock)*tm.rr,offset=state.loop===4?recoveryLoopTime(t,tm):t;
+ if(b>a)state.clock=Math.floor(state.clock)-Number(offset>=tm.rr)+(a+mod(offset+deltaMs-a,b-a))/tm.rr
+}
 function playloop(stamp){
  let delta=stamp-previous;previous=stamp;
  const hdPlaying=state.run&&!document.hidden&&!document.querySelector('dialog[open]');
@@ -297,20 +322,9 @@ function playloop(stamp){
  hdQualityRuntime.play(hdPlaying&&!(hdViewportBudget.mask&1),stamp);
  if(hdPlaying){
     const deltaMs=pacingMs(delta)*state.speed;
-    if(state.loop>=0){
-      let {a,b}=windowFor(tm,tm.beats[mod(Math.floor(state.clock),tm.cycles)],state.loop);
-      const t=mod(state.clock)*tm.rr,offset=state.loop===4?recoveryLoopTime(t,tm):t;
-      state.clock=Math.floor(state.clock)-Number(offset>=tm.rr)+(a+mod(offset+deltaMs-a,b-a))/tm.rr
-    }else {
-      let t=mod(state.clock)*tm.rr+deltaMs;
-      while(t>=tm.rr){
-        t-=tm.rr;
-        commitBody(tm,trace);sound.next=null;sound.loopLast=null;
-        const prepared=beatPreparation.take(tm);
-        if(prepared)publishBeat(prepared.beat,prepared.trace);
-        else publishBeat(solveBody());
-        state.clock=Math.floor(state.clock)+1
-      } state.clock=Math.floor(state.clock)+t/tm.rr;
+    if(state.loop>=0)advancePreviewClock(deltaMs);
+    else {
+      advanceBodyClock(deltaMs);
       if(lab.focus>=0){
         const {a,b}=windowFor(tm,tm.beats[mod(Math.floor(state.clock),tm.cycles)],lab.focus);
         const t=mod(state.clock)*tm.rr;

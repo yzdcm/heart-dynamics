@@ -223,7 +223,7 @@ function apScrub(e){
  seekAt((e.clientX-b.left-33)/(b.width-42))
 }
 function apReset(){
- apPair(apPairs[0]);apState.slow=null;apState.memoPanel=1;ionReset();
+ apPair(apPairs[0]);apState.slow=null;apState.memoPanel=1;apState.memoMonitor='timing';ionReset();
 }
 function apExplain(){
  refreshProbes(tm);
@@ -255,10 +255,13 @@ function drawUpstroke(){
    disk(g,X(c.rise),Y(c.peak),3,apColors[i])
  })
 }
-function apToggle(){
-
- if(state.panel===7){setPanel(apState.memoPanel??1);return}
- apState.memoPanel=state.panel;
+function apToggle(useIon=true){
+ const key=useIon?'ion':'ap';
+ if(state.panel===7){
+   if(currentMonitorKey()===key)openMonitor(apState.memoMonitor??'timing');else ionMode(useIon);
+   return
+ }
+ apState.memoMonitor=currentMonitorKey();apState.memoPanel=state.panel;
  const pre=byPart[pickedU.value];
  closeInfo();
  if(comboOn()&&(!layers.electric||!layers.wall)){
@@ -267,17 +270,14 @@ function apToggle(){
  if(state.view===0){state.view=1;layerControls()}
  if(state.mode===3)apPair(apPairs[1]);
  if(pre){apSet(0,pre);apArm(0)}
- setPanel(7)
+ setPanel(7,useIon)
 }
-function apPanelMode(p){
+function apPanelMode(p,ionView){
  const active=p===7;
-
  if(state.mode===3)showSystem();
- if(active&&!ionUI.on)ionMode(true);
- if(!active&&ionUI.on)ionMode(false);
+ const paired=active&&(ionView??true);
+ if(paired!==ionUI.on)ionMode(paired);
  $('monitor').classList.toggle('isAP',active);
- $('apToggle').setAttribute('aria-pressed',active);
- read('apToggle',active?'返回':'动作电位');
  $('apPins').hidden=$('apTarget').hidden=!active;
  if(!active&&apState.slow!=null){
    state.speed=apState.slow;apState.slow=null;choose('[data-speed]','speed',state.speed)
@@ -287,7 +287,7 @@ function initEP(){
  initIon();
 
  new ResizeObserver(()=>{if($('apHelp').open)drawUpstroke()}).observe($('apRise'));
- $('apToggle').onclick=apToggle;
+ $('apToggle').onclick=()=>apToggle(true);$('apOnlyToggle').onclick=()=>apToggle(false);
  const plot=$('apTrace');
  plot.onpointerdown=e=>{plot.setPointerCapture(e.pointerId);apScrub(e)};
  plot.onpointermove=e=>{if(plot.hasPointerCapture(e.pointerId))apScrub(e)};
@@ -404,8 +404,7 @@ function ionMode(on){
  const parent=on?$('pairedAP'):$('apPanel'),anchor=on?$('pairedFoot'):document.querySelector('.apActions');
  if(!on&&apState.slow!=null){state.speed=apState.slow;apState.slow=null;choose('[data-speed]','speed',state.speed)}
  parent.insertBefore($('apTrace').parentElement,anchor);parent.insertBefore($('apTable'),anchor);
- read('apToggle','返回');
- read('monitorTitle',on?'电位与通道':'动作电位');
+ if(state.panel===7)syncMonitorSelection();
  $('apPanel').scrollTop=0;
  resize();invalidate()
 }

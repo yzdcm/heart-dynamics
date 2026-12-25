@@ -44,7 +44,7 @@ const beam={o:V(),d:V(),u:V(),n:V(),base:new T.Quaternion(),adj:[0,0,0,0,0,0],ta
  unit:2.4,depth:17,scale:1,rev:0,face:false,custom:false,angle:.792,live:null};
 const radian=Math.PI/180;
 function loadBeam(key){
- beam.windowKey=key;
+ beam.windowKey=key;beam.unit=2.4*(populationExample(bodySim.adultVariant)?.length??1);
  beam.clipSide=0; // A new landmark plane chooses the side facing the current view.
  const [origin,aim,right,depth]=atlasPoses[key];
  const d=vec(aim).sub(vec(origin)).normalize(),n=V().crossVectors(vec(right),d).normalize(),u=V().crossVectors(d,n).normalize();
@@ -79,7 +79,7 @@ function beamStatus(){
  read('planeTitle',beam.custom?'自由扫查':v.name);
  read('viewName',beam.custom?'自由 · '+v.code:v.code);
  read('viewWin',beam.custom?'起始于'+v.name:windowsTTE[v.win][1]);
- read('viewOrder','深度 '+beam.depth+' cm');
+ read('viewOrder',epLang('深度 ','Depth ')+beam.depth+' cm'+(pediatricPopulation(bodySim.adultVariant)?epLang(' · 示意几何，非儿科影像',' · schematic, not pediatric imaging'):''));
  $('resetProbe').classList.toggle('changed',beam.custom||beam.depth!==atlasPoses[us.slice][3])
 }
 // The fan and its transducer use local +Y for depth, +X for the marked side.
@@ -174,7 +174,7 @@ function initProbe(){
    input.parentNode.ondblclick=()=>{setAdjust(i,0);syncBeam()}
  }
  for(let i=8;i<=26;i++)$('dpx').add(new Option(i+' cm',i));
- $('dpx').onchange=e=>{beam.depth=+e.target.value;syncBeam()};
+ $('dpx').onchange=e=>{beam.depth=+e.target.value;syncBeam();dopplerLabUI()};
  $('resetProbe').onclick=()=>{loadBeam(us.slice);echoSettings()};
  $('resetCam').onclick=()=>{reset3DCamera();invalidate()};
  $('faceCam').onchange=e=>{
@@ -331,9 +331,9 @@ function queueA4LocatorLinks(){
 }
 function renderLinked(f){
  hdqSetSignals(false);
- const c=us.gatePoint,visible=us.wave===0&&c;
- liveBeam.visible=!!visible||us.wave===2;
- liveBeam.rotation.z=us.wave===2?-scanAngle():visible?-Math.atan2(c[0],c[1]):0;
+ const c=us.wave===4?tdiGatePoint():us.gatePoint,visible=(us.wave===0||us.wave===4)&&c;
+ liveBeam.visible=!!visible||us.wave===2||us.wave===3;
+ liveBeam.rotation.z=us.wave===3?-dopplerLab.angle*radian:us.wave===2?-scanAngle():visible?-Math.atan2(c[0],c[1]):0;
  liveSpot.visible=!!visible;
  if(visible)liveSpot.position.set(c[0]/455,c[1]/455,0);
  const point=(us.labels&&us.areas[us.pick])||beam.cursor;

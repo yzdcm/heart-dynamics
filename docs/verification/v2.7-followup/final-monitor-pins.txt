@@ -1,0 +1,1 @@
+{"browser":"159.0.4402.78","defaultPins":["wiggers","ecg","pv","flow"],"tenEntries":10,"realReload":true,"allPinned":true,"nonePinned":true,"threeWidths":true,"english":true,"unchangedExperiment":true,"errors":[]}

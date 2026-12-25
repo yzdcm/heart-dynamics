@@ -1,0 +1,86 @@
+{
+  "originalShaderSourceIdentical": true,
+  "baseline": {
+    "hash": "d51e15091b4242862de4a213326e1d4165d4952e93495aa67903ad7a211810fc",
+    "size": [
+      924,
+      652
+    ],
+    "mean": 37.59716934410499
+  },
+  "baseRepeatDiff": {
+    "channels": 6,
+    "maxDelta": 1
+  },
+  "defaultPixelDiff": {
+    "channels": 11,
+    "maxDelta": 1
+  },
+  "defaultA4Rays": [
+    0,
+    75
+  ],
+  "simpleToggleDiff": {
+    "channels": 0,
+    "maxDelta": 0
+  },
+  "frequencyLoss": [
+    {
+      "hash": "f34593a2bc1dd85e320219fce7acf0ec1641db15cac5b5db13a9b18fecb8e0b1",
+      "size": [
+        924,
+        652
+      ],
+      "mean": 25.47851858730306
+    },
+    {
+      "hash": "a8b901878be74dfc198a5898481a7b1132f16fd7e4ba6f30eff812671d6ad4ff",
+      "size": [
+        924,
+        652
+      ],
+      "mean": 14.855340947782214
+    }
+  ],
+  "blockedPixelUnchangedByGain": [
+    702,
+    410,
+    [
+      2,
+      2,
+      2
+    ]
+  ],
+  "acousticModesSuspended": true,
+  "solverQVisible": true,
+  "outsideSyntheticContactWithheld": true,
+  "parasternalRibs": [
+    82,
+    0
+  ],
+  "poseAndWindows": {
+    "translated": [
+      0,
+      190
+    ],
+    "rotated": [
+      0,
+      104
+    ],
+    "subcostal": [
+      0,
+      0
+    ]
+  },
+  "afterProbeReturnDiff": {
+    "channels": 4,
+    "maxDelta": 1
+  },
+  "unchangedSolverAndOptions": true,
+  "crossModeChineseMobileReset": true,
+  "pageErrors": [],
+  "requests": [
+    "blob",
+    "file"
+  ]
+}

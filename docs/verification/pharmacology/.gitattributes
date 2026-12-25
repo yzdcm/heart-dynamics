@@ -1,0 +1,4 @@
+# Keep numerical/browser evidence byte-exact.
+*.json binary
+*.txt binary
+RX_EXTENSION_DEVICE_QA.md -text whitespace=cr-at-eol

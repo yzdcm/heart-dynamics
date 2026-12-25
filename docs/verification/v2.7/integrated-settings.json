@@ -1,0 +1,127 @@
+{
+  "browser": "159.0.4402.78",
+  "passed": [
+    "title simplified; E–C monitor remains",
+    "all six modules open settings and restore focus without navigation",
+    "model-owned two-way mechanics, breathing, coronary and S₃; paused history preserved; muted",
+    "respiration follows the Valsalva lock and unlock; explanation appears only during strain",
+    "one echo shortcut; original scan tools remain; settings↔labs/native controls, suspended traces, solver Q",
+    "nested guide modal restores parent and opener",
+    "18 tab/language/width views, reachable controls, single visible panel and roving keyboard",
+    "experiment reset projects canonical defaults; never enabled sound"
+  ],
+  "snapshots": [
+    [
+      1366,
+      "zh-CN",
+      "Phys",
+      0
+    ],
+    [
+      1366,
+      "zh-CN",
+      "Echo",
+      0
+    ],
+    [
+      1366,
+      "zh-CN",
+      "General",
+      0
+    ],
+    [
+      1366,
+      "en",
+      "Phys",
+      0
+    ],
+    [
+      1366,
+      "en",
+      "Echo",
+      0
+    ],
+    [
+      1366,
+      "en",
+      "General",
+      0
+    ],
+    [
+      390,
+      "zh-CN",
+      "Phys",
+      0
+    ],
+    [
+      390,
+      "zh-CN",
+      "Echo",
+      0
+    ],
+    [
+      390,
+      "zh-CN",
+      "General",
+      0
+    ],
+    [
+      390,
+      "en",
+      "Phys",
+      0
+    ],
+    [
+      390,
+      "en",
+      "Echo",
+      0
+    ],
+    [
+      390,
+      "en",
+      "General",
+      0
+    ],
+    [
+      320,
+      "zh-CN",
+      "Phys",
+      0
+    ],
+    [
+      320,
+      "zh-CN",
+      "Echo",
+      0
+    ],
+    [
+      320,
+      "zh-CN",
+      "General",
+      0
+    ],
+    [
+      320,
+      "en",
+      "Phys",
+      0
+    ],
+    [
+      320,
+      "en",
+      "Echo",
+      0
+    ],
+    [
+      320,
+      "en",
+      "General",
+      0
+    ]
+  ],
+  "pageErrors": [],
+  "protocols": [
+    "file:"
+  ]
+}

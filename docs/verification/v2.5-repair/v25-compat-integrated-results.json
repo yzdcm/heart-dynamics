@@ -1,0 +1,1072 @@
+{
+  "input": "心脏动力学-V2.5.1.html",
+  "preHash": "27b332ebd11a1023a98c162b416ffdd9e2d9f14ed467dd8e58e992aef119e861",
+  "final": true,
+  "pcm": "disabled, no sound generation or playback",
+  "checks": {
+    "browser": {
+      "browser": "159.0.4402.78",
+      "source": "27b332ebd11a1023a98c162b416ffdd9e2d9f14ed467dd8e58e992aef119e861",
+      "fileScheme": true,
+      "navigator": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+    },
+    "sixModuleNavigation": [
+      {
+        "mode": 0,
+        "previous": 0,
+        "back": 0
+      },
+      {
+        "mode": 1,
+        "previous": 5,
+        "back": 5
+      },
+      {
+        "mode": 2,
+        "previous": 1,
+        "back": 1
+      },
+      {
+        "mode": 3,
+        "previous": 3,
+        "back": 3
+      },
+      {
+        "mode": 4,
+        "previous": 4,
+        "back": 4
+      },
+      {
+        "mode": 5,
+        "previous": 6,
+        "back": 6
+      }
+    ],
+    "apd": [
+      {
+        "hr": 80,
+        "apd": 307.75,
+        "up": 162,
+        "capture": true,
+        "rr": 750,
+        "t": 0,
+        "disabled": false,
+        "text": "APD₉₀\n308\nms",
+        "aria": "APD₉₀ 308 ms · Seek to this beat’s 90% repolarization endpoint"
+      },
+      {
+        "hr": 160,
+        "apd": null,
+        "up": 133.75,
+        "capture": true,
+        "rr": 375,
+        "t": 0,
+        "disabled": true,
+        "text": "APD₉₀\n—\nIncomplete",
+        "aria": "APD₉₀ incomplete in this beat; the endpoint in another beat has not been measured. Seeking is unavailable."
+      }
+    ],
+    "trustedRace": {
+      "keys": 12,
+      "pointers": 12,
+      "emptyLayoutPointer": 12,
+      "emptyLayoutKeys": 0,
+      "trace": [
+        [
+          "tab",
+          true,
+          true,
+          "0"
+        ],
+        [
+          "pointer",
+          true,
+          true,
+          607.2289156626505,
+          291.9070342882607,
+          true
+        ],
+        [
+          "key",
+          true,
+          false,
+          291.9070342882607,
+          293.90703428826066,
+          true,
+          0,
+          722.8915662650602,
+          "ArrowRight"
+        ],
+        [
+          "tab",
+          true,
+          true,
+          "1"
+        ],
+        [
+          "pointer",
+          true,
+          true,
+          293.90703428826066,
+          291.9070342882607,
+          true
+        ],
+        [
+          "key",
+          true,
+          false,
+          291.9070342882607,
+          293.90703428826066,
+          true,
+          0,
+          722.8915662650602,
+          "ArrowRight"
+        ],
+        [
+          "tab",
+          true,
+          true,
+          "0"
+        ],
+        [
+          "pointer",
+          true,
+          true,
+          293.90703428826066,
+          291.9070342882607,
+          true
+        ],
+        [
+          "key",
+          true,
+          false,
+          291.9070342882607,
+          293.90703428826066,
+          true,
+          0,
+          722.8915662650602,
+          "ArrowRight"
+        ],
+        [
+          "tab",
+          true,
+          true,
+          "1"
+        ],
+        [
+          "pointer",
+          true,
+          true,
+          293.90703428826066,
+          291.9070342882607,
+          true
+        ],
+        [
+          "key",
+          true,
+          false,
+          291.9070342882607,
+          293.90703428826066,
+          true,
+          0,
+          722.8915662650602,
+          "ArrowRight"
+        ],
+        [
+          "tab",
+          true,
+          true,
+          "0"
+        ],
+        [
+          "pointer",
+          true,
+          true,
+          293.90703428826066,
+          291.9070342882607,
+          true
+        ],
+        [
+          "key",
+          true,
+          false,
+          291.9070342882607,
+          293.90703428826066,
+          true,
+          0,
+          722.8915662650602,
+          "ArrowRight"
+        ],
+        [
+          "tab",
+          true,
+          true,
+          "1"
+        ],
+        [
+          "pointer",
+          true,
+          true,
+          293.90703428826066,
+          291.9070342882607,
+          true
+        ],
+        [
+          "key",
+          true,
+          false,
+          291.9070342882607,
+          293.90703428826066,
+          true,
+          0,
+          722.8915662650602,
+          "ArrowRight"
+        ],
+        [
+          "tab",
+          true,
+          true,
+          "0"
+        ],
+        [
+          "pointer",
+          true,
+          true,
+          293.90703428826066,
+          291.9070342882607,
+          true
+        ],
+        [
+          "key",
+          true,
+          false,
+          291.9070342882607,
+          293.90703428826066,
+          true,
+          0,
+          722.8915662650602,
+          "ArrowRight"
+        ],
+        [
+          "tab",
+          true,
+          true,
+          "1"
+        ],
+        [
+          "pointer",
+          true,
+          true,
+          293.90703428826066,
+          291.9070342882607,
+          true
+        ],
+        [
+          "key",
+          true,
+          false,
+          291.9070342882607,
+          293.90703428826066,
+          true,
+          0,
+          722.8915662650602,
+          "ArrowRight"
+        ],
+        [
+          "tab",
+          true,
+          true,
+          "0"
+        ],
+        [
+          "pointer",
+          true,
+          true,
+          293.90703428826066,
+          291.9070342882607,
+          true
+        ],
+        [
+          "key",
+          true,
+          false,
+          291.9070342882607,
+          293.90703428826066,
+          true,
+          0,
+          722.8915662650602,
+          "ArrowRight"
+        ],
+        [
+          "tab",
+          true,
+          true,
+          "1"
+        ],
+        [
+          "pointer",
+          true,
+          true,
+          293.90703428826066,
+          291.9070342882607,
+          true
+        ],
+        [
+          "key",
+          true,
+          false,
+          291.9070342882607,
+          293.90703428826066,
+          true,
+          0,
+          722.8915662650602,
+          "ArrowRight"
+        ],
+        [
+          "tab",
+          true,
+          true,
+          "0"
+        ],
+        [
+          "pointer",
+          true,
+          true,
+          293.90703428826066,
+          291.9070342882607,
+          true
+        ],
+        [
+          "key",
+          true,
+          false,
+          291.9070342882607,
+          293.90703428826066,
+          true,
+          0,
+          722.8915662650602,
+          "ArrowRight"
+        ],
+        [
+          "tab",
+          true,
+          true,
+          "1"
+        ],
+        [
+          "pointer",
+          true,
+          true,
+          293.90703428826066,
+          291.9070342882607,
+          true
+        ],
+        [
+          "key",
+          true,
+          false,
+          291.9070342882607,
+          293.90703428826066,
+          true,
+          0,
+          722.8915662650602,
+          "ArrowRight"
+        ]
+      ]
+    },
+    "matchedGain": {
+      "fixture": false,
+      "rows": [
+        {
+          "hr": 40,
+          "table": [
+            [
+              "PR 间期",
+              "176 ms",
+              "162 ms",
+              "198 ms",
+              "176 ms"
+            ],
+            [
+              "房室结传导时间",
+              "79 ms",
+              "65 ms",
+              "101 ms",
+              "79 ms"
+            ],
+            [
+              "房室结有效不应期",
+              "268 ms",
+              "236 ms",
+              "317 ms",
+              "268 ms"
+            ],
+            [
+              "Relative atrial gain",
+              "100%",
+              "124%",
+              "70%",
+              "100%"
+            ],
+            [
+              "Relative LV active stress",
+              "100%",
+              "208%",
+              "100%",
+              "100%"
+            ],
+            [
+              "Relative RV active stress",
+              "100%",
+              "208%",
+              "100%",
+              "100%"
+            ],
+            [
+              "左室主动张力衰减时长",
+              "94 ms",
+              "52 ms",
+              "94 ms",
+              "94 ms"
+            ],
+            [
+              "左室最大升压速率 mmHg/s",
+              "1244",
+              "2175",
+              "1230",
+              "1244"
+            ],
+            [
+              "左室最大降压速率 mmHg/s",
+              "915",
+              "2058",
+              "900",
+              "915"
+            ],
+            [
+              "左室舒张末容积 mL",
+              "134.5",
+              "142.6",
+              "131.8",
+              "134.5"
+            ],
+            [
+              "左室收缩末容积 mL",
+              "64.0",
+              "42.8",
+              "63.1",
+              "64.0"
+            ],
+            [
+              "每搏输出量 mL",
+              "70.5",
+              "99.8",
+              "68.7",
+              "70.5"
+            ],
+            [
+              "左室射血分数",
+              "52%",
+              "70%",
+              "52%",
+              "52%"
+            ],
+            [
+              "T₁ − M₁",
+              "6 ms",
+              "7 ms",
+              "0.5 ms",
+              "6 ms"
+            ],
+            [
+              "P₂ − A₂",
+              "27 ms",
+              "16 ms",
+              "27 ms",
+              "27 ms"
+            ]
+          ],
+          "models": [
+            {
+              "status": {
+                "converged": true,
+                "cellConverged": true,
+                "cellResidual": 0.8041552637116922,
+                "hemoConverged": true,
+                "hemoResidual": 0.00016142851114864243,
+                "beats": 99,
+                "reason": null
+              },
+              "lv": 0.6409125299650693,
+              "rv": 0.6409125299650693,
+              "atr": 1
+            },
+            {
+              "status": {
+                "converged": true,
+                "cellConverged": true,
+                "cellResidual": 0.8014304562209418,
+                "hemoConverged": true,
+                "hemoResidual": 0.0001787865169262659,
+                "beats": 80,
+                "reason": null
+              },
+              "lv": 1.3330009621448924,
+              "rv": 1.3330009621448924,
+              "atr": 1.24
+            },
+            {
+              "status": {
+                "converged": true,
+                "cellConverged": true,
+                "cellResidual": 0.804185379177369,
+                "hemoConverged": true,
+                "hemoResidual": 0.00016947060504435285,
+                "beats": 99,
+                "reason": null
+              },
+              "lv": 0.6409125120550817,
+              "rv": 0.6409125120550817,
+              "atr": 0.7
+            },
+            {
+              "status": {
+                "converged": true,
+                "cellConverged": true,
+                "cellResidual": 0.8041552637116922,
+                "hemoConverged": true,
+                "hemoResidual": 0.00016142851114864243,
+                "beats": 99,
+                "reason": null
+              },
+              "lv": 0.6409125299650693,
+              "rv": 0.6409125299650693,
+              "atr": 1
+            }
+          ],
+          "title": "All groups use 40 bpm, matched resting loads, adult exemplar and mechanics. Each contraction gain is relative to its matched-rate reference (100%); pressure scaling is unchanged.",
+          "live": [
+            {
+              "text": "If unlocked\n40 bpm",
+              "color": ""
+            },
+            {
+              "text": "AV delay\n79 ms",
+              "color": ""
+            },
+            {
+              "text": "Atrial elastance factor\n1.00×",
+              "color": ""
+            },
+            {
+              "text": "AV ERP\n268 ms",
+              "color": ""
+            },
+            {
+              "text": "LV peak active stress\n117.7 kPa",
+              "color": ""
+            },
+            {
+              "text": "RV peak active stress\n117.7 kPa",
+              "color": ""
+            },
+            {
+              "text": "LV decay\n60 ms",
+              "color": ""
+            },
+            {
+              "text": "SV\n76.8 mL",
+              "color": ""
+            }
+          ]
+        },
+        {
+          "hr": 80,
+          "table": [
+            [
+              "PR 间期",
+              "161 ms",
+              "147 ms",
+              "183 ms",
+              "161 ms"
+            ],
+            [
+              "房室结传导时间",
+              "68 ms",
+              "54 ms",
+              "90 ms",
+              "68 ms"
+            ],
+            [
+              "房室结有效不应期",
+              "252 ms",
+              "220 ms",
+              "301 ms",
+              "252 ms"
+            ],
+            [
+              "Relative atrial gain",
+              "100%",
+              "124%",
+              "70%",
+              "100%"
+            ],
+            [
+              "Relative LV active stress",
+              "100%",
+              "135%",
+              "100%",
+              "100%"
+            ],
+            [
+              "Relative RV active stress",
+              "100%",
+              "135%",
+              "100%",
+              "100%"
+            ],
+            [
+              "左室主动张力衰减时长",
+              "60 ms",
+              "46 ms",
+              "60 ms",
+              "60 ms"
+            ],
+            [
+              "左室最大升压速率 mmHg/s",
+              "1846",
+              "2783",
+              "1817",
+              "1846"
+            ],
+            [
+              "左室最大降压速率 mmHg/s",
+              "1898",
+              "2679",
+              "1867",
+              "1898"
+            ],
+            [
+              "左室舒张末容积 mL",
+              "128.5",
+              "127.9",
+              "126.4",
+              "128.5"
+            ],
+            [
+              "左室收缩末容积 mL",
+              "53.3",
+              "45.5",
+              "52.6",
+              "53.3"
+            ],
+            [
+              "每搏输出量 mL",
+              "75.1",
+              "82.4",
+              "73.8",
+              "75.1"
+            ],
+            [
+              "左室射血分数",
+              "58%",
+              "64%",
+              "58%",
+              "58%"
+            ],
+            [
+              "T₁ − M₁",
+              "14 ms",
+              "13 ms",
+              "12 ms",
+              "14 ms"
+            ],
+            [
+              "P₂ − A₂",
+              "15 ms",
+              "12 ms",
+              "15 ms",
+              "15 ms"
+            ]
+          ],
+          "models": [
+            {
+              "status": {
+                "converged": true,
+                "cellConverged": true,
+                "cellResidual": 0.8679797551813806,
+                "hemoConverged": true,
+                "hemoResidual": 0.00013991162416004954,
+                "beats": 80,
+                "reason": null
+              },
+              "lv": 1.0700440722508586,
+              "rv": 1.0700440722508586,
+              "atr": 1
+            },
+            {
+              "status": {
+                "converged": true,
+                "cellConverged": true,
+                "cellResidual": 0.8368147366155654,
+                "hemoConverged": true,
+                "hemoResidual": 0.00009992257690782935,
+                "beats": 82,
+                "reason": null
+              },
+              "lv": 1.4478476128690476,
+              "rv": 1.4478476128690476,
+              "atr": 1.24
+            },
+            {
+              "status": {
+                "converged": true,
+                "cellConverged": true,
+                "cellResidual": 0.7763874880772903,
+                "hemoConverged": true,
+                "hemoResidual": 0.00015484252662645304,
+                "beats": 81,
+                "reason": null
+              },
+              "lv": 1.070042998245753,
+              "rv": 1.070042998245753,
+              "atr": 0.7
+            },
+            {
+              "status": {
+                "converged": true,
+                "cellConverged": true,
+                "cellResidual": 0.8679797551813806,
+                "hemoConverged": true,
+                "hemoResidual": 0.00013991162416004954,
+                "beats": 80,
+                "reason": null
+              },
+              "lv": 1.0700440722508586,
+              "rv": 1.0700440722508586,
+              "atr": 1
+            }
+          ],
+          "title": "All groups use 80 bpm, matched resting loads, adult exemplar and mechanics. Each contraction gain is relative to its matched-rate reference (100%); pressure scaling is unchanged.",
+          "live": [
+            {
+              "text": "If unlocked\n80 bpm",
+              "color": ""
+            },
+            {
+              "text": "AV delay\n68 ms",
+              "color": ""
+            },
+            {
+              "text": "Atrial elastance factor\n1.00×",
+              "color": ""
+            },
+            {
+              "text": "AV ERP\n252 ms",
+              "color": ""
+            },
+            {
+              "text": "LV peak active stress\n117.7 kPa",
+              "color": ""
+            },
+            {
+              "text": "RV peak active stress\n117.7 kPa",
+              "color": ""
+            },
+            {
+              "text": "LV decay\n60 ms",
+              "color": ""
+            },
+            {
+              "text": "SV\n76.0 mL",
+              "color": ""
+            }
+          ]
+        },
+        {
+          "hr": 160,
+          "table": [
+            [
+              "PR 间期",
+              "133 ms",
+              "119 ms",
+              "—",
+              "133 ms"
+            ],
+            [
+              "房室结传导时间",
+              "47 ms",
+              "33 ms",
+              "—",
+              "47 ms"
+            ],
+            [
+              "房室结有效不应期",
+              "219 ms",
+              "187 ms",
+              "—",
+              "219 ms"
+            ],
+            [
+              "Relative atrial gain",
+              "100%",
+              "124%",
+              "—",
+              "100%"
+            ],
+            [
+              "Relative LV active stress",
+              "100%",
+              "134%",
+              "—",
+              "100%"
+            ],
+            [
+              "Relative RV active stress",
+              "100%",
+              "134%",
+              "—",
+              "100%"
+            ],
+            [
+              "左室主动张力衰减时长",
+              "43 ms",
+              "32 ms",
+              "—",
+              "43 ms"
+            ],
+            [
+              "左室最大升压速率 mmHg/s",
+              "3765",
+              "4805",
+              "—",
+              "3765"
+            ],
+            [
+              "左室最大降压速率 mmHg/s",
+              "3110",
+              "4500",
+              "—",
+              "3110"
+            ],
+            [
+              "左室舒张末容积 mL",
+              "104.4",
+              "96.0",
+              "—",
+              "104.4"
+            ],
+            [
+              "左室收缩末容积 mL",
+              "58.5",
+              "47.9",
+              "—",
+              "58.5"
+            ],
+            [
+              "每搏输出量 mL",
+              "45.9",
+              "48.1",
+              "—",
+              "45.9"
+            ],
+            [
+              "左室射血分数",
+              "44%",
+              "50%",
+              "—",
+              "44%"
+            ],
+            [
+              "T₁ − M₁",
+              "10 ms",
+              "10 ms",
+              "—",
+              "10 ms"
+            ],
+            [
+              "P₂ − A₂",
+              "18 ms",
+              "13 ms",
+              "—",
+              "18 ms"
+            ]
+          ],
+          "models": [
+            {
+              "status": {
+                "converged": true,
+                "cellConverged": true,
+                "cellResidual": 0.8360352699021689,
+                "hemoConverged": true,
+                "hemoResidual": 0.00021859350169961544,
+                "beats": 108,
+                "reason": null
+              },
+              "lv": 1.0954034776754638,
+              "rv": 1.0954034776754638,
+              "atr": 1
+            },
+            {
+              "status": {
+                "converged": true,
+                "cellConverged": true,
+                "cellResidual": 0.8469482359885205,
+                "hemoConverged": true,
+                "hemoResidual": 0.00020442484344584955,
+                "beats": 100,
+                "reason": null
+              },
+              "lv": 1.4684979500852444,
+              "rv": 1.4684979500852444,
+              "atr": 1.24
+            },
+            {
+              "status": {
+                "converged": false,
+                "cellConverged": false,
+                "cellResidual": 415.42747440601045,
+                "hemoConverged": true,
+                "hemoResidual": 0.00022316610107964152,
+                "beats": 150,
+                "reason": "cell-unsettled"
+              },
+              "lv": 1.0954000389802219,
+              "rv": 1.0954000389802219,
+              "atr": 0.7
+            },
+            {
+              "status": {
+                "converged": true,
+                "cellConverged": true,
+                "cellResidual": 0.8360352699021689,
+                "hemoConverged": true,
+                "hemoResidual": 0.00021859350169961544,
+                "beats": 108,
+                "reason": null
+              },
+              "lv": 1.0954034776754638,
+              "rv": 1.0954034776754638,
+              "atr": 1
+            }
+          ],
+          "title": "All groups use 160 bpm, matched resting loads, adult exemplar and mechanics. Each contraction gain is relative to its matched-rate reference (100%); pressure scaling is unchanged. — No values for references without verified periodic convergence: Vagal (cell unsettled)",
+          "live": [
+            {
+              "text": "If unlocked\n160 bpm",
+              "color": ""
+            },
+            {
+              "text": "AV delay\n47 ms",
+              "color": ""
+            },
+            {
+              "text": "Atrial elastance factor\n1.00×",
+              "color": ""
+            },
+            {
+              "text": "AV ERP\n219 ms",
+              "color": ""
+            },
+            {
+              "text": "LV peak active stress\n108.8 kPa",
+              "color": ""
+            },
+            {
+              "text": "RV peak active stress\n107.9 kPa",
+              "color": ""
+            },
+            {
+              "text": "LV decay\n—",
+              "color": ""
+            },
+            {
+              "text": "SV\n—",
+              "color": ""
+            }
+          ]
+        }
+      ]
+    },
+    "referenceOverlay": [
+      {
+        "ok": false,
+        "n": 0,
+        "pv": "Rest unverified",
+        "feedback": "Manual inputs · mechanics retainedPrior MAP96 mmHgOpen loopRA transmural2.8 mmHgRest unverifiedCardiac driveSymp. 0%Vagal 0%Return / output5.0 L/minCO —Systemic R14.5 WURef. unverifiedPressure and filling no longer adjust neural drive."
+      },
+      {
+        "ok": true,
+        "n": 1,
+        "pv": "Conditional guides",
+        "feedback": "Manual inputs · mechanics retainedPrior MAP96 mmHgOpen loopRA transmural2.8 mmHgRest 2.8Cardiac driveSymp. 0%Vagal 0%Return / output5.0 L/minCO —Systemic R14.5 WUΔ 0.0Pressure and filling no longer adjust neural drive."
+      }
+    ],
+    "widths": [
+      {
+        "lang": "en",
+        "w": 1366,
+        "docOver": 0,
+        "panelOver": 0,
+        "cardOver": 0,
+        "graphW": 435.640625,
+        "graphH": 286.171875,
+        "text": "APD₉₀\n—\nIncomplete"
+      },
+      {
+        "lang": "zh-CN",
+        "w": 1366,
+        "docOver": 0,
+        "panelOver": 0,
+        "cardOver": 0,
+        "graphW": 435.640625,
+        "graphH": 287.546875,
+        "text": "APD₉₀\n—\n未完成"
+      },
+      {
+        "lang": "en",
+        "w": 390,
+        "docOver": 0,
+        "panelOver": 0,
+        "cardOver": 0,
+        "graphW": 344,
+        "graphH": 314.75,
+        "text": "APD₉₀\n—\nIncomplete"
+      },
+      {
+        "lang": "zh-CN",
+        "w": 390,
+        "docOver": 0,
+        "panelOver": 0,
+        "cardOver": 0,
+        "graphW": 344,
+        "graphH": 314.75,
+        "text": "APD₉₀\n—\n未完成"
+      },
+      {
+        "lang": "en",
+        "w": 320,
+        "docOver": 0,
+        "panelOver": 0,
+        "cardOver": 0,
+        "graphW": 282,
+        "graphH": 325.265625,
+        "text": "APD₉₀\n—\nIncomplete"
+      },
+      {
+        "lang": "zh-CN",
+        "w": 320,
+        "docOver": 0,
+        "panelOver": 0,
+        "cardOver": 0,
+        "graphW": 282,
+        "graphH": 325.265625,
+        "text": "APD₉₀\n—\n未完成"
+      }
+    ],
+    "requests": [
+      "file:"
+    ],
+    "pageErrors": []
+  }
+}

@@ -1,0 +1,21 @@
+E:\心脏动力学\心脏动力学-V2.5.html 心脏动力学 V2.5 · 兴奋–收缩耦联 ['object', 'object', 'function', 'zh-CN']
+All current rows and peak locators OK
+S3 event, PCG, site [5, 4, True, True, True, 0.08859217911958694, 0, True]
+WebAudio ['running', [4], 0.095]
+Echo [1, 1, -225.4323702889164, 'separate', 'E 481 · A 229 mL/s']
+layout [1536, 'en', 0, -171, 0, 0, 0, 490, 222, 'Back']
+layout [1536, 'zh-CN', 0, -152, 0, 0, 0, 490, 220, '返回']
+layout [1366, 'en', 0, -219, 0, 0, 0, 436, 241, 'Back']
+layout [1366, 'zh-CN', 0, -220, 0, 0, 0, 436, 241, '返回']
+layout [1280, 'en', 0, -191, 0, 0, 0, 408, 194, 'Back']
+layout [1280, 'zh-CN', 0, -192, 0, 0, 0, 408, 195, '返回']
+layout [1024, 'en', 0, -149, 0, 0, 0, 353, 246, 'Back']
+layout [1024, 'zh-CN', 0, -162, 0, 0, 0, 353, 246, '返回']
+layout [390, 'en', 0, -141, 0, 0, 0, 344, 265, 'Back']
+popup [33, 54, 375, 524.546875]
+layout [390, 'zh-CN', 0, -153, 0, 0, 0, 344, 265, '返回']
+layout [360, 'en', 0, -119, 0, 0, 0, 322, 273, 'Back']
+layout [360, 'zh-CN', 0, -131, 0, 0, 0, 322, 273, '返回']
+worker {'requested': 6, 'accepted': 5, 'stale': 0, 'sync': 1, 'blocked': False}
+Reset [0, 0, 'ical', 0, 0, 80, True, True]
+PASS

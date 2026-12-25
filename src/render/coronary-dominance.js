@@ -25,7 +25,14 @@ function applyDominance(index){
    Object.assign(s.opt,{r,channel:channels[name]});
    corNames[name]=path.getPointAt(.5).toArray();
  }
- if(state.dominance!==index){state.dominance=index;recalc()}
+ if(state.dominance!==index){
+   state.dominance=index;
+   // A new anatomical comparison cannot inherit the previous quantitative
+   // coronary steady-state window. The committed body is left untouched;
+   // the pure solver remaps a copy of its two reservoir volumes once.
+   if(corEnabled(bodySim.coronaryMode)){bodySim.track=null;bodySim.ghost=null}
+   setMechanicalReference(bodySim,index);recalc()
+ }
  donorU.value.set(+(pda==='LCx'),+(plb==='LCx'));
  shadeAnatomicalContacts();
  // Keep label anchors on the visible portions of the variable-length trunks.

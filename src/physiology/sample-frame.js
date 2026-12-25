@@ -18,9 +18,10 @@ function frame(beat,tm){
  const phase=phaseAt(h.steps,t),rightPhase=phaseAt(h.rightSteps,t);
  const electrical=t<pe?0:t<pr?1:t<pr+qr?2:t<tm.tStart?3:t<pr+tm.qt?4:5;
  // The visible shell uses a bounded long-axis / radius displacement driven by volume, not a volume measurement.
- const lv=clamp((134-p.vlv)/78,-.26,1.26),rv=clamp((137-p.vrv)/77,-.26,1.26);
- const ra=.74*tension[0]+.26*clamp((55-p.vra)/28,-.42,1.4);
- const la=.74*tension[1]+.26*clamp((59-p.vla)/30,-.42,1.4);
+ const kV=populationExample(tm.adultVariant)?.volume??1;
+ const lv=clamp((134-p.vlv/kV)/78,-.26,1.26),rv=clamp((137-p.vrv/kV)/77,-.26,1.26);
+ const ra=.74*tension[0]+.26*clamp((55-p.vra/kV)/28,-.42,1.4);
+ const la=.74*tension[1]+.26*clamp((59-p.vla/kV)/30,-.42,1.4);
  return {tm,t,e:t,beat,j,k,h,phase,rightPhase,p,leaf,travel,dir,drive,tension,lv,rv,ra,la,force:Math.max(lV,rV),electrical}
 }
 

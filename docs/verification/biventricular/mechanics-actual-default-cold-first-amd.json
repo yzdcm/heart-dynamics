@@ -1,0 +1,124 @@
+{
+  "utc": "2026-12-24T16:53:54.704Z",
+  "sha256": {
+    "A": "6c00d91919378a6ba899ec84b023b178d4b259713ef9cc8a1eee9a569ac7b6e1",
+    "B": "49ece47ff2a5b9385aabcca4b03368c7fb9e343d140d0399d60a68488380efcc"
+  },
+  "order": "ABBA",
+  "scope": "Real previous default 0 vs new default 3. No settings/mechanics changes, pre-settle, extra playback, fake draws, or other module switch before conduction. Full detail/on-demand identical. Click to draw submission, not display presentation.",
+  "rows": [
+    {
+      "tag": "A",
+      "requests": [
+        "file:"
+      ],
+      "errors": [],
+      "before": {
+        "coldMs": 2372,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "mode": 0,
+        "mechanics": 0,
+        "pref": "high",
+        "detail": "high",
+        "prep": "demand",
+        "sec": 27.63657403847091,
+        "phase": 0.2592815806081479,
+        "hr": 79,
+        "map": 93.18542684182668
+      },
+      "firstConductionMs": 181.70000004768372,
+      "after": {
+        "mode": 2,
+        "mechanics": 0,
+        "lost": false,
+        "glError": 0,
+        "calls": 138
+      }
+    },
+    {
+      "tag": "B",
+      "requests": [
+        "file:"
+      ],
+      "errors": [],
+      "before": {
+        "coldMs": 1824.4000000953674,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "mode": 0,
+        "mechanics": 3,
+        "pref": "high",
+        "detail": "high",
+        "prep": "demand",
+        "sec": 27.635896118392946,
+        "phase": 0.21423084204413456,
+        "hr": 79,
+        "map": 92.72525357678025
+      },
+      "firstConductionMs": 178.5,
+      "after": {
+        "mode": 2,
+        "mechanics": 3,
+        "lost": false,
+        "glError": 0,
+        "calls": 136
+      }
+    },
+    {
+      "tag": "B",
+      "requests": [
+        "file:"
+      ],
+      "errors": [],
+      "before": {
+        "coldMs": 1914.4000000953674,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "mode": 0,
+        "mechanics": 3,
+        "pref": "high",
+        "detail": "high",
+        "prep": "demand",
+        "sec": 27.635896118392946,
+        "phase": 0.23319084204413487,
+        "hr": 79,
+        "map": 92.72525357678025
+      },
+      "firstConductionMs": 187.40000009536743,
+      "after": {
+        "mode": 2,
+        "mechanics": 3,
+        "lost": false,
+        "glError": 0,
+        "calls": 132
+      }
+    },
+    {
+      "tag": "A",
+      "requests": [
+        "file:"
+      ],
+      "errors": [],
+      "before": {
+        "coldMs": 1810.3999998569489,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "mode": 0,
+        "mechanics": 0,
+        "pref": "high",
+        "detail": "high",
+        "prep": "demand",
+        "sec": 27.63657403847091,
+        "phase": 0.2943049139414806,
+        "hr": 79,
+        "map": 93.18542684182668
+      },
+      "firstConductionMs": 175.70000004768372,
+      "after": {
+        "mode": 2,
+        "mechanics": 0,
+        "lost": false,
+        "glError": 0,
+        "calls": 126
+      }
+    }
+  ],
+  "status": "captured"
+}

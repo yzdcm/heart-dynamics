@@ -1,7 +1,14 @@
 const person={stature:170,weight:65,diam:22};
 const probeKeys=['av','mv','tv','pv'],gateTitles=['左室流出道','二尖瓣口','三尖瓣口','右室流出道'];
 const bodyArea=()=>Math.sqrt(person.stature*person.weight/3600);
-const sampleArea=i=>[Math.PI*(person.diam/20)**2,5.4,6.4,4.3][i];
+function sampleArea(i){
+ if(!i)return Math.PI*(person.diam/20)**2;
+ const length=populationExample(bodySim.adultVariant)?.length??1;
+ return [0,5.4,6.4,4.3][i]*length**2
+}
+function populationMeasures(key){
+ const p=populationExample(key);return p?{stature:p.stature,weight:p.weight,diam:p.diam}:{stature:170,weight:65,diam:22}
+}
 function readCycle(m,j){
  const h=m.beats[j],bsa=bodyArea(),sv=h.av.sum,co=sv*m.hr/1000;
  const area=sampleArea(0),vol=h.lvEDV,ef=sv/vol*100,qt=h.av.off-h.av.on;
@@ -37,7 +44,7 @@ function initMetrics(){
  $('measures').onclick=()=>{selectMeasures(0);showAllParams();$('settings').showModal()};
  const reset=()=>{us.param++;us.metrics=null;syncMeasures();showAllParams();invalidate()};
  for(const k in person)$(k).oninput=e=>{person[k]=+e.target.value;reset()};
- $('bodyDefault').onclick=()=>{Object.assign(person,{stature:170,weight:65,diam:22});reset()};
+ $('bodyDefault').onclick=()=>{Object.assign(person,populationMeasures(bodySim.adultVariant));reset()};
  let c=$('flowplot');
  function jumpFlow(e){
    let t=clamp((e.clientX-c.getBoundingClientRect().left-7)/(c.clientWidth-14));seekAt(t)

@@ -104,8 +104,8 @@ function createEchoRenderer(target){
  for(const im of [grey,paint]){im.generateMipmaps=false;im.minFilter=T.LinearFilter;im.magFilter=T.LinearFilter}
  const camera=new T.OrthographicCamera(-1,1,1,-1,.1,3),scene=new T.Scene();
  camera.position.z=1;
- let renderer,material,plane;
- target.cleanup=()=>{plane?.dispose();material?.dispose();grey.dispose();paint.dispose();renderer?.dispose()};
+ let renderer,material,plane,windowMaterial=null,windowMask=null,windowU=null;
+ target.cleanup=()=>{plane?.dispose();material?.dispose();windowMaterial?.dispose();grey.dispose();paint.dispose();windowMask?.dispose();renderer?.dispose()};
  renderer=new T.WebGLRenderer({canvas:$('scan'),alpha:false,antialias:false,powerPreference:'low-power'});
  if(renderer.getContext().isContextLost())throw Error('Echo WebGL context is lost');
  renderer.setSize(924,652,false);
@@ -171,6 +171,40 @@ function createEchoRenderer(target){
    gl_FragColor=vec4(col,1.);
  }`
  });
+ function teachingMaterial(){
+   // Preserve the literal V2 gray/color shader and original GPU path. Build
+   // a separate teaching shader on first opt-in only; never recompile V2 to
+   // carry a branch that could alter its floating-point pixels.
+   if(!windowMaterial){
+     windowMask=new T.DataTexture(new Uint8Array(WINDOW_RAYS*4),WINDOW_RAYS,1,T.RGBAFormat);
+     windowMask.generateMipmaps=false;windowMask.minFilter=windowMask.magFilter=T.NearestFilter;windowMask.needsUpdate=true;
+     windowU={...u,windowMask:uniform(windowMask),windowDepth:uniform(17),windowFreq:uniform(3)};
+     const source=material.fragmentShader.replace('uniform vec4 motion;',
+       'uniform vec4 motion; uniform sampler2D windowMask; uniform float windowDepth,windowFreq;');
+     // The original jet hue and projection are preserved. Apply the same
+     // world-depth/ray mask as gray and scale only colored echo visibility.
+     const fragmentShader=source.replace('   vec2 flow=texture2D(jets,',`
+       float cm=rad*windowDepth/455.;
+       float loss=clamp(1.-.9*cm*windowFreq/80.,0.,1.);
+       vec4 mask=texture2D(windowMask,vec2(ang/(2.*.792)+.5,.5));
+       if(mask.a<.5){gl_FragColor=vec4(.009,.009,.009,1.);return;}
+       float blocker=mask.r*40.,blocked=max(mask.g,mask.b);
+       float quality=loss;
+       col=vec3(.009)+max(vec3(0.),col-vec3(.009))*loss;
+       if(blocked>.5){
+         float linec=1.-smoothstep(.05,.16,abs(cm-blocker));
+         if(cm>=blocker)quality=0.;
+         if(cm>blocker+.14)col=vec3(.009);
+         col=max(col,vec3(linec*clamp(gain*.78,0.,1.)));
+       }
+       vec2 flow=texture2D(jets,`)
+       .replace('if(f>.002){','if(f>.002&&quality>0.){')
+       .replace('(.69+.23*plume)*(1.-smoothstep(.20,.49,amp))','(.69+.23*plume)*(1.-smoothstep(.20,.49,amp))*quality');
+     windowMaterial=new T.ShaderMaterial({uniforms:windowU,depthTest:false,depthWrite:false,
+       vertexShader:material.vertexShader,fragmentShader})
+   }
+   acousticWindowUniforms(windowU);return windowMaterial
+ }
  plane=new T.PlaneGeometry(2,2);
  const quad=new T.Mesh(plane,material);scene.add(quad);
  target.canQueueA4Links=()=>renderer.canQueueFrameLinks?.();
@@ -187,6 +221,7 @@ function createEchoRenderer(target){
    if(tissueUpload!==tissue.version){grey.needsUpdate=true;tissueUpload=tissue.version}
    if(jetUpload!==jets.version){paint.needsUpdate=true;jetUpload=jets.version}
    u.phase.value=f.t/1000;u.gain.value=us.gain;
+   quad.material=acousticWindow.enabled?teachingMaterial():material;
    u.motion.value.set(f.rv,f.lv,f.ra,f.la);renderer.render(scene,camera)
  };
 }
@@ -202,12 +237,12 @@ function overlayEcho(f){
    us.overlay=canvasSetup(c,w,h);
  }
  let g=us.overlay;g.clearRect(0,0,w,h);g.save();g.translate(x0,y0);g.scale(z,z);
- if(us.pick&&us.labels&&us.areas[us.pick]){
+ if(!acousticWindow.enabled&&us.pick&&us.labels&&us.areas[us.pick]){
     const area=us.areas[us.pick],stroke=area.w,path=outlinePath(area);
     if(!stroke){g.fillStyle='#ffbc3735';g.fill(path)}
     g.strokeStyle='#ffda70';g.lineWidth=stroke||2.7;g.stroke(path)
  }
- if(us.labels)for(const a of Object.values(us.areas)){
+ if(!acousticWindow.enabled&&us.labels)for(const a of Object.values(us.areas)){
    if(a.lx===a.x&&a.ly===a.y)continue;
    line(g,a.x,a.y,a.lx,a.ly,'#cfe7eeac',.95/z);
    disk(g,a.x,a.y,1.4/z,'#ffdb80')
@@ -226,7 +261,7 @@ function overlayEcho(f){
    }
  g.restore();
  for(let [id,el] of Object.entries(us.labelsDOM)){
-   const a=us.areas[id],hidden=!a||!us.labels;
+   const a=us.areas[id],hidden=acousticWindow.enabled||!a||!us.labels;
    if(el.hidden!==hidden)el.hidden=hidden;
    if(hidden)continue;
    const x=Math.round(x0+a.lx*z)+'px',y=Math.round(y0+a.ly*z)+'px',pressed=String(id===us.pick);
@@ -235,7 +270,7 @@ function overlayEcho(f){
    if(el.getAttribute('aria-pressed')!==pressed)el.setAttribute('aria-pressed',pressed)
  }
  const sel=us.areas[us.pick]?us.pick:'';
- const tip=$('echoTip'),hideTip=!sel||!us.labels;
+ const tip=$('echoTip'),hideTip=acousticWindow.enabled||!sel||!us.labels;
  if(tip.hidden!==hideTip)tip.hidden=hideTip;
  if(sel){
    read('echoTip',echoLabelTip(sel,f))
@@ -254,7 +289,7 @@ function initEcho(){
       echoSettings()
     }
  }
- initCatalog();
+ initDopplerLab();initCatalog();initAcousticWindow();
  all('[data-gate]').forEach(b=>b.onclick=()=>selectProbe(+b.dataset.gate));
  all('[data-wave]').forEach(b=>b.onclick=()=>selectTrace(+b.dataset.wave));
  all('[data-color]').forEach(b=>b.onclick=()=>{us.prefColor=us.color=+b.dataset.color;echoSettings()});
@@ -294,14 +329,19 @@ function spectrumData(f){
  const available=!!(prev&&prior?.paired&&(id==='mv'?prev.beats[0].comparable:prev.beats[0].rvComparable));
  const lead=available?prev.n-lo:0,N=lead+m.n,dt=m.dt;
  const t=new Float64Array(N),v=new Float64Array(N),raw=new Float64Array(N);
+ const quality=pw&&acousticWindow.enabled?new Float32Array(N):null;
  let min=0,max=0,peak=-1,mag=0;
+  const limit=pw?pwNyquistLimit():0,wraps=limit?new Float64Array(N):null;
  const area=sampleArea(gate);
  function append(z,first,offset,base){
    for(let i=first;i<z.n;i++){
      const j=offset+i-first,flow=z.data[id][i];
      t[j]=base+i*z.dt;raw[j]=flow;
      const sensor=pw?recordedGate(z,i,gate):null;
-     const y=v[j]=!pw?flow:sensor.point?flow*sensor.cos/area:NaN;
+     if(quality)quality[j]=sensor.quality;
+     const physical=!pw?flow:sensor.point&&(!quality||sensor.quality>0)?flow*sensor.cos/area:NaN;
+      const y=v[j]=limit?foldDoppler(physical,limit):physical;
+      if(wraps)wraps[j]=foldIndex(physical,limit);
      if(!Number.isFinite(y))continue;
      min=Math.min(min,y);max=Math.max(max,y);
      if(Math.abs(y)>mag){mag=Math.abs(y);peak=j}
@@ -313,9 +353,16 @@ function spectrumData(f){
  const sample=x=>{
    const j=x<0&&available?clamp((x-start)/prev.dt,0,lead):lead+clamp(x/dt,0,m.n-1);
    const i=Math.floor(j),frac=j-i;
-   return frac<1e-8||i+1>=N?v[i]:mix(v[i],v[i+1],frac)
+   return frac<1e-8||i+1>=N?v[i]:wraps&&wraps[i]!==wraps[i+1]?NaN:mix(v[i],v[i+1],frac)
+ };
+ const sampleQuality=x=>{
+   if(!quality)return 1;
+   const j=x<0&&available?clamp((x-start)/prev.dt,0,lead):lead+clamp(x/dt,0,m.n-1);
+   const i=Math.floor(j),frac=j-i;
+   return frac<1e-8||i+1>=N?quality[i]:Math.min(quality[i],quality[i+1])
  };
  let pair=null,status='waiting',vti=null;
+  const aliased=!!wraps&&wraps.some(x=>Number.isFinite(x)&&x!==0);
  const valve=f.h[id],close=valve.off;
  if(inlet&&available&&valve.hasClose&&close>aStart&&(id==='mv'?f.h.comparable:f.h.rvComparable)){
    let e=-1,a=-1,sign=0,gap=false;
@@ -353,7 +400,13 @@ function spectrumData(f){
    }
    if(valid)vti=integral
  }
- return {t,v,raw,start,span,sample,peak,mag,min,max,pair,close,status,vti,lead}
+ // Do not offer a full filling ratio, peak velocity or VTI from an
+ // incompletely observed gate sweep. Preserve the visible samples and alias
+ // status; a missing echo is never recoded as zero.
+ const partial=!!quality&&quality.some(q=>q<=0),any=!quality||v.some(Number.isFinite);
+ if(partial){pair=null;vti=null;peak=-1;status='shadow'}
+ if(aliased){pair=null;vti=null;peak=-1;status='alias'}
+ return {t,v,raw,start,span,sample,peak,mag,min,max,pair,close,status,vti,lead,limit,aliased,wraps,...(quality?{quality,sampleQuality,partial,any}:{})}
 }
 // Some canvas engines parse legacy rgba() alpha to an 8-bit channel.
 // Verify equivalence on a separate surface before bypassing CSS parsing.
@@ -378,9 +431,9 @@ function verifyPWAlpha(){
 function spectrumBase(f,w,h){
  const d=spectrumData(f),pw=!us.wave,inlet=inFlow(),unit=pw?'cm/s':'mL/s';
  const W=w<450?39:56,R=w-12,dx=Math.max(1,R-W),bot=h-16,top=16;
- const step=pw?(d.min< -85||d.max>100?50:25):100;
- const upper=Math.ceil(d.max*1.10/step)*step||(!d.min?step:0);
- const lower=Math.floor(d.min*1.10/step)*step,scale=(bot-top-4)/(upper-lower);
+ const step=d.limit?d.limit/2:pw?(d.min< -85||d.max>100?50:25):100;
+ const upper=d.limit||Math.ceil(d.max*1.10/step)*step||(!d.min?step:0);
+ const lower=d.limit?-d.limit:Math.floor(d.min*1.10/step)*step,scale=(bot-top-4)/(upper-lower);
  const pt=y=>top+2+(upper-y)*scale,b0=pt(0),X=t=>W+dx*(t-d.start)/d.span;
  const c=document.createElement('canvas'),g=canvasSetup(c,w,h);
  g.fillStyle='#050b10';g.fillRect(0,0,w,h);
@@ -390,7 +443,7 @@ function spectrumBase(f,w,h){
    const sy=pt(y);
    if(y&&(upper-lower)/step>4&&Math.abs(y/step)%2)continue;
    line(g,W-2,sy,R,sy,y?'#21303b':'#96adbc',y?.7:1.2);
-   txt(g,W-6,sy,String(y),'#bbccdc','right',10)
+   txt(g,W-6,sy,d.limit?y.toFixed(1):String(y),'#bbccdc','right',10)
  }
  for(let x=Math.ceil(d.start/100)*100;x<f.tm.rr;x+=100){
    const px=X(x);
@@ -401,7 +454,7 @@ function spectrumBase(f,w,h){
  txt(g,R,h-6,(pw?'PW':'Q')+'  ·  '+keysEcho[us.gate],muted,'right',10);
  let seed=426;const r=()=>{seed=Math.imul(seed,1664525)+1013904223>>>0;return seed/4294967296};
  const ratio=dpi(),pixels=Math.max(1,Math.ceil(dx*ratio));
- if(pw){
+ if(pw&&!d.limit){
    const fast=pwByteAlpha??=verifyPWAlpha();
    if(fast)g.fillStyle='#ffe6a7';
    for(let k=0;k<pixels;k++){
@@ -411,7 +464,7 @@ function spectrumBase(f,w,h){
      for(let j=0;j<height*ratio;j++){
        const p=j/(height*ratio),peak=Math.exp(-(((p-.83)/.129)**2));
        const power=(.18+.19*p+.66*peak)*(.19+.98*r())*Math.min(1,amp/4);
-       const alpha=clamp(power),scaled=alpha*255,byte=Math.round(scaled);
+       const alpha=clamp(d.quality?power*d.sampleQuality(d.start+u*d.span):power),scaled=alpha*255,byte=Math.round(scaled);
        // Preserve the browser's decimal parser at ambiguous half-byte edges.
        const direct=!fast||Math.abs(scaled-byte)>.499;
        if(direct){
@@ -422,7 +475,7 @@ function spectrumBase(f,w,h){
      }
    }
    g.globalAlpha=1
- }else{
+ }else if(!pw){
    const gg=g.createLinearGradient(0,top,0,b0);gg.addColorStop(0,'#61eac778');gg.addColorStop(1,'#61eac712');
    g.beginPath();g.moveTo(W,b0);
    for(let i=0;i<=dx;i++)g.lineTo(W+i,pt(d.sample(d.start+i*d.span/dx)));
@@ -430,7 +483,22 @@ function spectrumBase(f,w,h){
  }
  g.strokeStyle=pw?'#ffe8b4b0':mint;g.lineWidth=pw?1:1.8;g.beginPath();
  let connected=false;
- for(let i=0;i<=dx;i++){
+ if(d.quality){
+   for(let i=1;i<d.v.length;i++){
+     if(!Number.isFinite(d.v[i-1])||!Number.isFinite(d.v[i])||(d.wraps&&d.wraps[i-1]!==d.wraps[i]))continue;
+     g.globalAlpha=Math.min(d.quality[i-1],d.quality[i]);
+     g.beginPath();g.moveTo(X(d.t[i-1]),pt(d.v[i-1]));g.lineTo(X(d.t[i]),pt(d.v[i]));g.stroke()
+   }
+   g.globalAlpha=1;g.beginPath()
+ }else if(d.limit){
+   // A change in wrap count is a discontinuity, never bridge it with a line.
+   for(let i=0;i<d.v.length;i++){
+     const y=d.v[i],x=X(d.t[i]);
+     if(!Number.isFinite(y)){connected=false;continue}
+     if(connected&&d.wraps[i]===d.wraps[i-1])g.lineTo(x,pt(y));else g.moveTo(x,pt(y));
+     connected=true
+   }
+ }else for(let i=0;i<=dx;i++){
    const y=d.sample(d.start+i*d.span/dx);
    if(!Number.isFinite(y)){connected=false;continue}
    if(connected)g.lineTo(W+i,pt(y));else g.moveTo(W+i,pt(y));
@@ -453,7 +521,9 @@ function spectrumBase(f,w,h){
    msg=(pw?'Vmax ':epLang('峰流量 ','Peak flow '))+(d.peak>=0?Math.round(d.v[d.peak]):'—')+' '+unit;
    if(pw)msg+='  ·  VTI '+(d.vti===null?'—':d.vti.toFixed(1)+' cm')
  }
- return {c,W,R,pt,X,d,unit,msg}
+ if(d.quality&&d.partial)msg=d.any?epLang('部分回波缺失 · 隐藏定量','Partial returns • measurements withheld'):epLang('无有效回波 · 调整取样门或探头','No valid echo • adjust gate or probe');
+ if(d.limit)msg=epLang('奈奎斯特 ±','Nyquist ±')+d.limit.toFixed(1)+' cm/s · '+(d.aliased?epLang('混叠，隐藏测量','Aliased • measurements withheld'):msg);
+  return {c,W,R,pt,X,d,unit,msg}
 }
 function echoSpectrum(f){
  const box=chartBox('doppler');if(!box)return;
@@ -464,10 +534,11 @@ function echoSpectrum(f){
    txt(g,w/2,h/2,epLang('取样门偏离切面或声束接近垂直，请调整探头或更换取样点','Off-plane or near 90° • adjust probe or gate'),'#c3d9e4','center',w<470?10.5:13);
    read('dopinfo','PW · '+gateTitles[us.gate]+epLang(' 未取到信号',' • no signal'));read('dopnow','— cm/s');return
  }
- const key=[w,h,dpi(),us.param,us.gate,us.wave,beam.rev,document.documentElement.lang].join('/');
+ const key=[w,h,dpi(),us.param,us.gate,us.wave,pwNyquistLimit(),beam.rev,document.documentElement.lang,acousticWindow.enabled&&!us.wave?acousticWindow.mhz:'off'].join('/');
  if(us.spectral?.key!==key||us.spectral?.m!==f.tm)us.spectral={key,m:f.tm,...spectrumBase(f,w,h)};
  const {c,W,R,pt,X,d,unit,msg}=us.spectral,x=X(f.t);
- us.axis={m:f.tm,W,start:d.start,span:d.span};
+ us.axis=d.quality&&!d.any?null:{m:f.tm,W,start:d.start,span:d.span};
+ if(!us.axis)us.dragAxis=null;
  g.drawImage(c,0,0,w,h);
  g.fillStyle='#02081242';g.fillRect(x,0,R-x,h-14);
  const waiting=inFlow()&&(f.t+1e-6<d.close||d.status==='waiting');
@@ -475,15 +546,20 @@ function echoSpectrum(f){
  for(const [i,s] of marks){
    const y=d.v[i];txt(g,clamp(X(d.t[i]),W+6,R-8),clamp(pt(y)-Math.sign(y)*9,8,h-10),s,us.wave?'#8ffad3':'#ffe9af','center',11.5,650)
  }
- const live=us.wave?f.p[probeKeys[us.gate]]:f.p[probeKeys[us.gate]]*us.projection/sampleArea(us.gate);
- line(g,x,0,x,h-15,'#92f7dc',1.4);disk(g,x,pt(live),3,'#9affdb');
- const info=waiting?epLang('等待完整充盈','Waiting for complete filling'):msg;
- read('dopinfo',info+(!us.wave&&w>535?'　|　'+epLang('偏角 ','Angle ')+Math.round(Math.acos(Math.abs(us.projection))/radian)+'°':''));
- read('dopnow',live.toFixed(1)+' '+unit)
+ if(!d.quality||!d.partial)s3DopplerMark(g,f,d,X,W,R,h);
+ const physical=us.wave?f.p[probeKeys[us.gate]]:f.p[probeKeys[us.gate]]*us.projection/sampleArea(us.gate);
+ const live=d.quality&&(!us.gateQuality||!d.sampleQuality(f.t))?NaN:d.limit?foldDoppler(physical,d.limit):physical;
+ line(g,x,0,x,h-15,'#92f7dc',1.4);
+ if(!d.quality||Number.isFinite(live))disk(g,x,pt(live),3,'#9affdb');
+ const info=d.quality&&(!us.gateQuality||!Number.isFinite(live))?epLang('本时刻无有效回波','No valid echo at cursor')+(d.aliased?epLang(' · 混叠',' · aliasing'):''):waiting&&!d.aliased&&!d.partial?epLang('等待完整充盈','Waiting for complete filling'):msg;
+ read('dopinfo',info+(acousticWindow.enabled&&us.wave===1?epLang(' · 模型流量（非超声）',' · Solver flow (not ultrasound)'):'')+(!us.wave&&w>535?'　|　'+epLang('偏角 ','Angle ')+Math.round(Math.acos(Math.abs(us.projection))/radian)+'°':''));
+ read('dopnow',d.quality&&!Number.isFinite(live)?'— '+unit:live.toFixed(1)+' '+unit)
 }
 function echoFrame(f){
  if(!us.ready)setupUltrasound();
  if(a4LinkTicket!==null)startA4Links();
- paintPlane(f);us.render(f);overlayEcho(f);updateEchoInfo(f);if(us.wave===2)motionPlot(f);else echoSpectrum(f)
+ paintPlane(f);us.render(f);overlayEcho(f);updateEchoInfo(f);
+ if(acousticSpectrum(f))return;
+ if(us.wave===2)motionPlot(f);else if(us.wave>=3)advancedDopplerPlot(f);else echoSpectrum(f)
 }
 

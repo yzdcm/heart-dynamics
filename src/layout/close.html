@@ -1,37 +1,98 @@
 </script>
 <script id="hdPreferencesBindings">
-// No timer, extra render loop or independent preferences state. Existing buttons/selects keep their handlers.
+// Preference controls forward to the original model actions. The only local state
+// below is dialog navigation/focus; no copied model settings or animation loop.
 (()=>{
- const id=x=>document.getElementById(x),d=id('hdPreferences'),open=id('hdOpenSettings'),guide=id('hdGuideSettings'),
-       close=id('hdCloseSettings'),reset=id('hdResetLayout'),sourceReset=id('paneReset'),expand=id('expand'),heading=id('hdPrefsTitle');
- let origin=null,downOutside=false;
+ const id=x=>document.getElementById(x),d=id('hdPreferences'),open=id('hdOpenSettings'),guide=id('hdGuideSettings'),echo=id('hdEchoShortcut'),
+       close=id('hdCloseSettings'),reset=id('hdResetLayout'),sourceReset=id('paneReset'),expand=id('expand'),
+       launchers=[open,guide,echo],tabs=['General','Phys','Echo'];
+ let origin=null,downOutside=false,activeTab='General';
  const english=()=>document.documentElement.lang.startsWith('en');
- function name(el,zh,en){const text=english()?en:zh;el.title=text;el.setAttribute('aria-label',text)}
+ function name(el,zh,en){const label=english()?en:zh;el.title=label;el.setAttribute('aria-label',label)}
+ function options(control,pairs){
+   Array.from(id(control).options).forEach((o,i)=>{const text=epLang(...pairs[i]);if(o.textContent!==text)o.textContent=text})
+ }
  function layoutState(){
    const changed=!!sourceReset&&(!sourceReset.hidden||expand?.getAttribute('aria-pressed')==='true');
    reset.disabled=!changed;id('hdResetDefault').hidden=changed;id('hdResetAction').hidden=!changed
  }
+ function syncBreathing(){
+   const control=id('hdBreathing'),source=id('breathing');
+   const on=source.getAttribute('aria-pressed')==='true',lock=source.disabled;
+   if(control.checked!==on)control.checked=on;if(control.disabled!==lock)control.disabled=lock;
+   if(id('hdBreathLock').hidden===lock)id('hdBreathLock').hidden=!lock
+ }
+ function sync(){
+   if(activeTab==='Phys'){
+     syncBreathing();const mode=bodySim.mechanicsMode??0;
+     id('hdPeri').checked=!!(mode&1);id('hdSeptal').checked=!!(mode&2);
+     // Refresh the canonical coronary UI even when its panel is not visible.
+     // This also projects the pediatric option restrictions, not a second policy.
+     syncCorUI(tm);
+     const canonical=id('corMode'),mirror=id('hdCorModel');
+     for(const opt of mirror.options)opt.disabled=canonical.querySelector('option[value="'+opt.value+'"]')?.disabled??false;
+     mirror.value=bodySim.coronaryMode||'relative';id('hdCorScope').hidden=!pediatricPopulation(bodySim.adultVariant);
+     id('hdS3Mode').value=String(s3UI.mode);id('hdS3Scope').hidden=tm.beats[0].s3?.reason!=='age'
+   }else if(activeTab==='Echo'){
+     id('hdWindowEnabled').checked=acousticWindow.enabled;id('hdEchoTrace').value=String(us.wave)
+   }else layoutState()
+ }
+ // Valsalva may start/end while the dialog is open; avoid observers on beat
+ // updates when this page is not visible. A course change stays model-owned.
+ const breathObserver=new MutationObserver(syncBreathing);
+ function watchBreathing(){
+   breathObserver.disconnect();
+   if(d.open&&activeTab==='Phys')breathObserver.observe(id('breathing'),{attributes:true,attributeFilter:['disabled','aria-pressed']})
+ }
  function locale(){
-   name(open,'设置','Settings');name(guide,'打开设置','Open settings');name(close,'关闭设置','Close settings');
+   name(open,'设置','Settings');name(guide,'打开设置','Open settings');name(echo,'打开心超设置','Open echo settings');name(close,'关闭设置','Close settings');
    name(id('langChoice'),'切换为英文','Switch to Chinese');
-   layoutState()
+   options('hdCorModel',corModeText);
+   options('hdS3Mode',[['关闭','Off'],['随充盈','Filling-dependent'],['增强示教','Enhanced teaching']]);
+   options('hdEchoTrace',[['脉冲波 PW','Pulsed wave (PW)'],['流量 Q（模型）','Flow Q (model)'],['M 型','M-mode'],['连续波 CW','Continuous wave (CW)'],['瓣环 TDI','Annular TDI']]);
+   if(d.open)sync()
+ }
+ function showTab(key,focus=false){
+   activeTab=key;
+   for(const k of tabs){const b=id('hdTab'+k),on=k===key;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;id('hdGroup'+k).hidden=!on}
+   id('hdPrefsBody').scrollTop=0;sync();watchBreathing();if(focus)id('hdTab'+key).focus({preventScroll:true})
+ }
+ for(const k of tabs){
+   const b=id('hdTab'+k);b.addEventListener('click',()=>showTab(k));
+   b.addEventListener('keydown',e=>{
+     let n=tabs.indexOf(k);if(e.key==='ArrowRight')n=(n+1)%tabs.length;else if(e.key==='ArrowLeft')n=(n+tabs.length-1)%tabs.length;
+     else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;
+     e.preventDefault();e.stopPropagation();showTab(tabs[n],true)
+   })
  }
  function show(e){
    if(d.open)return;
-   origin=e.currentTarget;locale();id('hdPrefsBody').scrollTop=0;d.showModal();
-   open.setAttribute('aria-expanded','true');guide.setAttribute('aria-expanded','true');
+   origin=e.currentTarget;locale();d.showModal();showTab(origin===echo?'Echo':'General');
+   for(const b of launchers)b.setAttribute('aria-expanded','true')
  }
- open.addEventListener('click',show);guide.addEventListener('click',show);
+ for(const el of launchers)el.addEventListener('click',show);
+ for(const [pref,source] of [['hdBreathing','breathing'],['hdPeri','periToggle'],['hdSeptal','septalToggle']])
+   id(pref).addEventListener('change',()=>{id(source).click();sync()});
+ id('hdCorModel').addEventListener('change',e=>{
+   const source=id('corMode');source.value=e.target.value;source.dispatchEvent(new Event('change',{bubbles:true}));sync()
+ });
+ id('hdS3Mode').addEventListener('change',e=>{s3Set(Number(e.target.value));sync()});
+ // Canonical population change runs first (including confirm/cancel). Refresh
+ // dependent controls while the Settings dialog remains open.
+ id('adultVariantSelect').addEventListener('change',()=>{if(d.open)sync()});
+ id('hdWindowEnabled').addEventListener('change',e=>{setAcousticWindow(e.target.checked);sync()});
+ id('hdEchoTrace').addEventListener('change',e=>{selectTrace(Number(e.target.value));sync()});
+ for(const sub of ['dopplerLab','windowLessonDialog'])id(sub).addEventListener('close',()=>{if(d.open)sync()});
  close.addEventListener('click',()=>d.close());
  d.addEventListener('close',()=>{
-   open.setAttribute('aria-expanded','false');guide.setAttribute('aria-expanded','false');
+   breathObserver.disconnect();for(const b of launchers)b.setAttribute('aria-expanded','false');
    const el=origin;origin=null;downOutside=false;
    if(el?.isConnected&&document.activeElement!==el&&!d.open&&(!document.querySelector('dialog[open]')||el.closest('dialog[open]')))el.focus({preventScroll:true})
  });
  d.addEventListener('keydown',e=>{
-   if(e.key==='Escape'){e.stopPropagation();return} // Native cancel: also works with an open select; don't clear the model selection.
+   if(e.key==='Escape'){e.stopPropagation();return} // Native cancel; keep the experiment unchanged.
    if(e.key!=='Tab')return;
-   const controls=[...d.querySelectorAll('button:not(:disabled),select:not(:disabled)')].filter(x=>x.getClientRects().length);
+   const controls=[...d.querySelectorAll('button:not(:disabled),select:not(:disabled),input:not(:disabled),a[href],summary')].filter(el=>el.tabIndex>=0&&el.getClientRects().length&&(!el.closest('details:not([open])')||el.tagName==='SUMMARY'));
    if(controls.length&&((e.shiftKey&&document.activeElement===controls[0])||(!e.shiftKey&&document.activeElement===controls.at(-1)))){
      e.preventDefault();controls[e.shiftKey?controls.length-1:0].focus()
    }
@@ -41,7 +102,7 @@
  d.addEventListener('pointercancel',()=>{downOutside=false});
  d.addEventListener('click',e=>{if(downOutside&&outside(e))d.close();downOutside=false});
  reset.addEventListener('click',()=>{sourceReset?.click();layoutState();if(reset.disabled)close.focus({preventScroll:true})});
- if(sourceReset){const changes=new MutationObserver(()=>{if(d.open)layoutState()});changes.observe(sourceReset,{attributes:true,attributeFilter:['hidden']});if(expand)changes.observe(expand,{attributes:true,attributeFilter:['aria-pressed']})}
+ if(sourceReset){const changes=new MutationObserver(()=>{if(d.open&&activeTab==='General')layoutState()});changes.observe(sourceReset,{attributes:true,attributeFilter:['hidden']});if(expand)changes.observe(expand,{attributes:true,attributeFilter:['aria-pressed']})}
  new MutationObserver(locale).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  locale()
 })();

@@ -1,0 +1,100 @@
+{
+  "beats": 672,
+  "eventChecks": 13440,
+  "pcgSampleChecks": 103855,
+  "schedulerChecks": 84,
+  "profiles": [
+    {
+      "scene": "rest",
+      "breathsPerMin": 12,
+      "vent": true,
+      "auto": true,
+      "n": 80,
+      "meanAtA2InMs": 15.62,
+      "meanAtA2ExMs": 19.26,
+      "lateInN": 12,
+      "lateInMs": 19.45,
+      "lateExN": 16,
+      "lateExMs": 14.06
+    },
+    {
+      "scene": "rest",
+      "breathsPerMin": 14,
+      "vent": true,
+      "auto": true,
+      "n": 80,
+      "meanAtA2InMs": 14.94,
+      "meanAtA2ExMs": 19.98,
+      "lateInN": 14,
+      "lateInMs": 18.03,
+      "lateExN": 13,
+      "lateExMs": 14.92
+    },
+    {
+      "scene": "rest",
+      "breathsPerMin": 20,
+      "vent": true,
+      "auto": true,
+      "n": 80,
+      "meanAtA2InMs": 14.37,
+      "meanAtA2ExMs": 21.37,
+      "lateInN": 20,
+      "lateInMs": 16.05,
+      "lateExN": 20,
+      "lateExMs": 19.64
+    },
+    {
+      "scene": "deep",
+      "breathsPerMin": 6,
+      "vent": true,
+      "auto": true,
+      "n": 80,
+      "meanAtA2InMs": 20.95,
+      "meanAtA2ExMs": 15.19,
+      "lateInN": 15,
+      "lateInMs": 26.39,
+      "lateExN": 14,
+      "lateExMs": 9.14
+    },
+    {
+      "scene": "rest",
+      "breathsPerMin": 14,
+      "vent": true,
+      "auto": false,
+      "n": 80,
+      "meanAtA2InMs": 14.88,
+      "meanAtA2ExMs": 20.09,
+      "lateInN": 14,
+      "lateInMs": 18,
+      "lateExN": 14,
+      "lateExMs": 15.36
+    },
+    {
+      "scene": "rest",
+      "breathsPerMin": 14,
+      "vent": false,
+      "auto": true,
+      "n": 0,
+      "meanAtA2InMs": null,
+      "meanAtA2ExMs": null,
+      "lateInN": 0,
+      "lateInMs": null,
+      "lateExN": 0,
+      "lateExMs": null
+    },
+    {
+      "scene": "strain",
+      "breathsPerMin": 14,
+      "vent": true,
+      "auto": true,
+      "n": 78,
+      "meanAtA2InMs": 15.58,
+      "meanAtA2ExMs": 19.99,
+      "lateInN": 15,
+      "lateInMs": 18.79,
+      "lateExN": 12,
+      "lateExMs": 14.79
+    }
+  ],
+  "markers": "real flow edges; missing/nonunique/NaN, overlap, signed order, respiratory boundaries and mid-beat rate edit checked"
+}

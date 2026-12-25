@@ -1,0 +1,140 @@
+{
+  "checks": 11100,
+  "beats": 2880,
+  "extrapolated": 216,
+  "maxMass": 2.9558577807620168e-12,
+  "rows": [
+    {
+      "id": "epi",
+      "min": 0.00001,
+      "max": 1000,
+      "peak": 0.6969783489284884,
+      "oldMinMaxShare": 0.39330543933054396,
+      "oldMaxMinShare": 0.6978723404255319,
+      "minMaxShare": 0.00006482338386339094,
+      "maxMinShare": 0.9982712863090745,
+      "bolusPeakMinShare": 0.9975215652020548
+    },
+    {
+      "id": "ne",
+      "min": 0.00001,
+      "max": 1000,
+      "peak": 0.739610563102268,
+      "oldMinMaxShare": 0.08183632734530938,
+      "oldMaxMinShare": 0.5283018867924528,
+      "minMaxShare": 0.000008912964036624892,
+      "maxMinShare": 0.99644128113879,
+      "bolusPeakMinShare": 0.9951944091602846
+    },
+    {
+      "id": "iso",
+      "min": 0.00001,
+      "max": 100,
+      "peak": 0.7329196795232902,
+      "oldMinMaxShare": 0.26553672316384186,
+      "oldMaxMinShare": 0.887608069164265,
+      "minMaxShare": 0.00003615253910050945,
+      "maxMinShare": 0.9949605892234139,
+      "bolusPeakMinShare": 0.9931368012763231
+    },
+    {
+      "id": "phe",
+      "min": 0.00001,
+      "max": 100,
+      "peak": 0.7440205631462904,
+      "oldMinMaxShare": 0.1105121293800539,
+      "oldMaxMinShare": 0.83248730964467,
+      "minMaxShare": 0.000012424088064360415,
+      "maxMinShare": 0.9920154851197678,
+      "bolusPeakMinShare": 0.9892978213299958
+    },
+    {
+      "id": "atr",
+      "min": 0.00001,
+      "max": 100,
+      "peak": 0.7464624220687539,
+      "oldMinMaxShare": 0.27125506072874495,
+      "oldMaxMinShare": 0.937062937062937,
+      "minMaxShare": 0.00003722083677996431,
+      "maxMinShare": 0.9973206311402202,
+      "bolusPeakMinShare": 0.9964138413015415
+    },
+    {
+      "id": "pro",
+      "min": 0.00001,
+      "max": 100,
+      "peak": 0.7904180980534569,
+      "oldMinMaxShare": 0.2993630573248408,
+      "oldMaxMinShare": 0.9418960244648318,
+      "minMaxShare": 0.00004272544718543845,
+      "maxMinShare": 0.9975385412618215,
+      "bolusPeakMinShare": 0.996887908706441
+    },
+    {
+      "id": "met",
+      "min": 0.00001,
+      "max": 1000,
+      "peak": 0.7641358992626104,
+      "oldMinMaxShare": 0.2779783393501805,
+      "oldMaxMinShare": 0.6103896103896104,
+      "minMaxShare": 0.000038498517807064434,
+      "maxMinShare": 0.997453310696095,
+      "bolusPeakMinShare": 0.9966698476342508
+    },
+    {
+      "id": "esm",
+      "min": 0.00001,
+      "max": 1000,
+      "peak": 0.7233927164643823,
+      "oldMinMaxShare": 0.2779783393501805,
+      "oldMaxMinShare": 0.6103896103896104,
+      "minMaxShare": 0.00003849851780706442,
+      "maxMinShare": 0.997453310696095,
+      "bolusPeakMinShare": 0.9964829452699051
+    },
+    {
+      "id": "car",
+      "min": 0.00001,
+      "max": 100,
+      "peak": 0.7821413863676293,
+      "oldMinMaxShare": 0.2993630573248408,
+      "oldMaxMinShare": 0.8864864864864865,
+      "minMaxShare": 0.00004272544718543845,
+      "maxMinShare": 0.994904149478282,
+      "bolusPeakMinShare": 0.993493979746078
+    },
+    {
+      "id": "pin",
+      "min": 0.00001,
+      "max": 100,
+      "peak": 0.7833275096045647,
+      "oldMinMaxShare": 0.281437125748503,
+      "oldMaxMinShare": 0.927710843373494,
+      "minMaxShare": 0.0000391651326989693,
+      "maxMinShare": 0.9968928016571724,
+      "bolusPeakMinShare": 0.9960367406192606
+    },
+    {
+      "id": "ace",
+      "min": 0.00001,
+      "max": 1000,
+      "peak": 0.8060929269399025,
+      "oldMinMaxShare": 0.24290220820189273,
+      "oldMaxMinShare": 0.6762589928057554,
+      "minMaxShare": 0.00003208230402607916,
+      "maxMinShare": 0.9980887661923976,
+      "bolusPeakMinShare": 0.9976301050951445
+    },
+    {
+      "id": "ici",
+      "min": 0.000001,
+      "max": 1000,
+      "peak": 0.7547929712801303,
+      "oldMinMaxShare": 0.7014925373134329,
+      "oldMaxMinShare": 0.5620437956204379,
+      "minMaxShare": 0.00002349944776297757,
+      "maxMinShare": 0.9968928016571724,
+      "bolusPeakMinShare": 0.9958875279179964
+    }
+  ]
+}

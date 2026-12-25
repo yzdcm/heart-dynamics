@@ -78,16 +78,21 @@ function advanceBody(){
  publishBeat(m);previous=performance.now();invalidate()
 }
 function initDeck(){
- initRespControl();
+ initRespControl();initMechanicalControls();initAdultVariantControls();
  $('jumpSteady').onclick=jumpSteady;
  $('steadyBtn').onclick=steadyCompare;
  for(const [k,names] of Object.entries(bodyScenes))$('scenario').add(new Option(names[0],k));
+ syncPopulationShortcuts();
  for(const [box,k,cn,en,min,max,step,hint] of handRanges){
    $(box).insertAdjacentHTML('beforeend','<label title="'+hint+'"><b>'+cn+'</b><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+(k==='recruit'?0:100)+'" id="hand_'+k+'"><output for="hand_'+k+'" id="hand_'+k+'Val"></output></label>');
    $('hand_'+k).oninput=e=>{bodySim.hand[k]=+e.target.value/(k==='recruit'?1:100);inputBody()}
  }
  $('autoMode').onclick=()=>changeBodyMode(true);$('handMode').onclick=()=>changeBodyMode(false);
- $('scenario').onchange=e=>switchScenario(e.target.value);
+ $('scenario').onchange=e=>{
+   const value=e.target.value;
+   if(value.startsWith('pop:')){$('scenario').value=bodySim.scene;changePopulationFromUI(value.slice(4))}
+   else switchScenario(value)
+ };
  $('pvGuide').onclick=()=>{bodySim.pv=(bodySim.pv+1)%3;setPVGuide();invalidate()};
  $('outputView').onclick=()=>selectMeasures(0);$('loadView').onclick=()=>selectMeasures(1);
  $('workEffort').oninput=$('effort').oninput=e=>{bodySim.effort=+e.target.value;bodySim.ghost=null;inputBody()};
@@ -105,7 +110,7 @@ function initDeck(){
  syncMeasures()
 }
 function syncDeck(){
- syncRespControl();
+ syncRespControl();syncMechanicalControls();syncAdultVariantControls();
  steadyLabel();intervalLabels(tm);
  const a=bodySim,h=tm.hemo,c=tm.control,auto=a.auto;
  $('autoMode').setAttribute('aria-pressed',auto);$('handMode').setAttribute('aria-pressed',!auto);
@@ -139,7 +144,7 @@ function syncDeck(){
 }
 function responseNote(m){
  const a=bodySim,c=m.control;
- if(a.page===3)return rxNote();
+ if(a.page===3)return pediatricPopulation(a.adultVariant)?epLang('此人群未建立儿童药理模型。','Pediatric pharmacology is not modeled.'):rxNote();
  if(m.rx&&a.page===2)return epLang('交感和迷走读数为神经驱动。下游结区传导、心率和收缩增益还受药物调节。','Drives show neural input. Conduction, heart rate and contractility also include drug action.');
  if(a.page===2)return state.lock?epLang('教学对照只固定心率，传导和心肌仍受神经影响。','Rate held for comparison. Nodal and myocardial effects remain active.'):epLang('正负号表示相对静息的驱动变化。交感增强收缩、加快舒张，迷走主要作用于结区与心房。','Signed drive relative to rest. Sympathetic activity accelerates contraction and relaxation. Vagal effects favor nodes and atria.');
  if(!a.auto)return epLang('反射和中枢指令已关闭。心脏神经与血管分别设置，机械和局部血流效应仍保留。','Reflexes off. Set cardiac drive and vessels separately. Mechanical and local effects persist.');
@@ -152,13 +157,13 @@ function responseNote(m){
  return epLang('选择体位或运动，观察心率先变、血管张力随后改变。切换模式会从静息重演同一刺激。','Select a posture or exercise to compare fast cardiac and slower vascular responses. Switching modes replays from rest.')
 }
 function renderFeedback(m){
- const a=bodySim,c=m.control,l=m.load,h=m.hemo,u=a.start.hemo;
+ const a=bodySim,c=m.control,l=m.load,h=m.hemo,u=a.start.hemo,refOK=a.rest.referenceStatus?.converged===true;
  const captions=[
   [epLang('上一搏动脉压','Prior MAP'),Math.round(u.map)+' mmHg',a.auto?epLang('工作点 ','Target ')+Math.round(c.set):epLang('反馈关闭','Open loop')],
-  [epLang('右房跨壁压','RA transmural'),u.tmRA.toFixed(1)+' mmHg',epLang('静息 ','Rest ')+a.ref.tmRA.toFixed(1)],
+  [epLang('右房跨壁压','RA transmural'),u.tmRA.toFixed(1)+' mmHg',refOK?epLang('静息 ','Rest ')+a.ref.tmRA.toFixed(1):epLang('静息未核实','Rest unverified')],
   [epLang('心脏自主神经','Cardiac drive'),epLang('交感 ','Symp. ')+tonePct(c.s),epLang('迷走 ','Vagal ')+tonePct(c.v)],
   [epLang('回流与射血','Return / output'),h.vr.toFixed(1)+' L/min','CO '+(h.co===null?'—':h.co.toFixed(1))],
-  [epLang('体循环阻力','Systemic R'),h.svr.toFixed(1)+' WU','Δ '+signed(h.svr-a.ref.svr,1)]
+  [m.coronarySummary?epLang('非冠外周阻力','Noncoronary R'):epLang('体循环阻力','Systemic R'),h.svr.toFixed(1)+' WU',refOK?'Δ '+signed(h.svr-a.ref.svr,1):epLang('参考未核实','Ref. unverified')]
  ];
  const rows=captions.map(r=>'<div><span>'+r[0]+'</span><b>'+r[1]+'</b><span>'+r[2]+'</span></div>').join('');
  if(m.rx){
@@ -221,10 +226,17 @@ function drawResponse(f){
  if(inspect)line(g,x(point.sec),0,x(point.sec),h-17,'#ffdb86');
  fields.forEach(([k,label,unit,d,half,color],i)=>{
     const val=r=>Number.isFinite(r[k])?r[k]*(k==='s'||k==='v'?100:1):null;
-    const top=i*height,mid=top+height/2,base=val(a.ref),now=val(point);
-    const radius=Math.max(half,...series.concat(ghost).map(row=>val(row)===null?0:Math.abs(val(row)-base)*1.16));
-    const y=r=>mid-(val(r)-base)*(height/2-3)/radius;
-    line(g,0,top,w,top,'#233643');g.setLineDash([3,4]);line(g,L,mid,R,mid,'#495767');g.setLineDash([]);
+    const top=i*height,mid=top+height/2,now=val(point);
+    const refOK=a.rest.referenceStatus?.converged===true;
+    // A verified rest has zero neural drive by design. Otherwise do not
+    // plot a dashed reference or a delta from unverified initial values.
+    const base=refOK?(k==='s'||k==='v'?0:val(a.ref)):null;
+    const samples=series.concat(ghost).map(val).filter(x=>x!==null);
+    const center=base??(samples.length?(Math.min(...samples)+Math.max(...samples))*.5:0);
+    const radius=Math.max(half,...samples.map(x=>Math.abs(x-center)*1.16));
+    const y=r=>mid-(val(r)-center)*(height/2-3)/radius;
+    line(g,0,top,w,top,'#233643');
+    if(base!==null){g.setLineDash([3,4]);line(g,L,mid,R,mid,'#495767');g.setLineDash([])}
     g.save();g.beginPath();g.rect(L,top,R-L,height);g.clip();
     for(const group of [ghost,series]){
       g.lineWidth=group===series?1.85:1.4;g.strokeStyle=group===series?color:'#8c9aaa';g.beginPath();
@@ -239,19 +251,20 @@ function drawResponse(f){
     g.restore();if(now!==null)disk(g,x(point.sec),y(point),inspect?3.2:2.6,inspect?goldColor:color);
     txt(g,7,mid-7,label+' · '+unit,muted,'left',small?10:11,480);
     txt(g,7,mid+7,now===null?'—':now.toFixed(d),color,'left',small?12:14,650);
-    txt(g,w-6,mid,now===null?'—':signed(now-base,d),color,'right',small?10.5:12,570);
+    txt(g,w-6,mid,now===null||base===null?'—':signed(now-base,d),color,'right',small?10.5:12,570);
  })
 }
 function showLoads(m){
  const b=m.hemo,unit='mmHg';
  $('extraMeasures').textContent=epLang('SVR 为体循环阻力，PVR 为肺循环阻力。mPAP 与 LAP 分别为肺动脉和左房均压。RVSV 为右室每搏量。IVRT 为主动脉瓣关闭至二尖瓣开放的时长。','SVR and PVR are systemic and pulmonary resistance. mPAP and LAP are mean pulmonary artery and left atrial pressures. RVSV is right ventricular stroke volume. IVRT spans aortic closure to mitral opening.');
+ if(m.coronarySummary)$('extraMeasures').textContent+=epLang(' 定量冠床开启时 SVR 专指非冠外周床模型阻力，不是 (MAP−RAP)/CO。',' With the quantitative coronary beds on, SVR denotes noncoronary model-bed resistance, not (MAP−RAP)/CO.');
  if(m.beats[0].ivrtAcross)$('extraMeasures').textContent+=epLang(' 此处为最近一次已完成的跨搏 IVRT。',' This is the most recent completed cross-beat IVRT.');
  if(!m.beats[0].comparable||!m.beats[0].rvComparable)$('extraMeasures').textContent+=epLang(' 射血时窗不完整、多段或与充盈重叠时，不报告相应心室的每搏指标。',' For incomplete, multiple or overlapping ejections, the affected ventricle’s stroke indices are withheld.');
  const rows=[
   ['CVP',b.cvp,unit,'mPAP',b.pap,unit],
   ['LVEDP',b.edp,unit,'LAP',b.lap,unit],
   ['SVR',b.svr,'WU','PVR',b.pvr,'WU'],
-  [epLang('动脉顺应性','Arterial C'),m.load.ca*1.29,'mL/mmHg','RVSV',b.rvsv,'mL'],
+  [epLang('动脉顺应性','Arterial C'),m.load.ca*1.29*(populationExample(m.adultVariant)?.volume??1)/(populationExample(m.adultVariant)?.pressure??1),'mL/mmHg','RVSV',b.rvsv,'mL'],
   ['LV +dP/dt',b.rise,'mmHg/s','LV −dP/dt',-b.fall,'mmHg/s'],
   ['IVRT',b.ivrt,'ms',epLang('静脉回流','Venous return'),b.vr,'L/min']
  ];
@@ -268,11 +281,34 @@ function selectMeasures(i){
  $('settings').scrollTop=0;
 }
 function setPVGuide(){
- const i=bodySim.pv;
- read('pvGuide',epLang(['静息对照','充盈与张力','隐藏参考'][i],['Rest overlay','P–V guides','Hide guides'][i]));
+ const i=bodySim.pv,refOK=bodySim.rest?.referenceStatus?.converged===true;
+ read('pvGuide',i===1&&!refOK?epLang('静息未核实','Rest unverified'):epLang(['静息对照',bodySim.mechanicsMode?'条件性导线':'充盈与张力','隐藏参考'][i],['Rest overlay',bodySim.mechanicsMode?'Conditional guides':'P–V guides','Hide guides'][i]));
+ $('pvGuide').title=i===1?(refOK?epLang('灰线为所选机械模式的无药静息环。','Grey loop: drug-free rest with the selected mechanics.'):epLang('静息参考的细胞或循环收敛未核实，暂不绘制参考环。','Cell/circulation convergence of the resting reference is unverified; the reference loop is withheld.')):i===2&&bodySim.mechanicsMode?epLang('导线随所选机械耦合变化；另一室取本搏平均容积并保持舒张，两房取平均容积。不等于临床 EDPVR / ESPVR。','Conditional guides use the selected mechanical coupling at mean atrial and opposite ventricular volumes, with the other ventricle passive. Not clinical EDPVR / ESPVR.'):'';
+
  $('pvGuide').setAttribute('aria-pressed',!!i)
 }
+const conditionalGuideMemo=new WeakMap();
+function conditionalPVGuides(m,side){
+ let pair=conditionalGuideMemo.get(m);
+ if(!pair){pair=[];conditionalGuideMemo.set(m,pair)}
+ if(pair[side])return pair[side];
+ const pop=populationExample(m.adultVariant),kV=pop?.volume??1,kP=pop?.pressure??1;
+ const b=m.data,mean=k=>b[k].reduce((x,y)=>x+y,0)/b[k].length/kV,cd=m.load.cd,thor=m.hemo.thor/kP,lvPassiveScale=m.load.lvPassiveScale??1;
+ const ra=mean('vra'),la=mean('vla'),other=mean(side?'vlv':'vrv'),out=new Float64Array(4);
+ // Conditional pressure-volume relation, not a fitted independent chamber
+ // elastance curve. Keep other chambers at their beat-mean volume and the
+ // opposite ventricle passive while exploring this chamber.
+ return pair[side]=[0,1].map(active=>Float64Array.from({length:294},(_,i)=>{
+   const V=i+7,rv=side?V:other,lv=side?other:V;
+   const rt=side?active*m.rvStrength:0,lt=side?0:active*m.lvStrength;
+   const prv=passivePressure(rv,true,cd)+.407*rt*(rv-7)+thor;
+   const plv=passivePressure(lv,false,cd)*lvPassiveScale+2.45*lt*(lv-7)+thor;
+   mechanicalLoads(m.mechanicsMode,ra,rv,la,lv,prv,plv,cd,rt,lt,out,lvPassiveScale);
+   return side?prv+out[0]+out[3]:plv+out[0]+out[2]
+ }))
+}
 function drawPVGuide(g,m,side,v,x,y,L,R,top,bot){
+ if(bodySim.pv===1&&bodySim.rest?.referenceStatus?.converged!==true)return;
  g.save();g.beginPath();g.rect(L,top,R-L,bot-top);g.clip();
  g.lineWidth=1.25;g.setLineDash([4,3]);
  if(bodySim.pv===1){
@@ -281,11 +317,13 @@ function drawPVGuide(g,m,side,v,x,y,L,R,top,bot){
    for(let j=0;j<r[v].length;j+=3)g.lineTo(x(r['v'+v][j]),y(r[v][j]));
    g.closePath();g.stroke()
  }else{
+   const pop=populationExample(m.adultVariant),kV=pop?.volume??1,kP=pop?.pressure??1;
    for(const active of [0,1]){
      g.strokeStyle=active?'#ffcb78':'#7be5c2';g.beginPath();
      for(let V=7;V<=300;V++){
-       const P=passivePressure(V,side,m.load.cd)+active*(side?.407*m.rvStrength:2.45*m.lvStrength)*(V-7)+m.hemo.thor;
-       g.lineTo(x(V),y(P))
+       const P=m.mechanicsMode?conditionalPVGuides(m,side)[active][V-7]:
+          passivePressure(V,side,m.load.cd)*(side?1:(m.load.lvPassiveScale??1))+active*(side?.407*m.rvStrength:2.45*m.lvStrength)*(V-7)+m.hemo.thor/kP;
+       g.lineTo(x(V*kV),y(P*kP))
      }
      g.stroke()
    }

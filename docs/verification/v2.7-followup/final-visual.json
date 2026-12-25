@@ -1,0 +1,192 @@
+{
+  "file": "心脏动力学-V2.7-声窗监测补充候选.html",
+  "sha256": "88973de2d03ff0875625deb758c01914dd8e1b046762753edb7b15fc96b15d9e",
+  "errors": [],
+  "network": [
+    "file:",
+    "blob:"
+  ],
+  "browser": "159.0.4402.78",
+  "visual": [
+    {
+      "view": "a4",
+      "adj": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "angle": 0,
+      "counts": {
+        "clearOff": 7970,
+        "clearOn": 5505,
+        "blockedOff": 639,
+        "blockedOn": 0,
+        "unchangedBlocked": 0
+      },
+      "m": {
+        "mBlocks": 0,
+        "mBefore": 0,
+        "mAfter": 0,
+        "off": 136,
+        "on": 135
+      },
+      "panel": [
+        {
+          "info": "Partial returns • measurements withheld　|　Angle 9°",
+          "now": "-12.1 cm/s",
+          "axis": true,
+          "gate": 0
+        },
+        {
+          "info": "Peak flow 728 mL/s · Solver flow (not ultrasound)",
+          "now": "46.7 mL/s",
+          "axis": true,
+          "gate": 0
+        },
+        {
+          "info": "M 型 · 自选取样线　0° · shadowed depths blank",
+          "now": "474 ms",
+          "axis": true,
+          "gate": 0
+        },
+        {
+          "info": "CW · visible ray (no depth gate)",
+          "now": "-12.1 cm/s",
+          "axis": true,
+          "gate": 0
+        },
+        {
+          "info": "TDI · Lateral · s′ — · e′ — · a′ —",
+          "now": "0.4 cm/s",
+          "axis": true,
+          "gate": 0
+        }
+      ],
+      "offPixelReturn": true,
+      "colorButtonsEnabled": true
+    },
+    {
+      "view": "a4",
+      "adj": [
+        0,
+        0,
+        0,
+        1.4517448373146467,
+        0.2977245197322351,
+        -0.23194188427379897
+      ],
+      "angle": 20,
+      "counts": {
+        "clearOff": 5098,
+        "clearOn": 4607,
+        "blockedOff": 1876,
+        "blockedOn": 0,
+        "unchangedBlocked": 0
+      },
+      "m": {
+        "mBlocks": 211,
+        "mBefore": 127,
+        "mAfter": 0,
+        "off": 134,
+        "on": 3
+      },
+      "panel": [
+        {
+          "info": "Partial returns • measurements withheld　|　Angle 12°",
+          "now": "-12.0 cm/s",
+          "axis": true,
+          "gate": 0
+        },
+        {
+          "info": "Peak flow 728 mL/s · Solver flow (not ultrasound)",
+          "now": "46.7 mL/s",
+          "axis": true,
+          "gate": 0
+        },
+        {
+          "info": "M 型 · 自选取样线　+20° · shadowed depths blank",
+          "now": "474 ms",
+          "axis": true,
+          "gate": 0
+        },
+        {
+          "info": "CW · visible ray (no depth gate)",
+          "now": "-12.1 cm/s",
+          "axis": true,
+          "gate": 0
+        },
+        {
+          "info": "TDI · Lateral · No valid sampling · echo gaps blank",
+          "now": "— cm/s",
+          "axis": false,
+          "gate": 0
+        }
+      ],
+      "offPixelReturn": true,
+      "colorButtonsEnabled": true
+    },
+    {
+      "view": "a4",
+      "adj": [
+        0,
+        0,
+        0,
+        -0.44222406881779464,
+        1.7854280161615634,
+        -0.4761141376430837
+      ],
+      "angle": 0,
+      "counts": {
+        "clearOff": 0,
+        "clearOn": 0,
+        "blockedOff": 9898,
+        "blockedOn": 0,
+        "unchangedBlocked": 0
+      },
+      "m": {
+        "mBlocks": 258,
+        "mBefore": 139,
+        "mAfter": 0,
+        "off": 139,
+        "on": 0
+      },
+      "panel": [
+        {
+          "info": "No valid echo at cursor　|　Angle 9°",
+          "now": "— cm/s",
+          "axis": false,
+          "gate": 0
+        },
+        {
+          "info": "Peak flow 728 mL/s · Solver flow (not ultrasound)",
+          "now": "46.7 mL/s",
+          "axis": true,
+          "gate": 0
+        },
+        {
+          "info": "M 型 · 自选取样线　0° · no valid echo",
+          "now": "—",
+          "axis": false,
+          "gate": 0
+        },
+        {
+          "info": "CW · visible ray (no depth gate) · incomplete, no full-ray peak · no signal",
+          "now": "— cm/s",
+          "axis": false,
+          "gate": 0
+        },
+        {
+          "info": "TDI · Lateral · No valid sampling · echo gaps blank",
+          "now": "— cm/s",
+          "axis": false,
+          "gate": 0
+        }
+      ],
+      "offPixelReturn": true,
+      "colorButtonsEnabled": true
+    }
+  ]
+}

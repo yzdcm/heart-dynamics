@@ -1,0 +1,318 @@
+core desktop {"tourInitial": true, "tourFirstFocus": "wtNext", "tourLast": "QUICK TOUR 7 / 7", "tourExitFocus": "manual", "chaptersEn": 15, "atlasDialog": "- dialog \"Atlas guide\":", "atlasChapterRead": "10\nEcho", "atlasReadingRegion": "- region \"Link the probe to the scan\":", "atlasScrollSet": 2, "atlasReturnFocus": "manual", "atlasChapterReturned": "10\nEcho", "atlasScrollReturned": 2, "tourReplay": true, "chaptersZh": 15, "atlasChapterZh": "10\n超声心动图", "respRateAccessible": "- slider \"Breathing rate\": \"14\"", "respValue": "15", "respRestoreFocus": "respRateBtn", "measureDialog": "- dialog \"Flow and measurements\":", "combinedWiggersSlider": "- slider \"Wiggers cycle, Drag or use arrow keys\"", "combinedWiggersSliderAttributes": ["0", "722.9", "245.7"], "wiggersArrow": [1.3399047619047617, 1.341288095238095], "advanceLabel": "Sim +10 s", "galleryDialog": "- dialog \"More views\":", "echoPresets": 36, "echoCamera": "- combobox \"3D viewpoint\":", "echoScan": [924, 652, 0], "tourAfterReload": false}
+desktop {"tourInitial": true, "tourFirstFocus": "wtNext", "tourLast": "QUICK TOUR 7 / 7", "tourExitFocus": "manual", "chaptersEn": 15, "atlasDialog": "- dialog \"Atlas guide\":", "atlasChapterRead": "10\nEcho", "atlasReadingRegion": "- region \"Link the probe to the scan\":", "atlasScrollSet": 2, "atlasReturnFocus": "manual", "atlasChapterReturned": "10\nEcho", "atlasScrollReturned": 2, "tourReplay": true, "chaptersZh": 15, "atlasChapterZh": "10\n超声心动图", "respRateAccessible": "- slider \"Breathing rate\": \"14\"", "respValue": "15", "respRestoreFocus": "respRateBtn", "measureDialog": "- dialog \"Flow and measurements\":", "combinedWiggersSlider": "- slider \"Wiggers cycle, Drag or use arrow keys\"", "combinedWiggersSliderAttributes": ["0", "722.9", "245.7"], "wiggersArrow": [1.3399047619047617, 1.341288095238095], "advanceLabel": "Sim +10 s", "galleryDialog": "- dialog \"More views\":", "echoPresets": 36, "echoCamera": "- combobox \"3D viewpoint\":", "echoScan": [924, 652, 0], "tourAfterReload": false, "keyboardOrbit": [0.12, 0.0], "sameBeatPractice": [{"clock": 1.3025587828492393, "phase": 1, "mode": 5, "panel": 6, "scene": "rest", "manual": false, "plot": 0, "focus": "wigChart"}, {"clock": 1.3025587828492393, "phase": 1, "mode": 5, "panel": 2, "scene": "rest", "manual": false, "plot": 1, "focus": "1"}]}
+{
+  "file": "..\\..\\心脏动力学-V2.5.html",
+  "browser": "159.0.4402.78",
+  "desktop": {
+    "tourInitial": true,
+    "tourFirstFocus": "wtNext",
+    "tourLast": "QUICK TOUR 7 / 7",
+    "tourExitFocus": "manual",
+    "chaptersEn": 15,
+    "atlasDialog": "- dialog \"Atlas guide\":",
+    "atlasChapterRead": "10\nEcho",
+    "atlasReadingRegion": "- region \"Link the probe to the scan\":",
+    "atlasScrollSet": 2,
+    "atlasReturnFocus": "manual",
+    "atlasChapterReturned": "10\nEcho",
+    "atlasScrollReturned": 2,
+    "tourReplay": true,
+    "chaptersZh": 15,
+    "atlasChapterZh": "10\n超声心动图",
+    "respRateAccessible": "- slider \"Breathing rate\": \"14\"",
+    "respValue": "15",
+    "respRestoreFocus": "respRateBtn",
+    "measureDialog": "- dialog \"Flow and measurements\":",
+    "combinedWiggersSlider": "- slider \"Wiggers cycle, Drag or use arrow keys\"",
+    "combinedWiggersSliderAttributes": [
+      "0",
+      "722.9",
+      "245.7"
+    ],
+    "wiggersArrow": [
+      1.3399047619047617,
+      1.341288095238095
+    ],
+    "advanceLabel": "Sim +10 s",
+    "galleryDialog": "- dialog \"More views\":",
+    "echoPresets": 36,
+    "echoCamera": "- combobox \"3D viewpoint\":",
+    "echoScan": [
+      924,
+      652,
+      0
+    ],
+    "tourAfterReload": false,
+    "keyboardOrbit": [
+      0.12,
+      0.0
+    ],
+    "sameBeatPractice": [
+      {
+        "clock": 1.3025587828492393,
+        "phase": 1,
+        "mode": 5,
+        "panel": 6,
+        "scene": "rest",
+        "manual": false,
+        "plot": 0,
+        "focus": "wigChart"
+      },
+      {
+        "clock": 1.3025587828492393,
+        "phase": 1,
+        "mode": 5,
+        "panel": 2,
+        "scene": "rest",
+        "manual": false,
+        "plot": 1,
+        "focus": "1"
+      }
+    ]
+  },
+  "mobile": {
+    "tourCard390": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "390en": {
+      "0": [
+        390,
+        390,
+        []
+      ],
+      "1": [
+        390,
+        390,
+        []
+      ],
+      "2": [
+        390,
+        390,
+        []
+      ],
+      "3": [
+        390,
+        390,
+        []
+      ],
+      "4": [
+        390,
+        390,
+        []
+      ],
+      "5": [
+        390,
+        390,
+        []
+      ],
+      "manual0": [
+        390,
+        390,
+        []
+      ],
+      "manual1": [
+        390,
+        390,
+        []
+      ],
+      "manual2": [
+        390,
+        390,
+        []
+      ],
+      "manual3": [
+        390,
+        390,
+        []
+      ],
+      "atlas": [
+        390,
+        390,
+        []
+      ],
+      "chapterTabVisible": true
+    },
+    "390zh-CN": {
+      "0": [
+        390,
+        390,
+        []
+      ],
+      "1": [
+        390,
+        390,
+        []
+      ],
+      "2": [
+        390,
+        390,
+        []
+      ],
+      "3": [
+        390,
+        390,
+        []
+      ],
+      "4": [
+        390,
+        390,
+        []
+      ],
+      "5": [
+        390,
+        390,
+        []
+      ],
+      "manual0": [
+        390,
+        390,
+        []
+      ],
+      "manual1": [
+        390,
+        390,
+        []
+      ],
+      "manual2": [
+        390,
+        390,
+        []
+      ],
+      "manual3": [
+        390,
+        390,
+        []
+      ],
+      "atlas": [
+        390,
+        390,
+        []
+      ],
+      "chapterTabVisible": true
+    },
+    "320en": {
+      "0": [
+        320,
+        320,
+        []
+      ],
+      "1": [
+        320,
+        320,
+        []
+      ],
+      "2": [
+        320,
+        320,
+        []
+      ],
+      "3": [
+        320,
+        320,
+        []
+      ],
+      "4": [
+        320,
+        320,
+        []
+      ],
+      "5": [
+        320,
+        320,
+        []
+      ],
+      "manual0": [
+        320,
+        320,
+        []
+      ],
+      "manual1": [
+        320,
+        320,
+        []
+      ],
+      "manual2": [
+        320,
+        320,
+        []
+      ],
+      "manual3": [
+        320,
+        320,
+        []
+      ],
+      "atlas": [
+        320,
+        320,
+        []
+      ],
+      "chapterTabVisible": true
+    },
+    "320zh-CN": {
+      "0": [
+        320,
+        320,
+        []
+      ],
+      "1": [
+        320,
+        320,
+        []
+      ],
+      "2": [
+        320,
+        320,
+        []
+      ],
+      "3": [
+        320,
+        320,
+        []
+      ],
+      "4": [
+        320,
+        320,
+        []
+      ],
+      "5": [
+        320,
+        320,
+        []
+      ],
+      "manual0": [
+        320,
+        320,
+        []
+      ],
+      "manual1": [
+        320,
+        320,
+        []
+      ],
+      "manual2": [
+        320,
+        320,
+        []
+      ],
+      "manual3": [
+        320,
+        320,
+        []
+      ],
+      "atlas": [
+        320,
+        320,
+        []
+      ],
+      "chapterTabVisible": true
+    }
+  },
+  "errors": [],
+  "requests": {
+    "file": 3,
+    "blob": 3
+  }
+}
