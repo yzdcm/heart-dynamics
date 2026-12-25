@@ -1235,6 +1235,24 @@ html:lang(en) #apPairs button{padding-inline:0}
 @media(max-width:620px){.gateGrid{grid-template-columns:1fr}.gatePlot{min-height:135px}#gateBars{grid-template-columns:1fr 1fr;gap:8px 15px}}
 
 
+
+/* Stable pin order; wrap rather than overflow when many monitors are pinned. */
+#monitorNav{flex-wrap:wrap;justify-content:flex-start;gap:3px}
+#monitorNav>button,#monitorNav>#moreMonitors{flex:1 0 auto;max-width:100%;min-width:0}
+#monitorNav>button{height:auto;white-space:normal;overflow-wrap:anywhere;line-height:1.2;padding:5px 4px}
+#monitorNav #moreMonitors[hidden]{display:none!important}
+#monitorNav #moreMonitors>summary{min-height:28px;padding:4px 7px}
+#monitorNav #monitorChoices{white-space:normal}
+#monitorNav #monitorChoices>button{white-space:normal}
+#monitorNav #apToggle[aria-pressed=true],#monitorNav #apOnlyToggle[aria-pressed=true]{color:#96f6dc;background:#233e48}
+#hdMonitorPins{margin-top:16px}
+#hdMonitorPins .monitorPinsCard{padding:10px}
+#monitorPinsHelp{font-size:12px;color:#b5cbd9;margin:0 0 8px;line-height:1.5}
+#monitorPinsList{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 10px}
+#hdPreferences .monitorPinRow{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer;min-width:0;font-size:13px}
+#hdPreferences .monitorPinRow input[type=checkbox]{flex:none;width:17px;height:17px;accent-color:#7ddfcb}
+#hdPreferences .monitorPinRow span{overflow-wrap:anywhere}
+#monitorPinsReset{margin:8px 0 0;min-height:32px}
 /* A common adjustment strip above transport. No overlay on the heart or plots. */
 #deck{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(13px,1.5vw,30px);padding:0 clamp(14px,1.8vw,36px);border:1px solid #2a3c4c;background:linear-gradient(110deg,#142437,#101e2c);border-radius:16px 16px 0 0;color:#c0d3e4;font-size:12px}
 .deckTabs,.deckFixed,.deckInputs,.deckInputs label,.nerveHeading,.toneRead,.toneRead div{display:flex;align-items:center;gap:7px;min-width:0}
@@ -1758,7 +1776,6 @@ body[data-resizing=y],body[data-resizing=y] *{cursor:row-resize!important}
 #hdPrefsTabs [role=tab]{flex:1;min-width:0;padding:4px 7px;min-height:40px;border:1px solid transparent;border-radius:7px;background:transparent;color:#bbccd5;font-weight:600}
 #hdPrefsTabs [aria-selected=true]{background:#21423f;border-color:#4b807a;color:#c5f5e8}
 #hdPrefsBody>[hidden]{display:none!important}
-#hdPreferences header #langChoice{flex:none;min-width:0;width:auto;padding:4px 10px;min-height:38px}
 #hdPreferences .hdLabs .hdSwitchRow,#hdPreferences .hdLabs .hdSelectRow{box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 13px;min-height:44px;color:#e6f1f7;font:500 14px/1.4 system-ui,sans-serif}
 #hdPreferences .hdLabs .hdSwitchRow,#hdPreferences .hdLabs select{cursor:pointer}
 #hdPreferences .hdLabs .hdSwitchRow:has(:disabled){opacity:.7;cursor:default}
@@ -2225,15 +2242,16 @@ body[data-resizing=y],body[data-resizing=y] *{cursor:row-resize!important}
    <button type="button" id="wigToggle" aria-controls="wigPanel" aria-pressed="false">Wiggers 图</button>
    <button type="button" data-panel="0" aria-controls="signals">12 导联</button>
    <button type="button" data-panel="2" aria-controls="pressurePanel">压力容积</button>
+   <button type="button" data-panel="4" aria-controls="metricPanel">血流参数</button>
    <details id="moreMonitors">
     <summary id="monitorMoreToggle" aria-controls="monitorChoices" title="其他监测项目">其他监测</summary>
     <div id="monitorChoices" role="group" aria-label="其他监测项目">
      <button type="button" data-panel="1" aria-controls="timingPanel">心动时序</button>
      <button type="button" data-panel="3" aria-controls="nervePanel">全身反应</button>
-     <button type="button" data-panel="4" aria-controls="metricPanel">血流参数</button>
      <button type="button" data-panel="5" aria-controls="perfPanel">冠脉血流</button>
-     <button type="button" id="apToggle" aria-controls="apPanel" hidden>动作电位</button>
-     <button type="button" id="ecToggle" aria-controls="ecLab">兴奋–收缩</button>
+     <button type="button" id="apOnlyToggle" aria-controls="apPanel">动作电位</button>
+     <button type="button" id="apToggle" aria-controls="apPanel">膜电流与离子通道</button>
+     <button type="button" id="ecToggle" aria-controls="ecLab">心室兴奋–收缩耦联</button>
     </div>
    </details>
   </div>
@@ -2549,7 +2567,7 @@ body[data-resizing=y],body[data-resizing=y] *{cursor:row-resize!important}
 <dialog id="windowLessonDialog" aria-labelledby="windowLessonTitle">
  <header><h2 id="windowLessonTitle">声窗遮挡与衰减</h2></header>
  <div class="article">
-  <label class="windowLessonField"><span id="windowLessonSwitch">开启灰阶声窗示教</span><input id="windowLessonToggle" type="checkbox"></label>
+  <label class="windowLessonField"><span id="windowLessonSwitch">开启声窗示教</span><input id="windowLessonToggle" type="checkbox" checked></label>
   <label class="windowLessonField"><span id="windowFreqName">示教发射频率</span><select id="windowMHz"><option value="2">2 MHz</option><option value="3" selected>3 MHz</option><option value="5">5 MHz</option></select></label>
   <p id="windowLessonNote"></p>
   <button type="button" id="windowLessonClose">返回扫描</button>
@@ -2557,13 +2575,13 @@ body[data-resizing=y],body[data-resizing=y] *{cursor:row-resize!important}
 </dialog>
 <dialog id="help" aria-labelledby="atlasTitle">
 <header><h2 id="atlasTitle">图谱说明</h2><button id="dismiss" class="icon" aria-label="关闭图谱说明"><svg><use href="#i-cross"/></svg></button></header>
-<div class="book"><div id="guidePickerWrap"><label id="guidePickerLabel" for="guideChapterPicker">章节</label><select id="guideChapterPicker"></select></div><div id="contents" role="navigation" aria-label="图谱章节"></div><div class="bookMain"><div id="pages" role="region" tabindex="0"><section hidden id="startChapter" data-zh="快速上手" data-en="Start here" data-group="start"><div class="article" lang="zh-CN"><h2>跟着一次心搏看心脏</h2><p class="try">先认一扇瓣膜。打开「结构与血流」，在底部点「心室射血」：主动脉瓣打开，血从左心室流入主动脉。看完左图，再看右边心电图的游标，两边是同一时刻。</p><h3>先选要看的结构</h3><p>顶部六个模块切换观察对象。正面观察时，人体右心在画面左侧。用「剖面」看心腔，用「透视」看深部结构。点击标注可高亮，点空白处或按 Esc 取消。</p><h3>再选要看的信号</h3><p>监测区始终可直接打开 Wiggers 图、12 导联和压力容积；各模块另有相关常用项。其他图在「其他监测」中。再次点 Wiggers 返回上一图。切换底部调节模式时，正在看的图保持不变。</p><h3>需要时再调整设置</h3><p>顶栏「设置」分生理、心超、通用三页。呼吸、冠脉、心包与室间隔作用、人群和 S₃ 在生理页；声窗及多普勒选项在心超页；画质、预计算、视窗布局在通用页。不必离开当前模块。</p><h3>调整视窗</h3><p>拖动视窗分隔线上的短柄调整大小。小屏时拖动模型区或监测区下边缘。双击短柄可单独复位；也可用方向键微调，按回车复位。「设置 → 通用 → 重置视窗」只恢复布局，不改变实验。底部「恢复默认」同时重置实验和视窗。</p><h3>最后控制时间</h3><p>底部时间轴按左心划分阶段。拖动游标定格，选择速度后播放。右心阶段显示在监测区下方，两侧可能不同步。「恢复默认」回到结构与血流、基准 80 次/分，并重置视角和参数，保留界面语言。</p><p data-quick-rx>点底部「药理实验」，可在当前生理状态下给药，观察浓度、受体和全身反应。操作示例见「药理实验」章节。</p><details><summary>手势与键盘</summary><p>拖动旋转，滚轮或双指缩放，Shift 加拖动平移。空格暂停或继续，方向键左右切换阶段，逗号和句号分别后退和前进 1 ms。正常观察时向前跨过 P 波起点会真实进入下一搏；向后最多退到当前搏的 P 波起点，不会重放上一搏。区间循环只重复当前选区，不推进生理状态。曲线与滑杆获得焦点后，可用各自的方向键操作。</p></details></div><div class="article" lang="en"><h2>Follow one heartbeat</h2><p class="try">Start with one valve. Open Anatomy and select Ejection on the bottom timeline. The aortic valve opens as blood leaves the left ventricle. The ECG cursor on the right marks the same instant.</p><h3>Choose a structure</h3><p>The six views across the top change what you see. In a front view, the right heart is on your left. Use Section for chambers and X-ray for deeper structures. Select a label to highlight it. Click empty space or press Esc to clear it.</p><h3>Choose a signal</h3><p>Wiggers, 12-lead and P–V always have direct buttons. Relevant modules add one shortcut; the remaining views are in More. Press Wiggers again to return to your previous view. The control strip below works independently.</p><h3>Adjust settings if needed</h3><p>Top-bar Settings has Physiology, Echo and General tabs: breathing, coronary model, pericardium/septum, population and S₃; acoustic window and Doppler; detail, preparation and layout. Stay in your current module.</p><h3>Resize the views</h3><p>Drag a short handle on a divider. On small screens drag the lower edge of the model or monitor. Double-click or press Enter to reset one divider; use the arrow keys for fine adjustment. Settings → General → Reset panes restores the layout without changing the experiment. The main reset restores both.</p><h3>Set the time</h3><p>Drag the timeline to pause, then choose a speed and play. The timeline follows the left heart. The monitor shows both sides, which can be in different phases. Reset all restores Anatomy, 80 bpm and the initial camera and settings while keeping your language.</p><p data-quick-rx>Open Drug lab on the state strip to test an agent under current conditions. See the Drug lab chapter for a walkthrough.</p><details><summary>Mouse, touch and keyboard</summary><p>Drag to rotate, scroll or pinch to zoom and Shift-drag to pan. Space pauses or resumes. Use left or right to step through phases, comma and period for 1 ms steps. Outside a replay loop, stepping forward across P onset advances to the next simulated beat; stepping backward stops at the current P onset. A replay loop repeats only the selected interval without advancing physiology. Focused charts and sliders have their own arrow controls.</p></details></div></section>
+<div class="book"><div id="guidePickerWrap"><label id="guidePickerLabel" for="guideChapterPicker">章节</label><select id="guideChapterPicker"></select></div><div id="contents" role="navigation" aria-label="图谱章节"></div><div class="bookMain"><div id="pages" role="region" tabindex="0"><section hidden id="startChapter" data-zh="快速上手" data-en="Start here" data-group="start"><div class="article" lang="zh-CN"><h2>跟着一次心搏看心脏</h2><p class="try">先认一扇瓣膜。打开「结构与血流」，在底部点「心室射血」：主动脉瓣打开，血从左心室流入主动脉。看完左图，再看右边心电图的游标，两边是同一时刻。</p><h3>先选要看的结构</h3><p>顶部六个模块切换观察对象。正面观察时，人体右心在画面左侧。用「剖面」看心腔，用「透视」看深部结构。点击标注可高亮，点空白处或按 Esc 取消。</p><h3>再选要看的信号</h3><p>监测区默认直接显示 Wiggers 图、12 导联、压力容积和血流参数。其余完整保留在「其他监测」中。可在「设置 → 通用 → 监测快捷入口」自定义前排，或恢复这四项。再次点 Wiggers 返回上一图。切换底部调节模式时，正在看的图保持不变。</p><h3>需要时再调整设置</h3><p>顶栏「设置」默认打开通用页，可切换语言、画质、预计算策略和视窗布局。生理页有呼吸、冠脉、心包与室间隔作用、人群和 S₃；心超页有声窗及多普勒选项。不必离开当前模块。</p><h3>调整视窗</h3><p>拖动视窗分隔线上的短柄调整大小。小屏时拖动模型区或监测区下边缘。双击短柄可单独复位；也可用方向键微调，按回车复位。「设置 → 通用 → 重置视窗」只恢复布局，不改变实验。底部「恢复默认」同时重置实验和视窗。</p><h3>最后控制时间</h3><p>底部时间轴按左心划分阶段。拖动游标定格，选择速度后播放。右心阶段显示在监测区下方，两侧可能不同步。「恢复默认」回到结构与血流、基准 80 次/分，并重置视角和参数，保留界面语言。</p><p data-quick-rx>点底部「药理实验」，可在当前生理状态下给药，观察浓度、受体和全身反应。操作示例见「药理实验」章节。</p><details><summary>手势与键盘</summary><p>拖动旋转，滚轮或双指缩放，Shift 加拖动平移。空格暂停或继续，方向键左右切换阶段，逗号和句号分别后退和前进 1 ms。正常观察时向前跨过 P 波起点会真实进入下一搏；向后最多退到当前搏的 P 波起点，不会重放上一搏。区间循环只重复当前选区，不推进生理状态。曲线与滑杆获得焦点后，可用各自的方向键操作。</p></details></div><div class="article" lang="en"><h2>Follow one heartbeat</h2><p class="try">Start with one valve. Open Anatomy and select Ejection on the bottom timeline. The aortic valve opens as blood leaves the left ventricle. The ECG cursor on the right marks the same instant.</p><h3>Choose a structure</h3><p>The six views across the top change what you see. In a front view, the right heart is on your left. Use Section for chambers and X-ray for deeper structures. Select a label to highlight it. Click empty space or press Esc to clear it.</p><h3>Choose a signal</h3><p>Wiggers, 12-lead, P–V and Flow metrics are the four default direct buttons. All other views remain in More. Customize shortcuts in Settings → General, or restore the four defaults. Press Wiggers again to return to your previous view. The control strip below works independently.</p><h3>Adjust settings if needed</h3><p>Top-bar Settings opens General first: language, detail, beat preparation and pane layout. Physiology contains breathing, coronary circulation, pericardium/septum, population and S₃; Echo contains acoustic-window and Doppler options. Stay in your current module while changing settings.</p><h3>Resize the views</h3><p>Drag a short handle on a divider. On small screens drag the lower edge of the model or monitor. Double-click or press Enter to reset one divider; use the arrow keys for fine adjustment. Settings → General → Reset panes restores the layout without changing the experiment. The main reset restores both.</p><h3>Set the time</h3><p>Drag the timeline to pause, then choose a speed and play. The timeline follows the left heart. The monitor shows both sides, which can be in different phases. Reset all restores Anatomy, 80 bpm and the initial camera and settings while keeping your language.</p><p data-quick-rx>Open Drug lab on the state strip to test an agent under current conditions. See the Drug lab chapter for a walkthrough.</p><details><summary>Mouse, touch and keyboard</summary><p>Drag to rotate, scroll or pinch to zoom and Shift-drag to pan. Space pauses or resumes. Use left or right to step through phases, comma and period for 1 ms steps. Outside a replay loop, stepping forward across P onset advances to the next simulated beat; stepping backward stops at the current P onset. A replay loop repeats only the selected interval without advancing physiology. Focused charts and sliders have their own arrow controls.</p></details></div></section>
 <section hidden id="experimentChapter" data-zh="实验与人群" data-en="Experiments &amp; populations" data-group="start"><div class="article" lang="zh-CN"><h2>先选全身状态，再看心脏怎样响应</h2><p class="try">想看起立时血压怎么变？在「自动调节」下从「静息平卧」切到「主动起立」，打开「逐搏趋势」，点两次「+10 s」。先找血压降到最低的位置，再看它有没有回升。</p><h3>先选人群</h3><p>在场景下拉框「切换人群」或「设置 → 生理」选参考成人、健康老年（久坐/耐力训练）、10 岁学龄儿童、15 岁青少年、较小/高大成人。参考成人和两种老年对照只改变左室被动舒张压力尺度，可保留当前实验；切换到不同体型/年龄的独立示例将从该人群静息开始并清除历史和药物。当前身高、体重、BSA 及静息心率见设置。</p><p>儿童示例采用已形成的四腔心脏结构：容积及超声长度按体型调整，解剖外形仍为共同示意。儿童药理、S₃ 和定量冠脉未标定，不能套用成人参数。</p><h3>自动调节</h3><p>独立输入是体位或活动、运动负荷和呼吸。参考成人静息基准为 80 次/分；其他人群见其设置。心率、心脏交感与迷走驱动、血管张力由反馈更新。正负百分比表示相对静息的模型驱动增减，零表示维持静息张力。</p><h3>手动实验</h3><p>暂停中枢指令和反射反馈，独立设置基准心率、心脏神经驱动、心室充盈条件、血管负荷与心肌功能。重力、胸压、肌泵和活动肌局部舒血管作用仍然存在。运动负荷沿用同一设置。安静睡眠主要通过中枢调节实现，仅在自动模式可用。</p><p>心率、血压、前负荷、后负荷和心输出量彼此影响。两种模式都通过压力、容积与流量求解心搏。调节时可以保留原监测图。</p><details><summary>重演、灰线和恢复默认</summary><p>切换体位时保留上次循环状态。调节条上的回转箭头保留当前设置，从静息重演。无药时切换模式从静息重演。药理实验期间保留已给的药物和循环状态，重演会清药。若上一组同场景有足够记录，灰线显示其结果。严谨对照请先在两组都从静息重演。右下角「恢复默认」清除实验记录和全部调整。</p><p>播放速度只影响动画。暂停、局部循环和打开对话框时，反馈停止推进。「+10 s」逐搏计算到约十秒后的搏界。极端手动输入用于演示因果关系，可能超出模型的生理适用范围。「模型外推」只提示模拟参数超出示例区间，不表示临床警报。</p></details></div><div class="article" lang="en"><h2>Choose a body state and observe its effects</h2><p class="try">What happens to blood pressure when you stand? In Auto, switch from Supine rest to Standing up. Open Trends and select +10 s twice. Look for the lowest pressure, then see whether it recovers.</p><h3>Choose a population first</h3><p>Use Switch population in the scenario selector or Settings → Physiology: reference adult, healthy older sedentary/endurance-trained, 10-year-old school child, 15-year-old adolescent, smaller or taller adult. The reference and older comparisons change only LV passive filling pressure scale and retain the experiment. Changing to a separate body-size/age example starts its own resting state and clears drugs and history. Settings shows stature, weight, BSA and resting rate.</p><p>Child examples have established four-chamber anatomy; volumes and echo length scale vary, but the shared 3D anatomy is schematic. Pediatric drug, S₃ and quantitative coronary models are uncalibrated, not adult models applied to children.</p><h3>Auto</h3><p>Choose a posture or activity, effort and breathing. The reference adult starts at 80 bpm; other populations have their own baseline. Feedback updates cardiac autonomic drive, vascular tone and rate. Signed percentages represent model drive relative to rest. Zero retains resting tone.</p><h3>Manual</h3><p>Central commands and reflex feedback are off. Adjust base HR, cardiac autonomic input, filling conditions, vascular load and myocardial properties. Gravity, chest pressure, the muscle pump and local vasodilation remain active. Effort is shared. Quiet sleep is a central intervention available in Auto only.</p><p>Pressure, volume and flow determine the response in both modes. The monitor can stay on any signal as inputs change.</p><details><summary>Replay, grey traces and reset</summary><p>Changing posture retains the previous circulatory state. The circular arrow replays current settings from rest. Switching modes preserves active drugs and the current circulation during a drug trial. Replay clears all drugs. Without drugs a mode switch replays from rest. Grey lines show the previous run when enough samples from that state are available. Replay both arms from rest for a controlled comparison. Reset all clears settings and history.</p><p>Speed changes playback only. Pause, local loops and dialogs hold the feedback clock. +10 s simulates complete beats for about ten seconds. Extreme manual combinations can exceed the physiological range of this model. “Extrapolated” marks a simulation limit and has no clinical alarm meaning.</p></details></div></section>
 <section hidden id="monitorChapter" data-zh="同步监测" data-en="Read the monitor" data-group="start"><div class="article" lang="zh-CN"><h2>把波形、心音和血流对齐</h2><p class="try">直接打开「12 导联」，点 II，再拖动下方的单搏曲线。P 波看心房除极，QRS 波群看心室除极，T 波看心室复极。瓣膜的动作是机械事件，不等于心电波本身。</p><h3>电信号</h3><p>P 波起点是整搏零点。QT 根据当前 RR 即时估算，没模拟心率突变后的 QT 适应迟滞。P 波对应心房除极，QRS 波群对应心室除极，T 波对应心室复极。局部动作电位图还提供以取样点激动起点 AT 为零的通道曲线。</p><h3>机械信号</h3><p>从「其他监测」或当前模块的常用入口打开「心动时序」比较心腔激动与关瓣时刻。点「事件表」查看时间。「压力容积」切换压力曲线与双室压力容积环。顶部心音控制选择听诊区；S₃ 模式可从听诊菜单或「设置 → 生理」调整，符合条件时点「定位 S₃」对齐本搏 Wiggers，无需打开声音。</p><h3>血流与输出</h3><p>「血流参数」列出当前搏的 SV、CO、CI 和射血分数等。点「测量与明细」调整测量条件并查看本搏血压、充盈及阻力等。</p><details><summary>心电图的时标与合成方法</summary><p>以 P 波起始为时间零点。P 波来自左右心房的电活动，QRS 波群综合室间隔和两侧心室不同区域的除极，T 波表示心室复极。模型将带时间差的区域电流投影到 I、II 和六个胸前导联，再推导其余四个肢体导联。各导联均为教学合成。图中分量为模型贡献，实际体表心电图无法直接分离它们。</p><p>十二导联同一时窗，亮点对应当前时刻，淡线为本节律的后续波形。大格代表 0.2 s 和 0.5 mV，按屏幕缩放。点击导联或单搏图标题换导联，拖动波形定格。改变全身状态后，历史心搏保留原有节律。</p></details><details><summary>血流参数与计算</summary><p>「测量与明细」可以修改示例身高、体重和流出道直径。体表面积 BSA = √(身高 cm × 体重 kg ÷ 3600)。CO 为心输出量，CI 为按体表面积标准化的心指数，SV 为每搏量，SVI 为每搏量指数。每次激活保留启动时的心率、张力和松弛参数，跨过 P 波后仍按原时程结束。SV 积分与舒末、缩末容积使用同一射血时窗。左室射血分数 LVEF = SV ÷ LVEDV × 100%。射血多段或不完整时不作单搏比较。事件表只列本搏实际前向流起止；“—”表示未观测到。跨搏 IVRT 取上一次已完成的主动脉瓣关至二尖瓣开间隔。MAP 为本搏主动脉压力的时间均值。VTI 为射血期间沿流出道速度大小的时间积分。</p></details></div><div class="article" lang="en"><h2>Align ECG, sounds and flow</h2><p class="try">Select lead II in 12-lead and drag the single-beat trace. P marks atrial depolarization, QRS ventricular depolarization, and T ventricular repolarization. Valve motion is a mechanical event, not an ECG wave.</p><h3>Electrical signals</h3><p>The beat starts at P onset. QT follows the current RR immediately; rate-adaptation lag is not modeled. P represents atrial activation, QRS ventricular activation and T ventricular recovery. Channel plots also use a local time origin, the sample’s activation time (AT).</p><h3>Mechanical signals</h3><p>Open Events from More or the current module’s shortcut to compare chamber activation and valve closure. Events opens the time tables. P–V switches between pressures and ventricular loops. Use the Sound control to choose a listening site; the listening menu or Settings → Physiology sets S₃ mode. Find S₃ locates a qualifying event on Wiggers without enabling audio.</p><h3>Flow and output</h3><p>Metrics lists SV, CO, CI and ejection fraction for the current beat. Open Measures to change measurement assumptions and inspect pressure, filling and resistance for this beat.</p><details><summary>ECG scale and derivation</summary><p>A large square spans 0.2 s and 0.5 mV. Regional projections generate I, II and the chest leads. Other limb leads are derived. The traces are synthetic.</p></details><details><summary>Flow calculations</summary><p>Each contraction retains its original timing, gain and relaxation across P onset. SV integrates the same ejection window as LVEDV and LVESV. Multiple or incomplete ejections are not compared. Events list local flow transitions; a dash means none were observed. A cross-beat IVRT uses the last complete aortic-closure to mitral-opening pair. CO = SV × HR / 1000 in L/min. CI = CO / BSA, where BSA = √(height in cm × weight in kg / 3600). LVEF = SV / LVEDV × 100%. LVOT area × VTI gives SV.</p></details></div></section>
 <section hidden id="anatomyChapter" data-zh="结构与血流" data-en="Anatomy" data-group="beat"><div class="article" lang="zh-CN"><h2>从充盈到射血</h2><p class="try">点「剖面」，用 0.1× 慢放。只盯左心：先看二尖瓣关，接着主动脉瓣开。这两个动作之间，两瓣会短暂同时关闭，左室容积几乎不变，叫等容收缩。</p><p>想核对一条暗带或开口时，先暂停，在同一角度切换「外观」与「剖面」。剖面可能露出正常管腔，仅凭一条暗带不能判定模型破损。要回到起始角度，点「恢复正面视角」。</p><details class="guidePractice"><summary>对照练习：左室压力升高，为什么容积近似不变？</summary><p>在二尖瓣关闭与主动脉瓣开放之间，两扇左心瓣都关闭。请在 Wiggers 图上找左室压上升、左室容积近似不变的短段，再到左室压力–容积环对照右侧近竖直的一段。</p><p>两个按钮都在当前搏的等容收缩段暂停，保留当前生理输入。</p><div class="guideJump"><button type="button" data-guide-isovol="wig">在 Wiggers 图定位</button><button type="button" data-guide-isovol="pv">在压力–容积环定位</button></div><p role="status"></p></details><h3>两条血流通路</h3><p><b class="blue">右心</b>　腔静脉 → 右心房 → 三尖瓣 → 右心室 → 肺动脉瓣 → 肺动脉 → 肺。</p><p><b class="red">左心</b>　肺静脉 → 左心房 → 二尖瓣 → 左心室 → 主动脉瓣 → 主动脉 → 全身。</p><h3>心音与瓣膜</h3><p>点击顶部「心音」启用声音。旁边的箭头可切换综合听诊、心尖、三尖瓣、主动脉瓣及肺动脉瓣听诊区，或调整音量。暂停、切到后台或打开说明对话框时停止发声。S₁ 近似对应二尖瓣与三尖瓣关闭，S₂ 近似对应主动脉瓣与肺动脉瓣关闭。开启底部的「呼吸联动」可观察分裂间隔变化。</p><details><summary>瓣下装置</summary><p>二尖瓣前外侧和后内侧两组乳头肌各经腱索支撑前、后两叶相邻的部分。三尖瓣腱索可连至前、后、隔侧乳头肌，也可直接附着于室间隔。图中的腱索根数和三尖瓣构型为代表性示意，不能作为解剖定值。参考 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8495880/" target="_blank" rel="noopener noreferrer">BSE 二尖瓣指南</a>、<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8052586/" target="_blank" rel="noopener noreferrer">BSE 右心瓣膜指南</a>。</p></details><details><summary>瓣膜事件与闭环循环</summary><p>四腔采用时变弹性模型，心室舒张压包含非线性被动弹性。肺循环、体循环各有动脉和静脉储血区。各腔按流入减流出更新容积。每步不超过 0.5 ms，反复积分到周期稳定。心室与房、动脉间的压差克服阻力和血液惯性产生流量。因此压差反转后仍可能短暂无逆流地向前流动。</p><p>瓣膜采用单向流量约束，开闭事件取前向流起止，瓣叶外观用局部流量和开闭过程估计。蓝红箭头的速度由相应流量积分驱动。房室瓣由腱索和乳头肌支持。等容期以各侧两瓣均闭为准，另一侧仍可射血或充盈。底部阶段按左心定位，快心率下减慢充盈可消失。M₁、T₁、A₂、P₂ 用相应瓣口前向血流停止的时刻近似计时，心音用衰减振动合成。关闭时差为右侧减左侧，负值表示右侧前向血流先停止。低心率和强刺激等极端参数组合可出现接近同时或顺序反转，不能据此判断心音异常。</p><p>「压力容积」可查看六条压力曲线和双室压力容积环。呼吸联动采用周期性胸内压和随前负荷改变的射血时长，展示吸气时右侧回流及 A₂、P₂ 间隔变化。图示为相对静息的胸压偏移，自动模式加入呼吸相关迷走变化。吸气和呼气间存在血流传输延迟。</p></details><details><summary>心音合成</summary><p>心音图 PCG 按生理时间绘制，与单搏心电图共用游标。S₁ 与 S₂ 由四个关瓣事件触发的衰减振动合成，幅度参考心室升压速率、动脉压力、呼吸及听诊位置。慢放仅改变各成分开始的时刻，保留音高和实际发声时长。在心音菜单中可选生理性 S₃，用二尖瓣快速充盈减速段定位。详见「心室肌耦联与 S₃」。未模拟胸壁声传导、病理性杂音或第四心音。</p></details></div><div class="article" lang="en"><h2>From filling to ejection</h2><p class="try">Choose Section and play at 0.1×. Watch just the left heart: the mitral valve closes before the aortic valve opens. Both valves are briefly closed and left ventricular volume barely changes. This is isovolumetric contraction.</p><p>To examine a dark band or an opening, pause and switch between Surface and Section from the same angle. A section can expose a normal lumen. A dark band alone does not show a hole in the mesh. Use Front view to restore the default angle.</p><details class="guidePractice"><summary>Compare: how can LV pressure rise without much change in volume?</summary><p>Both left-heart valves are closed between mitral closure and aortic opening. Find this short period on the Wiggers diagram: LV pressure rises while LV volume is nearly constant. Match it to the almost vertical right side of the LV pressure–volume loop.</p><p>Both buttons pause in isovolumetric contraction in the current beat without changing physiological inputs.</p><div class="guideJump"><button type="button" data-guide-isovol="wig">Locate on Wiggers</button><button type="button" data-guide-isovol="pv">Locate on P–V loop</button></div><p role="status"></p></details><h3>Flow paths</h3><p>Right heart · venae cavae → right atrium → tricuspid valve → right ventricle → pulmonary valve → pulmonary artery → lungs.</p><p>Left heart · pulmonary veins → left atrium → mitral valve → left ventricle → aortic valve → aorta → body.</p><h3>Sounds and valves</h3><p>Use Sounds to select a site. S₁ approximates mitral and tricuspid closure. S₂ approximates aortic and pulmonary closure. Turn on Breathing and inspect how the interval between A₂ and P₂ changes.</p><details><summary>Subvalvular support</summary><p>Each mitral papillary muscle group supports both leaflets through chordae to adjacent portions. Tricuspid chordae may attach to papillary muscles or directly to the ventricular septum. The number of visible chordae and the tricuspid arrangement are illustrative.</p></details><details><summary>Simulation details</summary><p>Time-varying chamber elastance drives a closed circuit. Valve events follow the start and end of forward flow. Inertia can delay closure after pressure reversal. Closure differences are right minus left and can occasionally reverse. S₁ and S₂ follow the four valve closures. Optional physiologic S₃ follows the slowing of early mitral inflow. See “Cell coupling &amp; S₃” for this teaching example. Slow playback preserves pitch.</p></details></div></section>
 <section hidden id="integratedChapter" data-zh="综合与 Wiggers" data-en="Integrated &amp; Wiggers" data-group="beat"><div class="article" lang="zh-CN"><h2>用同一时间轴对齐多个系统</h2><p class="try">在「综合联动」先只保留心肌和传导，再打开「心内血流」。拖动右侧 Wiggers 图的游标，找一次心室除极，并看血流何时才开始射出：电活动先于机械动作。</p><h3>图层与聚焦</h3><p>下方八个图层按钮控制同一颗心脏，可单独关闭血流箭头或保留血管。黄色通路随电激动变亮，冠脉采用玫红和蓝紫，血流箭头用冷暖色区分血氧。紫色和薄荷绿分别代表交感与迷走。点三维结构、标注或「聚焦结构」选择目标，点空白处退出。图层旁的回转箭头只恢复推荐图层。</p><h3>读 Wiggers 图</h3><p>Wiggers 图从 P 波起点计时，纵线标记二尖瓣关、主动脉瓣开、主动脉瓣关、二尖瓣开。压力轨道共用纵轴，左房为虚线。冠脉轨道分别按每搏均值归一化，右冠为虚线。心音采用与听诊相同的合成信号。四条色带按实际模拟瓣口开度表示开放时间。按「下一瓣膜事件」循环查看以上四个左心事件，可拖动曲线或用方向键逐毫秒移动。参考 <a href="https://cvphysiology.com/heart-disease/hd002" target="_blank" rel="noopener noreferrer">心动周期图解</a>。</p></div><div class="article" lang="en"><h2>Align the layers in time</h2><p class="try">In Integrated, keep just muscle and conduction, then turn on Flow. Drag the Wiggers cursor on the right. Find ventricular depolarization, then see when ejection starts: electrical activation comes first.</p><h3>Layers</h3><p>The eight layer switches affect the same heart. Gold identifies conduction, rose and blue-violet the coronary vessels. Purple and mint indicate sympathetic and vagal pathways. Click empty space to clear a selection. The layer reset only restores the recommended layers.</p><h3>Read Wiggers</h3><p>Open Wiggers from any monitor. Use Next valve to cycle through mitral closure, aortic opening, aortic closure and mitral opening. Drag to seek or use the arrow keys for millisecond steps. Dashed lines identify left atrial pressure and RCA flow. The bands track the modeled valve openings.</p></div></section>
 <section hidden id="conductionChapter" data-zh="传导系统" data-en="Conduction" data-group="beat"><div class="article" lang="zh-CN"><h2>从最早激动到复极</h2><p class="try">从「传导系统」进入「心动时序」，点「左室 → 右室」，再点「区间慢放」。看金色亮带怎样从室间隔左侧过到右侧；它表示除极，不是血流。点「整搏」退出。</p><h3>三种慢放</h3><p><b>间隔慢放</b>　对照室间隔的早期激动及 V1、V6 的 QRS 起始段。左右室最早激动之差与激动横跨室间隔所用时间不同。</p><p><b>四腔慢放</b>　金色表示除极，青绿色表示复极。下方分离出 II 导联的心房分量，便于观察常被 QRS 遮盖的 Ta 波。</p><p><b>T 波慢放</b>　拖动放大的 II 导联 T 波，对照各处心室肌的复极。可在「动作电位」中比较内外膜下心肌。</p><details><summary>激动顺序与室间隔</summary><p>电活动从右房开始，跨房传播至左房。灰金色轨迹为传导路径，心肌上的亮带为局部除极前沿。左室间隔面等部位先激动，右室随后，两侧大部分除极重叠。局部肌张力稍后才开始上升。表面着色以起点、到达距离、壁深及心尖到心底方向近似传播。</p><p>传导系统中的「间隔慢放」循环显示心室激动。左束支经分支及浦肯野纤维使室间隔左侧早期激动，间隔中部通常由左向右除极。V1 和 V6 显示同一组十二导联的 QRS 起始段放大图，金色底纹标出最初约 20 ms，大波超出窗口的部分请看完整心电图。V1 常见小 r 波，I、V5、V6 可见小 q 波，正常人也可有差异。左右室起始时差与横跨室间隔的传播时间是两个不同的量。</p></details><details><summary>心房与心室复极</summary><p>心房复极形成低幅、较宽的 Ta 波。窦性心律下它通常与 P 波极性相反，常被 QRS 波群遮盖。下方曲线只显示模型分离出的 II 导联心房贡献，完整心电图仍叠加全部心腔的电活动。左右房的复极时间、空间分布和幅度均为教学近似，不代表固定的人体复极顺序。参考 <a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6932708/">人体心房复极的心电图研究</a>。</p><p>部分部位的心外膜下动作电位时程比内膜下短，但这不等于一定较早复极。局部 RT₉₀ = AT + APD₉₀，较晚的激动可抵消较短的时程。各区域的复极在时间上重叠，体表 T 波反映全心三维电位差，不能单用跨壁梯度解释。</p><p>本图选取一种可能的跨壁梯度作示意。室间隔两面都朝向心腔，单独显示其区域复极。色带不代表沿传导束逆向传播的冲动，也不表示全心有固定的复极路线。参考 <a target="_blank" rel="noopener noreferrer" href="https://www.jacc.org/doi/full/10.1016/j.jacc.2008.12.014">AHA / ACCF / HRS 心电图标准化建议 · 第四部分</a>及<a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1458874/">人心激动与复极标测</a>。</p></details></div><div class="article" lang="en"><h2>From earliest activation to recovery</h2><p class="try">In Conduction, open Events, select LV → RV, then loop the event window. Follow the gold band across the septum from left to right: it shows depolarization, not blood flow. Select Beat when finished.</p><h3>Three close-ups</h3><p><b>Septal slow-mo</b> compares early septal activation with QRS onset in V1 and V6. The interval between the earliest LV and RV activations differs from the time needed to cross the septum.</p><p><b>Full beat</b> shows gold activation and teal recovery in the four chambers. The isolated atrial component in lead II reveals the Ta wave, usually obscured by QRS.</p><p><b>T slow-mo</b> links the enlarged T wave to ventricular recovery. Compare endocardial and epicardial samples under Action potentials.</p><details><summary>Interpreting the colors</summary><p>Early midseptal activation generally moves from left to right. Regional recovery overlaps. Local recovery time equals activation time plus action potential duration. Shorter epicardial duration does not guarantee earlier recovery; the model shows one illustrative gradient, not a fixed sequence or the sole source of the surface T wave. The septum has two endocardial surfaces and is modeled separately.</p></details></div></section>
-<section hidden id="apChapter" data-zh="动作电位与通道" data-en="AP &amp; channels" data-group="beat"><div class="article" lang="zh-CN"><h2>从组织取样到离子电流</h2><p class="try">进入传导、自主神经或综合联动模块，在「其他监测」打开「动作电位」，选「跨壁」「1 期」和「对齐 AT」。对齐后，两条曲线都从各自细胞开始激动时算起。看同一时点内、外膜下的瞬时外向钾电流，不把不同通道的曲线高度相互比较。</p><p>这里比较局部电活动的示意曲线。要看由电流平衡求解的心室肌细胞，点上方「兴奋–收缩」。</p><h3>先选 A、B 两点</h3><p>点 A 或 B 后在心肌或传导线上取样，也可从下拉菜单指定部位。重叠时选择「仅心肌」或「仅传导」。「浦肯野」预设对应左右心室的浦肯野纤维。</p><h3>再核对两种时间</h3><p>动作电位图以 P 波起点为零，通道图以所选细胞局部激动 AT 为零。「对齐 AT」叠加另一处的虚线，通透性条也按相同激动时距比较。三维心脏、上方取样卡和同步心电图仍按整搏时间显示。局部动作电位和通道曲线以本搏参数作周期性示意，不追踪变频时上一搏残留的局部膜电位。</p><h3>最后读电流</h3><p>点通道行锁定观察，点「峰值」暂停定位。正向为外向电流，负向为内向电流。各通道单独定标，适合在同种通道内比较。选择「参数说明」或「通道说明」查看定义和假设。</p><h3>分清单个构象与群体通量</h3><p>经典简图中，橙色收拢表示失活，游离圆点表示阻滞。少数通道导通时，箭头在孔旁显示群体通量。点「详细门控」切换实时图，点图形回看一搏。示意图显示占比最大的功能状态，箭头汇总所有导通通道的离子流。选 I<sub>to,f</sub> 对比预开放闭合、导通与失活，再选 I<sub>Kr</sub> 观察复极时的失活恢复。</p></div><div class="article" lang="en"><h2>From tissue samples to ionic currents</h2><p class="try">In Conduction, Autonomic or Integrated, open More → Action potentials and choose Wall, P1 and Align AT. Both traces are then compared from each cell’s own activation time. Compare the transient outward potassium current across the two sites; do not compare heights across different channels.</p><p>These curves illustrate regional differences. Choose More → E–C coupling for the ventricular cell solved from membrane currents.</p><h3>Select A and B</h3><p>Select a letter and click muscle or a tract, or use the menu. Choose Muscle or Conduction when structures overlap. Purkinje selects left and right ventricular Purkinje samples.</p><h3>Check the time origin</h3><p>The paired voltage plot starts at P onset. The channel chart starts at local activation (AT). Align AT adds a dashed comparison and aligns permeability bars by time since activation. The 3D heart, top cards and ECG still follow the beat clock. Local voltage and channel curves are periodic teaching examples for the current beat; they do not track residual local voltage from the preceding beat after a rate change.</p><h3>Read the currents</h3><p>Select a channel to pin it, then Peak to pause. Positive current is outward and negative inward. Compare the same row across sites. Different channels have independent scales. Parameters and Channel guide explain the model.</p><h3>State and flux</h3><p>In Classic, orange narrowing indicates inactivation and a free dot indicates block. Arrows beside the pore show minority flux. Select Detailed to switch live views. Click the diagram to review one beat. The drawing represents the predominant state, while arrows summarize flow through all conducting channels. Compare pre-open, conducting and inactivated states in I<sub>to,f</sub>, then examine recovery during repolarization in I<sub>Kr</sub>.</p></div></section>
+<section hidden id="apChapter" data-zh="动作电位与通道" data-en="AP &amp; channels" data-group="beat"><div class="article" lang="zh-CN"><h2>从组织取样到离子电流</h2><p class="try">在「其他监测」打开「膜电流与离子通道」，选「跨壁」「1 期」和「对齐 AT」。独立「动作电位」入口可只看对照电位。对齐后，两条曲线都从各自细胞开始激动时算起。看同一时点内、外膜下的瞬时外向钾电流，不把不同通道的曲线高度相互比较。</p><p>这里比较局部电活动的示意曲线。要看由电流平衡求解的心室肌细胞，点上方「兴奋–收缩」。</p><h3>先选 A、B 两点</h3><p>点 A 或 B 后在心肌或传导线上取样，也可从下拉菜单指定部位。重叠时选择「仅心肌」或「仅传导」。「浦肯野」预设对应左右心室的浦肯野纤维。</p><h3>再核对两种时间</h3><p>动作电位图以 P 波起点为零，通道图以所选细胞局部激动 AT 为零。「对齐 AT」叠加另一处的虚线，通透性条也按相同激动时距比较。三维心脏、上方取样卡和同步心电图仍按整搏时间显示。局部动作电位和通道曲线以本搏参数作周期性示意，不追踪变频时上一搏残留的局部膜电位。</p><h3>最后读电流</h3><p>点通道行锁定观察，点「峰值」暂停定位。正向为外向电流，负向为内向电流。各通道单独定标，适合在同种通道内比较。选择「参数说明」或「通道说明」查看定义和假设。</p><h3>分清单个构象与群体通量</h3><p>经典简图中，橙色收拢表示失活，游离圆点表示阻滞。少数通道导通时，箭头在孔旁显示群体通量。点「详细门控」切换实时图，点图形回看一搏。示意图显示占比最大的功能状态，箭头汇总所有导通通道的离子流。选 I<sub>to,f</sub> 对比预开放闭合、导通与失活，再选 I<sub>Kr</sub> 观察复极时的失活恢复。</p></div><div class="article" lang="en"><h2>From tissue samples to ionic currents</h2><p class="try">Open More → Membrane currents & ion channels and choose Wall, P1 and Align AT. The separate Action potentials entry provides the voltage-only comparison. Both traces are then compared from each cell’s own activation time. Compare the transient outward potassium current across the two sites; do not compare heights across different channels.</p><p>These curves illustrate regional differences. Choose More → E–C coupling for the ventricular cell solved from membrane currents.</p><h3>Select A and B</h3><p>Select a letter and click muscle or a tract, or use the menu. Choose Muscle or Conduction when structures overlap. Purkinje selects left and right ventricular Purkinje samples.</p><h3>Check the time origin</h3><p>The paired voltage plot starts at P onset. The channel chart starts at local activation (AT). Align AT adds a dashed comparison and aligns permeability bars by time since activation. The 3D heart, top cards and ECG still follow the beat clock. Local voltage and channel curves are periodic teaching examples for the current beat; they do not track residual local voltage from the preceding beat after a rate change.</p><h3>Read the currents</h3><p>Select a channel to pin it, then Peak to pause. Positive current is outward and negative inward. Compare the same row across sites. Different channels have independent scales. Parameters and Channel guide explain the model.</p><h3>State and flux</h3><p>In Classic, orange narrowing indicates inactivation and a free dot indicates block. Arrows beside the pore show minority flux. Select Detailed to switch live views. Click the diagram to review one beat. The drawing represents the predominant state, while arrows summarize flow through all conducting channels. Compare pre-open, conducting and inactivated states in I<sub>to,f</sub>, then examine recovery during repolarization in I<sub>Kr</sub>.</p></div></section>
 <section hidden id="ecChapter" data-zh="心室肌耦联与 S₃" data-en="Cell coupling &amp; S₃" data-group="beat">
 <div class="article" lang="zh-CN">
 <h2>从一次去极化到一次射血</h2>
@@ -2579,7 +2597,7 @@ body[data-resizing=y],body[data-resizing=y] *{cursor:row-resize!important}
 <h3>4　在舒张早期辨认 S₃</h3>
 <p class="try">选择参照成人和静息平卧。展开顶部「心音」旁的箭头，选「随充盈」（也可在设置的生理页选择 S₃）。静音时也可点「定位 S₃」，在 Wiggers 心音行看 S₂ 之后的标记，再与二尖瓣频谱的 E 峰减速段对照。想听时再选心尖区、开启心音，用耳机辨认低频轻响。比较主动起立和抬腿。</p>
 <p>S₁、S₂ 以瓣膜关闭为时间标记。生理性第三心音可见于部分健康年轻人，出现在舒张早期快速充盈减速时。这里仅演示左心来源。「随充盈」逐搏结合二尖瓣前向流量 E 峰及其后的减速幅度决定是否播放。「增强示教」突出较弱的声音。两者都要求能够分辨独立的早期充盈段。高心率、事件重叠可能没有标记；非参照人群未标定。图中会提示关闭、低于门槛或未判定等状态，不是缺失功能。</p>
-<p>默认关闭 S₃。全局静音保留图中标记，暂停停止发声。音色来自低频示教音样，强度和触发门槛为教学设定。听到或未听到 S₃ 都不能用来推断某个人的心脏状况。</p>
+<p>S₃ 默认随充盈。可手动关闭或选增强示教；全局静音保留图中标记，暂停停止发声。音色来自低频示教音样，强度和触发门槛为教学设定。听到或未听到 S₃ 都不能用来推断某个人的心脏状况。</p>
 <details><summary>模型简化与资料</summary>
 <p>参照 <a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11946970/">健康成人心脏时相研究</a>核对参考搏时序。采用简化的人心室肌细胞电流方程，固定细胞内 Na⁺、K⁺ 与细胞外离子浓度，动态计算三个钙池、缓冲与肌钙蛋白结合。肌丝协同、频率效应、交感调节和应力换算采用教学标定。未求解完整的肌节长度反馈或三维组织电传导。心房保留原有激活模型。双点「动作电位」用于比较局部时序及通道示意，十二导联来自区域投影。</p>
 <p><a target="_blank" rel="noopener noreferrer" href="https://pubmed.ncbi.nlm.nih.gov/16565318/">ten Tusscher 与 Panfilov · 心室肌电流模型</a> · <a target="_blank" rel="noopener noreferrer" href="https://pubmed.ncbi.nlm.nih.gov/28392437/">Land 等 · 人心肌收缩</a></p>
@@ -2599,7 +2617,7 @@ body[data-resizing=y],body[data-resizing=y] *{cursor:row-resize!important}
 <h3>4　Listen for S₃ during early diastole</h3>
 <p class="try">Choose the reference adult at supine rest. Open the arrow beside Sounds. Select Filling-dependent (also in Settings → Physiology). When an event is available, Find S₃ shows the marker after S₂ in the Wiggers heart-sound row. Compare it with the mitral E downslope on Doppler. To listen as well, pick the apex, enable sound and use headphones. Try standing and passive leg raise.</p>
 <p>Valve closures mark S₁ and S₂. A physiologic S₃ can occur during deceleration of early rapid filling in healthy young people. This example focuses on the left ventricle. Auto uses peak early mitral volume flow and its subsequent slowing to decide whether to play S₃. Enhanced emphasizes faint events. Both require a distinct early filling window. Rapid rates, overlapping events and other adult profiles can suppress the marker.</p>
-<p>S₃ starts off. Muting retains markers, and pausing silences playback. The sound sample, gain and audibility thresholds are teaching aids. The presence or absence of S₃ here has no diagnostic meaning.</p>
+<p>S₃ defaults to filling-dependent. Off and Enhanced remain available. Muting retains markers, and pausing silences playback. The sound sample, gain and audibility thresholds are teaching aids. The presence or absence of S₃ here has no diagnostic meaning.</p>
 <details><summary>Assumptions and sources</summary>
 <p>See <a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11946970/">cardiac time intervals in healthy adults</a> for timing context. The reduced human ventricular model holds intracellular Na⁺ and K⁺ and extracellular concentrations constant. It evolves three calcium pools, buffers and troponin binding. Cooperative activation, rate effects, autonomic gains and stress conversion are illustrative. Full sarcomere length feedback and 3D tissue propagation are outside this model. Atrial activation uses the original model. Paired AP plots illustrate local timing and channel behavior. Regional projections generate the ECG.</p>
 <p><a target="_blank" rel="noopener noreferrer" href="https://pubmed.ncbi.nlm.nih.gov/16565318/">ten Tusscher &amp; Panfilov · Ventricular electrophysiology</a> · <a target="_blank" rel="noopener noreferrer" href="https://pubmed.ncbi.nlm.nih.gov/28392437/">Land et al. · Human myocardial contraction</a></p>
@@ -2609,7 +2627,7 @@ body[data-resizing=y],body[data-resizing=y] *{cursor:row-resize!important}
 <section hidden id="coronaryChapter" data-zh="冠脉循环" data-en="Coronaries" data-group="systems"><div class="article" lang="zh-CN"><h2>先看走行，再看灌注</h2><p class="try">在「冠脉循环」点「查看背面」。切换右冠、左冠和均衡型，追踪后室间支从哪条动脉发出。再看「冠脉血流」，比较左右冠各自在哪段心搏血流更旺；不要用归一化曲线比较两边的绝对流量。</p><h3>血管与供血范围</h3><p>冠脉模式的剖面只切开心肌，透视可调节整个心肌的不透明度。两种视图都保留连续血管，远侧分支较淡。点血管标注时，金色表示选中的血管，青绿色表示主要供血区，蓝色表示主要静脉回流区。点右下方的翻转按钮可查看后室间支和冠状窦。选中范围后可在外观、剖面和透视之间切换，观察室间隔和心室内壁。</p><h3>一个心动周期中的血流</h3><p>打开「冠脉血流」，点击左右冠峰值按钮定位。曲线以各自的全搏均值为 1，适合比较峰值时相。舒张期占比表示这支血管在舒张期发生的前向血流量占其全搏的比例。</p><details><summary>三种优势型</summary><p>默认显示最常见的右冠优势型。选择「查看背面」，点右冠或回旋支，再切换分型，可连续对照金色分支与青绿色供血区。后室间支（PDA）与左室后外侧支（PLB）在右冠优势型均来自右冠，在左冠优势型均来自回旋支。本图的均衡型由右冠发出 PDA，回旋支发出 PLB。均衡型还有其他解剖变异，各支供血范围及交界仅为示意，因人而异。</p></details><details><summary>冠脉曲线的读法与限制</summary><p>左、右冠脉流动按主动脉与心室压力近似灌注驱动力，左室收缩压对壁内灌注的抑制更明显。原相位示意模式中冠脉为独立显示支路，未从体循环再次扣除流量。</p><p>「冠脉血流」按左心周期分段，从 P 波起点计时。阴影中的收缩期从二尖瓣关闭至主动脉瓣关闭。左右冠舒张期占比为舒张期前向血流积分占全搏的比例。两条动脉曲线分别以左、右心室压力近似壁内压的影响，静脉回流由简化的血管储血和心肌挤压模型估算。每条曲线用本搏自身均值归一化，只比较时相和相对变化，不能据此比较绝对流量。优势型由分支来源区分。后室间支（PDA）供应室间隔后部和相邻下壁，左室后外侧支（PLB）主要供应左室后外侧壁。切换时，两支的血流随解剖归属计入右冠或回旋支，前降支保持独立。左室肌收缩时壁内血管受压更明显，供应左室的分支在舒张期灌注更突出。曲线按示意供血区加权，各区大小仅用于演示。百分比表示本次模拟中各自有多少血流发生在舒张期，不是左右冠之间的分流比例或临床正常值。以上说明适用于原相位示意。其不模拟冠脉逆流、狭窄或代谢性自我调节。点峰值按钮或拖动曲线可同步定位。参考 <a href="https://www.ncbi.nlm.nih.gov/books/NBK482413/" target="_blank" rel="noopener noreferrer">冠脉循环生理</a>。</p></details><h3>可选定量冠脉实验</h3><p>在冠脉血流图旁，或「设置 → 生理」选择相对相位、固定阻力或代谢调节。儿童仅开放相对相位；绝对灌注未标定。</p><p>在冠脉血流监测选择基础阻力、需求调节或最大舒张示例。两冠床与非冠体循环并联，血从主动脉进入，静脉净流量汇回右房；受心肌挤压的储量属于同一闭环。图表按同一带符号的 mL/min 标尺，负值代表逆向净流。原三维箭头及 Wiggers 只显示前向相对变化。SVR 此时特指非冠外周床阻力；全身静脉回流包含冠静脉回流。</p><p>定量明细给出净流量、本搏心室 PV 外功及相对需氧代理；外功不是 PVA 或耗氧量。冻结当前搏压力，独立重放基础阻力与最大舒张两个状态，得到同压储备比；静息时用于理解冠脉储备，其他状态只比较同压舒张容量，不模拟真实人体最大充血或用药剂量。参数为教学尺度，未经独立人体定量验证，不是临床指标。</p></div><div class="article" lang="en"><h2>Trace the vessels, then inspect perfusion</h2><p class="try">In Coronaries, choose Rear view. Switch between right, left and balanced dominance and follow the origin of the posterior descending artery. In Perfusion, compare when flow peaks in each artery, not their absolute flow: each trace has its own scale.</p><h3>Supply territories</h3><p>Section and X-ray preserve the vessel paths. Gold marks the selected vessel, teal the arterial supply territory and blue the venous drainage region. Right dominance is the default. In the balanced example the RCA supplies the PDA and the circumflex supplies the posterolateral branch.</p><h3>Flow over one beat</h3><p>Select Perfusion and jump to the two arterial peaks. Each curve uses its own beat mean as 1. Compare timing rather than absolute volumes. Diastolic share measures the fraction of each vessel’s forward flow occurring during diastole.</p><details><summary>Model limits</summary><p>Branch territories illustrate one anatomical variant per pattern. The simplified pressure model estimates systolic compression, which is greater in LV territories. The original phasic guide omits stenosis, flow reversal and metabolic autoregulation.</p></details><h3>Optional quantitative coronary lab</h3><p>Choose relative phase, fixed resistance or metabolic control beside Perfusion, or in Settings → Physiology. Children are limited to relative phase; absolute perfusion is uncalibrated.</p><p>Select basal resistance, demand control or example maximum dilation in Perfusion. The two coronary beds run in parallel with the noncoronary systemic bed. Inflow comes from the aorta; net venous outflow returns to the RA. Compressed coronary stores belong to the same closed circuit. The plot uses one signed mL/min scale; negative means net reversal. 3D arrows and Wiggers remain forward-flow relative guides. SVR now denotes noncoronary bed resistance; total venous return includes the coronary return.</p><p>Details show net flow, ventricular PV work over the current beat, and a relative demand proxy. Work is not PVA or oxygen consumption. Replay the same recorded pressures independently at basal resistance and example maximum dilation to compare matched-pressure reserve. Rest illustrates coronary reserve; other states illustrate dilation capacity under matched pressure, not true maximum hyperemia or medication doses. The parameters are illustrative, without independent quantitative human validation, and are not clinical indices.</p></div></section>
 <section hidden id="autonomicChapter" data-zh="自主神经" data-en="Autonomic" data-group="systems"><div class="article" lang="zh-CN"><h2>比较频率、传导和心肌效应</h2><p class="try">在「自主神经」选「手动实验」。一次只加大交感或迷走，把实际心率和房室结传导时间记下来。先看两项往什么方向变，再去「动作电位」比较窦房结和房室结。</p><h3>两条神经通路</h3><p>紫色交感支主要通过 β₁ 受体加快起搏与房室传导，增强心房和心室收缩并加快心室舒张。绿色迷走支通过 M₂ 受体降低窦率、减慢房室传导，减弱心房收缩，对心室直接作用较小。示意线合并部分走行。</p><h3>固定心率的用途</h3><p>手动基准范围为 40–160 次/分。神经调节后的实际心率可以超出这个范围。固定心率后仅保留神经对传导和心肌的其他作用。自然状态下无法单独锁住频率来隔离这些效应。点问号查看说明。</p><details><summary>同心率对照与激动时差</summary><p>同心率对照表把负荷统一到静息条件，末列只带入当前神经驱动。「心动时序」显示的 28 ms 房间和 7 ms 室间起始差是固定教学示例，个体可以不同。PR 间期随心率与结区调节变化。模型采用 1∶1 房室传导，未模拟逸搏或传导阻滞。</p></details></div><div class="article" lang="en"><h2>Compare rate, conduction and muscle effects</h2><p class="try">In Autonomic, choose Manual. Increase either sympathetic or vagal input, one at a time. Note the direction of change in heart rate and AV nodal delay. Then use Action potentials to compare the sinus and AV nodes.</p><h3>Two pathways</h3><p>Purple sympathetic branches act mainly via β₁ receptors to accelerate pacemaking and AV conduction, strengthen atrial and ventricular contraction and hasten relaxation. Green vagal branches act via M₂ receptors to slow the sinus and AV nodes and reduce atrial force. Direct ventricular effects are smaller.</p><h3>Rate lock</h3><p>The manual base rate spans 40–160 bpm. Actual HR may fall outside that range. Lock rate holds frequency while preserving other neural effects on conduction and myocardium. Natural physiology cannot isolate these effects this way. The question mark explains the limitation.</p><details><summary>Matched rates and timing</summary><p>Matched comparisons use resting loads. The final column applies current neural drive. The illustrative interatrial and interventricular offsets of 28 and 7 ms are fixed. Individual timing varies. PR responds to rate and AV nodal tone. The model assumes 1:1 conduction without escape or block.</p></details></div></section>
 <section hidden id="reflexChapter" data-zh="全身反射" data-en="Reflexes" data-group="systems"><div class="article" lang="zh-CN"><h2>从感受器到下一次心搏</h2><p class="try">在自主神经模块的「全身反应」（其他模块可从「其他监测」打开）点「反馈路径」。顺着一条线看：如果上一搏血压偏低，模型怎样调节心率或血管，又怎样影响下一搏的血压？这里的正负百分比都以静息为参照。</p><h3>稳态对比</h3><p>默认开启呼吸联动，可在底部呼吸开关或「设置 → 生理」调整。选择「直达稳态」可保留当前设置，逐搏推演至收敛，最多 100 秒。「2×」只加快播放。心电图上方显示模型本搏的 P 波时限、PR 间期、QRS 时限、QT 与 RR 间期，单位均为毫秒。</p><p>底部黄色标志表示仍在调节，绿色表示达到稳态或周期稳态。点击标志可选择两种状态，比较同一组设置下的稳态均值。无需等待主画面进入稳态。窗口下方可展开判定依据。</p><h3>快慢不同的调节</h3><p>动脉压下降时，颈动脉窦与主动脉弓压力感受器牵张减小。心脏迷走驱动先下降，交感效应稍后增强。小动脉收缩增加外周阻力，静脉收缩动员储血。模型用右房均压减平均胸压近似心肺低压感受器的充盈信号，避免把胸压升高直接当作心脏充盈增加。</p><h3>体位与运动</h3><p>主动起立早期叠加肌泵和短暂舒血管效应，随后重力使血液向下肢重新分布。被动抬腿把血液向中心转移。运动时中枢指令、肌肉传入和压力反射共同作用，工作点上移。局部代谢性舒血管可使外周总阻力下降，即使交感驱动增加。</p><details><summary>呼吸、睡眠和 Valsalva 动作</summary><p>吸气时胸腔压下降，右心回流通常增加，自动模式还会减弱心脏迷走驱动。呼吸频率按健康成人场景设定：安静清醒示例 14 次/分；安静非 REM 睡眠示例渐至 12；按节律慢深呼吸为 6（不是普通静息）。运动频率随模拟负荷渐升：15%、65%、100% 时稳定后约 17、31、46 次/分，这里的百分比不是实测峰值功率或最大摄氧量百分比。Valsalva 用力阶段不叠加周期呼吸，恢复期回到安静呼吸设定。点呼吸开关旁的「频率」可调整每模拟分钟的次数：安静清醒 / 睡眠示例分别 12–20，节律深呼吸 5–8，运动 14–50。这些是教学演示范围，不是诊断界值。手动值只在同组场景生效；「恢复默认」清除当前组手动值。调节的是呼吸周期而非播放倍速或基准心率。参考：<a href="https://medlineplus.gov/ency/article/007198.htm" target="_blank" rel="noopener noreferrer">静息</a>、<a href="https://doi.org/10.1152/japplphysiol.00658.2002" target="_blank" rel="noopener noreferrer">睡眠</a>、<a href="https://doi.org/10.1093/eurheartj/ehy071" target="_blank" rel="noopener noreferrer">节律深呼吸</a>、<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8896992/#T4" target="_blank" rel="noopener noreferrer">运动</a>。关闭呼吸联动只去除周期波动。在深呼吸场景中关闭联动会回到静息平卧。安静睡眠模拟非快速眼动期的交感减弱与迷走增强。</p><p>Valsalva 场景给出约 12 秒的胸压负荷，依次观察加压时血压短暂升高、持续用力时回流下降与代偿、解除时短暂降压，以及随后可能的血压反跳与反射性心率下降。未模拟口腔压或临床试验强度。</p></details><details><summary>如何读趋势图</summary><p>每条线使用独立纵轴。左侧为本搏数值，右侧为相对静息的差值，虚线为静息参考。Δ S 和 Δ V 分别是交感与迷走驱动变化。底部秒数是本次实验时间，金色竖线标记切换状态。灰线会注明来源。移动鼠标或按住曲线，可读取相应心搏的结果和相对静息差值。反馈页的压力偏差为工作点减去上一搏平均压。</p></details></div><div class="article" lang="en"><h2>From stretch sensors to the next beat</h2><p class="try">In Response, open Feedback. Follow one loop: when pressure was low last beat, what changes in heart rate or the vessels, and what happens to pressure on the next beat? Percent changes are relative to rest.</p><h3>Steady-state comparison</h3><p>Breathing is on by default. Settle now advances the current run to convergence for up to 100 seconds. 2× affects playback only. The ECG shows P duration, PR, QRS duration, QT and RR in milliseconds.</p><p>Amber indicates adjustment. Green means steady or periodic. Select Compare to run two states under the same controls without waiting for live convergence. Expand the criteria below the table.</p><h3>Different response speeds</h3><p>Reduced carotid sinus and aortic arch stretch withdraws cardiac vagal drive. Slower sympathetic responses increase arteriolar resistance and recruit venous reserves. Mean right atrial minus thoracic pressure approximates the cardiopulmonary filling signal.</p><h3>Posture and exercise</h3><p>Active standing combines an early muscle pump and brief vasodilation with gravity-dependent pooling. Leg raising shifts blood centrally. Exercise combines central command and muscle afferents with a higher baroreflex operating point. Local vasodilation can lower total resistance even as sympathetic drive rises.</p><details><summary>Breathing, sleep and Valsalva</summary><p>Inspiration lowers thoracic pressure and usually increases right heart filling. Auto also withdraws vagal drive. Rates represent healthy adult examples: 14 breaths/min during quiet wakefulness, gradually approaching 12 in the quiet non-REM example, and 6 in paced deep breathing (not ordinary rest). Exercise increases cadence as simulated effort builds: about 17, 31 and 46 breaths/min at 15%, 65% and 100%. This slider does not measure percent peak work rate or percent VO₂max. Valsalva strain suppresses cycling and recovery uses the quiet setting. Rate beside the breathing switch adjusts breaths per simulated minute: 12–20 for quiet wakefulness and for quiet sleep, 5–8 for paced deep breathing, and 14–50 for exercise. These are demo ranges, not clinical limits. Manual values apply only within their scenario group. Use default clears that group’s override. This changes the respiratory cycle, not playback speed or base heart rate. References: <a href="https://medlineplus.gov/ency/article/007198.htm" target="_blank" rel="noopener noreferrer">rest</a>, <a href="https://doi.org/10.1152/japplphysiol.00658.2002" target="_blank" rel="noopener noreferrer">sleep</a>, <a href="https://doi.org/10.1093/eurheartj/ehy071" target="_blank" rel="noopener noreferrer">paced breathing</a>, and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8896992/#T4" target="_blank" rel="noopener noreferrer">exercise</a>. Turning breathing off removes cyclic variation and exits the deep breathing scenario if selected. Quiet sleep represents non-REM autonomic changes.</p><p>Valsalva applies a thoracic pressure load for approximately 12 s. Look for an initial pressure rise, reduced return with compensation, a brief fall on release and a subsequent overshoot with reflex slowing. The pressure stimulus is illustrative and has no calibrated mouth-pressure equivalent.</p></details><details><summary>Reading trends</summary><p>Each trace has its own vertical scale. Left values show the current beat. Right values show changes from the dashed resting baseline. Δ S and Δ V indicate sympathetic and vagal changes. The bottom scale shows elapsed seconds. Gold marks a change of state. Grey lines are labelled by mode. Hover or hold the trace to read a beat and its change from rest. MAP error is the operating point minus the prior mean arterial pressure.</p></details></div></section>
-<section hidden id="echoChapter" data-zh="超声心动图" data-en="Echo" data-group="systems"><div class="article" lang="zh-CN"><h2>从三维定位到超声切面</h2><p class="try">从「心尖四腔」找四个心腔。左侧点「切开」，在视角菜单选「正对切面」：左图告诉你扫到哪里，右图显示扫到什么。先用灰阶看房室瓣开闭，再用彩色看流向。</p><h3>选择声窗</h3><p>首页列出左心长轴、主动脉瓣及乳头肌水平短轴，以及心尖四腔、两腔、三腔。这是便于浏览的六个入口。点「更多切面」可在 36 个探头起始位置中按声窗筛选、搜索，也可按 [ 或 ] 键前后切换。暂停后选择切面会保留当前心动时刻。</p><h3>探头与视角</h3><p>在三维图上拖动白色探头使它在屏幕内平移。拖动扇面外缘，向左右扭转或上下倾斜。也可以按住 Ctrl 拖动平移探头，按住 Alt 拖动改变角度，按住 Alt 滚轮旋转。移动到心脏之外会失去回声，点「探头复位」恢复当前预设的姿态、深度和相机。</p><p>拖心脏或空白处只转动观察视角，滚轮可缩放。开启「切开」时先隐藏靠近观察者的一半，之后环视不会换侧。点「翻侧」可显示另一半，不改变探头或右侧声像图。点超声图中的标注，两侧高亮相应结构。点扇面内任意位置，三维图上的黄色点即是同一位置。按 Esc 取消选点。</p><details><summary>微调角度、平移与深度</summary><p>「旋转」绕中央声束改变切面，「倾斜」让声束向扇面两侧转动，「摆动」在扇面内改变中央声束方向。选「平移」可沿三个模型坐标轴精调，正方向依次朝患者左侧、头侧、胸前。数值为相对预设的改变量，双击单项归零。深度从探头端面起算，可在 8–26 cm 间切换。</p><p>可尝试选「乳头肌短轴」，点「切开」和「正对切面」，然后在「平移」中缓慢改变上下位置。向心底扫查可见二尖瓣，向心尖扫查可见左室腔逐渐缩小。</p></details><details><summary>M 型、彩色血流与频谱</summary><p>「M 型」沿薄荷色取样线逐帧记录灰阶。纵向由近到远。横轴以本搏 P 波为零，保留上一搏和本搏已经采到的轨迹，按实际毫秒排列；尚未采到或跳过的部分留空。改变探头、增益或取样线后会重新采集。下腔静脉管径按呼吸相位近似变化。</p><p>彩色血流以红色表示朝向探头，蓝色表示远离探头。模型将预设三维血流路径的局部方向投影到声束，仅显示声束切到的血流。静脉信号随相应体静脉或肺静脉总回流量变号；分支仅示意方向和相对强弱。未求解三维流体力学、混叠及组织多普勒。</p><p>PW 可选择二尖瓣口 MV、三尖瓣口 TV、左室流出道 LVOT 或右室流出道 RVOT。黄色短线标出取样门。频谱速度用瓣口流量除以有效面积，再乘以模型声束与血流方向夹角的余弦。零线上方为朝向探头，下方为远离探头。取样点超出扇面、偏离血流或接近垂直时，频谱停止显示。仅本搏区可拖动定位；左侧历史区只供对照。</p><p>左室流出道面积按「血流参数 → 测量与明细」中的直径推算，右室流出道、二尖瓣和三尖瓣的示例有效截面积分别取 4.3、5.4 和 6.4 cm²。流入频谱左侧接入上一搏射血结束后的实算数据。E 峰取自早期充盈，A 峰取自随后心房收缩，两者必须属于同一次充盈。只有本次充盈结束且信号完整才报告 E/A。按原始采样时刻选峰；两峰之间须有明确的谷（低于较小峰的 88%，仅为显示判据，并非诊断标准）。E/A 与年龄等有关，不能单独用于判断疾病。</p><p>「流量 Q」按各瓣生理前向计正。右栏的 CO、CI、SV、VTI 等由循环模型计算，与探头角度无关。下方 PW 中显示的是声束方向上的速度分量和相应积分，偏角越大越可能低估顺流速度。</p></details><details><summary>切面生成与简化</summary><p>每一帧都求探头平面与当前心肌、乳头肌、腱索、瓣叶和血管三角网格的交线。左侧的辅助血管用来定位，只有被当前扇面截中的部分才会进入右图。青色扇面是扫查范围，不代表一定扫到组织；扇面移出目标后，青色参考线仍可用于定位。白线是扇面与组织的相交轮廓，接近侧视时会淡出，避免多条线在屏幕上叠成一束。选「正对切面」可看清轮廓，不影响右侧声像图。模型的 1 个坐标单位约按 2.4 cm 显示。三维切开使用同一探头平面和实时形变后的网格，有闭合轮廓处才绘制断面；血管壁断面保留管腔。蓝绿扇面表示右侧声像图实际采样的范围，三维断面可以伸到扇面外。透视相机会使左侧看起来有透视缩短。</p><p>预设是简化成人心脏中的起始方向。心脏及周边血管的形态、相互位置均为教学近似，有些临床标志可能只在部分时相或微调角度后出现。默认灰阶由交线、壁厚、合成散斑及增益生成。可在「心超设置」或「设置 → 心超」开启声窗示教，加入简化胸壁/肋骨/肺界面和深度、频率相关衰减；只支持灰阶与模型流量 Q，声学多普勒、M 型等临时禁用，关闭后恢复。不是实测声学传播或患者影像，不能用于临床诊断或测量。</p></details></div><div class="article" lang="en"><h2>Link the probe to the scan</h2><p class="try">Start with Apical 4C and find the four chambers. In the 3D locator, choose Slice, then Face plane in the view menu. The left shows where you are scanning; the right shows what the beam intersects. Use B-mode for valve motion and Color for flow direction.</p><h3>Choose a window</h3><p>Six common views are available directly. More views opens 36 starting positions. Search or filter by window. Use [ and ] to step between presets.</p><h3>Move the probe</h3><p>Drag the probe to translate and the sector edge to rotate or tilt. Drag the background to orbit the camera without moving the probe. Slice initially hides the nearer half; orbiting then leaves that choice fixed. Use Flip to show the other half without changing the probe or the scan. Click the scan to locate a point on the heart. Reset probe restores the selected preset.</p><details><summary>Doppler and motion</summary><p>M-mode retains the preceding and current strips on a real millisecond axis, with current P onset at zero. Unrecorded intervals are left blank. Moving the probe or the sample line or changing gain restarts acquisition. Color follows local projected flow; venous branches illustrate the signed aggregate return, not vessel-level velocities. PW Doppler uses the moving gate and the same deformed streamline as color. Only the current portion is seekable. E and A must come from one completed filling interval. The 88% valley rule uses source samples, not pixels; it is a display convention, not a diagnostic criterion. No E/A ratio is reported for missing or merged peaks. Check gate, depth and angle if the signal is absent. Flow Q uses physiological forward flow as positive. CO and CI come from the circulation model.</p></details><details><summary>Image generation</summary><p>The scan intersects the moving mesh with the probe plane. Extra vessel branches in the locator are for orientation; the scan only shows where the beam intersects them. Closed mesh contours define the 3D section, preserving vessel lumens. The green guides show the scan field, even when it misses tissue. White intersection outlines fade near an edge-on view so they do not overlap on screen. Select Face plane to see them clearly. This does not change the scan. Default grayscale uses synthetic speckle and gain. Echo settings (or Settings → Echo) enables an optional teaching window with schematic chest wall/rib/lung interfaces and depth/frequency attenuation. Only B-mode and model flow Q remain available; acoustic Doppler and M-mode are suspended until disabled again. This is not measured acoustic propagation or patient imaging.</p></details></div></section>
+<section hidden id="echoChapter" data-zh="超声心动图" data-en="Echo" data-group="systems"><div class="article" lang="zh-CN"><h2>从三维定位到超声切面</h2><p class="try">从「心尖四腔」找四个心腔。左侧点「切开」，在视角菜单选「正对切面」：左图告诉你扫到哪里，右图显示扫到什么。先用灰阶看房室瓣开闭，再用彩色看流向。</p><h3>选择声窗</h3><p>首页列出左心长轴、主动脉瓣及乳头肌水平短轴，以及心尖四腔、两腔、三腔。这是便于浏览的六个入口。点「更多切面」可在 36 个探头起始位置中按声窗筛选、搜索，也可按 [ 或 ] 键前后切换。暂停后选择切面会保留当前心动时刻。</p><h3>探头与视角</h3><p>在三维图上拖动白色探头使它在屏幕内平移。拖动扇面外缘，向左右扭转或上下倾斜。也可以按住 Ctrl 拖动平移探头，按住 Alt 拖动改变角度，按住 Alt 滚轮旋转。移动到心脏之外会失去回声，点「探头复位」恢复当前预设的姿态、深度和相机。</p><p>拖心脏或空白处只转动观察视角，滚轮可缩放。开启「切开」时先隐藏靠近观察者的一半，之后环视不会换侧。点「翻侧」可显示另一半，不改变探头或右侧声像图。点超声图中的标注，两侧高亮相应结构。点扇面内任意位置，三维图上的黄色点即是同一位置。按 Esc 取消选点。</p><details><summary>微调角度、平移与深度</summary><p>「旋转」绕中央声束改变切面，「倾斜」让声束向扇面两侧转动，「摆动」在扇面内改变中央声束方向。选「平移」可沿三个模型坐标轴精调，正方向依次朝患者左侧、头侧、胸前。数值为相对预设的改变量，双击单项归零。深度从探头端面起算，可在 8–26 cm 间切换。</p><p>可尝试选「乳头肌短轴」，点「切开」和「正对切面」，然后在「平移」中缓慢改变上下位置。向心底扫查可见二尖瓣，向心尖扫查可见左室腔逐渐缩小。</p></details><details><summary>声窗遮挡、M 型、彩色血流与频谱</summary><p>声窗遮挡与衰减默认开启，可在「设置 → 心超」关闭。遮挡区域没有回波，不表示血流为零。未被遮挡的彩流仍显示；PW/TDI 取样门不完整时断谱、显示 —，不报告不完整的 E/A 或 VTI。CW 保留实际可见声程的回波，不受 B 图显示深度裁切，部分声程缺失时不报告完整束峰速。M 型被挡深度留空；改变探头、声窗或频率重新采集。回波幅度衰减不改变模型速度或流量 Q；只做局部声束示教，不是临床超声采集。</p><p>「M 型」沿薄荷色取样线逐帧记录灰阶。纵向由近到远。横轴以本搏 P 波为零，保留上一搏和本搏已经采到的轨迹，按实际毫秒排列；尚未采到或跳过的部分留空。改变探头、增益或取样线后会重新采集。下腔静脉管径按呼吸相位近似变化。</p><p>彩色血流以红色表示朝向探头，蓝色表示远离探头。模型将预设三维血流路径的局部方向投影到声束，仅显示声束切到的血流。静脉信号随相应体静脉或肺静脉总回流量变号；分支仅示意方向和相对强弱。未求解三维流体力学或真实 RF/IQ；彩流与 PW 的 PRF 折叠、CW 和 TDI 均为教学近似。</p><p>PW 可选择二尖瓣口 MV、三尖瓣口 TV、左室流出道 LVOT 或右室流出道 RVOT。黄色短线标出取样门。频谱速度用瓣口流量除以有效面积，再乘以模型声束与血流方向夹角的余弦。零线上方为朝向探头，下方为远离探头。取样点超出扇面、偏离血流或接近垂直时，频谱停止显示。仅本搏区可拖动定位；左侧历史区只供对照。</p><p>左室流出道面积按「血流参数 → 测量与明细」中的直径推算，右室流出道、二尖瓣和三尖瓣的示例有效截面积分别取 4.3、5.4 和 6.4 cm²。流入频谱左侧接入上一搏射血结束后的实算数据。E 峰取自早期充盈，A 峰取自随后心房收缩，两者必须属于同一次充盈。只有本次充盈结束且信号完整才报告 E/A。按原始采样时刻选峰；两峰之间须有明确的谷（低于较小峰的 88%，仅为显示判据，并非诊断标准）。E/A 与年龄等有关，不能单独用于判断疾病。</p><p>「流量 Q」按各瓣生理前向计正。右栏的 CO、CI、SV、VTI 等由循环模型计算，与探头角度无关。下方 PW 中显示的是声束方向上的速度分量和相应积分，偏角越大越可能低估顺流速度。</p></details><details><summary>切面生成与简化</summary><p>每一帧都求探头平面与当前心肌、乳头肌、腱索、瓣叶和血管三角网格的交线。左侧的辅助血管用来定位，只有被当前扇面截中的部分才会进入右图。青色扇面是扫查范围，不代表一定扫到组织；扇面移出目标后，青色参考线仍可用于定位。白线是扇面与组织的相交轮廓，接近侧视时会淡出，避免多条线在屏幕上叠成一束。选「正对切面」可看清轮廓，不影响右侧声像图。模型的 1 个坐标单位约按 2.4 cm 显示。三维切开使用同一探头平面和实时形变后的网格，有闭合轮廓处才绘制断面；血管壁断面保留管腔。蓝绿扇面表示右侧声像图实际采样的范围，三维断面可以伸到扇面外。透视相机会使左侧看起来有透视缩短。</p><p>预设是简化成人心脏中的起始方向。心脏及周边血管的形态、相互位置均为教学近似，有些临床标志可能只在部分时相或微调角度后出现。默认灰阶由交线、壁厚、合成散斑及增益生成。声窗示教默认开启，可在「心超设置」或「设置 → 心超」关闭，加入简化胸壁/肋骨/肺界面和深度、频率相关衰减；彩流、PW、CW、TDI、M 型均按可用声程显示；声影处空缺不代表血流为零。模型流量 Q 不受遮挡。不是实测声学传播或患者影像，不能用于临床诊断或测量。</p></details></div><div class="article" lang="en"><h2>Link the probe to the scan</h2><p class="try">Start with Apical 4C and find the four chambers. In the 3D locator, choose Slice, then Face plane in the view menu. The left shows where you are scanning; the right shows what the beam intersects. Use B-mode for valve motion and Color for flow direction.</p><h3>Choose a window</h3><p>Six common views are available directly. More views opens 36 starting positions. Search or filter by window. Use [ and ] to step between presets.</p><h3>Move the probe</h3><p>Drag the probe to translate and the sector edge to rotate or tilt. Drag the background to orbit the camera without moving the probe. Slice initially hides the nearer half; orbiting then leaves that choice fixed. Use Flip to show the other half without changing the probe or the scan. Click the scan to locate a point on the heart. Reset probe restores the selected preset.</p><details><summary>Acoustic shadows, Doppler and motion</summary><p>Acoustic-window attenuation is on by default and can be disabled in Settings → Echo. A missing echo is not zero flow. Color remains available along unobstructed paths. An incomplete PW/TDI gate has a trace gap and an em dash rather than a zero or incomplete E/A or VTI. CW retains visible contributions regardless of B-mode display depth; a partially received beam cannot report a complete peak. M-mode leaves blocked depths blank and reacquires after probe, window or frequency changes. Attenuation affects echo intensity, not modeled velocity or Q. This is a local beam teaching approximation, not clinical acquisition.</p><p>M-mode retains the preceding and current strips on a real millisecond axis, with current P onset at zero. Unrecorded intervals are left blank. Moving the probe or the sample line or changing gain restarts acquisition. Color follows local projected flow; venous branches illustrate the signed aggregate return, not vessel-level velocities. PW Doppler uses the moving gate and the same deformed streamline as color. Only the current portion is seekable. E and A must come from one completed filling interval. The 88% valley rule uses source samples, not pixels; it is a display convention, not a diagnostic criterion. No E/A ratio is reported for missing or merged peaks. Check gate, depth and angle if the signal is absent. Flow Q uses physiological forward flow as positive. CO and CI come from the circulation model.</p></details><details><summary>Image generation</summary><p>The scan intersects the moving mesh with the probe plane. Extra vessel branches in the locator are for orientation; the scan only shows where the beam intersects them. Closed mesh contours define the 3D section, preserving vessel lumens. The green guides show the scan field, even when it misses tissue. White intersection outlines fade near an edge-on view so they do not overlap on screen. Select Face plane to see them clearly. This does not change the scan. Default grayscale uses synthetic speckle and gain. A teaching window is on by default and can be disabled in Echo settings (or Settings → Echo); it illustrates a synthetic window with schematic chest wall/rib/lung interfaces and depth/frequency attenuation. Color, PW, CW, TDI and M-mode display only available teaching echoes; gaps do not imply zero flow. Model flow Q is unaffected. This is not measured acoustic propagation or patient imaging.</p></details></div></section>
 <section hidden id="rxChapter" data-zh="药理实验" data-en="Drug lab" data-group="lab"><div class="article" lang="zh-CN"><h2>给药后，心率为什么可能反向变化？</h2>
 <p class="try">在静息平卧、自动调节下打开「药理实验」，选择去甲肾上腺素。先试「单次注射」，点「+10 s」看血浆浓度先升、效应室浓度随后上升，再点「受体作用」。对照 α₁ 和 β₁ 激活、平均动脉压和心率。心脏受到直接兴奋的同时，压力反射可能使心率减慢。</p>
 <h3>控制一次实验</h3>
@@ -2669,24 +2687,15 @@ body[data-resizing=y],body[data-resizing=y] *{cursor:row-resize!important}
 <details><summary>Product information and method references</summary><p>External links require a connection. Product data support directions and approximate time scales. Normalized constants are specific to this teaching model.</p><p><a target="_blank" rel="noopener noreferrer" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5ba14408-c8fb-4734-aad9-ee19696acac2">Epinephrine</a> · <a target="_blank" rel="noopener noreferrer" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=759807dd-61a8-4f6f-8bf5-f6ee773c81bc">Norepinephrine</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.medicines.org.uk/emc/product/101455/smpc">Isoproterenol</a> · <a target="_blank" rel="noopener noreferrer" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c2ba1b3e-94bc-494d-b0fe-4ab9dd61dddc">Phenylephrine</a> · <a target="_blank" rel="noopener noreferrer" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6acb3f07-9e32-4ad0-8336-e2f33d55b127">Atropine</a> · <a target="_blank" rel="noopener noreferrer" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=91f2ff1d-68d8-4e83-a2db-618f0410ead7">Propranolol</a> · <a target="_blank" rel="noopener noreferrer" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5fdd39b3-5e2f-f17c-e063-6394a90aeac1">Metoprolol / MET</a> · <a target="_blank" rel="noopener noreferrer" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=59ba978b-a393-421c-9a67-77e690249d88">Esmolol / ESM</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=494be2b0-1458-481f-e054-00144ff88e88&amp;type=display">Carvedilol / CAR</a> · <a target="_blank" rel="noopener noreferrer" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f91e5715-e37d-45fa-97a7-4d32fbd51060">Pindolol / PIN</a> · <a target="_blank" rel="noopener noreferrer" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fe2cd5c0-ee16-4bcb-ad92-3755881dbe79">Acebutolol / ACE</a> · <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1038/sj.bjp.0706048">ICI 118,551 / human receptor binding</a> · <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1038/clpt.1988.64">Selectivity at higher exposure</a> · <a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3917320/">Effect compartment</a> · <a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5355565/">Receptor binding and efficacy</a></p></details></div></section>
 <section hidden id="limitsChapter" data-zh="模型边界与资料" data-en="Limits &amp; sources" data-group="lab"><div class="article" lang="zh-CN"><h2>解读范围与参考资料</h2><p class="try">这是正常窦性心律的教学模型，主要以健康成人为参照；儿童和体型预设为有限教学示例。优先用它回答「先发生什么」「朝哪边」「怎样变化」。数字和图像不能用来给个人测量、诊断或治疗。</p><h3>模型怎样生成信号</h3><p>心肌形变由闭环循环模型驱动。心电图由区域电活动投影合成，超声图来自三维网格与扫查平面的交线，S₁ 和 S₂ 以关瓣事件为标记，选配的 S₃ 取自快速充盈减速段。</p><p>「兴奋–收缩」通过电流平衡求解代表性心室肌细胞的膜电位、钙循环与肌丝应力，用于双室压力计算。双点「动作电位」的通道权重和相对电流仍为局部示意。未将浦肯野复极指定为 U 波的唯一来源。</p><p>逐搏反馈采用简化的压力、充盈、呼吸与运动信号。模型参数、延迟、运动负荷比例和静脉有效充盈偏移均为教学示例。极低灌注时使用非线性外周流出近似。未求解血气、缺氧或高碳酸血症化学反射、肾脏与长期体液调节，也没有按患者资料拟合或临床验证。</p><h3>按主题查阅</h3><details><summary>全身反射与心室负荷</summary><p><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8103784/">起立与血压恢复</a><br><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3253263/">动脉与心肺压力反射</a><br><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10659323/">运动与自主调节</a><br><a target="_blank" rel="noopener noreferrer" href="https://pubmed.ncbi.nlm.nih.gov/7759434/">呼吸性窦性心律不齐</a><br><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4293822/">被动抬腿与回流</a><br><a target="_blank" rel="noopener noreferrer" href="https://www.nejm.org/doi/full/10.1056/NEJM199302043280502">睡眠中的交感活动</a><br><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8897824/">Valsalva 动作的逐搏反应</a><br><a target="_blank" rel="noopener noreferrer" href="https://cvphysiology.com/cardiac-function/cf026">前负荷、后负荷和收缩力</a><br><a target="_blank" rel="noopener noreferrer" href="https://journals.physiology.org/doi/10.1152/ajpheart.00138.2005">压力容积分析</a></p></details><details><summary>结构与循环</summary><p><a target="_blank" rel="noopener noreferrer" href="https://openstax.org/books/anatomy-and-physiology/pages/19-1-heart-anatomy">心脏解剖</a><br><a target="_blank" rel="noopener noreferrer" href="https://openstax.org/books/anatomy-and-physiology/pages/19-2-cardiac-muscle-and-electrical-activity">心肌和电活动</a><br><a target="_blank" rel="noopener noreferrer" href="https://openstax.org/books/anatomy-and-physiology/pages/19-3-cardiac-cycle">心动周期</a><br><a target="_blank" rel="noopener noreferrer" href="https://cvphysiology.com/heart-disease/hd002">心动周期图解</a><br><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2872168/">时变弹性与闭环循环模型</a><br><a target="_blank" rel="noopener noreferrer" href="https://www.ncbi.nlm.nih.gov/books/NBK333/">Clinical Methods · 第一心音</a><br><a target="_blank" rel="noopener noreferrer" href="https://www.ncbi.nlm.nih.gov/books/NBK341/">第二心音和呼吸变化</a></p></details><details><summary>冠脉与神经</summary><p><a target="_blank" rel="noopener noreferrer" href="https://www.ncbi.nlm.nih.gov/books/NBK537207/">冠脉优势型</a><br><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11242126/">三种冠脉优势型的 CT 图例</a><br><a target="_blank" rel="noopener noreferrer" href="https://www.ncbi.nlm.nih.gov/books/NBK549786/">心静脉解剖</a><br><a target="_blank" rel="noopener noreferrer" href="https://www.ncbi.nlm.nih.gov/books/NBK482413/">冠脉循环生理</a><br><a target="_blank" rel="noopener noreferrer" href="https://www.ncbi.nlm.nih.gov/books/NBK597441/">心脏自主神经调节</a><br><a target="_blank" rel="noopener noreferrer" href="https://physoc.onlinelibrary.wiley.com/doi/10.1113/JP281118">心脏自主神经支配</a><br><a target="_blank" rel="noopener noreferrer" href="https://journals.physiology.org/doi/10.1152/physiol.00018.2024">自主神经对心功能的调节</a><br><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13422532/">迷走神经侧别差异</a></p></details><details><summary>心电与通道</summary><p><a target="_blank" rel="noopener noreferrer" href="https://www.ncbi.nlm.nih.gov/books/NBK354/">心电图学</a><br><a target="_blank" rel="noopener noreferrer" href="https://www.ahajournals.org/doi/10.1161/CIRCULATIONAHA.106.180200">心电图标准化与解读建议（第一部分）</a><br><a target="_blank" rel="noopener noreferrer" href="https://www.jacc.org/doi/full/10.1016/j.jacc.2008.12.014">AHA / ACCF / HRS 心电图标准化建议 · 第四部分</a><br><a target="_blank" rel="noopener noreferrer" href="https://pubmed.ncbi.nlm.nih.gov/17394455/">人类心房电激动标测</a><br><a target="_blank" rel="noopener noreferrer" href="https://www.ahajournals.org/doi/10.1161/01.CIR.41.6.899">Durrer 等人体心室激动标测</a><br><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6932708/">人体心房复极的心电图研究</a><br><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4516287/">心脏离子通道</a><br><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9893134/">HCN 通道</a><br><a target="_blank" rel="noopener noreferrer" href="https://www.ncbi.nlm.nih.gov/books/NBK28117/">GHK 电流方程</a></p></details><details><summary>超声与测量</summary><p><a target="_blank" rel="noopener noreferrer" href="https://hbusqcc.com/attachment/20240920/c1/76d396419a765026e951246ce73617.pdf">经胸超声心动图检查规范化应用中国专家共识（2024 版）</a><br><a target="_blank" rel="noopener noreferrer" href="https://www.asecho.org/wp-content/uploads/2025/04/2019_Comprehensive-TTE.pdf">ASE 综合成人经胸超声检查指南 · 切面与补充声窗</a><br><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7923056/">BSE 成人经胸超声标准检查方案</a><br><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5100240/">左心室收缩功能与 Doppler 心排量</a><br><a target="_blank" rel="noopener noreferrer" href="https://recursos.opas.org.br/en/tools/body-surface-area">体表面积计算</a></p></details></div><div class="article" lang="en"><h2>Scope and further reading</h2><p class="try">This is a teaching model of normal sinus rhythm. Use it to ask what happens first, which way it goes, and how it changes. It cannot measure patients or guide diagnosis or treatment.</p><h3>How the signals are generated</h3><p>A closed-loop circulation drives the moving heart. Regional projections form the ECG. Scan planes intersect a simplified mesh. Valve closures mark S₁ and S₂. Optional S₃ follows early filling deceleration.</p><p>The E–C panel solves membrane current balance, calcium handling and myofilament activation in one representative ventricular myocyte to drive ventricular pressure. Paired AP traces illustrate local gates and relative currents. No single mechanism is assigned to U waves.</p><p>Feedback uses simplified pressure, filling, respiratory and exercise signals. Gains, delays, workload percentages and effective venous shifts are illustrative. Peripheral runoff tapers at very low perfusion. Blood gases, hypoxic or hypercapnic chemoreflexes, renal and long-term fluid control are outside the model. Parameters have no patient-specific calibration or clinical validation.</p><h3>Read by topic</h3><details><summary>Reflexes and ventricular load</summary><p><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8103784/">Active standing</a><br><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3253263/">Arterial and cardiopulmonary reflexes</a><br><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10659323/">Exercise and autonomic control</a><br><a target="_blank" rel="noopener noreferrer" href="https://pubmed.ncbi.nlm.nih.gov/7759434/">Respiratory sinus arrhythmia</a><br><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4293822/">Passive leg raising</a><br><a target="_blank" rel="noopener noreferrer" href="https://www.nejm.org/doi/full/10.1056/NEJM199302043280502">Sleep and sympathetic activity</a><br><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8897824/">Beat-to-beat Valsalva responses</a><br><a target="_blank" rel="noopener noreferrer" href="https://cvphysiology.com/cardiac-function/cf026">Preload, afterload and contractility</a><br><a target="_blank" rel="noopener noreferrer" href="https://journals.physiology.org/doi/10.1152/ajpheart.00138.2005">Pressure–volume analysis</a></p></details><details><summary>Anatomy and circulation</summary><p><a target="_blank" rel="noopener noreferrer" href="https://openstax.org/books/anatomy-and-physiology/pages/19-1-heart-anatomy">Heart anatomy</a><br><a target="_blank" rel="noopener noreferrer" href="https://openstax.org/books/anatomy-and-physiology/pages/19-2-cardiac-muscle-and-electrical-activity">Cardiac muscle and electrical activity</a><br><a target="_blank" rel="noopener noreferrer" href="https://openstax.org/books/anatomy-and-physiology/pages/19-3-cardiac-cycle">Cardiac cycle</a><br><a target="_blank" rel="noopener noreferrer" href="https://cvphysiology.com/heart-disease/hd002">Wiggers diagram</a><br><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2872168/">Closed-loop circulation</a><br><a target="_blank" rel="noopener noreferrer" href="https://www.ncbi.nlm.nih.gov/books/NBK333/">First heart sound</a><br><a target="_blank" rel="noopener noreferrer" href="https://www.ncbi.nlm.nih.gov/books/NBK341/">Respiration and S₂</a></p></details><details><summary>Coronary and autonomic anatomy</summary><p><a target="_blank" rel="noopener noreferrer" href="https://www.ncbi.nlm.nih.gov/books/NBK537207/">Coronary dominance</a><br><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11242126/">CT examples</a><br><a target="_blank" rel="noopener noreferrer" href="https://www.ncbi.nlm.nih.gov/books/NBK549786/">Cardiac veins</a><br><a target="_blank" rel="noopener noreferrer" href="https://www.ncbi.nlm.nih.gov/books/NBK482413/">Coronary physiology</a><br><a target="_blank" rel="noopener noreferrer" href="https://www.ncbi.nlm.nih.gov/books/NBK597441/">Cardiac autonomic pathways</a><br><a target="_blank" rel="noopener noreferrer" href="https://physoc.onlinelibrary.wiley.com/doi/10.1113/JP281118">Autonomic innervation</a><br><a target="_blank" rel="noopener noreferrer" href="https://journals.physiology.org/doi/10.1152/physiol.00018.2024">Autonomic regulation</a><br><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13422532/">Vagal laterality</a></p></details><details><summary>Electrophysiology</summary><p><a target="_blank" rel="noopener noreferrer" href="https://www.ncbi.nlm.nih.gov/books/NBK354/">Electrocardiography</a><br><a target="_blank" rel="noopener noreferrer" href="https://www.ahajournals.org/doi/10.1161/CIRCULATIONAHA.106.180200">ECG standards · part I</a><br><a target="_blank" rel="noopener noreferrer" href="https://www.jacc.org/doi/full/10.1016/j.jacc.2008.12.014">ECG standards · ST, T and U</a><br><a target="_blank" rel="noopener noreferrer" href="https://pubmed.ncbi.nlm.nih.gov/17394455/">Human atrial activation</a><br><a target="_blank" rel="noopener noreferrer" href="https://www.ahajournals.org/doi/10.1161/01.CIR.41.6.899">Human ventricular activation</a><br><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6932708/">Human atrial recovery</a><br><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4516287/">Cardiac ion channels</a><br><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9893134/">HCN channels</a><br><a target="_blank" rel="noopener noreferrer" href="https://www.ncbi.nlm.nih.gov/books/NBK28117/">GHK current equation</a></p></details><details><summary>Echo and measurements</summary><p><a target="_blank" rel="noopener noreferrer" href="https://hbusqcc.com/attachment/20240920/c1/76d396419a765026e951246ce73617.pdf">Chinese TTE consensus (2024)</a><br><a target="_blank" rel="noopener noreferrer" href="https://www.asecho.org/wp-content/uploads/2025/04/2019_Comprehensive-TTE.pdf">ASE adult TTE guidelines</a><br><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7923056/">BSE adult TTE protocol</a><br><a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5100240/">Doppler cardiac output</a><br><a target="_blank" rel="noopener noreferrer" href="https://recursos.opas.org.br/en/tools/body-surface-area">Body surface area</a></p></details></div></section>
 </div>
-<button id="hdGuideSettings" type="button" aria-haspopup="dialog" aria-controls="hdPreferences" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 14.5l1.35 1.05-1.8 3.12-1.65-.66a7 7 0 0 1-2.28 1.32l-.28 1.78h-3.62l-.29-1.78a7 7 0 0 1-2.27-1.32l-1.65.66-1.82-3.12 1.38-1.08a7.6 7.6 0 0 1 0-2.62L5.1 10.8l1.82-3.13 1.66.66a7.2 7.2 0 0 1 2.26-1.31l.29-1.78h3.62l.28 1.78a7.2 7.2 0 0 1 2.27 1.31l1.66-.66 1.8 3.13-1.36 1.05a7.3 7.3 0 0 1 0 2.65Z" transform="translate(-.9 -1.2)"/></svg><span class="hdPair"><span lang="zh-CN">设置：生理、心超与通用 ›</span><span lang="en">Settings: physiology, echo &amp; general ›</span></span></button>
+<button id="hdGuideSettings" type="button" aria-haspopup="dialog" aria-controls="hdPreferences" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 14.5l1.35 1.05-1.8 3.12-1.65-.66a7 7 0 0 1-2.28 1.32l-.28 1.78h-3.62l-.29-1.78a7 7 0 0 1-2.27-1.32l-1.65.66-1.82-3.12 1.38-1.08a7.6 7.6 0 0 1 0-2.62L5.1 10.8l1.82-3.13 1.66.66a7.2 7.2 0 0 1 2.26-1.31l.29-1.78h3.62l.28 1.78a7.2 7.2 0 0 1 2.27 1.31l1.66-.66 1.8 3.13-1.36 1.05a7.3 7.3 0 0 1 0 2.65Z" transform="translate(-.9 -1.2)"/></svg><span class="hdPair"><span lang="zh-CN">设置：通用、生理与心超 ›</span><span lang="en">Settings: general, physiology &amp; echo ›</span></span></button>
 <div class="bookBottom"><button id="bookPrev"></button><span id="bookNumber" role="status"></span><button id="bookNext"></button></div></div></div>
 </dialog>
 <dialog id="hdPreferences" aria-labelledby="hdPrefsTitle">
-<header><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 14.5l1.35 1.05-1.8 3.12-1.65-.66a7 7 0 0 1-2.28 1.32l-.28 1.78h-3.62l-.29-1.78a7 7 0 0 1-2.27-1.32l-1.65.66-1.82-3.12 1.38-1.08a7.6 7.6 0 0 1 0-2.62L5.1 10.8l1.82-3.13 1.66.66a7.2 7.2 0 0 1 2.26-1.31l.29-1.78h3.62l.28 1.78a7.2 7.2 0 0 1 2.27 1.31l1.66-.66 1.8 3.13-1.36 1.05a7.3 7.3 0 0 1 0 2.65Z" transform="translate(-.9 -1.2)"/></svg><h2 id="hdPrefsTitle"><span class="hdPair"><span lang="zh-CN">设置</span><span lang="en">Settings</span></span></h2><button id="langChoice" type="button" lang="en">English</button><button type="button" class="icon" id="hdCloseSettings" autofocus aria-label="关闭设置"><svg aria-hidden="true"><use href="#i-cross"/></svg></button></header>
-<div id="hdPrefsTabs" role="tablist" aria-labelledby="hdPrefsTitle"><button type="button" role="tab" id="hdTabPhys" aria-controls="hdGroupPhys" aria-selected="true" tabindex="0"><span class="hdPair"><span lang="zh-CN">生理</span><span lang="en">Physiology</span></span></button><button type="button" role="tab" id="hdTabEcho" aria-controls="hdGroupEcho" aria-selected="false" tabindex="-1"><span class="hdPair"><span lang="zh-CN">心超</span><span lang="en">Echo</span></span></button><button type="button" role="tab" id="hdTabGeneral" aria-controls="hdGroupGeneral" aria-selected="false" tabindex="-1"><span class="hdPair"><span lang="zh-CN">通用</span><span lang="en">General</span></span></button></div>
+<header><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 14.5l1.35 1.05-1.8 3.12-1.65-.66a7 7 0 0 1-2.28 1.32l-.28 1.78h-3.62l-.29-1.78a7 7 0 0 1-2.27-1.32l-1.65.66-1.82-3.12 1.38-1.08a7.6 7.6 0 0 1 0-2.62L5.1 10.8l1.82-3.13 1.66.66a7.2 7.2 0 0 1 2.26-1.31l.29-1.78h3.62l.28 1.78a7.2 7.2 0 0 1 2.27 1.31l1.66-.66 1.8 3.13-1.36 1.05a7.3 7.3 0 0 1 0 2.65Z" transform="translate(-.9 -1.2)"/></svg><h2 id="hdPrefsTitle"><span class="hdPair"><span lang="zh-CN">设置</span><span lang="en">Settings</span></span></h2><button type="button" class="icon" id="hdCloseSettings" autofocus aria-label="关闭设置"><svg aria-hidden="true"><use href="#i-cross"/></svg></button></header>
+<div id="hdPrefsTabs" role="tablist" aria-labelledby="hdPrefsTitle"><button type="button" role="tab" id="hdTabGeneral" aria-controls="hdGroupGeneral" aria-selected="true" tabindex="0"><span class="hdPair"><span lang="zh-CN">通用</span><span lang="en">General</span></span></button><button type="button" role="tab" id="hdTabPhys" aria-controls="hdGroupPhys" aria-selected="false" tabindex="-1"><span class="hdPair"><span lang="zh-CN">生理</span><span lang="en">Physiology</span></span></button><button type="button" role="tab" id="hdTabEcho" aria-controls="hdGroupEcho" aria-selected="false" tabindex="-1"><span class="hdPair"><span lang="zh-CN">心超</span><span lang="en">Echo</span></span></button></div>
 <div id="hdPrefsBody">
-<div id="hdGroupPhys" role="tabpanel" aria-labelledby="hdTabPhys">
-<section class="hdPrefsGroup"><h3 class="hdGroupTitle"><span class="hdPair"><span lang="zh-CN">循环与心音</span><span lang="en">Circulation &amp; heart sounds</span></span></h3><div class="hdPrefsCard hdLabs"><label class="hdSwitchRow" for="hdBreathing"><span class="hdPair"><span lang="zh-CN">呼吸联动</span><span lang="en">Respiratory coupling</span></span><input type="checkbox" role="switch" id="hdBreathing" aria-describedby="hdBreathLock"></label><p class="hdFoot" id="hdBreathLock" hidden><span class="hdPair"><span lang="zh-CN">瓦尔萨尔瓦动作期间呼吸由场景控制。</span><span lang="en">The Valsalva maneuver controls breathing during strain.</span></span></p><label class="hdSelectRow" for="hdCorModel"><span class="hdPair"><span lang="zh-CN">冠脉灌注模型</span><span lang="en">Coronary perfusion model</span></span><select id="hdCorModel" aria-describedby="hdCorScope"><option value="relative"></option><option value="fixed"></option><option value="auto"></option><option value="hyperemic"></option></select></label><p class="hdFoot" id="hdCorScope" hidden><span class="hdPair"><span lang="zh-CN">儿童绝对冠脉流量未标定；仅保留相对相位示意。</span><span lang="en">Pediatric absolute coronary flow is not calibrated; only the relative phasic guide is available.</span></span></p><label class="hdSelectRow" for="hdS3Mode"><span class="hdPair"><span lang="zh-CN">第三心音 S₃</span><span lang="en">Third heart sound (S₃)</span></span><select id="hdS3Mode" aria-describedby="hdS3Hint hdS3Scope"><option value="0"></option><option value="1"></option><option value="2"></option></select></label><p class="hdFoot" id="hdS3Hint"><span class="hdPair"><span lang="zh-CN">S₃ 受快速充盈条件限制；无需开声音即可看图。</span><span lang="en">S₃ requires a qualifying early-filling event. Its graph does not require audio.</span></span></p><p class="hdFoot" id="hdS3Scope" hidden><span class="hdPair"><span lang="zh-CN">此人群的 S₃ 未标定。模式可选，但不会据此生成 S₃ 事件；这不代表真实生理无 S₃。</span><span lang="en">S₃ is uncalibrated for this population. Modes remain selectable, but no S₃ event is modeled; this does not imply physiological absence.</span></span></p></div></section>
-<section class="hdPrefsGroup"><h3 class="hdGroupTitle"><span class="hdPair"><span lang="zh-CN">双心室机械耦合</span><span lang="en">Biventricular mechanics</span></span></h3><div class="hdPrefsCard hdLabs"><label class="hdSwitchRow" for="hdPeri"><span class="hdPair"><span lang="zh-CN">心包约束</span><span lang="en">Pericardial restraint</span></span><input type="checkbox" role="switch" id="hdPeri"></label><label class="hdSwitchRow" for="hdSeptal"><span class="hdPair"><span lang="zh-CN">室间隔传力</span><span lang="en">Septal transfer</span></span><input type="checkbox" role="switch" id="hdSeptal"></label><button type="button" class="hdDetail" id="mechanicsOpen" aria-haspopup="dialog" aria-controls="settings"><span class="hdPair"><span lang="zh-CN">查看本搏机械读数 ›</span><span lang="en">View this beat’s mechanics ›</span></span></button></div></section>
-<section class="hdPrefsGroup"><h3 class="hdGroupTitle"><span class="hdPair"><span lang="zh-CN">人群</span><span lang="en">Population</span></span></h3><div class="hdPrefsCard hdLabs"><div class="hdPrefsRow" id="adultVariantRow"><label class="hdPrefsName" for="adultVariantSelect"><span class="hdPair"><span lang="zh-CN">健康人群预设</span><span lang="en">Healthy population preset</span></span></label><select id="adultVariantSelect" aria-describedby="adultVariantStatus adultVariantHint"></select><output id="adultVariantStatus"></output><p class="hdPrefsHint" id="adultVariantHint"></p><details id="adultVariantSources"><summary><span class="hdPair"><span lang="zh-CN">科学依据与范围</span><span lang="en">Evidence and limits</span></span></summary><p><span class="hdPair"><span lang="zh-CN">以下研究仅对应健康老年久坐与长期耐力训练的对照，支持变化方向，并非示例倍率的定量校准。</span><span lang="en">The sources below apply to the sedentary versus endurance-trained older-adult comparison only. They support its direction, not quantitative calibration.</span></span></p><p><a href="https://doi.org/10.1161/01.CIR.0000142863.71285.74" target="_blank" rel="noopener noreferrer">Arbab-Zadeh 2004</a> · <a href="https://doi.org/10.1016/j.jacc.2014.03.062" target="_blank" rel="noopener noreferrer">Bhella 2014</a></p></details></div></div></section>
-</div>
-<div id="hdGroupEcho" role="tabpanel" aria-labelledby="hdTabEcho" hidden>
-<section class="hdPrefsGroup"><h3 class="hdGroupTitle"><span class="hdPair"><span lang="zh-CN">声窗示教</span><span lang="en">Acoustic-window lesson</span></span></h3><div class="hdPrefsCard hdLabs"><label class="hdSwitchRow" for="hdWindowEnabled"><span class="hdPair"><span lang="zh-CN">声窗遮挡与衰减</span><span lang="en">Acoustic-window attenuation</span></span><input type="checkbox" role="switch" id="hdWindowEnabled" aria-describedby="hdWindowEnabledHint"></label><p class="hdFoot" id="hdWindowEnabledHint"><span class="hdPair"><span lang="zh-CN">仅灰阶。开启时暂停彩流、PW、CW、TDI 与 M 型；模型流量 Q 仍可查看。</span><span lang="en">When enabled, color, PW, CW, TDI and M-mode pause. B-mode and model flow Q remain available.</span></span></p><button type="button" class="hdDetail" id="windowLessonOpen" aria-haspopup="dialog" aria-controls="windowLessonDialog"><span class="hdPair"><span lang="zh-CN">声窗频率与说明 ›</span><span lang="en">Window frequency &amp; details ›</span></span></button></div></section>
-<section class="hdPrefsGroup"><h3 class="hdGroupTitle"><span class="hdPair"><span lang="zh-CN">采集与显示</span><span lang="en">Acquisition &amp; display</span></span></h3><div class="hdPrefsCard hdLabs"><label class="hdSelectRow" for="hdEchoTrace"><span class="hdPair"><span lang="zh-CN">波形</span><span lang="en">Trace</span></span><select id="hdEchoTrace"><option value="0"></option><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option></select></label><button type="button" class="hdDetail" id="dopplerLabOpen" aria-haspopup="dialog" aria-controls="dopplerLab"><span class="hdPair"><span lang="zh-CN">频谱参数与说明 ›</span><span lang="en">Doppler parameters &amp; details ›</span></span></button></div></section>
-<p class="hdFoot hdOutside"><span class="hdPair"><span lang="zh-CN">切面、探头、增益、彩流与常用波形仍在扫描面板。</span><span lang="en">View, probe, gain, color flow and routine traces stay on the scan panel.</span></span></p>
-</div>
-<div id="hdGroupGeneral" role="tabpanel" aria-labelledby="hdTabGeneral" hidden>
+<div id="hdGroupGeneral" role="tabpanel" aria-labelledby="hdTabGeneral">
+<section class="hdPrefsGroup"><h3 class="hdGroupTitle"><span class="hdPair"><span lang="zh-CN">界面</span><span lang="en">Interface</span></span></h3><div class="hdPrefsCard"><div class="hdPrefsRow"><div class="hdPrefsName"><span class="hdPair"><span lang="zh-CN">语言</span><span lang="en">Language</span></span></div><button id="langChoice" type="button" lang="en">English</button></div><div class="hdPrefsRow"><div class="hdPrefsName"><span class="hdPair"><span lang="zh-CN">视窗布局</span><span lang="en">Pane layout</span></span></div><button type="button" id="hdResetLayout" disabled><span id="hdResetAction" hidden><span class="hdPair"><span lang="zh-CN">重置视窗</span><span lang="en">Reset panes</span></span></span><span id="hdResetDefault"><span class="hdPair"><span lang="zh-CN">已是默认</span><span lang="en">At default</span></span></span></button><p class="hdPrefsHint"><span class="hdPair"><span lang="zh-CN">只重置视窗大小，不改变当前实验。</span><span lang="en">Resets pane sizes, not the current experiment.</span></span></p></div></div></section>
 <section class="hdPrefsGroup"><h3 class="hdGroupTitle"><span class="hdPair"><span lang="zh-CN">模型与性能</span><span lang="en">Model & performance</span></span></h3><div class="hdPrefsCard"><div id="hdModelQualityBar"><div>
 <label id="hdModelQualityLabel" for="hdModelQualitySelect"></label><output id="hdModelQualityStatus" for="hdModelQualitySelect"></output>
 <p id="hdModelQualityAbout"></p></div><select id="hdModelQualitySelect" aria-describedby="hdModelQualityAbout hdModelQualityStatus"><option value="auto"></option><option value="high"></option><option value="low"></option></select>
@@ -2696,7 +2705,17 @@ body[data-resizing=y],body[data-resizing=y] *{cursor:row-resize!important}
 <p id="prepAbout"></p></div>
 <select id="prepPolicy" aria-describedby="prepAbout"><option value="auto"></option><option value="early"></option><option value="demand"></option></select>
 </div></div></section>
-<section class="hdPrefsGroup"><h3 class="hdGroupTitle"><span class="hdPair"><span lang="zh-CN">界面</span><span lang="en">Interface</span></span></h3><div class="hdPrefsCard"><div class="hdPrefsRow"><div class="hdPrefsName"><span class="hdPair"><span lang="zh-CN">视窗布局</span><span lang="en">Pane layout</span></span></div><button type="button" id="hdResetLayout" disabled><span id="hdResetAction" hidden><span class="hdPair"><span lang="zh-CN">重置视窗</span><span lang="en">Reset panes</span></span></span><span id="hdResetDefault"><span class="hdPair"><span lang="zh-CN">已是默认</span><span lang="en">At default</span></span></span></button><p class="hdPrefsHint"><span class="hdPair"><span lang="zh-CN">只重置视窗大小，不改变当前实验。</span><span lang="en">Resets pane sizes, not the current experiment.</span></span></p></div></div></section>
+<div id="hdMonitorPins"></div>
+</div>
+<div id="hdGroupPhys" role="tabpanel" aria-labelledby="hdTabPhys" hidden>
+<section class="hdPrefsGroup"><h3 class="hdGroupTitle"><span class="hdPair"><span lang="zh-CN">循环与心音</span><span lang="en">Circulation &amp; heart sounds</span></span></h3><div class="hdPrefsCard hdLabs"><label class="hdSwitchRow" for="hdBreathing"><span class="hdPair"><span lang="zh-CN">呼吸联动</span><span lang="en">Respiratory coupling</span></span><input type="checkbox" role="switch" id="hdBreathing" aria-describedby="hdBreathLock"></label><p class="hdFoot" id="hdBreathLock" hidden><span class="hdPair"><span lang="zh-CN">瓦尔萨尔瓦动作期间呼吸由场景控制。</span><span lang="en">The Valsalva maneuver controls breathing during strain.</span></span></p><label class="hdSelectRow" for="hdCorModel"><span class="hdPair"><span lang="zh-CN">冠脉灌注模型</span><span lang="en">Coronary perfusion model</span></span><select id="hdCorModel" aria-describedby="hdCorScope"><option value="relative"></option><option value="fixed"></option><option value="auto"></option><option value="hyperemic"></option></select></label><p class="hdFoot" id="hdCorScope" hidden><span class="hdPair"><span lang="zh-CN">儿童绝对冠脉流量未标定；仅保留相对相位示意。</span><span lang="en">Pediatric absolute coronary flow is not calibrated; only the relative phasic guide is available.</span></span></p><label class="hdSelectRow" for="hdS3Mode"><span class="hdPair"><span lang="zh-CN">第三心音 S₃</span><span lang="en">Third heart sound (S₃)</span></span><select id="hdS3Mode" aria-describedby="hdS3Hint hdS3Scope"><option value="0"></option><option value="1"></option><option value="2"></option></select></label><p class="hdFoot" id="hdS3Hint"><span class="hdPair"><span lang="zh-CN">S₃ 受快速充盈条件限制；无需开声音即可看图。</span><span lang="en">S₃ requires a qualifying early-filling event. Its graph does not require audio.</span></span></p><p class="hdFoot" id="hdS3Scope" hidden><span class="hdPair"><span lang="zh-CN">此人群的 S₃ 未标定。模式可选，但不会据此生成 S₃ 事件；这不代表真实生理无 S₃。</span><span lang="en">S₃ is uncalibrated for this population. Modes remain selectable, but no S₃ event is modeled; this does not imply physiological absence.</span></span></p></div></section>
+<section class="hdPrefsGroup"><h3 class="hdGroupTitle"><span class="hdPair"><span lang="zh-CN">双心室机械耦合</span><span lang="en">Biventricular mechanics</span></span></h3><div class="hdPrefsCard hdLabs"><label class="hdSwitchRow" for="hdPeri"><span class="hdPair"><span lang="zh-CN">心包约束</span><span lang="en">Pericardial restraint</span></span><input type="checkbox" role="switch" id="hdPeri"></label><label class="hdSwitchRow" for="hdSeptal"><span class="hdPair"><span lang="zh-CN">室间隔传力</span><span lang="en">Septal transfer</span></span><input type="checkbox" role="switch" id="hdSeptal"></label><button type="button" class="hdDetail" id="mechanicsOpen" aria-haspopup="dialog" aria-controls="settings"><span class="hdPair"><span lang="zh-CN">查看本搏机械读数 ›</span><span lang="en">View this beat’s mechanics ›</span></span></button></div></section>
+<section class="hdPrefsGroup"><h3 class="hdGroupTitle"><span class="hdPair"><span lang="zh-CN">人群</span><span lang="en">Population</span></span></h3><div class="hdPrefsCard hdLabs"><div class="hdPrefsRow" id="adultVariantRow"><label class="hdPrefsName" for="adultVariantSelect"><span class="hdPair"><span lang="zh-CN">健康人群预设</span><span lang="en">Healthy population preset</span></span></label><select id="adultVariantSelect" aria-describedby="adultVariantStatus adultVariantHint"></select><output id="adultVariantStatus"></output><p class="hdPrefsHint" id="adultVariantHint"></p><details id="adultVariantSources"><summary><span class="hdPair"><span lang="zh-CN">科学依据与范围</span><span lang="en">Evidence and limits</span></span></summary><p><span class="hdPair"><span lang="zh-CN">以下研究仅对应健康老年久坐与长期耐力训练的对照，支持变化方向，并非示例倍率的定量校准。</span><span lang="en">The sources below apply to the sedentary versus endurance-trained older-adult comparison only. They support its direction, not quantitative calibration.</span></span></p><p><a href="https://doi.org/10.1161/01.CIR.0000142863.71285.74" target="_blank" rel="noopener noreferrer">Arbab-Zadeh 2004</a> · <a href="https://doi.org/10.1016/j.jacc.2014.03.062" target="_blank" rel="noopener noreferrer">Bhella 2014</a></p></details></div></div></section>
+</div>
+<div id="hdGroupEcho" role="tabpanel" aria-labelledby="hdTabEcho" hidden>
+<section class="hdPrefsGroup"><h3 class="hdGroupTitle"><span class="hdPair"><span lang="zh-CN">声窗示教</span><span lang="en">Acoustic-window lesson</span></span></h3><div class="hdPrefsCard hdLabs"><label class="hdSwitchRow" for="hdWindowEnabled"><span class="hdPair"><span lang="zh-CN">声窗遮挡与衰减</span><span lang="en">Acoustic-window attenuation</span></span><input type="checkbox" role="switch" id="hdWindowEnabled" checked aria-describedby="hdWindowEnabledHint"></label><p class="hdFoot" id="hdWindowEnabledHint"><span class="hdPair"><span lang="zh-CN">默认开启，可关闭。保留彩流、PW、CW、TDI 与 M 型；遮挡声程无测值不等于血流为零。模型流量 Q 不受影响。</span><span lang="en">On by default; can be disabled. Color, PW, CW, TDI and M-mode remain available along clear paths. Shadowed signal is missing, not zero flow. Model flow Q is unaffected.</span></span></p><button type="button" class="hdDetail" id="windowLessonOpen" aria-haspopup="dialog" aria-controls="windowLessonDialog"><span class="hdPair"><span lang="zh-CN">声窗频率与说明 ›</span><span lang="en">Window frequency &amp; details ›</span></span></button></div></section>
+<section class="hdPrefsGroup"><h3 class="hdGroupTitle"><span class="hdPair"><span lang="zh-CN">采集与显示</span><span lang="en">Acquisition &amp; display</span></span></h3><div class="hdPrefsCard hdLabs"><label class="hdSelectRow" for="hdEchoTrace"><span class="hdPair"><span lang="zh-CN">波形</span><span lang="en">Trace</span></span><select id="hdEchoTrace"><option value="0"></option><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option></select></label><button type="button" class="hdDetail" id="dopplerLabOpen" aria-haspopup="dialog" aria-controls="dopplerLab"><span class="hdPair"><span lang="zh-CN">频谱参数与说明 ›</span><span lang="en">Doppler parameters &amp; details ›</span></span></button></div></section>
+<p class="hdFoot hdOutside"><span class="hdPair"><span lang="zh-CN">切面、探头、增益、彩流与常用波形仍在扫描面板。</span><span lang="en">View, probe, gain, color flow and routine traces stay on the scan panel.</span></span></p>
 </div>
 </div></dialog>
 <noscript>需要在浏览器中启用 JavaScript 才能查看交互图谱。</noscript>
@@ -7653,12 +7672,12 @@ function neuroSettings(m){
  ].join('')
 }
 
-function setPanel(p){
- state.panel=p;apPanelMode(p);comboMonitor();rxVisibility();
+function setPanel(p,ionView){
+ state.panel=p;apPanelMode(p,ionView);comboMonitor();rxVisibility();
  $('monitor').classList.toggle('isEC',p===8);ecLanguage();
  ['signals','timingPanel','pressurePanel','nervePanel','metricPanel','perfPanel','wigPanel','apPanel','ecLab'].forEach((id,i)=>$(id).hidden=i!==p);
  if(p!==1&&state.loop<4)cancelRange();
- choose('[data-panel]','panel',p);syncPanels();resize()
+ choose('[data-panel]','panel',p);syncMonitorSelection();syncPanels();resize()
 }
 function syncPanels(){
  choose('[data-event]','event',lab.focus);
@@ -8236,7 +8255,7 @@ function s3Sample(){
  return a
 }
 // S3 is a soft, low-frequency teaching sample, shared between PCG and speaker.
-const s3UI={mode:0}; // 0 silent, 1 filling-dependent, 2 enhanced teaching example
+const s3UI={mode:1}; // 0 off, 1 filling-dependent (default), 2 enhanced teaching example
 function s3Event(h,site=0){
  const f=h?.s3;
  if(!s3UI.mode||!f||f.reason||s3UI.mode===1&&!f.audible)return null;
@@ -8262,7 +8281,7 @@ function s3Language(){
  }
  read('s3About',l('参照年轻成人的左室示例。静音也能在 Wiggers 心音行和 PCG 看 S₃；增强示教仍需可辨认的 E 峰及减速段。','Reference young adult LV. Look for S₃ in the Wiggers heart-sound row or PCG, even on mute. Enhanced mode still requires distinct early filling and deceleration.'));
  read('listenHint',l('S₁、S₂ 随关瓣，S₃ 随快速充盈减速。慢放保留音高，暂停时静音。','S₁ and S₂ mark closures. S₃ follows early filling deceleration. Slow playback preserves pitch. Pause mutes audio.'));
- const help=l('S₃ 默认关闭。用「心音」旁的箭头选择模式并查看本搏判定；无需打开声音。','S₃ is off by default. Use the arrow next to Sound to select a mode and inspect this beat; audio can stay muted.');
+ const help=l('S₃ 默认随充盈。用「心音」旁的箭头或设置的生理页改模式并查看本搏判定；无需打开声音。','S₃ defaults to filling-dependent. Use the arrow next to Sound or Physiology settings to select a mode and inspect this beat; audio can stay muted.');
  for(const id of ['wigChart','pcg'])$(id).setAttribute('aria-description',help);
  $('s3Jump').title=l('暂停并定位到 Wiggers 图中的第三心音','Pause at S₃ on the Wiggers diagram');
  $('s3Desc').hidden=!s3UI.mode;
@@ -8305,7 +8324,7 @@ function initS3(){
    const event=s3Event(frame(state.clock,tm).h);if(!event)return;
    showSoundMenu(false);setPanel(6);seekAt(event.off/tm.rr);revealS3OnChart()
  };
- $('resetAll').addEventListener('click',()=>s3Set(0));
+ $('resetAll').addEventListener('click',()=>s3Set(1));
  s3Language()
 }
 function s3DopplerMark(g,f,d,X,W,R,h){
@@ -8546,10 +8565,10 @@ function initSounds(){
  applySoundView()
 }
 
-// Optional B-mode-only acoustic teaching surface. The wall and lung masks
+// Optional acoustic teaching surface shared by B-mode and acoustic traces. The wall and lung masks
 // are synthetic local patches attached to each preset, not anatomical meshes.
 // Probe translation and rotation use the real locator's pose and units.
-const acousticWindow={enabled:false,mhz:3,cache:null,basis:null,basisKey:null};
+const acousticWindow={enabled:true,mhz:3,cache:null,basis:null,basisKey:null};
 const WINDOW_RAYS=384,WINDOW_CM=40;
 function acousticBasis(key,win,origin,aim,right){
  const d=vec(aim).sub(vec(origin)).normalize(),n=V().crossVectors(vec(right),d).normalize();
@@ -8599,7 +8618,7 @@ function acousticDepthFactor(cm,mhz){
 }
 function acousticRayMap(){
  const state=acousticWindow,id=us.slice;
- if(state.cache?.rev===beam.rev&&state.cache.slice===id)return state.cache;
+ if(state.cache?.rev===beam.rev&&state.cache.slice===id&&state.cache.unit===beam.unit)return state.cache;
  if(state.basisKey!==id){
    state.basis=acousticBasis(id,currentSlice().win,...atlasPoses[id].slice(0,3));
    state.basisKey=id
@@ -8608,12 +8627,53 @@ function acousticRayMap(){
  for(let i=0;i<WINDOW_RAYS;i++){
    const a=((i+.5)/WINDOW_RAYS*2-1)*beam.angle;
    const ray=beam.d.clone().multiplyScalar(Math.cos(a)).addScaledVector(beam.u,Math.sin(a));
-   const r=acousticBlock(state.basis,beam.o,ray,beam.unit,beam.depth),j=i*4;
+   const r=acousticBlock(state.basis,beam.o,ray,beam.unit,WINDOW_CM),j=i*4;
    bytes[j]=r.type?Math.min(254,Math.round(r.cm/WINDOW_CM*255)):255;
    bytes[j+1]=r.type===1?255:0;bytes[j+2]=r.type===2?255:0;bytes[j+3]=r.type===3?0:255;
-   ribs+=+(r.type===1);lungs+=+(r.type===2);gaps+=+(r.type===3)
+   ribs+=+(r.type===1&&r.cm<=beam.depth);lungs+=+(r.type===2&&r.cm<=beam.depth);gaps+=+(r.type===3)
  }
- return state.cache={rev:beam.rev,slice:id,bytes,ribs,lungs,gaps}
+ return state.cache={rev:beam.rev,slice:id,unit:beam.unit,bytes,ribs,lungs,gaps}
+}
+// Use exactly the same quantized nearest-ray mask and compressed-display
+// attenuation as the GPU. This is an illustrative quality, NOT a velocity
+// multiplier, tissue property, RF echo amplitude or clinical SNR threshold.
+function acousticQuality(x,y){
+ if(!acousticWindow.enabled)return 1;
+ const rad=Math.hypot(x,y),ang=Math.atan2(x,Math.max(1,y));
+ if(!Number.isFinite(rad)||y<0||rad<18||rad>455||Math.abs(ang)>beam.angle)return 0;
+ return acousticQualityAngleCm(ang,rad*beam.depth/455)
+}
+function acousticQualityAngleCm(ang,cm){
+ if(!Number.isFinite(ang)||!Number.isFinite(cm)||cm<=0||Math.abs(ang)>beam.angle)return 0;
+ const rays=acousticRayMap(),i=Math.min(WINDOW_RAYS-1,Math.floor((ang/(2*beam.angle)+.5)*WINDOW_RAYS)),j=i*4,bytes=rays.bytes;
+ if(!bytes[j+3]||((bytes[j+1]||bytes[j+2])&&cm>=bytes[j]*WINDOW_CM/255))return 0;
+ const loss=acousticDepthFactor(cm,acousticWindow.mhz);
+ if(loss>0&&cm>WINDOW_CM){
+   // Outside the texture's encoded range, keep the same nearest-ray
+   // direction and check the remaining actual forward path directly.
+   const a=((i+.5)/WINDOW_RAYS*2-1)*beam.angle;
+   const ray=beam.d.clone().multiplyScalar(Math.cos(a)).addScaledVector(beam.u,Math.sin(a));
+   if(acousticBlock(acousticWindow.basis,beam.o,ray,beam.unit,cm).type)return 0
+ }
+ return loss
+}
+function acousticQualityAt(p){
+ if(!acousticWindow.enabled)return 1;
+ const dx=p.x-beam.o.x,dy=p.y-beam.o.y,dz=p.z-beam.o.z;
+ return acousticQuality((dx*beam.u.x+dy*beam.u.y+dz*beam.u.z)*beam.scale,
+    (dx*beam.d.x+dy*beam.d.y+dz*beam.d.z)*beam.scale)
+}
+function acousticQualityRay(ray,cm){
+ if(!acousticWindow.enabled)return 1;
+ const r=455*cm/beam.depth;
+ return acousticQuality(r*ray.dot(beam.u),r*ray.dot(beam.d))
+}
+// CW has no selectable range gate. Its geometric ray contributions can
+// extend beyond the current B-mode display depth while remaining attenuated.
+function acousticContinuousQualityRay(ray,cm){
+ if(!acousticWindow.enabled)return 1;
+ const along=ray.dot(beam.d);
+ return along>0?acousticQualityAngleCm(Math.atan2(ray.dot(beam.u),along),cm):0
 }
 function acousticWindowUniforms(u){
  const rays=acousticRayMap(),tex=u.windowMask.value;
@@ -8624,41 +8684,33 @@ function acousticWindowUI(){
  const a=acousticWindow,tag=$('windowLessonTag'),open=$('windowLessonOpen'),on=a.enabled;
  const lang=document.documentElement.lang;
  if(open.dataset.lang!==lang){open.dataset.lang=lang;acousticWindowLabels()}
- if(a.uiOn!==on){
-   a.uiOn=on;tag.hidden=!on;
-   if(on){
-     a.controls=[...all('[data-color]'),$('echoLabel')].map(el=>[el,el.disabled]);
-   }else if(a.controls){
-     for(const [el,disabled] of a.controls)el.disabled=disabled;
-     a.controls=null
-   }
- }
- // echoSettings can re-enable color after a preset/mode change. While this
- // lesson owns the controls, keep them disabled; off restores saved state.
- if(on)for(const [el] of a.controls)if(!el.disabled)el.disabled=true;
- const bar=$('barScale'),hide=on||!us.color;if(bar.hidden!==hide)bar.hidden=hide;
+ if(a.uiOn!==on){a.uiOn=on;tag.hidden=!on}
+ const bar=$('barScale'),hide=!us.color;if(bar.hidden!==hide)bar.hidden=hide;
  if(!on)return;
  const rays=acousticRayMap();
  const key=[document.documentElement.lang,beam.rev,us.slice,a.mhz,us.wave].join('/');
  if(tag.dataset.key!==key){
    tag.dataset.key=key;
    const pct=n=>Math.round(n*100/WINDOW_RAYS)+'%';
-   read('windowLessonTag',epLang('声窗灰阶示教 · 肋骨 ','Acoustic-window B-mode · Rib ')+pct(rays.ribs)+epLang(' · 肺 ',' · Lung ')+pct(rays.lungs)+(rays.gaps?epLang(' · 超出接触范围 ',' · Outside contact ')+pct(rays.gaps):'')+' · '+a.mhz+' MHz')
+   read('windowLessonTag',epLang('声窗示教 · 肋骨 ','Acoustic window · Rib ')+pct(rays.ribs)+epLang(' · 肺 ',' · Lung ')+pct(rays.lungs)+(rays.gaps?epLang(' · 超出接触范围 ',' · Outside contact ')+pct(rays.gaps):'')+' · '+a.mhz+' MHz')
  }
 }
 function acousticWindowLabels(){
  read('windowLessonTitle',epLang('声窗遮挡与衰减','Acoustic window & attenuation'));
- read('windowLessonSwitch',epLang('开启灰阶声窗示教','Enable B-mode teaching'));
+ read('windowLessonSwitch',epLang('开启声窗示教','Enable acoustic-window lesson'));
  read('windowFreqName',epLang('示教发射频率','Illustrative frequency'));
- read('windowLessonNote',epLang('肋骨和含气肺可遮挡深部；增益可提高剩余回声亮度，不能恢复被挡住的信号。每个预设有一块固定的合成胸壁/肺界面；移动或旋转探头可改变声束交点。不同声窗用不同界面。改变深度比较远场，频率越高额外衰减越大。仅灰阶示教；彩流、PW、CW、TDI 和 M 型暂停，不提供受遮挡的谱图或测值。Q 仍为循环求解器流量。不是完整胸壁、肺的三维结构或真实 RF/IQ。',
-   'Rib and air interfaces can conceal deep structures. Gain brightens remaining echoes, not blocked signal. Each preset has a fixed synthetic wall/lung patch; moving or rotating the probe changes ray intersections. Different windows use different patches. Compare far-field depth and larger loss at higher frequency. B-mode only; color, PW, CW, TDI and M-mode are suspended, not measured through a shadow. Q remains solver flow. No whole-chest 3D anatomy or RF/IQ.'));
+ read('windowLessonNote',epLang('肋骨和含气肺可遮挡深部；增益可提高剩余回声亮度，不能恢复被挡住的信号。每个预设有一块固定的合成胸壁/肺界面；移动或旋转探头可改变声束交点。不同声窗用不同界面。改变深度比较远场，频率越高额外衰减越大。彩流、PW、CW、TDI、M 型仅显示可用声程的教学回波；遮挡的区域或采样显示空缺，不代表没有血流、也不是零速度。这里的频率用于教学衰减；多普勒实验的频率与 PRF 仍独立控制混叠。Q 仍为循环求解器流量。这不是完整胸壁/肺、真实 RF/IQ 或临床图像。',
+   'Rib and air interfaces can conceal deep structures. Gain brightens remaining echoes, not blocked signal. Each preset has a fixed synthetic wall/lung patch; moving or rotating the probe changes ray intersections. Different windows use different patches. Compare far-field depth and larger loss at higher frequency. Color, PW, CW, TDI and M-mode show teaching echoes only along available paths. Missing samples are not zero velocity or evidence of absent blood flow. The window frequency illustrates loss; the Doppler lab frequency and PRF still independently control aliasing. Q remains solver flow. No whole-chest model, RF/IQ or clinical imaging.'));
  read('windowLessonClose',epLang('返回心超设置','Back to echo settings'));
 
+}
+function refreshAcousticAcquisition(){
+ us.spectral=null;us.axis=null;us.dragAxis=null;interruptMotionTrace();us.mscan=null;
 }
 function setAcousticWindow(on){
  const a=acousticWindow;
  if(a.enabled===on)return;
- a.enabled=on;us.spectral=null;us.axis=null;us.dragAxis=null;interruptMotionTrace();us.mscan=null;
+ a.enabled=on;refreshAcousticAcquisition();
  $('windowLessonToggle').checked=on;delete $('windowLessonTag').dataset.key;
  acousticWindowUI();invalidate()
 }
@@ -8667,24 +8719,17 @@ function initAcousticWindow(){
  $('windowLessonOpen').onclick=()=>{acousticWindowLabels();dialog.showModal()};
  $('windowLessonClose').onclick=()=>dialog.close();
  $('windowLessonToggle').onchange=e=>setAcousticWindow(e.target.checked);
- $('windowMHz').onchange=e=>{a.mhz=+e.target.value;acousticWindowUI();invalidate()};
+ $('windowMHz').onchange=e=>{a.mhz=+e.target.value;refreshAcousticAcquisition();acousticWindowUI();invalidate()};
  dialog.onclose=()=>{invalidate()};
  $('resetAll').addEventListener('click',()=>{
-   setAcousticWindow(false);a.mhz=3;$('windowMHz').value='3';$('windowLessonToggle').checked=false;
+   a.mhz=3;$('windowMHz').value='3';setAcousticWindow(true);
+   $('windowLessonToggle').checked=true;refreshAcousticAcquisition();acousticWindowUI();invalidate();
  });
- acousticWindowLabels()
+ $('windowLessonToggle').checked=a.enabled;acousticWindowLabels();acousticWindowUI()
 }
 function acousticSpectrum(f){
- acousticWindowUI();
- if(!acousticWindow.enabled||us.wave===1)return false;
- us.axis=null;us.dragAxis=null;
- const box=chartBox('doppler');if(!box)return true;
- const {w,h,g}=box;
- g.fillStyle='#050b10';g.fillRect(0,0,w,h);
- txt(g,w/2,h/2-8,epLang('声窗示教仅限灰阶','Acoustic-window teaching: B-mode only'),'#c3d9e4','center',w<470?10.5:13);
- txt(g,w/2,h/2+10,epLang('关闭声窗示教恢复谱图','Disable lesson to resume traces'),'#c3d9e4','center',w<470?10:12);
- read('dopinfo',epLang('声学采集暂停 · 无测值','Acoustic acquisition suspended · no measurement'));
- read('dopnow','—');return true
+ // Keep UI synchronization but never globally suppress a modality.
+ acousticWindowUI();return false
 }
 // Apical educational projection. Grey levels encode reflectivity, a second texture holds projected flow.
 const us={slice:"plax",angle:0,prefColor:1,prefWave:0,gate:0,color:1,wave:0,labels:true,gain:1,pick:'',ready:false,param:0,metrics:null,labelsDOM:{},areas:{},w:660,h:466};
@@ -8869,20 +8914,25 @@ function createEchoRenderer(target){
      windowU={...u,windowMask:uniform(windowMask),windowDepth:uniform(17),windowFreq:uniform(3)};
      const source=material.fragmentShader.replace('uniform vec4 motion;',
        'uniform vec4 motion; uniform sampler2D windowMask; uniform float windowDepth,windowFreq;');
-     const fragmentShader=source.split('   vec2 flow=texture2D(jets,')[0]+`
+     // The original jet hue and projection are preserved. Apply the same
+     // world-depth/ray mask as gray and scale only colored echo visibility.
+     const fragmentShader=source.replace('   vec2 flow=texture2D(jets,',`
        float cm=rad*windowDepth/455.;
        float loss=clamp(1.-.9*cm*windowFreq/80.,0.,1.);
        vec4 mask=texture2D(windowMask,vec2(ang/(2.*.792)+.5,.5));
        if(mask.a<.5){gl_FragColor=vec4(.009,.009,.009,1.);return;}
        float blocker=mask.r*40.,blocked=max(mask.g,mask.b);
+       float quality=loss;
        col=vec3(.009)+max(vec3(0.),col-vec3(.009))*loss;
        if(blocked>.5){
          float linec=1.-smoothstep(.05,.16,abs(cm-blocker));
+         if(cm>=blocker)quality=0.;
          if(cm>blocker+.14)col=vec3(.009);
          col=max(col,vec3(linec*clamp(gain*.78,0.,1.)));
        }
-       gl_FragColor=vec4(col,1.);
-     }`;
+       vec2 flow=texture2D(jets,`)
+       .replace('if(f>.002){','if(f>.002&&quality>0.){')
+       .replace('(.69+.23*plume)*(1.-smoothstep(.20,.49,amp))','(.69+.23*plume)*(1.-smoothstep(.20,.49,amp))*quality');
      windowMaterial=new T.ShaderMaterial({uniforms:windowU,depthTest:false,depthWrite:false,
        vertexShader:material.vertexShader,fragmentShader})
    }
@@ -8930,7 +8980,7 @@ function overlayEcho(f){
    line(g,a.x,a.y,a.lx,a.ly,'#cfe7eeac',.95/z);
    disk(g,a.x,a.y,1.4/z,'#ffdb80')
  }
- if(!acousticWindow.enabled)echoOverlay(f,g,z);
+ echoOverlay(f,g,z);
  line(g,0,9,11,17,'#b4ffd4',2.3/z);disk(g,12,17,3.4/z,'#a0f5d2');
  const N=beam.depth;
    for(let n=1;n<=N;n++){
@@ -9012,6 +9062,7 @@ function spectrumData(f){
  const available=!!(prev&&prior?.paired&&(id==='mv'?prev.beats[0].comparable:prev.beats[0].rvComparable));
  const lead=available?prev.n-lo:0,N=lead+m.n,dt=m.dt;
  const t=new Float64Array(N),v=new Float64Array(N),raw=new Float64Array(N);
+ const quality=pw&&acousticWindow.enabled?new Float32Array(N):null;
  let min=0,max=0,peak=-1,mag=0;
   const limit=pw?pwNyquistLimit():0,wraps=limit?new Float64Array(N):null;
  const area=sampleArea(gate);
@@ -9020,7 +9071,8 @@ function spectrumData(f){
      const j=offset+i-first,flow=z.data[id][i];
      t[j]=base+i*z.dt;raw[j]=flow;
      const sensor=pw?recordedGate(z,i,gate):null;
-     const physical=!pw?flow:sensor.point?flow*sensor.cos/area:NaN;
+     if(quality)quality[j]=sensor.quality;
+     const physical=!pw?flow:sensor.point&&(!quality||sensor.quality>0)?flow*sensor.cos/area:NaN;
       const y=v[j]=limit?foldDoppler(physical,limit):physical;
       if(wraps)wraps[j]=foldIndex(physical,limit);
      if(!Number.isFinite(y))continue;
@@ -9035,6 +9087,12 @@ function spectrumData(f){
    const j=x<0&&available?clamp((x-start)/prev.dt,0,lead):lead+clamp(x/dt,0,m.n-1);
    const i=Math.floor(j),frac=j-i;
    return frac<1e-8||i+1>=N?v[i]:wraps&&wraps[i]!==wraps[i+1]?NaN:mix(v[i],v[i+1],frac)
+ };
+ const sampleQuality=x=>{
+   if(!quality)return 1;
+   const j=x<0&&available?clamp((x-start)/prev.dt,0,lead):lead+clamp(x/dt,0,m.n-1);
+   const i=Math.floor(j),frac=j-i;
+   return frac<1e-8||i+1>=N?quality[i]:Math.min(quality[i],quality[i+1])
  };
  let pair=null,status='waiting',vti=null;
   const aliased=!!wraps&&wraps.some(x=>Number.isFinite(x)&&x!==0);
@@ -9075,8 +9133,13 @@ function spectrumData(f){
    }
    if(valid)vti=integral
  }
+ // Do not offer a full filling ratio, peak velocity or VTI from an
+ // incompletely observed gate sweep. Preserve the visible samples and alias
+ // status; a missing echo is never recoded as zero.
+ const partial=!!quality&&quality.some(q=>q<=0),any=!quality||v.some(Number.isFinite);
+ if(partial){pair=null;vti=null;peak=-1;status='shadow'}
  if(aliased){pair=null;vti=null;peak=-1;status='alias'}
-  return {t,v,raw,start,span,sample,peak,mag,min,max,pair,close,status,vti,lead,limit,aliased,wraps}
+ return {t,v,raw,start,span,sample,peak,mag,min,max,pair,close,status,vti,lead,limit,aliased,wraps,...(quality?{quality,sampleQuality,partial,any}:{})}
 }
 // Some canvas engines parse legacy rgba() alpha to an 8-bit channel.
 // Verify equivalence on a separate surface before bypassing CSS parsing.
@@ -9134,7 +9197,7 @@ function spectrumBase(f,w,h){
      for(let j=0;j<height*ratio;j++){
        const p=j/(height*ratio),peak=Math.exp(-(((p-.83)/.129)**2));
        const power=(.18+.19*p+.66*peak)*(.19+.98*r())*Math.min(1,amp/4);
-       const alpha=clamp(power),scaled=alpha*255,byte=Math.round(scaled);
+       const alpha=clamp(d.quality?power*d.sampleQuality(d.start+u*d.span):power),scaled=alpha*255,byte=Math.round(scaled);
        // Preserve the browser's decimal parser at ambiguous half-byte edges.
        const direct=!fast||Math.abs(scaled-byte)>.499;
        if(direct){
@@ -9153,7 +9216,14 @@ function spectrumBase(f,w,h){
  }
  g.strokeStyle=pw?'#ffe8b4b0':mint;g.lineWidth=pw?1:1.8;g.beginPath();
  let connected=false;
- if(d.limit){
+ if(d.quality){
+   for(let i=1;i<d.v.length;i++){
+     if(!Number.isFinite(d.v[i-1])||!Number.isFinite(d.v[i])||(d.wraps&&d.wraps[i-1]!==d.wraps[i]))continue;
+     g.globalAlpha=Math.min(d.quality[i-1],d.quality[i]);
+     g.beginPath();g.moveTo(X(d.t[i-1]),pt(d.v[i-1]));g.lineTo(X(d.t[i]),pt(d.v[i]));g.stroke()
+   }
+   g.globalAlpha=1;g.beginPath()
+ }else if(d.limit){
    // A change in wrap count is a discontinuity, never bridge it with a line.
    for(let i=0;i<d.v.length;i++){
      const y=d.v[i],x=X(d.t[i]);
@@ -9184,6 +9254,7 @@ function spectrumBase(f,w,h){
    msg=(pw?'Vmax ':epLang('峰流量 ','Peak flow '))+(d.peak>=0?Math.round(d.v[d.peak]):'—')+' '+unit;
    if(pw)msg+='  ·  VTI '+(d.vti===null?'—':d.vti.toFixed(1)+' cm')
  }
+ if(d.quality&&d.partial)msg=d.any?epLang('部分回波缺失 · 隐藏定量','Partial returns • measurements withheld'):epLang('无有效回波 · 调整取样门或探头','No valid echo • adjust gate or probe');
  if(d.limit)msg=epLang('奈奎斯特 ±','Nyquist ±')+d.limit.toFixed(1)+' cm/s · '+(d.aliased?epLang('混叠，隐藏测量','Aliased • measurements withheld'):msg);
   return {c,W,R,pt,X,d,unit,msg}
 }
@@ -9196,10 +9267,11 @@ function echoSpectrum(f){
    txt(g,w/2,h/2,epLang('取样门偏离切面或声束接近垂直，请调整探头或更换取样点','Off-plane or near 90° • adjust probe or gate'),'#c3d9e4','center',w<470?10.5:13);
    read('dopinfo','PW · '+gateTitles[us.gate]+epLang(' 未取到信号',' • no signal'));read('dopnow','— cm/s');return
  }
- const key=[w,h,dpi(),us.param,us.gate,us.wave,pwNyquistLimit(),beam.rev,document.documentElement.lang].join('/');
+ const key=[w,h,dpi(),us.param,us.gate,us.wave,pwNyquistLimit(),beam.rev,document.documentElement.lang,acousticWindow.enabled&&!us.wave?acousticWindow.mhz:'off'].join('/');
  if(us.spectral?.key!==key||us.spectral?.m!==f.tm)us.spectral={key,m:f.tm,...spectrumBase(f,w,h)};
  const {c,W,R,pt,X,d,unit,msg}=us.spectral,x=X(f.t);
- us.axis={m:f.tm,W,start:d.start,span:d.span};
+ us.axis=d.quality&&!d.any?null:{m:f.tm,W,start:d.start,span:d.span};
+ if(!us.axis)us.dragAxis=null;
  g.drawImage(c,0,0,w,h);
  g.fillStyle='#02081242';g.fillRect(x,0,R-x,h-14);
  const waiting=inFlow()&&(f.t+1e-6<d.close||d.status==='waiting');
@@ -9207,12 +9279,14 @@ function echoSpectrum(f){
  for(const [i,s] of marks){
    const y=d.v[i];txt(g,clamp(X(d.t[i]),W+6,R-8),clamp(pt(y)-Math.sign(y)*9,8,h-10),s,us.wave?'#8ffad3':'#ffe9af','center',11.5,650)
  }
- s3DopplerMark(g,f,d,X,W,R,h);
- const physical=us.wave?f.p[probeKeys[us.gate]]:f.p[probeKeys[us.gate]]*us.projection/sampleArea(us.gate),live=d.limit?foldDoppler(physical,d.limit):physical;
- line(g,x,0,x,h-15,'#92f7dc',1.4);disk(g,x,pt(live),3,'#9affdb');
- const info=waiting&&!d.aliased?epLang('等待完整充盈','Waiting for complete filling'):msg;
+ if(!d.quality||!d.partial)s3DopplerMark(g,f,d,X,W,R,h);
+ const physical=us.wave?f.p[probeKeys[us.gate]]:f.p[probeKeys[us.gate]]*us.projection/sampleArea(us.gate);
+ const live=d.quality&&(!us.gateQuality||!d.sampleQuality(f.t))?NaN:d.limit?foldDoppler(physical,d.limit):physical;
+ line(g,x,0,x,h-15,'#92f7dc',1.4);
+ if(!d.quality||Number.isFinite(live))disk(g,x,pt(live),3,'#9affdb');
+ const info=d.quality&&(!us.gateQuality||!Number.isFinite(live))?epLang('本时刻无有效回波','No valid echo at cursor')+(d.aliased?epLang(' · 混叠',' · aliasing'):''):waiting&&!d.aliased&&!d.partial?epLang('等待完整充盈','Waiting for complete filling'):msg;
  read('dopinfo',info+(acousticWindow.enabled&&us.wave===1?epLang(' · 模型流量（非超声）',' · Solver flow (not ultrasound)'):'')+(!us.wave&&w>535?'　|　'+epLang('偏角 ','Angle ')+Math.round(Math.acos(Math.abs(us.projection))/radian)+'°':''));
- read('dopnow',live.toFixed(1)+' '+unit)
+ read('dopnow',d.quality&&!Number.isFinite(live)?'— '+unit:live.toFixed(1)+' '+unit)
 }
 function echoFrame(f){
  if(!us.ready)setupUltrasound();
@@ -9381,10 +9455,10 @@ function echoOverlay(f,g,z){
    g.setLineDash([6,4]);line(g,x*23,y*23,x*453,y*453,'#86ffdfcf',1.3/z);
    g.setLineDash([]);disk(g,x*449,y*449,3/z,'#92ffe0')
  }else if(point&&us.wave===0){
-   const [x,y]=point;
-   g.setLineDash([5,5]);line(g,0,14,x*1.34,y*1.34,'#9effddce',1.35/z);g.setLineDash([]);
+   const [x,y]=point,blocked=acousticWindow.enabled&&!us.gateQuality;
+   g.setLineDash([5,5]);line(g,0,14,x*1.34,y*1.34,blocked?'#f5a777ce':'#9effddce',1.35/z);g.setLineDash([]);
    g.save();g.translate(x,y);g.rotate(-Math.atan2(x,y));
-   for(const side of [-1,1])line(g,-10,side*6,10,side*6,'#fff7a6',2/z);
+   for(const side of [-1,1])line(g,-10,side*6,10,side*6,blocked?'#f5a777':'#fff7a6',2/z);
    g.restore()
  }
 }
@@ -10381,6 +10455,20 @@ function projectedAxis(a,b,p){
  direction.copy(b).sub(a).normalize();ray.copy(beam.o).sub(p).normalize();
  return clamp(direction.dot(ray),-1,1)
 }
+// Finite aperture matches the drawn sample gate in scan pixels. A mixed
+// shadow/clear sample volume is not a valid velocity measurement. Nine points
+// are a conservative teaching approximation, not an RF aperture model.
+function acousticGateQuality(x,y,halfDepth,halfWidth){
+ if(!acousticWindow.enabled)return 1;
+ const r=Math.hypot(x,y);if(!r)return 0;
+ const a=x/r,b=y/r;
+ let q=1;
+ for(const j of [-halfDepth,0,halfDepth])for(const i of [-halfWidth,0,halfWidth]){
+   q=Math.min(q,acousticQuality(x+j*a+i*b,y+j*b-i*a));
+   if(!q)return 0
+ }
+ return q
+}
 function gateAt(i,shape=shapeU.value,tone=toneU.value){
  const {track,j,k}=pwStations[i],val=valves[[3,2,0,1][i]];
  const bound=track.bound??=bindFlowPoints(track);
@@ -10391,7 +10479,10 @@ function gateAt(i,shape=shapeU.value,tone=toneU.value){
  const x=local.dot(beam.u)*beam.scale,y=local.dot(beam.d)*beam.scale,n=local.dot(beam.n);
  const cos=projectedAxis(a,b,p);
  const valid=Math.abs(n)<val.r*.82&&inSector(x,y,5)&&Math.abs(cos)>.17;
- return {point:valid?[x,y]:null,cos}
+ const point=valid?[x,y]:null;
+ // Geometric availability stays separate from acoustic availability so a user
+ // may deliberately select a shadowed gate and move the probe to recover it.
+ return acousticWindow.enabled?{point,cos,quality:point?acousticGateQuality(x,y,6,10):0}:{point,cos}
 }
 // Use the same source volumes and activation as frame()/updatePose() for
 // every sample. Never reuse the current cursor's angle for an entire sweep.
@@ -10407,6 +10498,7 @@ function sampleProbes(){
  const gates=pwStations.map((_,i)=>gateAt(i));
  us.points=gates.map(g=>g.point);us.cosines=gates.map(g=>g.cos);
  us.gatePoint=us.points[us.gate];us.projection=us.cosines[us.gate];
+ us.gateQuality=acousticWindow.enabled?gates[us.gate].quality:1;
 
  const key=us.points.map(x=>+!!x).join('')+us.gate+us.wave+beam.custom+us.slice;
  if(beam.lastGates!==key){
@@ -10601,7 +10693,24 @@ function motionBuffer(m){
 function markM(buf,a,b){
  for(let i=Math.max(a,0);i<Math.min(b,buf.filled.length);i++)if(!buf.filled[i]){buf.filled[i]=1;buf.count++}
 }
-function mSweep(f,key){return {key,current:motionBuffer(f.tm),previous:null,covered:0,interrupted:false}}
+function mWindowMask(h){
+ const c=document.createElement('canvas');c.width=1;c.height=h;
+ const g=c.getContext('2d'),img=g.createImageData(1,h),a=scanAngle(),sx=Math.sin(a),sy=Math.cos(a);
+ let clear=0,quality=0;
+ for(let i=0;i<h;i++){
+   const r=(i+.5)*455/h,q=acousticQuality(r*sx,r*sy);
+   // A fully shadowed row becomes opaque black. Gain is applied to tissue
+   // first; this mask is applied afterwards and never brightened.
+   img.data[i*4+3]=Math.round((1-q)*255);
+   clear+=q>0;quality+=q
+ }
+ g.putImageData(img,0,0);
+ return {c,clear,h,quality}
+}
+function mSweep(f,key){
+ const current=motionBuffer(f.tm);
+ return {key,current,previous:null,covered:0,interrupted:false,window:acousticWindow.enabled?mWindowMask(current.img.height):null}
+}
 function interruptMotionTrace(){
  // Keep measured columns and both strips; only suspend interpolation.
  if(us.mscan)us.mscan.interrupted=true;
@@ -10631,23 +10740,28 @@ function mSample(f,m){
  g.save();g.beginPath();g.rect(left,0,n,h);g.clip();
  g.translate(left+n*.5,0);g.scale(n*.58,h/455);g.rotate(scanAngle());g.translate(-330,0);
  g.filter='brightness('+us.gain+')';g.drawImage(us.g.canvas,0,0);g.restore();
+ if(m.window){
+   g.save();g.imageSmoothingEnabled=false;g.drawImage(m.window.c,left,0,n,h);g.restore()
+ }
  markM(cur,left,i+1);cur.last={i,time:now};m.interrupted=false;
  m.covered=cur.count/w+(m.previous?m.previous.count/m.previous.img.width:0)
 }
 function motionPlot(f){
  const b=chartBox('doppler');if(!b)return;
  const {w,h,g}=b;
- const v=currentSlice(),key=[us.slice,us.angle,us.gain,beam.rev].join('|');
+ const v=currentSlice(),key=[us.slice,us.angle,us.gain,beam.rev,acousticWindow.enabled?acousticWindow.mhz:'off'].join('|');
  if(us.mscan?.key!==key)us.mscan=mSweep(f,key);
  mSample(f,us.mscan);
  const X=w<470?28:39,Y=5,W=w-X-12,H=h-21;
  const {previous:old,current:cur}=us.mscan,start=old?-old.rr:0,span=cur.rr-start;
  const pos=t=>X+(t-start)*W/span;
- us.axis={m:f.tm,W:X,start,span};
+ const mask=us.mscan.window;
+ us.axis=mask&&!mask.clear?null:{m:f.tm,W:X,start,span};
+ if(!us.axis)us.dragAxis=null;
  g.fillStyle='#070e15';g.fillRect(0,0,w,h);
  if(old)g.drawImage(old.img,X,Y,pos(0)-X,H);
  g.drawImage(cur.img,pos(0),Y,X+W-pos(0),H);
- if(!us.grain){
+ if(!mask&&!us.grain){
    const im=document.createElement('canvas');im.width=425;im.height=124;
    const ctx=im.getContext('2d'),p=ctx.createImageData(im.width,im.height);let z=7227;
    for(let i=0;i<p.data.length;i+=4){
@@ -10656,7 +10770,9 @@ function motionPlot(f){
    }
    ctx.putImageData(p,0,0);us.grain=im
  }
- g.save();g.globalCompositeOperation='overlay';g.globalAlpha=.68;g.drawImage(us.grain,X,Y,W,H);g.restore();
+ // The old decorative grain is not a measured return. On the window lesson
+ // it must not paint apparent speckle into blocked depth or missing time.
+ if(!mask){g.save();g.globalCompositeOperation='overlay';g.globalAlpha=.68;g.drawImage(us.grain,X,Y,W,H);g.restore()}
  if(us.mscan.covered<.98)txt(g,X+7,Y+10,state.run?epLang('实时采集中','Acquiring'):epLang('播放后沿当前声束采集','Play to acquire M-mode'),'#a8baca','left',11);
  if(old){line(g,pos(0),Y,pos(0),Y+H,'#8dbeef99');txt(g,pos(0)+6,Y+10,'P','#9abaff','left',10)}
  for(let i=0;i<=4;i++){
@@ -10672,8 +10788,9 @@ function motionPlot(f){
  txt(g,w-1,h-7,'ms','#9ab2c3','right',10);
  const x=pos(f.t);
  line(g,x,Y,x,Y+H,'#89ffdc',1.45);disk(g,x,Y+1,2.5,'#97ffe0');
- read('dopinfo','M 型 · '+(!beam.custom&&us.angle===v.angle?v.track:'自选取样线')+'　'+(us.angle>0?'+':'')+us.angle+'°');
- read('dopnow',Math.round(f.t)+' ms')
+ const label='M 型 · '+(!beam.custom&&us.angle===v.angle?v.track:'自选取样线')+'　'+(us.angle>0?'+':'')+us.angle+'°';
+ read('dopinfo',label+(mask?mask.clear===0?epLang(' · 无有效回声',' · no valid echo'):mask.clear<mask.h?epLang(' · 遮挡深度留空',' · shadowed depths blank'):epLang(' · 可见回波',' · visible returns'):''));
+ read('dopnow',mask&&!mask.clear?'—':Math.round(f.t)+' ms')
 }
 
 // Optional teaching projections. These are velocities of the model, not sampled RF/IQ.
@@ -10722,7 +10839,7 @@ const cwScratch={a:V(),c:V(),p:V(),d:V(),v:V(),perp:V()};
 function cwTrackVelocity(track,gate,pose,tone,ray,flow){
  const b=track.bound??=bindFlowPoints(track),{a,c,p,d,v,perp}=cwScratch;
  const area=sampleArea(gate),radius=Math.sqrt(area/Math.PI)/beam.unit,speed=flow/area;
- let positive=NaN,negative=NaN,hit=false;
+ let positive=NaN,negative=NaN,hit=false,posQuality=0,negQuality=0,missing=false;
  // Inspect every segment of the main depicted valve flow track. Closest
  // point to the continuous ray has no selectable depth. The tube radius
  // follows the same illustrative area used for the velocity Q/A.
@@ -10735,27 +10852,43 @@ function cwTrackVelocity(track,gate,pose,tone,ray,flow){
    const f=clamp(-perp.dot(v)/(v.lengthSq()||1e-30));perp.addScaledVector(v,f);
    const z=depth+f*along;
    if(z>=0&&perp.lengthSq()<=radius*radius&&d.lengthSq()>1e-12){
+      // Continuous-wave Doppler has no user-selectable depth gate. Only
+      // actual contributing ray depths with echoes count; hidden contributors
+      // cannot determine extrema or masquerade as zero velocity. For the
+      // teaching window the same local obstacles apply along the continuous
+      // ray, independent of the B-mode display-depth selector.
+      const quality=acousticWindow.enabled?acousticContinuousQualityRay(ray,z*beam.unit):1;
+      if(!(quality>0)){missing=true;a.copy(c);continue}
       hit=true;
       const vel=-along/d.length()*speed;
-      if(vel>=0)positive=Number.isFinite(positive)?Math.max(positive,vel):vel;
-      else negative=Number.isFinite(negative)?Math.min(negative,vel):vel
+      if(!acousticWindow.enabled){
+        if(vel>=0)positive=Number.isFinite(positive)?Math.max(positive,vel):vel;
+        else negative=Number.isFinite(negative)?Math.min(negative,vel):vel
+      }else if(vel>=0){if(!Number.isFinite(positive)||vel>=positive){positive=vel;posQuality=quality}}
+      else if(!Number.isFinite(negative)||vel<=negative){negative=vel;negQuality=quality}
    }
    a.copy(c)
  }
- return {hit,positive,negative}
+ return acousticWindow.enabled?{hit,positive,negative,posQuality,negQuality,missing}:{hit,positive,negative}
 }
 function cwData(m){
  const ray=cwRay(),v=Array.from({length:8},()=>new Float64Array(m.n).fill(NaN));
+ const quality=acousticWindow.enabled?Array.from({length:8},()=>new Float32Array(m.n)):null;
+ const lost=quality?new Uint8Array(m.n):null;
  for(let i=0;i<m.n;i++){
    const [shape,tone]=dopplerPose(m,i);
    for(let gate=0;gate<4;gate++){
       const flow=m.data[probeKeys[gate]][i];
       if(!Number.isFinite(flow)||Math.abs(flow)<1e-10)continue;
       const r=cwTrackVelocity(pwStations[gate].track,gate,shape,tone,ray,flow);
-      v[gate*2][i]=r.positive;v[gate*2+1][i]=r.negative
+      v[gate*2][i]=r.positive;v[gate*2+1][i]=r.negative;
+      if(quality){
+        quality[gate*2][i]=r.posQuality;quality[gate*2+1][i]=r.negQuality;
+        if(r.missing)lost[i]=1
+      }
    }
  }
- return {v,start:0,span:m.rr,dt:m.dt,lead:0,times:null,peaks:[]}
+ return {v,start:0,span:m.rr,dt:m.dt,lead:0,times:null,peaks:[],...(quality?{quality,lost,partial:lost.some(x=>x!==0)}:{})}
 }
 function tdiBasis(){
  if(!dopplerLab.bases)dopplerLab.bases=[0,Math.PI].map(a=>{
@@ -10772,15 +10905,21 @@ function tdiGeometry(shape,tone,basis=tdiBasis()){
  // of .40 model units is 0.96 cm at the atlas scale, retaining both A4C
  // annular hinges without accepting an unrelated distant plane.
  const valid=Math.abs(n)<.40&&inSector(x,y,5);
- return {p,point:valid?[x,y]:null}
+ const point=valid?[x,y]:null;
+ return acousticWindow.enabled?{p,point,quality:point?acousticGateQuality(x,y,5,8):0}:{p,point}
 }
 function tdiGatePoint(){return tdiGeometry(shapeU.value,toneU.value).point}
-function tdiSampled(m){
+function tdiSampled(m,qualityOut=null){
  const basis=tdiBasis(),poses=Array.from({length:m.n},(_,i)=>tdiGeometry(...dopplerPose(m,i),basis));
  const result=new Float64Array(m.n).fill(NaN),ray=V(),d=V();
  for(let i=0;i<m.n;i++){
    const a=Math.max(0,i-1),b=Math.min(m.n-1,i+1),cur=poses[i];
    if(a===b||!cur.point||!poses[a].point||!poses[b].point)continue;
+   if(acousticWindow.enabled){
+     const q=Math.min(cur.quality,poses[a].quality,poses[b].quality);
+     if(!(q>0))continue;
+     if(qualityOut)qualityOut[i]=q
+   }
    ray.copy(beam.o).sub(cur.p).normalize();
    result[i]=d.copy(poses[b].p).sub(poses[a].p).dot(ray)*beam.unit*1000/((b-a)*m.dt)
  }
@@ -10804,11 +10943,14 @@ function tdiData(m){
  const prev=m.prev&&!m.prev.seed?m.prev:null,prior=prev?.beats[0].av;
  const startIndex=prior?.paired?prior.main.end:0,lead=prior?.paired?prev.n-startIndex:0;
  const times=new Float64Array(lead+m.n),v=new Float64Array(lead+m.n);
+ const quality=acousticWindow.enabled?new Float32Array(lead+m.n):null;
  if(lead){
-   v.set(tdiSampled(prev).subarray(startIndex));
+   const previousQuality=quality?new Float32Array(prev.n):null;
+   v.set(tdiSampled(prev,previousQuality).subarray(startIndex));
+   if(quality)quality.set(previousQuality.subarray(startIndex));
    for(let i=0;i<lead;i++)times[i]=prev.startMs-m.startMs+(startIndex+i)*prev.dt
  }
- v.set(tdiSampled(m),lead);
+ v.set(tdiSampled(m,quality?.subarray(lead)??null),lead);
  for(let i=0;i<m.n;i++)times[lead+i]=i*m.dt;
  const h=m.beats[0],mv=h.mv,av=h.av,peaks=[];
  // The sign of long-axis annular movement is expected to reverse between
@@ -10831,7 +10973,7 @@ function tdiData(m){
       if(!gap&&valley<.88*Math.min(Math.abs(e.value),Math.abs(a.value)))peaks.push(e,a)
    }
  }
- return {v:[v],start:times[0],span:m.rr-times[0],dt:m.dt,lead,times,peaks}
+ return {v:[v],start:times[0],span:m.rr-times[0],dt:m.dt,lead,times,peaks,...(quality?{quality:[quality],partial:quality.some(q=>!q)}:{})}
 }
 function advancedDopplerOverlay(f,g,z){
  if(us.wave===3){
@@ -10839,10 +10981,11 @@ function advancedDopplerOverlay(f,g,z){
     g.setLineDash([6,4]);line(g,x*23,y*23,x*453,y*453,'#ffe6a7',1.5/z);g.setLineDash([]);
     return
  }
- const point=tdiGatePoint();if(!point)return;
- const [x,y]=point;line(g,0,14,x,y,'#9effddce',1.15/z);
+ const geometry=tdiGeometry(shapeU.value,toneU.value),point=geometry.point;if(!point)return;
+ const blocked=acousticWindow.enabled&&!geometry.quality;
+ const [x,y]=point;line(g,0,14,x,y,blocked?'#f5a777ce':'#9effddce',1.15/z);
  g.save();g.translate(x,y);g.rotate(-Math.atan2(x,y));
- for(const sign of [-1,1])line(g,-8,sign*5,8,sign*5,'#fff7a6',1.8/z);
+ for(const sign of [-1,1])line(g,-8,sign*5,8,sign*5,blocked?'#f5a777':'#fff7a6',1.8/z);
  g.restore()
 }
 function advancedDopplerBase(f,w,h){
@@ -10862,7 +11005,19 @@ function advancedDopplerBase(f,w,h){
  txt(g,5,7,'cm/s','#bbcddd','left',9);txt(g,W,h-6,'100 ms/div',muted,'left',10);
  txt(g,R,h-6,tdi?'TDI':'CW',muted,'right',11);
  const at=i=>d.times?d.times[i]:i*d.dt;
- for(const trace of d.v){
+ for(let k=0;k<d.v.length;k++){
+   const trace=d.v[k];
+   if(d.quality){
+     // Do not join missing intervals. Echo strength changes only visual
+     // opacity, never the velocity axis or a derived physiological value.
+     g.strokeStyle=tdi?'#8af8d6':'#ffe6a7';g.lineWidth=1.3;
+     for(let i=1;i<trace.length;i++){
+       if(!Number.isFinite(trace[i-1])||!Number.isFinite(trace[i]))continue;
+       g.globalAlpha=Math.min(d.quality[k][i-1],d.quality[k][i]);
+       g.beginPath();g.moveTo(X(at(i-1)),Y(trace[i-1]));g.lineTo(X(at(i)),Y(trace[i]));g.stroke()
+     }
+     g.globalAlpha=1;continue
+   }
    g.beginPath();let connected=false;
    for(let i=0;i<trace.length;i++){
      let v=trace[i];if(!Number.isFinite(v)){connected=false;continue}
@@ -10876,25 +11031,32 @@ function advancedDopplerBase(f,w,h){
 function advancedDopplerPlot(f){
  const box=chartBox('doppler');if(!box)return;
  const {g,w,h}=box,tdi=us.wave===4;
- const key=[w,h,dpi(),us.wave,beam.rev,dopplerLab.angle,$('tdiSide').value,person.diam,document.documentElement.lang].join('/');
+ const key=[w,h,dpi(),us.wave,beam.rev,dopplerLab.angle,$('tdiSide').value,person.diam,document.documentElement.lang,acousticWindow.enabled?acousticWindow.mhz:'off'].join('/');
  if(us.spectral?.key!==key||us.spectral?.m!==f.tm)us.spectral={key,m:f.tm,...advancedDopplerBase(f,w,h)};
  const {c,d,W,R,Y,X,any}=us.spectral,x=X(f.t);
- us.axis={m:f.tm,W,start:d.start,span:d.span};
+ us.axis=d.quality&&!any?null:{m:f.tm,W,start:d.start,span:d.span};
+ if(!us.axis)us.dragAxis=null;
  g.drawImage(c,0,0,w,h);g.fillStyle='#02081242';g.fillRect(x,0,R-x,h-14);
  line(g,x,0,x,h-15,'#92f7dc',1.4);
  let index=d.lead+clamp(Math.round(f.t/f.tm.dt),0,f.tm.n-1),values=d.v.map(v=>v[index]).filter(Number.isFinite);
- if(tdi&&!tdiGatePoint())values=[];
+ if(tdi){
+   if(d.quality){const cur=tdiGeometry(shapeU.value,toneU.value);if(!cur.point||!cur.quality)values=[]}
+   else if(!tdiGatePoint())values=[]
+ }
  for(const v of values)disk(g,x,Y(v),2.4,'#9affdb');
- const live=values.length?values.reduce((a,b)=>Math.abs(b)>Math.abs(a)?b:a):NaN;
+ // Withhold the scalar full-ray maximum whenever any contributing CW
+ // segment was not observed during this beat; visible traces remain.
+ const live=values.length&&!(d.quality&&!tdi&&d.partial)?values.reduce((a,b)=>Math.abs(b)>Math.abs(a)?b:a):NaN;
  read('dopnow',Number.isFinite(live)?live.toFixed(1)+' cm/s':'— cm/s');
  if(!tdi){
-   read('dopinfo',epLang('CW · 整束（无深度门）','CW · full ray (no depth gate)')+(any?'':epLang(' · 无信号',' · no signal')));return
+   const label=d.quality?epLang('CW · 可见声程（无深度门）','CW · visible ray (no depth gate)')+(d.partial?epLang(' · 部分回波缺失，不报全束峰值',' · incomplete, no full-ray peak'):''):epLang('CW · 整束（无深度门）','CW · full ray (no depth gate)');
+   read('dopinfo',label+(any?'':epLang(' · 无信号',' · no signal')));return
  }
  const peaks=d.peaks.filter(p=>f.t>=p.end);
  for(const p of peaks)txt(g,clamp(X(p.t),W+8,R-8),clamp(Y(p.value)-Math.sign(p.value)*9,8,h-12),p.tag,'#ffe9af','center',11.5,650);
  const side=+$('tdiSide').value?epLang('间隔侧','Septal'):epLang('外侧','Lateral');
  const label=any?['s′','e′','a′'].map(k=>k+' '+(peaks.find(p=>p.tag===k)?.value.toFixed(1)??'—')).join(' · '):epLang('无有效取样','No valid sampling');
- read('dopinfo','TDI · '+side+' · '+label)
+ read('dopinfo','TDI · '+side+' · '+label+(d.quality&&d.partial?epLang(' · 回波缺失处留空',' · echo gaps blank'):''))
 }
 const person={stature:170,weight:65,diam:22};
 const probeKeys=['av','mv','tv','pv'],gateTitles=['左室流出道','二尖瓣口','三尖瓣口','右室流出道'];
@@ -11349,29 +11511,97 @@ function initCombo(){
  $('layerDefaults').onclick=()=>{resetLayers();closeInfo();updateCombination()};
  $('comboLabel').onchange=e=>{labelGroup=e.target.value;updateCombination()};
  $('focusPick').onchange=e=>pickCombined(+e.target.value);
- $('wigToggle').onclick=()=>setPanel(state.panel===6?priorMonitor:6);
- initMonitorDisclosure();
+ $('wigToggle').onclick=()=>openMonitor(state.panel===6?priorMonitor:'wiggers');
+ initMonitorDisclosure();initMonitorPins();
 }
-let priorMonitor=0,monitorNavMode=-1;
-const monitorSpotlight=[-1,5,1,3,4,-1];
-const monitorNames=['12 导联','心动时序','压力容积','全身反应','血流参数','冠脉血流'];
-// One actual button per view. Promote the module's teaching view by moving its
-// original control; never mirror its handler, physiological state or selection.
+let priorMonitor='ecg';
+const monitorPinKey='cardiacMonitorPins.v1';
+const monitorEntries=[
+ ['wiggers','wigToggle',6,'Wiggers 图','Wiggers'],
+ ['ecg','signals',0,'12 导联','12-lead'],
+ ['pv','pressurePanel',2,'压力容积','P–V'],
+ ['flow','metricPanel',4,'血流参数','Flow metrics'],
+ ['timing','timingPanel',1,'心动时序','Event timing'],
+ ['body','nervePanel',3,'全身反应','Body response'],
+ ['coronary','perfPanel',5,'冠脉血流','Coronary flow'],
+ ['ap','apOnlyToggle',7,'动作电位','Action potentials'],
+ ['ion','apToggle',7,'膜电流与离子通道','Membrane currents & channels'],
+ ['ec','ecToggle',8,'心室兴奋–收缩耦联','Ventricular E–C coupling']
+];
+const monitorDefaultPins=monitorEntries.slice(0,4).map(x=>x[0]);
+const monitorByKey=new Map(monitorEntries.map(x=>[x[0],x]));
+function loadMonitorPins(){
+ try{
+  const list=JSON.parse(localStorage.getItem(monitorPinKey));
+  if(Array.isArray(list)&&list.every(k=>monitorByKey.has(k)))return new Set(list)
+ }catch{}
+ return new Set(monitorDefaultPins)
+}
+let monitorPins=loadMonitorPins(),monitorLastArrangement='';
+function monitorButton(key){
+ const e=monitorByKey.get(key);
+ return [6,7,8].includes(e[2])?$(e[1]):$('monitorNav').querySelector('[data-panel="'+e[2]+'"]')
+}
+function currentMonitorKey(){
+ return state.panel===7?(ionUI.on?'ion':'ap'):monitorEntries.find(e=>e[2]===state.panel)?.[0]??'ecg'
+}
+function openMonitor(key){
+ const e=monitorByKey.get(key)??monitorByKey.get('ecg');
+ setPanel(e[2],e[2]===7?e[0]==='ion':undefined);
+}
+function setMonitorPins(next){
+ monitorPins=new Set(next);try{localStorage.setItem(monitorPinKey,JSON.stringify([...monitorPins]))}catch{}
+ arrangeMonitorNavigation();syncMonitorPins();comboMonitor();resize();invalidate()
+}
+// Move the same live buttons; preferences change navigation only, never the
+// selected physiological beat, 3D model, AP/channel subtype or active panel.
 function arrangeMonitorNavigation(){
- if(monitorNavMode===state.mode)return;
- monitorNavMode=state.mode;
- const nav=$('monitorNav'),more=$('moreMonitors'),choices=$('monitorChoices'),spot=monitorSpotlight[state.mode],ap=$('apToggle');
- more.open=false;
- for(const p of [1,3,4,5]){
-   const b=nav.querySelector('[data-panel="'+p+'"]');
-   if(p===spot){if(b.parentElement!==nav)nav.insertBefore(b,more)}
-   else if(b.parentElement!==choices){
-     const next=Array.from(choices.querySelectorAll('[data-panel]')).find(x=>+x.dataset.panel>p);
-     choices.insertBefore(b,next||ap)
-   }
+ const tag=monitorEntries.map(([k])=>+monitorPins.has(k)).join('');
+ if(monitorLastArrangement===tag)return;
+ monitorLastArrangement=tag;
+ const nav=$('monitorNav'),other=$('moreMonitors'),choices=$('monitorChoices');
+ other.open=false;
+ const controls=monitorEntries.map(([k])=>[k,monitorButton(k)]);
+ for(const [key,btn] of controls){
+   btn.hidden=false;btn.dataset.monitorKey=key;
+   if(monitorPins.has(key))nav.insertBefore(btn,other);else choices.append(btn)
  }
- const enabled=[2,3,5].includes(state.mode);ap.hidden=!enabled;
- $('monitor').classList.toggle('hasAP',enabled);
+ other.hidden=monitorPins.size===monitorEntries.length;
+}
+function initMonitorPins(){
+ let root=$('hdMonitorPins');
+ // Current settings provide this explicit slot. The fallback lets standalone
+ // source tests build before the settings-layout patch is merged.
+ if(!root){root=document.createElement('div');root.id='hdMonitorPins';$('hdGroupGeneral').append(root)}
+ root.classList.add('hdPrefsGroup');
+ root.innerHTML='<h3 id="monitorPinsTitle" class="hdGroupTitle"></h3><div class="hdPrefsCard monitorPinsCard"><p id="monitorPinsHelp"></p><div id="monitorPinsList" role="group" aria-labelledby="monitorPinsTitle"></div><button type="button" id="monitorPinsReset"></button></div>';
+ const list=$('monitorPinsList');
+ for(const [key] of monitorEntries){
+  const label=document.createElement('label'),input=document.createElement('input'),title=document.createElement('span');
+  label.className='monitorPinRow';input.type='checkbox';input.id='monitorPin_'+key;input.dataset.monitorPin=key;
+  input.addEventListener('change',()=>{
+   const next=new Set(monitorPins);if(input.checked)next.add(key);else next.delete(key);
+   setMonitorPins(next)
+  });
+  label.append(input,title);list.append(label)
+ }
+ $('monitorPinsReset').onclick=()=>setMonitorPins(monitorDefaultPins);
+ arrangeMonitorNavigation();syncMonitorPins();
+ new MutationObserver(()=>{syncMonitorPins();comboMonitor()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+}
+function syncMonitorPins(){
+ const l=epLang,root=$('hdMonitorPins');
+ if(root){
+  read('monitorPinsTitle',l('常用监测项目','Pinned monitors'));
+  read('monitorPinsHelp',l('勾选显示在前排；未勾选仍可在「其他监测」打开。实验、数据和监测功能不变。','Checked monitors appear up front. Unchecked monitors stay accessible under More. The experiment and all views are unchanged.'));
+  for(const [key] of monitorEntries){
+   const el=$('monitorPin_'+key);if(!el)continue;
+   el.checked=monitorPins.has(key);
+   const [, , ,zh,en]=monitorByKey.get(key);writeText(el.nextElementSibling,l(zh,en))
+  }
+  read('monitorPinsReset',l('恢复默认四项','Restore the four defaults'))
+ }
+ read('monitorMoreToggle',l('其他监测','More'));
 }
 function initMonitorDisclosure(){
  const box=$('moreMonitors'),toggle=$('monitorMoreToggle');
@@ -11386,16 +11616,22 @@ function initMonitorDisclosure(){
  document.addEventListener('pointerdown',e=>{if(box.open&&!box.contains(e.target))close(false)},true);
  document.addEventListener('focusin',e=>{if(box.open&&!box.contains(e.target))close(false)});
 }
-function comboMonitor(){
- arrangeMonitorNavigation();
- const p=state.panel,on=p===6,secondary=p===7||p===8||([1,3,4,5].includes(p)&&p!==monitorSpotlight[state.mode]);
- if(!on)priorMonitor=p;
- else if(priorMonitor===7&&!([2,3,5].includes(state.mode)))priorMonitor=0;
+function syncMonitorSelection(){
+ const key=currentMonitorKey(),on=key==='wiggers',secondary=!monitorPins.has(key),l=epLang;
+ if(!on)priorMonitor=key;
  $('monitor').classList.toggle('isWig',on);
+ $('monitor').classList.toggle('hasAP',state.panel===7);
  $('moreMonitors').classList.toggle('hasSelection',secondary);
- $('wigToggle').setAttribute('aria-pressed',on);
- $('wigToggle').title=on?'返回刚才的监测':'查看 Wiggers 心动周期图';
- read('monitorTitle',on?'Wiggers 心动周期图':p===7?(ionUI.on?'电位与通道':'动作电位'):secondary&&p<6?monitorNames[p]:'同步监测');
+ for(const [k,,,zh,en] of monitorEntries){
+  const btn=monitorButton(k);btn.setAttribute('aria-pressed',key===k);
+  writeText(btn,l(zh,en));btn.title=l(zh,en)
+ }
+ $('wigToggle').title=on?l('返回刚才的监测','Return to the previous monitor'):l('查看 Wiggers 心动周期图','Show the Wiggers diagram');
+ const [, , ,zh,en]=monitorByKey.get(key);
+ read('monitorTitle',on?l('Wiggers 心动周期图','Wiggers diagram'):l(zh,en));
+}
+function comboMonitor(){
+ arrangeMonitorNavigation();syncMonitorSelection();
 }
 
 
@@ -11854,7 +12090,7 @@ function apScrub(e){
  seekAt((e.clientX-b.left-33)/(b.width-42))
 }
 function apReset(){
- apPair(apPairs[0]);apState.slow=null;apState.memoPanel=1;ionReset();
+ apPair(apPairs[0]);apState.slow=null;apState.memoPanel=1;apState.memoMonitor='timing';ionReset();
 }
 function apExplain(){
  refreshProbes(tm);
@@ -11886,10 +12122,13 @@ function drawUpstroke(){
    disk(g,X(c.rise),Y(c.peak),3,apColors[i])
  })
 }
-function apToggle(){
-
- if(state.panel===7){setPanel(apState.memoPanel??1);return}
- apState.memoPanel=state.panel;
+function apToggle(useIon=true){
+ const key=useIon?'ion':'ap';
+ if(state.panel===7){
+   if(currentMonitorKey()===key)openMonitor(apState.memoMonitor??'timing');else ionMode(useIon);
+   return
+ }
+ apState.memoMonitor=currentMonitorKey();apState.memoPanel=state.panel;
  const pre=byPart[pickedU.value];
  closeInfo();
  if(comboOn()&&(!layers.electric||!layers.wall)){
@@ -11898,17 +12137,14 @@ function apToggle(){
  if(state.view===0){state.view=1;layerControls()}
  if(state.mode===3)apPair(apPairs[1]);
  if(pre){apSet(0,pre);apArm(0)}
- setPanel(7)
+ setPanel(7,useIon)
 }
-function apPanelMode(p){
+function apPanelMode(p,ionView){
  const active=p===7;
-
  if(state.mode===3)showSystem();
- if(active&&!ionUI.on)ionMode(true);
- if(!active&&ionUI.on)ionMode(false);
+ const paired=active&&(ionView??true);
+ if(paired!==ionUI.on)ionMode(paired);
  $('monitor').classList.toggle('isAP',active);
- $('apToggle').setAttribute('aria-pressed',active);
- read('apToggle',active?'动作电位 · 返回':'动作电位');
  $('apPins').hidden=$('apTarget').hidden=!active;
  if(!active&&apState.slow!=null){
    state.speed=apState.slow;apState.slow=null;choose('[data-speed]','speed',state.speed)
@@ -11918,7 +12154,7 @@ function initEP(){
  initIon();
 
  new ResizeObserver(()=>{if($('apHelp').open)drawUpstroke()}).observe($('apRise'));
- $('apToggle').onclick=apToggle;
+ $('apToggle').onclick=()=>apToggle(true);$('apOnlyToggle').onclick=()=>apToggle(false);
  const plot=$('apTrace');
  plot.onpointerdown=e=>{plot.setPointerCapture(e.pointerId);apScrub(e)};
  plot.onpointermove=e=>{if(plot.hasPointerCapture(e.pointerId))apScrub(e)};
@@ -12035,8 +12271,7 @@ function ionMode(on){
  const parent=on?$('pairedAP'):$('apPanel'),anchor=on?$('pairedFoot'):document.querySelector('.apActions');
  if(!on&&apState.slow!=null){state.speed=apState.slow;apState.slow=null;choose('[data-speed]','speed',state.speed)}
  parent.insertBefore($('apTrace').parentElement,anchor);parent.insertBefore($('apTable'),anchor);
- read('apToggle','动作电位 · 返回');
- read('monitorTitle',on?'电位与通道':'动作电位');
+ if(state.panel===7)syncMonitorSelection();
  $('apPanel').scrollTop=0;
  resize();invalidate()
 }
@@ -13863,10 +14098,10 @@ function rxChooseMode(tab){
 }
 function rxShowLab(){
  if(rxShown()){
-   const [p,q]=rxUI.restore;
-   selectResponse(q);setPanel(p===7&&![2,3,5].includes(state.mode)?0:p)
+   const [p,q,paired]=rxUI.restore;
+   selectResponse(q);setPanel(p,paired)
  }else{
-   rxUI.restore=[state.panel,bodySim.page===3?0:bodySim.page];openResponse(3)
+   rxUI.restore=[state.panel,bodySim.page===3?0:bodySim.page,state.panel===7?ionUI.on:undefined];openResponse(3)
  }
 }
 function rxLegend(site){
@@ -14576,7 +14811,7 @@ function layerControls(deferLayout=false){
 }
 function switchMode(i){
  if(i!==4)a4LinkTicket=null;
- priorMonitor=0;
+ priorMonitor='ecg';$('moreMonitors').open=false;
  cancelRange();state.mode=i;
  state.view=[1,0,1,2,1,2][i];state.labels=true;state.flow=i<2;
  closeInfo();center();layerControls(true);if(i===3)selectResponse(2);setPanel([0,5,1,3,4,6][i]);invalidate()
@@ -15175,7 +15410,7 @@ function playloop(stamp){
  requestAnimationFrame(playloop)
 }
 // Inspector of the SAME solved beat that feeds the ventricular pressure terms.
-const ecUI={tab:0,key:'ical',zoom:false,returnTo:0,layout:null};
+const ecUI={tab:0,key:'ical',zoom:false,returnTo:'ecg',layout:null};
 const ecIonText=['I_Na','I_CaL','I_to','I_Kr','I_Ks','I_K1','I_NaK','I_NaCa','I_bNa','I_bCa','I_pCa','I_pK'];
 const ecIonInfo=[
  ['快钠电流','Fast sodium'],['L 型钙电流','L-type calcium'],['瞬时外向钾','Transient outward K⁺'],
@@ -15193,9 +15428,9 @@ function initEC(){
  <div id="ecNote"></div>`;
  $('ecToggle').onclick=()=>{
   if(state.panel===8){
-   const back=ecUI.returnTo;setPanel(back===7&&![2,3,5].includes(state.mode)?0:back)
+   openMonitor(ecUI.returnTo)
   }else{
-   ecUI.returnTo=state.panel;cancelRange();setPanel(8)
+   ecUI.returnTo=currentMonitorKey();cancelRange();setPanel(8)
   }
   invalidate()
  };
@@ -15232,7 +15467,7 @@ function initEC(){
    const {lo,hi}=d;
    seekAt(clamp(e.key==='Home'?lo:e.key==='End'?hi:mod(state.clock)*tm.rr+(e.key==='ArrowLeft'?-1:1)*(ecUI.zoom?.5:2),lo,hi)/tm.rr)
  };
- $('resetAll').addEventListener('click',()=>{Object.assign(ecUI,{tab:0,key:'ical',zoom:false,returnTo:0,layout:null});ecLanguage()});
+ $('resetAll').addEventListener('click',()=>{Object.assign(ecUI,{tab:0,key:'ical',zoom:false,returnTo:'ecg',layout:null});ecLanguage()});
  ecLanguage()
 }
 // Build the current layout synchronously for a trusted input arriving before
@@ -15262,7 +15497,7 @@ function ecPeakTime(a,m){
 function ecLanguage(){
  const l=epLang,t=ecUI.tab;
  ecUI.layout=null;
- read('ecToggle',state.panel===8?l('兴奋–收缩 · 返回','E–C coupling · back'):l('兴奋–收缩','E–C coupling'));
+ read('ecToggle',l('心室兴奋–收缩耦联','Ventricular E–C coupling'));
  $('ecToggle').title=l('心室肌 · 从跨膜电流到心室压力','Ventricular myocyte · from membrane currents to pressure');
  $('ecToggle').setAttribute('aria-label',state.panel===8?l('返回上一个监测面板','Return to previous panel'):$('ecToggle').title);
  $('ecToggle').setAttribute('aria-pressed',state.panel===8);
@@ -15753,7 +15988,7 @@ const backgroundPrep=(()=>{
  ['#monitor > header','对照同一时刻的信号','Connect motion to signals','在右侧切换 Wiggers、12 导联和压力容积。专科项目在「其他监测」里；当前模块的常用项目也可直接打开。暂停时，心脏和曲线游标停在同一刻。','Switch between Wiggers, 12-lead and P–V. Find specialized views under More, or use the shortcut for the current module. Pause to hold the heart and cursor at the same instant.'],
  ['.deckTabs','尝试改变身体状态','Try a different scenario','在自动调节下换一种体位，或用手动实验调节神经驱动。点紫色注射器可在当前状态下做药理实验。','Choose a scenario in Auto or adjust neural drive in Manual. Select the purple syringe to test a drug in that state.'],
  ['#modes','选择下一个观察主题','Choose a different view','想看心脏怎么给自己供血，点「冠脉循环」。想看电激动怎么走，点「传导系统」。也可以去「超声心动图」，对照左侧的探头和右侧的切面。','Choose Coronaries to see how the heart supplies itself, or Conduction to follow activation. In Echo, match the probe on the left to the scan on the right.'],
- ['#hdOpenSettings','新版设置，从这里打开','Settings, all in one place','点顶栏醒目的齿轮「设置」。生理：呼吸、冠脉、S₃、双室耦合与人群；心超：声窗与高级多普勒；通用：画质、预计算与布局。扫描面板也有「心超设置」捷径。','Open the bright Settings gear in the header. Physiology: breathing, coronary models, S₃, coupling and population. Echo: acoustic windows and advanced Doppler. General: detail, beat preparation and layout. The scan also has an Echo settings shortcut.'],
+ ['#hdOpenSettings','新版设置，从这里打开','Settings, all in one place','点顶栏醒目的齿轮「设置」。通用（默认）：语言、画质、预计算与布局；生理：呼吸、冠脉、S₃、双室耦合与人群；心超：声窗与高级多普勒。扫描面板也有「心超设置」捷径。','Open the bright Settings gear in the header. General (default): language, detail, beat preparation and layout. Physiology: breathing, coronary models, S₃, coupling and population. Echo: acoustic windows and advanced Doppler. The scan also has an Echo settings shortcut.'],
  ['#resetAll','随时回到起点','Return to the starting view','「恢复默认」会还原视角、基准心率和所有调节参数。现在只需记住它的位置。','Reset restores the original view, baseline heart rate and simulation settings. You can leave them unchanged for now.'],
  ['#manual','需要帮助时，打开图谱说明','Find help as you explore','这里可以按主题查阅操作说明和模型假设，也可以重看本次引导。现在试着用慢放观察一次关瓣吧。','The Atlas guide has instructions by topic, model assumptions and a link to replay this tour. Try watching a valve close in slow motion.']
  ];
@@ -16037,8 +16272,8 @@ const viewSplits=(()=>{
 (()=>{
  const id=x=>document.getElementById(x),d=id('hdPreferences'),open=id('hdOpenSettings'),guide=id('hdGuideSettings'),echo=id('hdEchoShortcut'),
        close=id('hdCloseSettings'),reset=id('hdResetLayout'),sourceReset=id('paneReset'),expand=id('expand'),
-       launchers=[open,guide,echo],tabs=['Phys','Echo','General'];
- let origin=null,downOutside=false,activeTab='Phys';
+       launchers=[open,guide,echo],tabs=['General','Phys','Echo'];
+ let origin=null,downOutside=false,activeTab='General';
  const english=()=>document.documentElement.lang.startsWith('en');
  function name(el,zh,en){const label=english()?en:zh;el.title=label;el.setAttribute('aria-label',label)}
  function options(control,pairs){
@@ -16099,7 +16334,7 @@ const viewSplits=(()=>{
  }
  function show(e){
    if(d.open)return;
-   origin=e.currentTarget;locale();d.showModal();showTab(origin===echo?'Echo':'Phys');
+   origin=e.currentTarget;locale();d.showModal();showTab(origin===echo?'Echo':'General');
    for(const b of launchers)b.setAttribute('aria-expanded','true')
  }
  for(const el of launchers)el.addEventListener('click',show);
