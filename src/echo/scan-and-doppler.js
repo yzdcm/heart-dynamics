@@ -254,7 +254,7 @@ function initEcho(){
       echoSettings()
     }
  }
- initCatalog();
+ initDopplerLab();initCatalog();
  all('[data-gate]').forEach(b=>b.onclick=()=>selectProbe(+b.dataset.gate));
  all('[data-wave]').forEach(b=>b.onclick=()=>selectTrace(+b.dataset.wave));
  all('[data-color]').forEach(b=>b.onclick=()=>{us.prefColor=us.color=+b.dataset.color;echoSettings()});
@@ -295,13 +295,16 @@ function spectrumData(f){
  const lead=available?prev.n-lo:0,N=lead+m.n,dt=m.dt;
  const t=new Float64Array(N),v=new Float64Array(N),raw=new Float64Array(N);
  let min=0,max=0,peak=-1,mag=0;
+  const limit=pw?pwNyquistLimit():0,wraps=limit?new Float64Array(N):null;
  const area=sampleArea(gate);
  function append(z,first,offset,base){
    for(let i=first;i<z.n;i++){
      const j=offset+i-first,flow=z.data[id][i];
      t[j]=base+i*z.dt;raw[j]=flow;
      const sensor=pw?recordedGate(z,i,gate):null;
-     const y=v[j]=!pw?flow:sensor.point?flow*sensor.cos/area:NaN;
+     const physical=!pw?flow:sensor.point?flow*sensor.cos/area:NaN;
+      const y=v[j]=limit?foldDoppler(physical,limit):physical;
+      if(wraps)wraps[j]=foldIndex(physical,limit);
      if(!Number.isFinite(y))continue;
      min=Math.min(min,y);max=Math.max(max,y);
      if(Math.abs(y)>mag){mag=Math.abs(y);peak=j}
@@ -313,9 +316,10 @@ function spectrumData(f){
  const sample=x=>{
    const j=x<0&&available?clamp((x-start)/prev.dt,0,lead):lead+clamp(x/dt,0,m.n-1);
    const i=Math.floor(j),frac=j-i;
-   return frac<1e-8||i+1>=N?v[i]:mix(v[i],v[i+1],frac)
+   return frac<1e-8||i+1>=N?v[i]:wraps&&wraps[i]!==wraps[i+1]?NaN:mix(v[i],v[i+1],frac)
  };
  let pair=null,status='waiting',vti=null;
+  const aliased=!!wraps&&wraps.some(x=>Number.isFinite(x)&&x!==0);
  const valve=f.h[id],close=valve.off;
  if(inlet&&available&&valve.hasClose&&close>aStart&&(id==='mv'?f.h.comparable:f.h.rvComparable)){
    let e=-1,a=-1,sign=0,gap=false;
@@ -353,7 +357,8 @@ function spectrumData(f){
    }
    if(valid)vti=integral
  }
- return {t,v,raw,start,span,sample,peak,mag,min,max,pair,close,status,vti,lead}
+ if(aliased){pair=null;vti=null;peak=-1;status='alias'}
+  return {t,v,raw,start,span,sample,peak,mag,min,max,pair,close,status,vti,lead,limit,aliased,wraps}
 }
 // Some canvas engines parse legacy rgba() alpha to an 8-bit channel.
 // Verify equivalence on a separate surface before bypassing CSS parsing.
@@ -378,9 +383,9 @@ function verifyPWAlpha(){
 function spectrumBase(f,w,h){
  const d=spectrumData(f),pw=!us.wave,inlet=inFlow(),unit=pw?'cm/s':'mL/s';
  const W=w<450?39:56,R=w-12,dx=Math.max(1,R-W),bot=h-16,top=16;
- const step=pw?(d.min< -85||d.max>100?50:25):100;
- const upper=Math.ceil(d.max*1.10/step)*step||(!d.min?step:0);
- const lower=Math.floor(d.min*1.10/step)*step,scale=(bot-top-4)/(upper-lower);
+ const step=d.limit?d.limit/2:pw?(d.min< -85||d.max>100?50:25):100;
+ const upper=d.limit||Math.ceil(d.max*1.10/step)*step||(!d.min?step:0);
+ const lower=d.limit?-d.limit:Math.floor(d.min*1.10/step)*step,scale=(bot-top-4)/(upper-lower);
  const pt=y=>top+2+(upper-y)*scale,b0=pt(0),X=t=>W+dx*(t-d.start)/d.span;
  const c=document.createElement('canvas'),g=canvasSetup(c,w,h);
  g.fillStyle='#050b10';g.fillRect(0,0,w,h);
@@ -390,7 +395,7 @@ function spectrumBase(f,w,h){
    const sy=pt(y);
    if(y&&(upper-lower)/step>4&&Math.abs(y/step)%2)continue;
    line(g,W-2,sy,R,sy,y?'#21303b':'#96adbc',y?.7:1.2);
-   txt(g,W-6,sy,String(y),'#bbccdc','right',10)
+   txt(g,W-6,sy,d.limit?y.toFixed(1):String(y),'#bbccdc','right',10)
  }
  for(let x=Math.ceil(d.start/100)*100;x<f.tm.rr;x+=100){
    const px=X(x);
@@ -401,7 +406,7 @@ function spectrumBase(f,w,h){
  txt(g,R,h-6,(pw?'PW':'Q')+'  ·  '+keysEcho[us.gate],muted,'right',10);
  let seed=426;const r=()=>{seed=Math.imul(seed,1664525)+1013904223>>>0;return seed/4294967296};
  const ratio=dpi(),pixels=Math.max(1,Math.ceil(dx*ratio));
- if(pw){
+ if(pw&&!d.limit){
    const fast=pwByteAlpha??=verifyPWAlpha();
    if(fast)g.fillStyle='#ffe6a7';
    for(let k=0;k<pixels;k++){
@@ -422,7 +427,7 @@ function spectrumBase(f,w,h){
      }
    }
    g.globalAlpha=1
- }else{
+ }else if(!pw){
    const gg=g.createLinearGradient(0,top,0,b0);gg.addColorStop(0,'#61eac778');gg.addColorStop(1,'#61eac712');
    g.beginPath();g.moveTo(W,b0);
    for(let i=0;i<=dx;i++)g.lineTo(W+i,pt(d.sample(d.start+i*d.span/dx)));
@@ -430,7 +435,15 @@ function spectrumBase(f,w,h){
  }
  g.strokeStyle=pw?'#ffe8b4b0':mint;g.lineWidth=pw?1:1.8;g.beginPath();
  let connected=false;
- for(let i=0;i<=dx;i++){
+ if(d.limit){
+   // A change in wrap count is a discontinuity, never bridge it with a line.
+   for(let i=0;i<d.v.length;i++){
+     const y=d.v[i],x=X(d.t[i]);
+     if(!Number.isFinite(y)){connected=false;continue}
+     if(connected&&d.wraps[i]===d.wraps[i-1])g.lineTo(x,pt(y));else g.moveTo(x,pt(y));
+     connected=true
+   }
+ }else for(let i=0;i<=dx;i++){
    const y=d.sample(d.start+i*d.span/dx);
    if(!Number.isFinite(y)){connected=false;continue}
    if(connected)g.lineTo(W+i,pt(y));else g.moveTo(W+i,pt(y));
@@ -453,7 +466,8 @@ function spectrumBase(f,w,h){
    msg=(pw?'Vmax ':epLang('峰流量 ','Peak flow '))+(d.peak>=0?Math.round(d.v[d.peak]):'—')+' '+unit;
    if(pw)msg+='  ·  VTI '+(d.vti===null?'—':d.vti.toFixed(1)+' cm')
  }
- return {c,W,R,pt,X,d,unit,msg}
+ if(d.limit)msg=epLang('奈奎斯特 ±','Nyquist ±')+d.limit.toFixed(1)+' cm/s · '+(d.aliased?epLang('混叠，隐藏测量','Aliased • measurements withheld'):msg);
+  return {c,W,R,pt,X,d,unit,msg}
 }
 function echoSpectrum(f){
  const box=chartBox('doppler');if(!box)return;
@@ -464,7 +478,7 @@ function echoSpectrum(f){
    txt(g,w/2,h/2,epLang('取样门偏离切面或声束接近垂直，请调整探头或更换取样点','Off-plane or near 90° • adjust probe or gate'),'#c3d9e4','center',w<470?10.5:13);
    read('dopinfo','PW · '+gateTitles[us.gate]+epLang(' 未取到信号',' • no signal'));read('dopnow','— cm/s');return
  }
- const key=[w,h,dpi(),us.param,us.gate,us.wave,beam.rev,document.documentElement.lang].join('/');
+ const key=[w,h,dpi(),us.param,us.gate,us.wave,pwNyquistLimit(),beam.rev,document.documentElement.lang].join('/');
  if(us.spectral?.key!==key||us.spectral?.m!==f.tm)us.spectral={key,m:f.tm,...spectrumBase(f,w,h)};
  const {c,W,R,pt,X,d,unit,msg}=us.spectral,x=X(f.t);
  us.axis={m:f.tm,W,start:d.start,span:d.span};
@@ -475,15 +489,15 @@ function echoSpectrum(f){
  for(const [i,s] of marks){
    const y=d.v[i];txt(g,clamp(X(d.t[i]),W+6,R-8),clamp(pt(y)-Math.sign(y)*9,8,h-10),s,us.wave?'#8ffad3':'#ffe9af','center',11.5,650)
  }
- const live=us.wave?f.p[probeKeys[us.gate]]:f.p[probeKeys[us.gate]]*us.projection/sampleArea(us.gate);
+ const physical=us.wave?f.p[probeKeys[us.gate]]:f.p[probeKeys[us.gate]]*us.projection/sampleArea(us.gate),live=d.limit?foldDoppler(physical,d.limit):physical;
  line(g,x,0,x,h-15,'#92f7dc',1.4);disk(g,x,pt(live),3,'#9affdb');
- const info=waiting?epLang('等待完整充盈','Waiting for complete filling'):msg;
+ const info=waiting&&!d.aliased?epLang('等待完整充盈','Waiting for complete filling'):msg;
  read('dopinfo',info+(!us.wave&&w>535?'　|　'+epLang('偏角 ','Angle ')+Math.round(Math.acos(Math.abs(us.projection))/radian)+'°':''));
  read('dopnow',live.toFixed(1)+' '+unit)
 }
 function echoFrame(f){
  if(!us.ready)setupUltrasound();
  if(a4LinkTicket!==null)startA4Links();
- paintPlane(f);us.render(f);overlayEcho(f);updateEchoInfo(f);if(us.wave===2)motionPlot(f);else echoSpectrum(f)
+ paintPlane(f);us.render(f);overlayEcho(f);updateEchoInfo(f);if(us.wave===2)motionPlot(f);else if(us.wave>=3)advancedDopplerPlot(f);else echoSpectrum(f)
 }
 

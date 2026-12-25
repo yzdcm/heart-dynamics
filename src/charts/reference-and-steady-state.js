@@ -1,7 +1,7 @@
 // Separate experimental clock. Compare three non-overlapping time-weighted blocks.
 const steadLimits={hr:2,map:2,sv:2,co:.18,svr:.45,cvp:.45};
 const steadKeys=['hr','sbp','dbp','map','sv','co','ef','edv','cvp','svr','pap','pr'];
-function steadyKey(a){return JSON.stringify([a.rxSession?.revision||0,a.scene,a.auto,a.onset,a.vent,a.respRate,a.effort,a.auto?null:a.hand])}
+function steadyKey(a){return JSON.stringify([a.rxSession?.revision||0,a.mechanicsMode||0,a.coronaryMode||'relative',a.scene,a.auto,a.onset,a.vent,a.respRate,a.effort,a.auto?null:a.hand])}
 function steadyReset(a){
  a.track={key:steadyKey(a),rows:[],phase:0,born:a.start.sec,ready:false};
 }
@@ -37,7 +37,7 @@ function steadyAdd(a,m){
 function steadyLabel(){
  const a=bodySim;
  if(!a.track||a.track.key!==steadyKey(a))steadyReset(a);
- const rest=!a.start.rx?.length&&a.scene==='rest'&&a.auto&&!a.vent&&a.onset===0&&a.track.born===0&&a.start.sec<18;
+ const rest=!a.mechanicsMode&&!corEnabled(a.coronaryMode)&&!a.start.rx?.length&&a.scene==='rest'&&a.auto&&!a.vent&&a.onset===0&&a.track.born===0&&a.start.sec<18;
  const ok=(rest||a.track.ready)&&!tm.extrapolated;
  const label=tm.extrapolated?epLang('外推','Outside range'):ok?(tm.breath?epLang('周期稳态','Periodic'):epLang('已达稳态','Steady')):a.scene==='strain'?epLang('瞬态 / 恢复','Transient'):epLang('调节中','Settling');
  const btn=$('steadyBtn');btn.classList.toggle('settled',ok);
@@ -82,10 +82,11 @@ function steadyCompare(){
  pick.forEach(el=>el.innerHTML=opts);
  pick[0].value='rest';pick[1].value=['rest','strain'].includes(a.scene)?'stand':a.scene;
  read('steadyTitle',lang('生理状态的稳态对比','Steady-state comparison'));
- read('steadyContext',(a.auto?lang('自动调节','Auto'):lang('当前手动设定','Current manual settings'))+'  ·  '+lang('运动负荷 ','Effort ')+a.effort+'%  ·  '+lang('呼吸联动','Breathing')+' '+(a.vent?lang('开','on'):lang('关','off'))+' · '+settings+rxCompareCaption(a));
+ read('steadyContext',(a.auto?lang('自动调节','Auto'):lang('当前手动设定','Current manual settings'))+'  ·  '+lang('运动负荷 ','Effort ')+a.effort+'%  ·  '+lang('呼吸联动','Breathing')+' '+(a.vent?lang('开','on'):lang('关','off'))+' · '+settings+(a.mechanicsMode?' · '+lang('机械耦合已开启','Mechanical coupling on'):'')+rxCompareCaption(a));
  read('steadyAbout',lang('两组从相同静息条件独立推演，沿用当前调节模式和设置。显示末段时间加权均值，差值为 B − A。深呼吸始终开启呼吸联动。Valsalva 属于短暂刺激，仅观察恢复过程。','Both runs start from the same resting circulation with current controls. Final time-weighted means and B − A are shown. Deep breathing always cycles. Valsalva is transient and excluded.'));
  read('steadyHow',lang('如何判断稳态','How stability is assessed'));
  read('steadyRules',lang('连续比较 3 段均值，每段 6 秒。开启呼吸时每段取 2 个完整呼吸周期，呼吸频率 ≤ 9 次/分时取 1 个。三段间 HR、MAP、SV 的极差分别不超过 2 bpm、2 mmHg、2 mL，CO、SVR、CVP 分别不超过 0.18 L/min、0.45 WU、0.45 mmHg。初始静息由预先收敛的循环给出。对比推演至少 30 秒，100 秒仍未收敛或超出范围则不报告。以上为教学模型的数值判据。','Compare three consecutive 6 s means, or two full breaths per block (one at ≤9 breaths/min). Max ranges for HR, MAP and SV are 2 bpm, 2 mmHg and 2 mL. CO, SVR and CVP limits are 0.18 L/min, 0.45 WU and 0.45 mmHg. Initial rest is pre-equilibrated. Trials run for 30–100 s. Unsettled or extrapolated results are withheld. These are numerical teaching criteria.'));
+ if(corEnabled(a.coronaryMode))$('steadyAbout').textContent+=lang(' 两组沿用同一冠脉实验模式；SVR 为非冠外周床阻力。',' Both arms retain the selected coronary mode; SVR denotes noncoronary bed resistance.');
  const units=['bpm','mmHg','mmHg','mmHg','mL','L/min','%','mL','mmHg','WU','mmHg','ms'];
  const labels=['HR','SBP','DBP','MAP','SV','CO','LVEF','LVEDV','CVP','SVR','mPAP','PR'];
  function render(){

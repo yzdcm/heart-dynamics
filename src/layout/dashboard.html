@@ -19,13 +19,13 @@
    <div id="soundField">
     <div class="miniHead"><strong id="planeTitle"></strong><div class="scanTools">
     <div class="seg"><button data-color="0">灰阶</button><button data-color="1">彩色血流</button></div>
-   <button id="echoLabel" aria-pressed="true">标注</button>
+   <button id="echoLabel" aria-pressed="true">标注</button><button id="dopplerLabOpen" title="多普勒教学实验" aria-label="多普勒教学实验">D+</button>
   </div></div>
  <div id="sector">
     <canvas id="scan" aria-label="经胸超声动态模拟扫描与彩色多普勒"></canvas><div id="usLabels"></div>
     <div class="usTitle"><strong id="viewName"></strong><small id="viewWin"></small><small id="viewOrder"></small></div>
     <div id="noTarget" hidden>声束已离开模型 · 可复位探头</div><div id="echoTip" hidden></div>
-    <div id="barScale"><span>向探头</span><i></i><span>离探头</span></div>
+    <div id="barScale"><span>向探头</span><i></i><span>离探头</span><small id="colorNyquist" hidden></small></div>
     <label id="gainWrap">增益<input id="gain" type="range" aria-label="超声图像增益" min="55" max="155" step="5" value="100"></label>
     <button id="respEcho" hidden>呼吸联动</button>
  </div>
@@ -39,11 +39,11 @@
  </div>
  <div class="spectrumTool">
    <div class="seg" id="sampleGroup"><button data-gate="0">左室流出道</button><button data-gate="1">二尖瓣</button><button data-gate="2">三尖瓣</button><button data-gate="3">右室流出道</button></div>
-   <div id="mControl" hidden><label for="mAngle">取样线</label><input id="mAngle" type="range" min="-38" max="38" step="1" value="0"><button id="resetM" title="恢复默认取样线">复位</button></div>
+   <div id="mControl" hidden><label id="mLineLabel" for="mAngle">取样线</label><input id="mAngle" type="range" min="-38" max="38" step="1" value="0"><button id="resetM" title="恢复默认取样线">复位</button></div>
    <div id="reference" hidden></div>
    <div class="seg" id="waveChoice"><button data-wave="2">M 型</button><button data-wave="0">PW 频谱</button><button data-wave="1">流量 Q</button></div>
  </div>
- <div class="dopplerBox"><canvas id="doppler" aria-label="M 型运动轨迹、脉冲多普勒或流量图，拖动定位"></canvas></div>
+ <div class="dopplerBox"><canvas id="doppler" aria-label="超声谱图、运动轨迹或流量图，拖动定位"></canvas></div>
  <div class="doppfooter"><span id="dopinfo"></span><b id="dopnow"></b></div>
 </div>
 
@@ -155,7 +155,21 @@
    </div>
 
     <div id="perfPanel" class="page" hidden>
-     <div class="perfHead"><strong id="perfShare"></strong><span>虚线为均值 1×</span></div><div id="perfOrigin"></div>
+     <div class="perfModes" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:11px">
+      <label id="corModeName" for="corMode">冠脉实验</label>
+      <select id="corMode" aria-labelledby="corModeName" style="min-width:0;max-width:100%;flex:1">
+       <option value="relative">相位示意（原模型）</option><option value="fixed">定量 · 基础阻力</option><option value="auto">定量 · 需求调节</option><option value="hyperemic">定量 · 最大舒张示例</option>
+      </select>
+      <button id="corReserveBtn" type="button" hidden>定量明细</button>
+     </div>
+     <div class="perfHead"><strong id="perfShare"></strong><span id="corAxisNote">虚线为均值 1×</span></div><div id="perfOrigin"></div>
+     <dialog id="corDetails" aria-labelledby="corDetailTitle">
+      <header style="display:flex;align-items:center;justify-content:space-between;gap:8px"><strong id="corDetailTitle">同压冠脉储备与外功</strong><button id="corDetailClose" type="button">关闭</button></header>
+      <div id="corReadouts" style="display:grid;gap:10px;padding:16px 22px;font-size:13px;line-height:1.5;color:#bed7e5;overflow-wrap:anywhere">
+       <div id="corFlowRead"></div><div id="corEnergyRead"></div><div id="corDemandRead"></div><div id="corReserveRead"></div>
+       <div id="corExplanation" style="color:#a3bacc"></div>
+      </div>
+     </dialog>
      <div class="perfWrap"><canvas id="perfCanvas" tabindex="0" aria-label="左冠、右冠及心静脉相对血流。拖动定位，左右键逐毫秒查看"></canvas></div>
      <div class="perfFoot"><button id="perfPeak0" title="暂停在左冠血流峰值"></button><button id="perfPeak1" title="暂停在右冠血流峰值"></button><span>拖动曲线定位</span></div>
     </div>

@@ -236,7 +236,7 @@ function rxSync(){
    const delta=Number.isFinite(v)&&Number.isFinite(r)?Number(v.toFixed(d))-Number(r.toFixed(d)):0;
    writeText(el.children[1],Number.isFinite(v)?v.toFixed(d):'—');
    writeText(el.children[2],Number.isFinite(r)&&Number.isFinite(v)?'Δ '+signed(delta,d):'—');
-   el.title=l('给药前 ','Pre-drug ')+(Number.isFinite(r)?r.toFixed(d):'—');
+   el.title=l('给药前 ','Pre-drug ')+(Number.isFinite(r)?r.toFixed(d):'—')+(k==='svr'&&tm.coronarySummary?l('。定量冠床开启，SVR 指非冠外周床；模式切换也会改变 Δ。','. Quantitative coronaries enabled: SVR is the noncoronary bed; changing modes can also alter Δ.'):'');
  });
  const ok=a.track?.ready&&rxEquilibrated(list);
  let note=rxUI.notice?l(...rxUI.notice):

@@ -78,7 +78,7 @@ function advanceBody(){
  publishBeat(m);previous=performance.now();invalidate()
 }
 function initDeck(){
- initRespControl();
+ initRespControl();initMechanicalControls();
  $('jumpSteady').onclick=jumpSteady;
  $('steadyBtn').onclick=steadyCompare;
  for(const [k,names] of Object.entries(bodyScenes))$('scenario').add(new Option(names[0],k));
@@ -105,7 +105,7 @@ function initDeck(){
  syncMeasures()
 }
 function syncDeck(){
- syncRespControl();
+ syncRespControl();syncMechanicalControls();
  steadyLabel();intervalLabels(tm);
  const a=bodySim,h=tm.hemo,c=tm.control,auto=a.auto;
  $('autoMode').setAttribute('aria-pressed',auto);$('handMode').setAttribute('aria-pressed',!auto);
@@ -158,7 +158,7 @@ function renderFeedback(m){
   [epLang('右房跨壁压','RA transmural'),u.tmRA.toFixed(1)+' mmHg',epLang('静息 ','Rest ')+a.ref.tmRA.toFixed(1)],
   [epLang('心脏自主神经','Cardiac drive'),epLang('交感 ','Symp. ')+tonePct(c.s),epLang('迷走 ','Vagal ')+tonePct(c.v)],
   [epLang('回流与射血','Return / output'),h.vr.toFixed(1)+' L/min','CO '+(h.co===null?'—':h.co.toFixed(1))],
-  [epLang('体循环阻力','Systemic R'),h.svr.toFixed(1)+' WU','Δ '+signed(h.svr-a.ref.svr,1)]
+  [m.coronarySummary?epLang('非冠外周阻力','Noncoronary R'):epLang('体循环阻力','Systemic R'),h.svr.toFixed(1)+' WU','Δ '+signed(h.svr-a.ref.svr,1)]
  ];
  const rows=captions.map(r=>'<div><span>'+r[0]+'</span><b>'+r[1]+'</b><span>'+r[2]+'</span></div>').join('');
  if(m.rx){
@@ -245,6 +245,7 @@ function drawResponse(f){
 function showLoads(m){
  const b=m.hemo,unit='mmHg';
  $('extraMeasures').textContent=epLang('SVR 为体循环阻力，PVR 为肺循环阻力。mPAP 与 LAP 分别为肺动脉和左房均压。RVSV 为右室每搏量。IVRT 为主动脉瓣关闭至二尖瓣开放的时长。','SVR and PVR are systemic and pulmonary resistance. mPAP and LAP are mean pulmonary artery and left atrial pressures. RVSV is right ventricular stroke volume. IVRT spans aortic closure to mitral opening.');
+ if(m.coronarySummary)$('extraMeasures').textContent+=epLang(' 定量冠床开启时 SVR 专指非冠外周床模型阻力，不是 (MAP−RAP)/CO。',' With the quantitative coronary beds on, SVR denotes noncoronary model-bed resistance, not (MAP−RAP)/CO.');
  if(m.beats[0].ivrtAcross)$('extraMeasures').textContent+=epLang(' 此处为最近一次已完成的跨搏 IVRT。',' This is the most recent completed cross-beat IVRT.');
  if(!m.beats[0].comparable||!m.beats[0].rvComparable)$('extraMeasures').textContent+=epLang(' 射血时窗不完整、多段或与充盈重叠时，不报告相应心室的每搏指标。',' For incomplete, multiple or overlapping ejections, the affected ventricle’s stroke indices are withheld.');
  const rows=[
@@ -269,7 +270,7 @@ function selectMeasures(i){
 }
 function setPVGuide(){
  const i=bodySim.pv;
- read('pvGuide',epLang(['静息对照','充盈与张力','隐藏参考'][i],['Rest overlay','P–V guides','Hide guides'][i]));
+ read('pvGuide',epLang(['静息对照',bodySim.mechanicsMode?'未耦联参考':'充盈与张力','隐藏参考'][i],['Rest overlay',bodySim.mechanicsMode?'Uncoupled guides':'P–V guides','Hide guides'][i]));
  $('pvGuide').setAttribute('aria-pressed',!!i)
 }
 function drawPVGuide(g,m,side,v,x,y,L,R,top,bot){

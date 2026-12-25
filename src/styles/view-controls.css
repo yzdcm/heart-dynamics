@@ -127,3 +127,12 @@ body[data-resizing=y],body[data-resizing=y] *{cursor:row-resize!important}
 #hdPreferences button:focus-visible,#hdPreferences select:focus-visible,#hdOpenSettings:focus-visible,#hdGuideSettings:focus-visible{outline:2px solid #8cf6da;outline-offset:2px}
 @media(max-width:400px){#hdPrefsBody{padding:10px}#hdPreferences #hdModelQualityBar,#hdPreferences #prepBar,#hdPreferences .hdPrefsRow{gap:2px 8px;padding:10px}#hdPreferences #hdModelQualitySelect,#hdPreferences #prepPolicy,#hdPreferences #langChoice,#hdPreferences #hdResetLayout{min-width:84px}}
 @media(max-height:470px){#hdPreferences header{min-height:46px;padding-block:2px}#hdPrefsBody{padding-block:9px}}
+#soundBox{max-height:min(76vh,540px);overflow-y:auto;overscroll-behavior:contain}
+#s2Lesson{border-top:1px solid #354959;padding-top:7px;line-height:1.45;font-size:12px;color:#bad0da}
+#s2Lesson>summary{color:#a8efdf;cursor:pointer;font-weight:650}
+#s2Lesson>summary:focus-visible{outline:2px solid #82dcf2;outline-offset:2px}
+#s2BeatTitle,#s2HistoryTitle{color:#acc2ce;font-size:11px;margin:8px 0 2px}
+#s2BeatTiming{font:600 12px ui-monospace,monospace;color:#ffe3a8}
+#s2BeatPhase{font-size:12px;color:#dbe9ee}
+#s2Plot{display:block;width:100%;max-width:280px;height:auto}
+#s2LessonNote{margin:5px 0 0;color:#afc3d0;font-size:11px;line-height:1.45}

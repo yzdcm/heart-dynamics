@@ -62,7 +62,7 @@ function choosePlane(key,fromGallery=false){
  us.slice=key;remembered[v.win]=key;
  us.pick='';us.angle=v.angle;us.gate=v.gates[0]??v.ref;
  us.color=us.prefColor?1:0;
- us.wave=v.gates.length?us.prefWave:us.prefWave===1?1:2;
+ us.wave=us.prefWave>=3?us.prefWave:v.gates.length?us.prefWave:us.prefWave===1?1:2;
  us.spectral=null;us.mscan=null;
  loadBeam(key);
  if(fromGallery)$('gallery').close();
@@ -77,6 +77,7 @@ function selectTrace(id){
  us.wave=us.prefWave=id;us.spectral=null;echoSettings()
 }
 function selectProbe(gate){
+ if(us.wave>=3)return;
  if(us.wave!==1&&!us.points?.[gate])return;
  us.gate=gate;if(us.wave===2){interruptMotionTrace();us.wave=us.prefWave=0;}
  us.spectral=null;echoSettings()
@@ -122,8 +123,8 @@ function initCatalog(){
     if(state.mode!==4||e.altKey||e.metaKey||e.ctrlKey||document.querySelector('dialog[open]'))return;
     if(e.code==='BracketRight'||e.code==='BracketLeft'){e.preventDefault();advancePlane(e.code==='BracketRight'?1:-1)}
  });
- $('mAngle').oninput=e=>{us.angle=+e.target.value;echoSettings()};
- $('resetM').onclick=()=>{us.angle=currentSlice().angle;echoSettings()};
+ $('mAngle').oninput=e=>{if(us.wave===3)dopplerLab.angle=+e.target.value;else us.angle=+e.target.value;us.spectral=null;echoSettings()};
+ $('resetM').onclick=()=>{if(us.wave===3)dopplerLab.angle=0;else us.angle=currentSlice().angle;us.spectral=null;echoSettings()};
  const query=location.hash.slice(1).toLowerCase();
  choosePlane(byKey[query]?query:'a4');
 }
@@ -137,18 +138,20 @@ function echoSettings(){
  cf.disabled=false;cf.title='按血流在探头方向的投影着色';
  const pw=document.querySelector('[data-wave="0"]');
  pw.disabled=false;pw.title='沿当前声束显示脉冲多普勒速度分量';
- $('sampleGroup').hidden=us.wave===2||!has;
- $('mControl').hidden=us.wave!==2;
+ $('sampleGroup').hidden=us.wave>=2||!has;
+ $('mControl').hidden=us.wave!==2&&us.wave!==3;
  $('reference').hidden=us.wave!==1||has;
  read('reference','参考 · '+gateTitles[us.gate]);
- $('mAngle').value=us.angle;$('mAngle').style.setProperty('--percent',((us.angle+38)*100/76)+'%');
+ const lineAngle=us.wave===3?dopplerLab.angle:us.angle;
+ $('mAngle').value=lineAngle;$('mAngle').style.setProperty('--percent',((lineAngle+38)*100/76)+'%');
  $('echoLabel').setAttribute('aria-pressed',us.labels);
  $('barScale').hidden=!us.color;$('respEcho').hidden=!cavalView();
- beamStatus();
+ dopplerLabUI();beamStatus();
  invalidate()
 }
 function echoOverlay(f,g,z){
  const point=us.gatePoint;
+ if(us.wave>=3){advancedDopplerOverlay(f,g,z);return}
  if(us.wave===2){
    const a=scanAngle(),x=Math.sin(a),y=Math.cos(a);
    g.setLineDash([6,4]);line(g,x*23,y*23,x*453,y*453,'#86ffdfcf',1.3/z);

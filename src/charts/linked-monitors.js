@@ -551,9 +551,11 @@ function beatPerfusion(m,j){
  return h.perfusion=rows
 }
 function drawPerfusion(f){
+ syncCorUI(f.tm);
  const box=chartBox('perfCanvas');if(!box)return;
  const {g,w,h}=box,{tm:m,j}=f,rows=beatPerfusion(m,j),small=w<365,paths=perfusionPaths(m,j,w,h);
  const L=small?61:72,R=w-12,xf=t=>L+(R-L)*t/m.rr,top=24,bottom=h-21,H=(bottom-top)/3;
+ if(m.coronarySummary){drawCorQuant(f,box,L,R,top,bottom,small);return}
  const A=xf(f.h.mv.off),B=xf(f.h.av.off),X=xf(f.t);
  g.fillStyle='#ff946817';g.fillRect(A,top,B-A,bottom-top);
  g.fillStyle='#57d9c710';g.fillRect(L,top,A-L,bottom-top);g.fillRect(B,top,R-B,bottom-top);
@@ -586,7 +588,9 @@ function scrubPerf(e){
 perfCanvas.onpointerdown=e=>{perfCanvas.setPointerCapture(e.pointerId);scrubPerf(e)};
 perfCanvas.onpointermove=e=>{if(perfCanvas.hasPointerCapture(e.pointerId))scrubPerf(e)};
 for(let k=0;k<2;k++)$('perfPeak'+k).onclick=()=>{
- const j=mod(Math.floor(state.clock),tm.cycles);seekAt(beatPerfusion(tm,j)[k].peak/tm.rr)
+ const j=mod(Math.floor(state.clock),tm.cycles);
+ const peaks=tm.coronarySummary?corQuantRows(tm).map(r=>r.peak):beatPerfusion(tm,j).map(r=>r.peak);
+ seekAt(peaks[k]/tm.rr)
 };
 perfCanvas.onkeydown=e=>{
  if(['ArrowLeft','ArrowRight'].includes(e.key)){
@@ -817,3 +821,89 @@ function setSelected(info){
  }
 }
 
+
+// The original Wiggers and directional overlays remain explicitly relative.
+// The new coronary plot uses one signed physical scale for the model ports.
+let corUIKey='';
+let corReserveModel=null,corReserveData=null;
+const corModeText=[
+ ['相位示意（原模型）','Phasic guide (original)'],
+ ['定量 · 基础阻力','Quantitative · basal R'],
+ ['定量 · 需求调节','Quantitative · demand control'],
+ ['定量 · 最大舒张示例','Quantitative · max dilation']
+];
+function corUILabel(id,zh,en){const el=$(id),v=epLang(zh,en);if(el.textContent!==v)el.textContent=v}
+function syncCorUI(m){
+ const mode=bodySim.coronaryMode||'relative',on=!!m.coronarySummary;
+ const key=mode+'|'+document.documentElement.lang;
+ if(corUIKey!==key){
+   corUIKey=key;
+   $('corMode').value=mode;corUILabel('corModeName','冠脉实验','Coronary lab');
+   Array.from($('corMode').options).forEach((opt,i)=>{opt.textContent=epLang(...corModeText[i])});
+   corUILabel('corReserveBtn','定量明细','Details');
+   corUILabel('corDetailTitle','同压冠脉储备与外功','Matched-pressure reserve & work');
+   corUILabel('corDetailClose','关闭','Close');
+   $('corReserveBtn').title=epLang('冻结本搏压力，独立重放基础阻力与最大舒张两个冠床；不改当前循环，不是临床 CFR。','Replay this beat’s pressures with basal and maximum-dilation beds independently; no live state change and not clinical CFR.');
+   $('perfCanvas').setAttribute('aria-label',on?epLang('模型冠脉带符号流量，毫升每分钟。','Signed model coronary port flow, mL/min.'):epLang('左冠、右冠及心静脉相对血流。','Relative left, right and coronary venous flow.'));
+   $('corReserveBtn').hidden=!on;
+   read('corAxisNote',on?epLang('净流量 · mL/min','Net flow · mL/min'):epLang('虚线为均值 1×','Dashed = mean 1×'));
+ }
+ if(!on)return;
+ const s=m.coronarySummary,fmt=x=>Number.isFinite(x)?x.toFixed(1):'—';
+ const total=s.left+s.right;
+ read('corExplanation',epLang('同压对照独立重放当前搏内压力波形，比较基础阻力与最大舒张示例，不改变现场循环。只有静息参考状态可用作冠脉储备概念示范，其他状态仅为同压舒张容量比较。PV 外功是本搏 −∫P dV（瞬态不一定形成闭环），不是 PVA；需氧代理仅由心率及正净外功构成，不是实际耗氧、ATP 或临床指标。','The pressure replay independently compares basal resistance and example maximum dilation under the current beat’s pressure waveform, without changing the live circuit. Rest is a coronary reserve illustration; other states compare capacity under matched pressures only. PV work is −∫P dV (a transient beat need not close), not PVA; the demand proxy uses HR and positive net work, not measured oxygen, ATP, or a clinical index.'));
+ read('corFlowRead',epLang('左＋右净入／静脉净出：','L + R net in / venous out: ')+fmt(s.left)+' + '+fmt(s.right)+' / '+fmt(s.venous)+' mL/min');
+ read('corEnergyRead',epLang('每搏净 PV 外功（左／右）：','Net PV work/beat (L / R): ')+s.lvWork.toFixed(2)+' / '+s.rvWork.toFixed(2)+' J');
+ read('corDemandRead',epLang('相对需氧代理 ','Relative demand proxy ')+s.demand.toFixed(2)+'× · '+epLang('冠床阻力 ','Coronary tone ')+s.tone.toFixed(2)+'×'+(mode==='auto'?' · '+epLang('目标 ','Target ')+fmt(s.target)+' mL/min':''));
+ const r=corReserveModel===m?corReserveData:null;
+ if(r)read('corReserveRead',epLang('同压最大/基础（左／右／总）：','Matched-pressure max/basal (L/R/total): ')+r.left.toFixed(2)+' / '+r.right.toFixed(2)+' / '+r.total.toFixed(2)+'×');
+ else if(corReserveModel===m)read('corReserveRead',epLang('本搏储备不可比较','Reserve unavailable for this beat'));
+ else read('corReserveRead',epLang('教学值：非测量；净外功非耗氧。','Illustrative values; work is not oxygen consumption.'));
+}
+function corQuantRows(m){
+ if(m.corPlotRows)return m.corPlotRows;
+ return m.corPlotRows=[['cArtL','左冠','#ff957e'],['cArtR','右冠','#ffd070'],['cVein','静脉回流','#74caff']].map(([key,title,color])=>{
+   let tr=m.data[key],min=0,max=0,peak=0;
+   for(let i=0;i<tr.length;i++){
+     let q=tr[i]*60;if(q>max){max=q;peak=i*m.dt}min=Math.min(min,q)
+   }
+   return {key,title,color,min,max,peak}
+ })
+}
+function drawCorQuant(f,{g,w,h},L,R,top,bottom,small){
+ const {tm:m}=f,rows=corQuantRows(m),H=(bottom-top)/3,xf=t=>L+(R-L)*t/m.rr,X=xf(f.t);
+ if(H<12)return;
+ const low=Math.min(0,...rows.map(z=>z.min)),high=Math.max(10,...rows.map(z=>z.max));
+ const sc=(H-10)/Math.max(10,(high-low)*1.08);
+ const A=xf(f.h.mv.off),B=xf(f.h.av.off);
+ g.fillStyle='#ff946817';g.fillRect(A,top,B-A,bottom-top);
+ g.fillStyle='#57d9c710';g.fillRect(L,top,A-L,bottom-top);g.fillRect(B,top,R-B,bottom-top);
+ for(const [i,r] of rows.entries()){
+   const y=top+i*H+5+high*sc,ratio=f.p[r.key]*60;
+   txt(g,4,top+i*H+H*.36,r.title,r.color,'left',small?10:11,600);
+   txt(g,4,top+i*H+H*.72,ratio.toFixed(0),r.color,'left',11);
+   g.setLineDash([3,4]);line(g,L,y,R,y,'#8cacc665',1);g.setLineDash([]);
+   drawGraph(g,L,R,y,sc,u=>at(m.data[r.key],u*(m.n-1))*60,r.color,true,1.9,perfusionPaths(m,0,w,h),r.key);
+   disk(g,X,y-sc*ratio,3,r.color)
+ }
+ line(g,X,top,X,bottom,'#ffefbc',1.2);
+ txt(g,L,h-9,'0',muted);txt(g,R,h-9,ms(m.rr),muted,'right');
+ txt(g,(L+R)/2,h-9,ms(f.t)+' · '+phases[f.phase],goldColor,'center',11,550);
+ const s=m.coronarySummary;
+ read('perfShare',epLang('净入 / 静脉净出 ','Net in / venous out ')+(s.left+s.right).toFixed(0)+' / '+s.venous.toFixed(0));
+ read('perfOrigin',epLang('三维箭头为前向示意；负值表示净逆流。SVR 指非冠体循环床。','3D arrows show forward flow; negative = net reverse flow. SVR is the non-coronary bed.'));
+ for(let k=0;k<2;k++)read('perfPeak'+k,(k?epLang('右冠','RCA'):epLang('左冠','LCA'))+' '+epLang('峰值 ','Peak ')+ms(rows[k].peak));
+}
+$('corMode').onchange=()=>{
+ const mode=$('corMode').value;if(mode===(bodySim.coronaryMode||'relative'))return;
+ bodySim.coronaryMode=mode;bodySim.track=null;bodySim.ghost=null;
+ corReserveModel=null;corReserveData=null;
+ if(state.loop>=0)cancelRange();
+ recalc();syncCorUI(tm);invalidate();
+};
+$('corReserveBtn').onclick=()=>{
+ if(!tm.coronarySummary)return;
+ setRunning(false);corReserveModel=tm;corReserveData=corReserve(tm);syncCorUI(tm);$('corDetails').showModal();invalidate()
+};
+
+$('corDetailClose').onclick=()=>$('corDetails').close();

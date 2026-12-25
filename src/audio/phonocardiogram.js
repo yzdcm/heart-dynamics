@@ -125,6 +125,7 @@ function monitorFrame(f){
  if(state.panel===4)drawMetrics(f);
  if(!$('soundBox').hidden){
     read('snd1','T₁ − M₁   '+ms(f.h.s1));read('snd2','P₂ − A₂   '+ms(f.h.s2));
+    updateS2Lesson(f);
  }
  if($('pcgBar').hidden)return;
  let a=chartBox('pcg');if(!a)return;
@@ -154,6 +155,8 @@ function showSoundMenu(yes){
  $('soundBox').hidden=!yes;$('siteToggle').setAttribute('aria-expanded',yes);invalidate()
 }
 function initSounds(){
+ $('s2Lesson').addEventListener('toggle',invalidate);
+ $('resetAll').addEventListener('click',()=>{$('s2Lesson').open=false;s2ViewKey=null});
  $('siteToggle').onclick=()=>showSoundMenu($('soundBox').hidden);
  $('listenSwitch').onclick=$('sound').onclick=toggleSound;
  $('site').onchange=e=>{sound.site=+e.target.value;stopSounds();invalidate()};

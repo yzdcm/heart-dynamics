@@ -669,13 +669,16 @@ function venousSignal(f,type){
 function flowSection(f,g){
  if(!us.color)return false;
  let hasJet=false;
+ const limit=colorNyquistLimit();
  // Slice the flow tubes, projecting each tangent on the local diverging ray.
  // A transverse component alone does not give a signed Doppler signal.
  for(const track of flowTracks){
     const {route,type,opt,line3}=track;
     const fill=route==='fill',venous=route==='return';
     const gate=fill?(type?1:2):(type?0:3),flowId=probeKeys[gate];
-    const speed=venous?venousSignal(f,type):clamp(f.p[flowId]/(sampleArea(gate)*90));
+     // No calibrated area for venous and distal branch displays.
+     if(limit&&(venous||!(opt.left||opt.right)))continue;
+     const speed=venous?venousSignal(f,type):limit?f.p[flowId]/sampleArea(gate):clamp(f.p[flowId]/(sampleArea(gate)*90));
     if(!speed)continue;
     const width=fill?.303:venous?.148:(opt.left||opt.right) ? .223 : .16;
     const bound=track.bound??=bindFlowPoints(track),{a,b,local}=pulseVectors;
@@ -685,8 +688,8 @@ function flowSection(f,g){
       local.copy(p).sub(beam.o);
       const x=local.dot(beam.u)*beam.scale,y=local.dot(beam.d)*beam.scale,n=local.dot(beam.n),d=Math.abs(n);
       if(prev&&d<width&&inSector(x,y)){
-        const ax=projectedAxis(prev,p,p)*Math.sign(speed);
-        const amp=clamp(Math.abs(speed*ax)*1.35),sz=Math.sqrt(width*width-n*n)*beam.scale*(.44+.56*range(Math.min(i,64-i),0,16));
+        const ax=limit?foldDoppler(speed*projectedAxis(prev,p,p),limit):projectedAxis(prev,p,p)*Math.sign(speed);
+        const amp=limit?Math.abs(ax)/limit:clamp(Math.abs(speed*ax)*1.35),sz=Math.sqrt(width*width-n*n)*beam.scale*(.44+.56*range(Math.min(i,64-i),0,16));
         if(amp>.045&&sz>.35){
           const opacity=Math.round(amp*255);
           g.fillStyle=ax>0?'rgb('+opacity+',0,0)':'rgb(0,0,'+opacity+')';
@@ -765,7 +768,7 @@ function paintColorMask(f){
  const intact=source&&usableMaskContext(c);
  // The flow raster has no independent time or leaf-geometry input:
  // exactly these six rates, the beam, chamber deformation and LVOT area.
- if(intact&&(!on&&!m.hasJet||on&&m.visible&&m.diameter===person.diam&&sameBeamPose(m)&&
+ if(intact&&(!on&&!m.hasJet||on&&m.visible&&m.nyquist===colorNyquistLimit()&&m.diameter===person.diam&&sameBeamPose(m)&&
     m.av===p.av&&m.mv===p.mv&&m.pv===p.pv&&m.tv===p.tv&&m.rs===p.rs&&m.rp===p.rp)){
    us.hasJet=m.hasJet;
    if(!on)m.visible=false;
@@ -778,7 +781,7 @@ function paintColorMask(f){
  m.visible=on;us.hasJet=m.hasJet=drawn;
  rememberSource(m,c);
  if(on){
-   m.diameter=person.diam;m.av=p.av;m.mv=p.mv;m.pv=p.pv;m.tv=p.tv;m.rs=p.rs;m.rp=p.rp;
+   m.nyquist=colorNyquistLimit();m.diameter=person.diam;m.av=p.av;m.mv=p.mv;m.pv=p.pv;m.tv=p.tv;m.rs=p.rs;m.rp=p.rp;
    rememberBeamPose(m)
  }
 }

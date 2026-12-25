@@ -1,3 +1,13 @@
+# 心脏动力学更新日志 / Heart Dynamics changelog
+
+## V2.1 · 2026-12-25
+
+增加定量闭环冠脉流量、需求调节与储备、双室压力–容积外功与相对耗氧需求；双室心包约束和室间隔耦合可选；呼吸性第二心音、PW/彩流 PRF 混叠、CW 与瓣环 TDI。定量为教学模型，非临床测量。
+
+Adds quantitative closed-loop coronary flow, demand regulation and reserve, biventricular external PV work and relative oxygen demand; optional pericardial and septal coupling; respiratory S2, PW/color PRF aliasing, CW and annular TDI. Model values are educational, not clinical measurements.
+
+[技术报告 / Technical report](docs/V2_IMPROVEMENT_CANDIDATE.md) · SHA-256: `5ae416fcda84d28b6bcf36f8170e91b8a6bcc8111b8d90a13a6c5e3e6cb9112c`
+
 # 心脏动力学更新日志
 
 **简体中文** | [English](#english)

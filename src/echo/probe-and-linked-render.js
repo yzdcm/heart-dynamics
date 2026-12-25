@@ -174,7 +174,7 @@ function initProbe(){
    input.parentNode.ondblclick=()=>{setAdjust(i,0);syncBeam()}
  }
  for(let i=8;i<=26;i++)$('dpx').add(new Option(i+' cm',i));
- $('dpx').onchange=e=>{beam.depth=+e.target.value;syncBeam()};
+ $('dpx').onchange=e=>{beam.depth=+e.target.value;syncBeam();dopplerLabUI()};
  $('resetProbe').onclick=()=>{loadBeam(us.slice);echoSettings()};
  $('resetCam').onclick=()=>{reset3DCamera();invalidate()};
  $('faceCam').onchange=e=>{
@@ -331,9 +331,9 @@ function queueA4LocatorLinks(){
 }
 function renderLinked(f){
  hdqSetSignals(false);
- const c=us.gatePoint,visible=us.wave===0&&c;
- liveBeam.visible=!!visible||us.wave===2;
- liveBeam.rotation.z=us.wave===2?-scanAngle():visible?-Math.atan2(c[0],c[1]):0;
+ const c=us.wave===4?tdiGatePoint():us.gatePoint,visible=(us.wave===0||us.wave===4)&&c;
+ liveBeam.visible=!!visible||us.wave===2||us.wave===3;
+ liveBeam.rotation.z=us.wave===3?-dopplerLab.angle*radian:us.wave===2?-scanAngle():visible?-Math.atan2(c[0],c[1]):0;
  liveSpot.visible=!!visible;
  if(visible)liveSpot.position.set(c[0]/455,c[1]/455,0);
  const point=(us.labels&&us.areas[us.pick])||beam.cursor;

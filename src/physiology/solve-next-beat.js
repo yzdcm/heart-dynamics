@@ -91,6 +91,11 @@ function solveBeat(a,dominance,inspectOnly=false){
  const fill=u.z[1]-u.z[5],base=u.fillMean??fill;
  m.splitLoad=activeBreath?clamp((fill-base)*.42,-10,10)*Math.min(1,m.syst)**2:0;
  Object.assign(m,{load,resp,cycles:1,prev:u.prev,seq:u.seq,startMs:u.sec*1000,driveInput:drive});
+ if(a.mechanicsMode)m.mechanicsMode=a.mechanicsMode;
+ if(corEnabled(a.coronaryMode)){
+   m.coronaryMode=a.coronaryMode;m.coronaryDominance=dominance;
+   m.coronaryTone=m.coronaryMode==='hyperemic'?corMinTone:m.coronaryMode==='fixed'?1:clamp(u.coronaryReg?.tone??1,corMinTone,corMaxTone);
+ }
  processSolution(simulate(m,u.z),dominance,inspectOnly);
  const hemo=bodyValues(m);
  m.extrapolated=!m.beats[0].comparable||(!sim||!!binding)&&(m.hr<40||m.hr>160||hemo.map<60||hemo.map>130||hemo.sbp>190);
@@ -98,5 +103,6 @@ function solveBeat(a,dominance,inspectOnly=false){
  m.nextBody={z:m.endZ,prev:keepBeat(m),seq:u.seq+1,sec:u.sec+dt,hemo,s,v,vaso,vein,pool,work:exercise,muscle,sleep,ca,fillMean:lag(base,fill,3,dt),
    phase:activeBreath?(resp.steps?respiratoryPhaseAt(resp,dt):mod(u.phase+dt*resp.hz)):0};
  if(binding)m.nextBody.rx=u.rx.map(x=>rxAdvance(x,dt));
+ if(m.coronarySummary)m.nextBody.coronaryReg=corNext(m);
  return m
 }

@@ -1,0 +1,3 @@
+# Immutable QA evidence: preserve the original bytes, including tool-specific line endings.
+*.json binary
+FINAL_QA_REPORT.md -text whitespace=cr-at-eol

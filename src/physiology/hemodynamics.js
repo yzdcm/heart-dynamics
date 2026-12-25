@@ -21,6 +21,9 @@ function simulate(m,seed=null){
  const load=m.load||{},svC=78,pvC=19,aoC=1.29*(load.ca??1),paC=4.9,cd=load.cd??1;
  const recruited=load.recruit||0;
  const z=seed?seed.slice():[45,120,paC*14,pvC*10.3,55,118,1.29*93,svC*4.44,0,0,0,0];
+ const useCor=corEnabled(m.coronaryMode),beds=useCor?corConfig(m.coronaryDominance):null;
+ corSeed(z,useCor,m.coronaryDominance);
+ let corWork=[0,0];
  const chest=new Float64Array(count);
  if(m.resp)for(let j=0;j<count;j++)chest[j]=respPressure(m.resp,j*h);
  else if(m.breath)for(let j=0;j<count;j++){
@@ -29,25 +32,45 @@ function simulate(m,seed=null){
  }
  const labels='ra rv pa vp la lv ao vs tv pv mv av rs rp vra vrv vla vlv thor'.split(' ');
  const b={};for(let k of labels)b[k]=new Float64Array(count);
- const Rsys=.87*(load.svr??1), Rp=.069*(load.pvr??1);
+ const mechanicalMode=m.mechanicsMode||0,mechanical=mechanicalMode?new Float64Array(4):null;
+ if(mechanical)for(const k of ['pericardial','septalShift','septalLV','septalRV'])b[k]=new Float64Array(count);
+ if(useCor)for(const k of ['cArtL','cArtR','cVein','cVeinL','cVeinR','cSystemic','cStoreL','cStoreR','cDriveAo','cExternal'])b[k]=new Float64Array(count);
+ // Leave the original total-bed equation untouched when off; reserve a
+ // nominal conductance share for the independent coronary path when on.
+ const Rsys=.87*(load.svr??1)/(useCor?1-corSplit:1), Rp=.069*(load.pvr??1);
  m.resistance={systemic:Rsys,pulmonary:Rp};
  function flow(q,dp,r,b,l){
    return Math.max(0,q+h*(dp-r*q-b*q*q)/l)
  }
  function cycle(save){
-   let [ra,rv,pa,vp,la,lv,ao,vs,tv,pv,mv,av]=z;
+   let [ra,rv,pa,vp,la,lv,ao,vs,tv,pv,mv,av,cL,cR]=z;
+   if(save&&useCor)corWork=[0,0];
    for(let j=0,k=0;j<count;j++,k=(k+1===n?0:k+1)){
      let pt=chest[j];
-     const prs=(ra-9)*(.093+.157*tension[0][j])+pt;
-     const prv=passivePressure(rv,true,cd)+.407*tension[3][j]*(rv-7)+pt;
+     let prs=(ra-9)*(.093+.157*tension[0][j])+pt;
+     let prv=passivePressure(rv,true,cd)+.407*tension[3][j]*(rv-7)+pt;
      const ppa=pa/paC+pt*.65, ppv=vp/pvC+pt*1.26;
-     const pls=(la-9)*(.16+.217*tension[1][j])+pt;
-     const plv=passivePressure(lv,false,cd)+2.45*tension[2][j]*(lv-7)+pt;
+     let pls=(la-9)*(.16+.217*tension[1][j])+pt;
+     let plv=passivePressure(lv,false,cd)+2.45*tension[2][j]*(lv-7)+pt;
      const pao=ao/aoC+pt*(m.resp?.strain ? .95 : .35),psv=(vs+recruited)/svC;
+     if(mechanical){
+       mechanicalLoads(mechanicalMode,ra,rv,la,lv,prv,plv,cd,tension[3][j],tension[2][j],mechanical);
+       const [peri,shift,dL,dR]=mechanical;
+       prs+=peri;pls+=peri;prv+=peri+dR;plv+=peri+dL;
+       if(save){b.pericardial[j]=peri;b.septalShift[j]=shift;b.septalLV[j]=dL;b.septalRV[j]=dR}
+     }
      // Nonlinear peripheral runoff outside the normal working range. Conductance
      // tapers as distending pressure is lost, without forcing a minimum pressure.
      const dp=pao-psv;
      const qsys=dp/Rsys*range(dp,12,55),qp=(ppa-ppv)/Rp;
+     let qCorL=0,qCorR=0,qVenL=0,qVenR=0,corOutside=pt;
+     if(useCor){
+       // The myocardial bed shares thoracic + pericardial pressure; chamber
+       // pressures above already include that load exactly once.
+       if(mechanical)corOutside+=mechanical[0];
+       [qCorL,qVenL]=corFlowAt(cL,beds[0],m.coronaryTone,pao,prs,plv,prv,corOutside,h);
+       [qCorR,qVenR]=corFlowAt(cR,beds[1],m.coronaryTone,pao,prs,plv,prv,corOutside,h)
+     }
      const rs=(psv-prs)/(psv>prs?(.029/(1+.55*(load.work||0))):(m.resp?.strain?1.8:.32)), rp=(ppv-pls)/(ppv>pls?.032:.27);
      tv=flow(tv,prs-prv,.0027+.03*Math.max(0,prv-prs-1.4)**2,.000009,.000174);
      pv=flow(pv,prv-ppa,.0146,.000012,.000089);
@@ -57,13 +80,26 @@ function simulate(m,seed=null){
        b.ra[j]=prs;b.rv[j]=prv;b.pa[j]=ppa+.012*pv;b.vp[j]=ppv;b.la[j]=pls;b.lv[j]=plv;b.ao[j]=pao+.035*av;b.vs[j]=psv;
        b.tv[j]=tv;b.pv[j]=pv;b.mv[j]=mv;b.av[j]=av;b.rs[j]=rs;b.rp[j]=rp;
        b.vra[j]=ra;b.vrv[j]=rv;b.vla[j]=la;b.vlv[j]=lv;b.thor[j]=pt;
+       if(useCor){
+         b.cArtL[j]=qCorL;b.cArtR[j]=qCorR;b.cVein[j]=qVenL+qVenR;
+         b.cVeinL[j]=qVenL;b.cVeinR[j]=qVenR;b.cSystemic[j]=qsys;
+         b.cStoreL[j]=cL;b.cStoreR[j]=cR;b.cDriveAo[j]=pao;b.cExternal[j]=corOutside;
+         corWork[0]+=-h*plv*(mv-av);corWork[1]+=-h*prv*(tv-pv)
+       }
      }
      ra+=h*(rs-tv);rv+=h*(tv-pv);pa+=h*(pv-qp);vp+=h*(qp-rp);
-     la+=h*(rp-mv);lv+=h*(mv-av);ao+=h*(av-qsys);vs+=h*(qsys-rs)
+     la+=h*(rp-mv);lv+=h*(mv-av);ao+=h*(av-qsys);vs+=h*(qsys-rs);
+     if(useCor){
+       // Pair every signed port exactly once. The stressed blood stored in
+       // these reservoirs belongs to the same closed mass balance.
+       ao-=h*(qCorL+qCorR);ra+=h*(qVenL+qVenR);
+       cL+=h*(qCorL-qVenL);cR+=h*(qCorR-qVenR)
+     }
    }
    let d=0;
    const a=[ra,rv,pa,vp,la,lv,ao,vs,tv,pv,mv,av];
-   for(let j=0;j<12;j++){d=Math.max(d,Math.abs(z[j]-a[j]));z[j]=a[j]}
+   if(useCor)a.push(cL,cR);
+   for(let j=0;j<a.length;j++){d=Math.max(d,Math.abs(z[j]-a[j]));z[j]=a[j]}
    return d
  }
  let residual,loops=0;
@@ -87,6 +123,7 @@ function simulate(m,seed=null){
     for(let i=0;i<Math.ceil(54/cycles);i++)if(cycle(false)<.0003)break
  }
  m.residual=cycle(true);m.endZ=z.slice();m.drives=[aR,aL,vL,vR];m.data=b;m.drive=drive;m.loops=loops;
+ if(useCor)m.coronarySummary=corSummary(m,corWork);
  return m
 }
 
@@ -265,6 +302,7 @@ function finishSolution(m,dominance){
     }
     m.aperture[key]=k
  }
+ if(m.coronarySummary){corVisuals(m,dominance)}else{
  b.lcor=new Float64Array(N);b.rcor=new Float64Array(N);b.cven=new Float64Array(N);
  for(let i=0;i<N;i++){
    const a=b.ao[i]-b.ra[i];
@@ -305,6 +343,7 @@ function finishSolution(m,dominance){
  }
  for(let j=0;j<16;j++){const last=reserve;transit();if(Math.abs(reserve-last)<1e-6)break}
  transit();
+ }
  for(let key of [...keys,'rs','rp','lcor','rcor','cven','ladFlow','cxFlow','pdFlow','plFlow']){
    let q=b[key],area=0,p=new Float64Array(N+1);
    for(let i=0;i<N;i++){area+=q[i];p[i+1]=area}

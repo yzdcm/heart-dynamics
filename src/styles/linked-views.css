@@ -483,6 +483,15 @@ main.large .usTitle{font-size:12px;left:8px}main.large #barScale{right:6px}
 #echo #usTools .windowBar{padding:0}
 #echo #usTools{padding-block:6px}
 #echo #probePanel{min-height:39px}
+/* Optional Doppler lab retains the original spectrum row. */
+#dopplerLab{width:min(520px,calc(100% - 26px));max-height:90dvh;overflow:auto}
+#dopplerLab .article{padding:12px 18px}
+#dopplerLab .dlabRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:9px 0}
+#dopplerLab select{max-width:55%;min-width:0}
+#dopplerLab .seg{flex-wrap:wrap}
+#echo #dopplerLabOpen{padding:4px 8px;font-size:11px;letter-spacing:0;min-width:0}
+#echo #dopplerLabOpen.active{border-color:#83ebdc;color:#b9fff2}
+#colorNyquist{max-width:76px;text-align:center;font-size:9px}
 @media(min-width:931px) and (max-height:810px){#echo #usTools{padding-block:4px}#echo #probePanel{padding-block:3px}#echo .doppfooter{padding-block:4px}}
 
 #space #clipModel[aria-pressed=true]{color:#7de5cc;background:#183633;border-color:#2c534c}
