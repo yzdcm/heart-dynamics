@@ -1600,7 +1600,7 @@ html:lang(en) #pages [lang=zh-CN],html:lang(zh-CN) #pages [lang=en]{display:none
 #walkSpot{border:2px solid #77ebd5;border-radius:12px;box-shadow:0 0 0 500vmax #020c1880,0 0 20px #59d8c733}
 #walk{pointer-events:auto;z-index:9901;width:min(342px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:16px 18px;border-radius:15px;border:1px solid #3e6b79;background:linear-gradient(135deg,#132e3e,#0d1c2b 75%);box-shadow:0 16px 45px #02071380;color:#eef8ff;line-height:1.5;text-align:left}
 #walk[hidden],#walkSpot[hidden],#walk [hidden]{display:none}
-#walk .wtRow{display:flex;align-items:center;gap:8px}
+#walk .wtRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #walk #wtLabel{color:#77ebd5;letter-spacing:.07em;font-size:12px;font-weight:650;margin-right:auto}
 #walk h3{font-size:19px;line-height:1.3;margin:10px 0 6px;font-weight:650}
 #walk p{color:#c2d4e1;font-size:14px;margin:0 0 17px;line-height:1.6}
@@ -1617,7 +1617,7 @@ html:lang(en) #pages [lang=zh-CN],html:lang(zh-CN) #pages [lang=en]{display:none
 @media(min-width:1350px){html:lang(en) body #manual span{display:inline}}
 #manual{color:#99e8dc}
 #wtLine:empty{display:none}
-@media(max-width:470px){#help #tourAgain{font-size:12px;padding:4px 6px}#walk{padding:12px 15px}#walk p{margin-bottom:12px}}
+@media(max-width:470px){#help header{padding-inline:12px;gap:6px}#help header h2{min-width:0;line-height:1.2}#help #tourAgain{font-size:12px;padding:4px 6px;flex-shrink:0;margin-right:0}#walk{padding:12px 15px}#walk p{margin-bottom:12px}}
 #breathing{white-space:nowrap;font-variant-numeric:tabular-nums}
 #breathing[aria-pressed=true]::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#74f7da;opacity:calc(.45 + var(--depth)*.55);box-shadow:0 0 8px #72f5da;transform:scale(calc(.7 + var(--depth)*.65));margin-right:3px}
 #echoOrient{display:none;position:absolute;left:5px;bottom:6px;z-index:5;width:100px;height:auto;background:#081929ed;border:1px solid #325467;border-radius:9px;cursor:default;pointer-events:auto}
@@ -2884,8 +2884,14 @@ dialog.hdLoadTop::backdrop{background:transparent;backdrop-filter:none}
    if(bootReadyQueued)return;bootReadyQueued=true;
    // The actual final initial frame returned. Keep transport gated until
    // the overlay is gone, then start normal playback with no catch-up.
-   const finish=()=>{if(bootFailed||!booting)return;previous=performance.now();booting=false;warmStage=null;hide('startup')};
-   if(document.hidden)finish();else requestAnimationFrame(finish)
+   if(document.hidden)finishStartup();else requestAnimationFrame(finishStartup)
+ }
+ // Notify the tour only after the final actual frame AND after the startup
+ // shield is removed. Background completion uses the same transition.
+ function finishStartup(){
+   if(bootFailed||!booting||!scriptsDone||!firstDraw||!eagerFinished)return;
+   previous=performance.now();booting=false;warmStage=null;hide('startup');
+   document.dispatchEvent(new Event('hd-startup-ready'))
  }
  function watchBoot(){clearTimeout(bootWatch);if(booting&&scriptsDone&&!firstDraw&&!document.hidden&&(!eagerStarted||eagerFinished))
    bootWatch=setTimeout(()=>{if(!document.hidden&&!firstDraw)failBoot(Error('Initial rendering did not complete'))},25000)
@@ -2894,7 +2900,7 @@ dialog.hdLoadTop::backdrop{background:transparent;backdrop-filter:none}
    if(booting&&scriptsDone&&!firstDraw)watchBoot();
    if(!booting&&scriptsDone&&firstDraw&&document.hidden&&overlay.dataset.kind==='startup'&&!overlay.hidden)hide('startup');
    if(active?.phase==='waiting-frame'&&document.hidden)closeCurrent('work-complete-hidden');
-   if(booting&&eagerFinished&&document.hidden){if(!firstDraw){try{draw()}catch(err){failBoot(err)}}else if(bootReadyQueued){previous=performance.now();booting=false;warmStage=null;hide('startup')}}
+   if(booting&&eagerFinished&&document.hidden){if(!firstDraw){try{draw()}catch(err){failBoot(err)}}else if(bootReadyQueued)finishStartup()}
  });
  function boot(){
    if(bootStarted)return;bootStarted=true;mainBusy(true);
@@ -2951,7 +2957,7 @@ dialog.hdLoadTop::backdrop{background:transparent;backdrop-filter:none}
  function beforeReset(){if(active)return closeCurrent('reset');if(!booting&&!overlay.hidden&&overlay.dataset.phase==='error')hide('failure');return false}
  copy('startup','pending');log('startup','shown');
  window.HDLoading=Object.freeze({boot,run,drawDone,cancelPending,beforeReset,raiseAboveDialogs,
-   failRuntime:err=>{if(active)fail(active.kind,err)},busy:()=>booting||!!active,
+   failRuntime:err=>{if(active)fail(active.kind,err)},busy:()=>booting||!!active,ready:()=>!booting&&!bootFailed,
    holdsPlayback:()=>booting||!!active,awaitingPaint:()=>active?.phase==='pending'||(booting&&eagerStarted&&!eagerFinished),kind:()=>active?.kind??(booting?'startup':null),
    phase:()=>active?.phase??(booting?overlay.dataset.phase:null),
    ticket:()=>booting?'startup':active?.id??null,
@@ -21293,14 +21299,30 @@ window.HDEagerStartup=HDEagerStartup;
  ['#modes','选择下一个观察主题','Choose a different view','想看心脏怎么给自己供血，点「冠脉循环」。想看电激动怎么走，点「传导系统」。也可以去「超声心动图」，对照左侧的探头和右侧的切面。','Choose Coronaries to see how the heart supplies itself, or Conduction to follow activation. In Echo, match the probe on the left to the scan on the right.'],
  ['#hdOpenSettings','新版设置，从这里打开','Settings, all in one place','点顶栏醒目的齿轮「设置」。通用（默认）：语言、画质、预计算与布局；生理：呼吸、冠脉、S₃、双室耦合与人群；心超：声窗与高级多普勒。扫描面板也有「心超设置」捷径。','Open the bright Settings gear in the header. General (default): language, detail, beat preparation and layout. Physiology: breathing, coronary models, S₃, coupling and population. Echo: acoustic windows and advanced Doppler. The scan also has an Echo settings shortcut.'],
  ['#resetAll','随时回到起点','Return to the starting view','「恢复默认」会还原视角、基准心率和所有调节参数。现在只需记住它的位置。','Reset restores the original view, baseline heart rate and simulation settings. You can leave them unchanged for now.'],
- ['#manual','需要帮助时，打开图谱说明','Find help as you explore','这里可以按主题查阅操作说明和模型假设，也可以重看本次引导。现在试着用慢放观察一次关瓣吧。','The Atlas guide has instructions by topic, model assumptions and a link to replay this tour. Try watching a valve close in slow motion.']
+ ['#manual','完成入门，随时重看引导','Tour complete — replay anytime','以后想再看：点击页面顶部的「图谱说明」（书本图标），再点图谱窗口标题栏的「重看引导」。图谱也有操作说明与模型假设。','To replay anytime, select Guide in the top bar (the book icon), then Replay tour in the guide window header. The guide also contains instructions and model assumptions.']
  ];
- const key='cardiacQuickTourSeen';
+ // The legacy cardiacQuickTourSeen=1 was also written by accidental
+ // outside taps, including taps on the startup shield. It cannot prove a
+ // deliberate decision. Offer this corrected tour once to legacy users.
+ const key='cardiacQuickTourDecision.v2',valid=v=>v==='completed'||v==='skipped';
+ function readDecision(){
+   try{const v=localStorage.getItem(key);if(valid(v))return v}catch(_){}
+   try{const v=sessionStorage.getItem(key);if(valid(v))return v}catch(_){}
+   return null
+ }
+ function saveDecision(v){
+   try{localStorage.setItem(key,v);if(localStorage.getItem(key)===v)return}catch(_){}
+   // Restricted storage may still permit tab-scoped persistence. If both
+   // stores are blocked, the explicit choice still holds in this document.
+   try{sessionStorage.setItem(key,v)}catch(_){}
+ }
+ let decision=readDecision(),offered=false;
  const spot=document.createElement('div'),card=document.createElement('aside'),again=document.createElement('button');
  spot.id='walkSpot';card.id='walk';again.id='tourAgain';
  card.hidden=spot.hidden=true;
- card.setAttribute('aria-labelledby','wtTitle');
- card.innerHTML='<div class="wtRow"><b id="wtLabel"></b><button id="wtLang"></button></div><div id="wtLine"></div><div aria-live="polite"><h3 id="wtTitle"></h3><p id="wtInfo"></p></div><div class="wtRow"><button id="wtSkip"></button><button id="wtBack"></button><button id="wtNext"></button></div>';
+ card.setAttribute('role','dialog');card.setAttribute('aria-modal','false');
+ card.setAttribute('aria-labelledby','wtTitle');card.setAttribute('aria-describedby','wtInfo');again.type='button';
+ card.innerHTML='<div class="wtRow"><b id="wtLabel"></b><button id="wtLang" type="button"></button></div><div id="wtLine"></div><div aria-live="polite"><h3 id="wtTitle"></h3><p id="wtInfo"></p></div><div class="wtRow"><button id="wtSkip" type="button"></button><button id="wtBack" type="button"></button><button id="wtNext" type="button"></button></div>';
  document.body.append(spot,card);
  $('dismiss').before(again);
  let step=-1,anchor=null,frame=0;
@@ -21321,18 +21343,18 @@ window.HDEagerStartup=HDEagerStartup;
  function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(place)}
  function paint(){
    const en=isEnglish(),t=(zh,eng)=>en?eng:zh;
-   again.textContent=t('重看引导','Replay tour');
+   again.textContent=t('重看引导','Replay tour');again.title=t('重新开始快速入门','Replay the quick tour');
    if(card.hidden)return;
    const row=steps[step],intro=step<0;
    anchor=document.querySelector(intro?'#manual':row[0]);
-   if(step===2&&document.querySelector('.panelnav').offsetWidth)anchor=document.querySelector('.panelnav');
+   if(step===2&&document.querySelector('.panelnav')?.offsetWidth)anchor=document.querySelector('.panelnav');
    if(!anchor||!anchor.getClientRects().length)anchor=$('manual');
    spot.hidden=intro;
    $('manual').classList.toggle('walkHint',intro);
    $('wtLabel').textContent=t('快速入门','QUICK TOUR')+(intro?'':'   '+(step+1)+' / '+steps.length);
    $('wtLang').textContent=t('English','中文');
    $('wtTitle').textContent=intro?t('从一次心跳开始','Start with one heartbeat'):t(row[1],row[2]);
-   $('wtInfo').textContent=intro?t('先认一扇瓣膜，再看它什么时候打开。引导会带你转动心脏、慢放一搏，再对照心电图；也可以跳过，之后从「图谱说明」重看。','Pick one valve and see when it opens. This tour shows how to turn the heart, slow one beat and line it up with the ECG. Skip now and replay anytime in the Atlas guide.'):t(row[3],row[4]);
+   $('wtInfo').textContent=intro?t('先认一扇瓣膜，再看它什么时候打开。引导会带你转动心脏、慢放一搏，再对照心电图；也可以直接探索，之后从顶部「图谱说明 → 重看引导」再次开始。','Pick one valve and see when it opens. This tour shows how to turn the heart, slow one beat and line it up with the ECG. Explore on your own, or replay anytime via Guide → Replay tour.'):t(row[3],row[4]);
    $('wtLine').innerHTML=intro?'':steps.map((_,i)=>'<i class="'+(i<=step?'done':'')+'"></i>').join('');
    $('wtSkip').textContent=intro?t('直接探索','Explore on my own'):t('退出引导','Exit tour');
    $('wtBack').hidden=step<=0;
@@ -21341,42 +21363,48 @@ window.HDEagerStartup=HDEagerStartup;
    place();schedule()
  }
  function go(i){
-   if(i>=steps.length)return finish();
+   if(i>=steps.length)return finish('completed');
    step=i;card.hidden=false;paint();
    anchor.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
    place();$('wtNext').focus({preventScroll:true})
  }
- function finish(){
-   if(card.hidden)return;
+ function finish(choice){
+   if(card.hidden||!valid(choice))return;
    card.hidden=spot.hidden=true;$('manual').classList.remove('walkHint');
-   try{localStorage.setItem(key,'1')}catch{}
+   decision=decision==='completed'?'completed':choice;offered=true;saveDecision(decision)
    if(card.contains(document.activeElement)||document.activeElement===document.body)$('manual').focus({preventScroll:true})
  }
- again.onclick=()=>{closeAtlasGuide();go(0)};
+ again.onclick=()=>{if(!HDLoading.ready()||HDLoading.busy())return;closeAtlasGuide();offered=true;go(0)};
  $('wtLang').onclick=()=>changeLanguage(!isEnglish());
  $('wtNext').onclick=()=>go(step+1);
  $('wtBack').onclick=()=>go(step-1);
- $('wtSkip').onclick=finish;
- $('manual').addEventListener('click',finish);
+ $('wtSkip').onclick=()=>finish('skipped');
  document.addEventListener('keydown',e=>{
-   if(card.hidden||document.querySelector('dialog[open]'))return;
-   if(e.key==='Escape'){e.stopPropagation();finish()}
-   else if(card.contains(e.target)){
-     e.stopPropagation();
-     if(e.key==='ArrowRight')go(step+1);
-     if(e.key==='ArrowLeft'&&step>0)go(step-1)
-   }
+   if(card.hidden||document.querySelector('dialog[open]')||!card.contains(e.target))return;
+   e.stopPropagation();
+   if(e.key==='Escape'){e.preventDefault();finish('skipped')}
+   if(e.key==='ArrowRight'&&step<steps.length-1){e.preventDefault();go(step+1)}
+   if(e.key==='ArrowLeft'&&step>0){e.preventDefault();go(step-1)}
  },true);
- document.addEventListener('pointerdown',e=>{
-   if(!card.hidden&&step<0&&!card.contains(e.target)&&!e.target.closest('#langChoice'))finish()
- },true);
+ // Neither outside taps nor opening another dialog constitute a decision.
+ // The guide remains non-modal; normal exploration never writes a marker.
+ function offer(){
+   if(offered||decision||!HDLoading.ready()||HDLoading.busy()||document.hidden||!$('hdLoading').hidden||document.querySelector('dialog[open]'))return;
+   offered=true;step=-1;card.hidden=false;paint();
+   if(document.activeElement===document.body||document.activeElement===document.documentElement)$('wtNext').focus({preventScroll:true})
+ }
+ document.addEventListener('hd-startup-ready',offer);
+ document.addEventListener('visibilitychange',offer);
+ document.addEventListener('close',offer,true);
+ // Handles startup completion while backgrounded, or a runtime shield
+ // which was active when the document became visible. No polling.
+ new MutationObserver(offer).observe($('hdLoading'),{attributes:true,attributeFilter:['hidden']});
  new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  const watch=new ResizeObserver(schedule);
  [card,$('viewport'),$('monitor'),$('manual'),$('hdOpenSettings')].forEach(el=>watch.observe(el));
  window.addEventListener('resize',schedule);
  document.addEventListener('scroll',schedule,true);
- try{card.hidden=localStorage.getItem(key)==='1'}catch{card.hidden=false}
- paint()
+ paint();offer()
 })();
 
 // Size only CSS tracks. The existing camera and plot renderers remain responsible
