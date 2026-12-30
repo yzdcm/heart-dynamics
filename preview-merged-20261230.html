@@ -2522,6 +2522,17 @@ html:lang(en) #annotations .sacCompact{font-size:10.5px;hyphens:manual}
 #rxTeachingPanel .rxTeachingNotes a{color:#8cdef4;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 @container(max-width:300px){.rxTeachingBlocks{grid-template-columns:minmax(0,1fr)}}
 
+/* Explicit conceptual intervention controls, not the real medication toolbar. */
+#rxTeachingPanel .rxTeachingOperation{display:flex;flex-direction:column;gap:7px;background:#1c3443;border:1px solid #47677e;border-radius:9px;padding:9px}
+#rxTeachingPanel .rxTeachingActionTitle{color:#edf2ff;font-size:13px}
+#rxTeachingPanel .rxTeachingOperationHint{font-size:11.5px;color:#c6d7e4}
+#rxTeachingPanel .rxTeachingActions{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}
+#rxTeachingPanel .rxTeachingActions button{flex:1 1 126px;min-width:0;min-height:32px;white-space:normal;overflow-wrap:anywhere;text-align:center}
+#rxTeachingPanel .rxTeachingApply{background:#ddc5ff;color:#221532;border-color:#dac4ff;font-weight:700}
+#rxTeachingPanel .rxTeachingReset{color:#cfe4ef;background:#243d4c;border-color:#557284}
+#rxTeachingPanel .rxTeachingCurrent{display:flex;flex-direction:column;gap:3px;padding:8px 10px;border:1px solid #559b95;border-left:3px solid #81e4d0;background:#1b3840;border-radius:7px;overflow-wrap:anywhere}
+#rxTeachingPanel .rxTeachingCurrent>strong{font-size:15px;color:#91f4dd}
+#rxTeachingPanel .rxTeachingFeedback{color:#c9e6df;font-size:12px}
 #rxTeachingPanel .rxYohDose{color:#bdebd6;font-weight:650;font-size:13px;overflow-wrap:anywhere}
 #rxTeachingPanel .rxYohSub{margin:4px 0 0;color:#d8c4ff;font-size:13px}
 #rxTeachingPanel .rxYohText{font-size:12px;line-height:1.45;color:#c8dce8}
@@ -2534,6 +2545,29 @@ html:lang(en) #annotations .sacCompact{font-size:10.5px;hyphens:manual}
 .rxYohFlow{display:grid;gap:3px;min-width:0}
 .rxYohFlow div{padding:6px;border-left:2px solid #7fd8cc;background:#172c3a;border-radius:4px;overflow-wrap:anywhere;font-size:12px}
 .rxYohFlow div:nth-child(3){border-color:#dfb686}
+
+/* One actual start action for an isolated oral teaching experiment. */
+#rxTeachingPanel .rxYohFixed,#rxTeachingPanel .rxYohKinetics,#rxTeachingPanel .rxYohMechanism{display:grid;min-width:0;gap:6px;padding:9px;background:#101e30;border:1px solid #3a4d68;border-radius:8px;overflow-wrap:anywhere}
+#rxTeachingPanel .rxYohFixed{grid-template-columns:auto minmax(0,1fr);align-items:center}
+#rxTeachingPanel .rxYohFixed p{grid-column:1/-1}
+#rxTeachingPanel .rxYohRoute{background:#20485c;border:1px solid #417c91;color:#cfedff;padding:5px 7px;border-radius:6px;text-align:center}
+#rxTeachingPanel .rxYohActions{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#rxPane #rxYohGive{font-size:13px;font-weight:700;background:#ddc5ff;border-color:#dec8ff;color:#221532;white-space:normal;min-height:35px}
+#rxPane #rxYohPause,#rxPane #rxYohClear,#rxPane #rxYohNew{min-height:32px;white-space:normal;overflow-wrap:anywhere}
+#rxTeachingPanel .rxYohStatus{font-size:12px;color:#a8e5d4;overflow-wrap:anywhere}
+#rxYohProgress{width:100%;height:7px;accent-color:#d7aaff}
+#rxTeachingPanel .rxYohKineticRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px;color:#c7d8e6;font-size:11px}
+.rxYohKineticRow b{color:#e1d1ff;font-variant-numeric:tabular-nums}
+.rxYohTrack{grid-column:1/-1;height:7px;border-radius:5px;background:#26364a;overflow:hidden}
+.rxYohTrack i{display:block;height:100%;background:#ffa76b;width:0}.rxYohTrack.met i{background:#79dfd3}
+#rxTeachingPanel .rxYohMechanism{color:#d5e7ee;background:#132838;border-color:#466b78}
+.rxYohFeedbackFlow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,.65fr) auto minmax(0,1fr);align-items:center;text-align:center;gap:3px;font-size:11px}
+.rxYohFeedbackFlow span{min-width:0;padding:5px 3px;background:#223a4d;border-radius:4px}.rxYohFeedbackFlow i{font-style:normal;color:#e6c3ff;font-size:15px}
+.rxYohAutoreceptor{color:#e0b4ff;border:1px solid #82649b}
+.rxYohMechanism.rxYohActive .rxYohAutoreceptor{border-color:#ef9fbc;color:#f5b5cb;text-decoration:line-through}
+.rxYohNe{color:#bdccd7}.rxYohActive .rxYohNe{color:#92efd7}
+.rxYohEffects{display:grid;gap:3px;font-size:11px;color:#c7dbeb}
+.rxYohEffects span{padding:5px;border-radius:5px;background:#1b3446}
 #soundBox{width:min(342px,94vw)}
 #soundBox .soundrow span b{margin-inline-start:3px}
 #s3Lab{padding:10px 0;border-block:1px solid #304653;margin:5px 0 10px;font-size:12px}
@@ -3662,7 +3696,7 @@ dialog.hdLoadTop::backdrop{background:transparent;backdrop-filter:none}
 <p>最近一次单纯静注或同批静注后，点「峰值定格」回放到 Cp 或 Ce 峰，所有参数同步暂停。心率和压力采用该搏计算值。切换观察面板后可返回原时刻，播放或继续实验则从当前时刻开始。新的给药、药物暂停或调节条件改变会使上次峰值入口失效。手动跳转稳态后也会暂停，未收敛仍按实际结果标示。</p>
 <p>「直达平台」令所有正在输注的药物达到各自的平台，其余药物完全洗脱。若没有持续输入，「洗脱至稳态」的药代终点为零。两者都会重开时间窗，随后逐搏检验循环是否收敛，最长推演 100 秒。极限后的时间读数从跳转点起算。稳态对比默认对两组采用相同的输注平台。可以分别给 A、B 两组选择无药、单药或当前输注药中的任意组合，也可以用「同状态」按钮匹配当前场景，比较给药的净效应。单次给药或已停泵药物会洗脱。Valsalva 配对采用静息条件。</p>
 <p>「清药」清空待给清单并即时移除所有药物并保留当前循环，供观察恢复过程。重演和恢复默认会清药并重建初始循环。带药切换自动与手动会保留药物和当时的充盈状态。比较纯药效时，尽量固定体位、活动和呼吸条件。Δ 以本轮首次给药前的心搏为参照，也包含其后的呼吸、体位和负荷变化。</p>
-<h3>直接作用与间接作用</h3><p>麻黄碱既直接激动受体又促进内源性去甲肾上腺素（NE）释放。酚妥拉明阻断血管 α₁，同时通过突触前 α₂ 解除释放抑制。哌唑嗪主要阻断 α₁。比较相同交感驱动下的内源 NE 系数及外周阻力。α₂ 只作为释放调节环节。</p><p>受体页的「α₂ 突触前」位于占有率表之外。解除抑制指数和内源 NE 驱动来自本搏既有机制；它们不是实际占有率、递质浓度或解剖密度。B3 育亨宾是公开口服研究资料与定性反馈机制，不是可给药的模型。F1/F2 有机磷与解磷定只比较定性的酶状态，不模拟剂量或中毒，不改变心脏、波形、药物或待给清单；解磷定不是直接 M₂ 拮抗剂，也不保证完全恢复。选回普通药物即可返回原实验界面。</p>
+<h3>直接作用与间接作用</h3><p>麻黄碱既直接激动受体又促进内源性去甲肾上腺素（NE）释放。酚妥拉明阻断血管 α₁，同时通过突触前 α₂ 解除释放抑制。哌唑嗪主要阻断 α₁。比较相同交感驱动下的内源 NE 系数及外周阻力。α₂ 只作为释放调节环节。</p><p>受体页的「α₂ 突触前」位于占有率表之外。解除抑制指数和内源 NE 驱动来自本搏既有机制；它们不是实际占有率、递质浓度或解剖密度。B3 育亨宾是固定公开人体口服研究条件下的独立概念实验：点「模拟给药」开始口服概念实验，可观察无量纲相对曲线与 α₂ 反馈方向。它不是实际给药、个人浓度、占有率或心率血压预测，不与已给/待给药物联合。F1 有机磷按钮载入抽象酶受抑状态；F2 解磷定在同一抽象池尝试符合条件的有限再活化。它们不模拟剂量、实际中毒、真实时间或处理时机，不改变心脏、波形、药物或待给清单；解磷定不是直接 M₂ 拮抗剂，也不保证完全恢复。选回普通药物即可返回原实验界面。</p>
 <p>新斯的明和溴吡斯的明竞争性地占用同一简化酶池，减慢乙酰胆碱（ACh）水解。选择 M₂ 观察 AChE 抑制、ACh 作用倍数与总激活。直接受体占有栏显示横线。阿托品能阻断 M₂，不逆转酶抑制。静脉逆转肌松时需关注抗毒蕈碱药配合，单药仅作机制对照。</p>
 <p>资料选点包含说明书用量与人体试验中的示例，只有参考意义。多巴胺单次研究在体外循环及主动脉阻断期间进行。本模型仍是完整循环，显示的是机制外推。单次静脉暴露不代表可快速推注，未给出输入时长的实验采用理想化脉冲。持续输入的平台是数学极限，未模拟给药时限、递质耗竭、耐受或个体毒性。</p><details><summary>按药物与途径查资料选点</summary><p><b>肾上腺素</b> · 单次静脉　<a href="https://pubmed.ncbi.nlm.nih.gov/2067505/" target="_blank" rel="noopener noreferrer">冠脉旁路手术研究 ↗</a><br><b>去甲肾上腺素</b> · 单次静脉　<a href="https://pubmed.ncbi.nlm.nih.gov/29628561/" target="_blank" rel="noopener noreferrer">围术期研究 ↗</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/2067505/" target="_blank" rel="noopener noreferrer">补充 ↗</a><br><b>多巴胺</b> · 单次静脉　<a href="https://pubmed.ncbi.nlm.nih.gov/30575628/" target="_blank" rel="noopener noreferrer">仅体外循环研究点，完整循环反应为外推 ↗</a><br><b>多巴酚丁胺</b> · 单次静脉　<a href="https://pubmed.ncbi.nlm.nih.gov/7654481/" target="_blank" rel="noopener noreferrer">健康志愿者 β₁ 敏感性试验 ↗</a><br><b>异丙肾上腺素</b> · 单次静脉　<a href="https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=051acbc2-7bf8-4059-e063-6394a90a115b" target="_blank" rel="noopener noreferrer">麻醉期间支气管痉挛说明书 ↗</a><br><b>去氧肾上腺素</b> · 口服　<a href="https://pubmed.ncbi.nlm.nih.gov/26267590/" target="_blank" rel="noopener noreferrer">口服耐受性研究 ↗</a><br><b>艾司洛尔</b> · 单次静脉　<a href="https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=519cc19c-e2b6-4984-bfad-45276d4cf0e6" target="_blank" rel="noopener noreferrer">说明书负荷量 · 60 秒输入 ↗</a><br><b>阿托品</b> · 泵入　<a href="https://pubmed.ncbi.nlm.nih.gov/12759717/" target="_blank" rel="noopener noreferrer">健康志愿者自主神经实验 ↗</a><br><b>阿托品</b> · 口服　<a href="https://pubmed.ncbi.nlm.nih.gov/8751020/" target="_blank" rel="noopener noreferrer">志愿者口服对照 ↗</a><br><b>普萘洛尔</b> · 泵入　<a href="https://pubmed.ncbi.nlm.nih.gov/3391006/" target="_blank" rel="noopener noreferrer">室上性心动过速研究 ↗</a><br><b>美托洛尔</b> · 泵入　<a href="https://pubmed.ncbi.nlm.nih.gov/21135293/" target="_blank" rel="noopener noreferrer">心外科术后研究 ↗</a><br><b>卡维地洛</b> · 单次静脉　<a href="https://pubmed.ncbi.nlm.nih.gov/3428345/" target="_blank" rel="noopener noreferrer">单次静脉药代研究，输入时程简化，不代表快速推注 ↗</a><br><b>吲哚洛尔</b> · 单次静脉　<a href="https://pubmed.ncbi.nlm.nih.gov/6487506/" target="_blank" rel="noopener noreferrer">生物利用度研究 ↗</a><br><b>醋丁洛尔</b> · 单次静脉　<a href="https://pubmed.ncbi.nlm.nih.gov/1972611/" target="_blank" rel="noopener noreferrer">静脉研究 · 30 秒输入 ↗</a><br><b>醋丁洛尔</b> · 泵入　<a href="https://pubmed.ncbi.nlm.nih.gov/4026163/" target="_blank" rel="noopener noreferrer">血流动力学研究 ↗</a><br><b>ICI 118,551</b> · 口服　<a href="https://pubmed.ncbi.nlm.nih.gov/2896555/" target="_blank" rel="noopener noreferrer">β₂ 选择性研究工具 ↗</a><br><b>麻黄碱</b> · 单次静脉　<a href="https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=4a66e6c1-6d01-46fa-a2da-566fbf6e11a4&amp;type=display" target="_blank" rel="noopener noreferrer">硫酸麻黄碱 · 麻醉低血压说明书 ↗</a><br><b>麻黄碱</b> · 泵入　<a href="https://pubmed.ncbi.nlm.nih.gov/7999486/" target="_blank" rel="noopener noreferrer">椎管内麻醉短时研究，长时反应未标定 ↗</a><br><b>麻黄碱</b> · 口服　<a href="https://pubmed.ncbi.nlm.nih.gov/15089807/" target="_blank" rel="noopener noreferrer">硫酸麻黄碱口服试验 ↗</a><br><b>酚妥拉明</b> · 单次静脉　<a href="https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=e146c7ee-d2fa-433c-8768-0945e4ff0990&amp;type=display" target="_blank" rel="noopener noreferrer">说明书 · 围术期使用 ↗</a><br><b>酚妥拉明</b> · 泵入　<a href="https://pubmed.ncbi.nlm.nih.gov/647880/" target="_blank" rel="noopener noreferrer">低心输出量研究 ↗</a><br><b>酚妥拉明</b> · 口服　<a href="https://pubmed.ncbi.nlm.nih.gov/9507837/" target="_blank" rel="noopener noreferrer">口服临床研究 ↗</a><br><b>哌唑嗪</b> · 口服　<a href="https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5d7dff44-84b1-4044-bc5a-c76ea11dd5a3" target="_blank" rel="noopener noreferrer">高血压说明书 ↗</a><br><b>哌唑嗪</b> · 单次静脉　<a href="https://pubmed.ncbi.nlm.nih.gov/499317/" target="_blank" rel="noopener noreferrer">志愿者药代研究 ↗</a><br><b>新斯的明</b> · 单次静脉　<a href="https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=4eab6184-1771-4c15-a127-4eb3e47affc2&amp;type=pdf#page=3" target="_blank" rel="noopener noreferrer">说明书 · 麻醉拮抗，需抗毒蕈碱药配合 ↗</a><br><b>新斯的明</b> · 泵入　<a href="https://pubmed.ncbi.nlm.nih.gov/11430537/" target="_blank" rel="noopener noreferrer">重症监护研究 ↗</a><br><b>新斯的明</b> · 口服　<a href="https://pubmed.ncbi.nlm.nih.gov/3524957/" target="_blank" rel="noopener noreferrer">溴化物口服药代研究 ↗</a><br><b>溴吡斯的明</b> · 单次静脉　<a href="https://pubmed.ncbi.nlm.nih.gov/3394965/" target="_blank" rel="noopener noreferrer">麻醉拮抗试验 · 原研究合用阿托品 ↗</a><br><b>溴吡斯的明</b> · 泵入　<a href="https://pubmed.ncbi.nlm.nih.gov/34292475/" target="_blank" rel="noopener noreferrer">肌无力危象观察性资料 ↗</a><br><b>溴吡斯的明</b> · 口服　<a href="https://pubmed.ncbi.nlm.nih.gov/1550532/" target="_blank" rel="noopener noreferrer">口服心率与药代资料 ↗</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/3524957/" target="_blank" rel="noopener noreferrer">补充 ↗</a></p></details><h3>从占有率读到作用强度</h3>
 <p>灰蓝为内源性递质占位，彩色为激动剂类占位，粉色斜纹为阻滞剂类占位，暗色为空闲。「本药占有」只表示结合。「总激活」按内在效能加权；有内在拟交感活性（ISA）的阻滞剂虽显示粉色占位，仍提供部分激活。点受体行可查看器官效应、净激活及 ISA 效能与贡献；pp 为百分点，比较同一神经驱动下有药和无药的激活。</p>
@@ -3702,7 +3736,7 @@ dialog.hdLoadTop::backdrop{background:transparent;backdrop-filter:none}
 <h3>Hold and inspect</h3><p>Hover over a name or focus an index entry for targets and actions. Hold freezes the selected drug’s input, absorption, distribution, clearance and effect site. Other drugs, circulation and competition can still change. Hold all applies to current agents. Stop ends infusion but allows clearance. Resume held drugs before equilibrium.</p><p>After the latest IV intervention, choose peak Cp or Ce to replay and pause all signals. HR and pressures are beat values. Return restores the original time. Play or intervene to continue from the snapshot. A new input, hold or change in physiology invalidates the checkpoint. Manual steady jumps also pause, even when convergence fails.</p>
 <p>Equilibrate sets running infusions to their respective plateaus and removes non-infused agents. After a bolus or stopping all pumps, Wash out takes all concentrations to zero. Both actions start a new observation window, then check circulatory convergence beat by beat for up to 100 simulated seconds. Time restarts at the jump. Compare starts with matching infusion plateaus. Pick any subset of running infusions or a drug-free control for each arm. Match state sets both arms to the current condition, using rest for Valsalva. Single doses and stopped infusions wash out.</p>
 <p>Clear empties the queue and removes all drugs immediately while preserving current circulation. Replay and Reset all both rebuild a drug-free circulation. Switching between Auto and Manual with a drug on board preserves exposure and filling. Hold posture, effort and breathing constant for comparisons. Δ is relative to the beat before the first dose and includes subsequent changes in activity, breathing and loading.</p>
-<h3>Direct and indirect effects</h3><p>Ephedrine combines direct agonism with norepinephrine (NE) release. Phentolamine blocks vascular α₁ and facilitates release through presynaptic α₂ blockade. Compare with α₁-selective prazosin at the same sympathetic drive. The model uses α₂ only to regulate release.</p><p>Select Presynaptic α₂ on the receptor page, separately from the occupancy table. The disinhibition index and native NE drive are existing current-beat proxies, not actual occupancy, transmitter concentration or anatomical density. B3 yohimbine is a published oral-study reference and qualitative feedback mechanism, not a dosing model. F1/F2 organophosphorus and pralidoxime are categorical enzyme-state comparisons, not dose or poisoning simulations; they leave the heart, traces, drugs and queue unchanged. Pralidoxime is not direct M₂ antagonism and does not guarantee complete recovery. Choose an ordinary drug to return to the experiment.</p>
+<h3>Direct and indirect effects</h3><p>Ephedrine combines direct agonism with norepinephrine (NE) release. Phentolamine blocks vascular α₁ and facilitates release through presynaptic α₂ blockade. Compare with α₁-selective prazosin at the same sympathetic drive. The model uses α₂ only to regulate release.</p><p>Select Presynaptic α₂ on the receptor page, separately from the occupancy table. The disinhibition index and native NE drive are existing current-beat proxies, not actual occupancy, transmitter concentration or anatomical density. B3 yohimbine is an independent concept experiment under a fixed published human oral study condition. Select Simulate oral dose to start the oral concept and observe uncalibrated normalized curves and the direction of α₂ feedback. It is not real dosing or a prediction of individual concentration, occupancy, heart rate or pressure, and cannot be combined with active or queued real-model drugs. F1 applies an abstract enzyme-inhibited comparison; F2 tests eligible limited reactivation of the same conceptual pool. Neither models a real dose, poisoning, real time or treatment timing; the heart, traces, drugs and queue remain unchanged. Pralidoxime is not direct M₂ antagonism and does not guarantee complete restoration. Choose an ordinary drug to return to the experiment.</p>
 <p>Neostigmine and pyridostigmine share a simplified enzyme pool and slow acetylcholine (ACh) hydrolysis. Select M₂ to inspect total AChE inhibition, the ACh multiplier and net activation. A dash means no direct receptor binding. Atropine blocks M₂ without reversing enzyme inhibition. IV reversal requires attention to antimuscarinic coadministration. Solo exposure illustrates mechanism only.</p>
 <p>Reference points include human studies and selected labeling. The dopamine bolus study used cardiopulmonary bypass during aortic cross-clamping. The intact circulation here is an extrapolation. Single IV exposure does not imply rapid push. Unspecified durations use ideal pulses. Plateaus are mathematical limits. Duration limits, transmitter depletion, tolerance and individual toxicity are omitted.</p><details><summary>Reference points by drug and route</summary><p><b>Epinephrine</b> · Single IV　<a href="https://pubmed.ncbi.nlm.nih.gov/2067505/" target="_blank" rel="noopener noreferrer">Coronary surgery study ↗</a><br><b>Norepinephrine</b> · Single IV　<a href="https://pubmed.ncbi.nlm.nih.gov/29628561/" target="_blank" rel="noopener noreferrer">Perioperative studies ↗</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/2067505/" target="_blank" rel="noopener noreferrer">More ↗</a><br><b>Dopamine</b> · Single IV　<a href="https://pubmed.ncbi.nlm.nih.gov/30575628/" target="_blank" rel="noopener noreferrer">Bypass study only. Intact circulation extrapolated ↗</a><br><b>Dobutamine</b> · Single IV　<a href="https://pubmed.ncbi.nlm.nih.gov/7654481/" target="_blank" rel="noopener noreferrer">Healthy volunteer β₁ study ↗</a><br><b>Isoproterenol</b> · Single IV　<a href="https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=051acbc2-7bf8-4059-e063-6394a90a115b" target="_blank" rel="noopener noreferrer">Label · bronchospasm during anesthesia ↗</a><br><b>Phenylephrine</b> · Oral　<a href="https://pubmed.ncbi.nlm.nih.gov/26267590/" target="_blank" rel="noopener noreferrer">Oral tolerability study ↗</a><br><b>Esmolol</b> · Single IV　<a href="https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=519cc19c-e2b6-4984-bfad-45276d4cf0e6" target="_blank" rel="noopener noreferrer">Label · loading dose over 60 s ↗</a><br><b>Atropine</b> · Infusion　<a href="https://pubmed.ncbi.nlm.nih.gov/12759717/" target="_blank" rel="noopener noreferrer">Volunteer autonomic study ↗</a><br><b>Atropine</b> · Oral　<a href="https://pubmed.ncbi.nlm.nih.gov/8751020/" target="_blank" rel="noopener noreferrer">Oral volunteer trial ↗</a><br><b>Propranolol</b> · Infusion　<a href="https://pubmed.ncbi.nlm.nih.gov/3391006/" target="_blank" rel="noopener noreferrer">Supraventricular tachycardia study ↗</a><br><b>Metoprolol</b> · Infusion　<a href="https://pubmed.ncbi.nlm.nih.gov/21135293/" target="_blank" rel="noopener noreferrer">Cardiac surgery trial ↗</a><br><b>Carvedilol</b> · Single IV　<a href="https://pubmed.ncbi.nlm.nih.gov/3428345/" target="_blank" rel="noopener noreferrer">Single IV study · timing simplified, not a rapid push ↗</a><br><b>Pindolol</b> · Single IV　<a href="https://pubmed.ncbi.nlm.nih.gov/6487506/" target="_blank" rel="noopener noreferrer">Bioavailability study ↗</a><br><b>Acebutolol</b> · Single IV　<a href="https://pubmed.ncbi.nlm.nih.gov/1972611/" target="_blank" rel="noopener noreferrer">IV study · 30 s input ↗</a><br><b>Acebutolol</b> · Infusion　<a href="https://pubmed.ncbi.nlm.nih.gov/4026163/" target="_blank" rel="noopener noreferrer">Hemodynamic study ↗</a><br><b>ICI118,551</b> · Oral　<a href="https://pubmed.ncbi.nlm.nih.gov/2896555/" target="_blank" rel="noopener noreferrer">β₂ selectivity study only ↗</a><br><b>Ephedrine</b> · Single IV　<a href="https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=4a66e6c1-6d01-46fa-a2da-566fbf6e11a4&amp;type=display" target="_blank" rel="noopener noreferrer">Ephedrine sulfate · anesthesia label ↗</a><br><b>Ephedrine</b> · Infusion　<a href="https://pubmed.ncbi.nlm.nih.gov/7999486/" target="_blank" rel="noopener noreferrer">Short spinal anesthesia study · sustained response uncalibrated ↗</a><br><b>Ephedrine</b> · Oral　<a href="https://pubmed.ncbi.nlm.nih.gov/15089807/" target="_blank" rel="noopener noreferrer">Oral ephedrine sulfate trial ↗</a><br><b>Phentolamine</b> · Single IV　<a href="https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=e146c7ee-d2fa-433c-8768-0945e4ff0990&amp;type=display" target="_blank" rel="noopener noreferrer">Label · perioperative use ↗</a><br><b>Phentolamine</b> · Infusion　<a href="https://pubmed.ncbi.nlm.nih.gov/647880/" target="_blank" rel="noopener noreferrer">Low-output study ↗</a><br><b>Phentolamine</b> · Oral　<a href="https://pubmed.ncbi.nlm.nih.gov/9507837/" target="_blank" rel="noopener noreferrer">Oral clinical study ↗</a><br><b>Prazosin</b> · Oral　<a href="https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5d7dff44-84b1-4044-bc5a-c76ea11dd5a3" target="_blank" rel="noopener noreferrer">Hypertension label ↗</a><br><b>Prazosin</b> · Single IV　<a href="https://pubmed.ncbi.nlm.nih.gov/499317/" target="_blank" rel="noopener noreferrer">Volunteer kinetics study ↗</a><br><b>Neostigmine</b> · Single IV　<a href="https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=4eab6184-1771-4c15-a127-4eb3e47affc2&amp;type=pdf#page=3" target="_blank" rel="noopener noreferrer">Reversal label · antimuscarinic required ↗</a><br><b>Neostigmine</b> · Infusion　<a href="https://pubmed.ncbi.nlm.nih.gov/11430537/" target="_blank" rel="noopener noreferrer">Intensive care trial ↗</a><br><b>Neostigmine</b> · Oral　<a href="https://pubmed.ncbi.nlm.nih.gov/3524957/" target="_blank" rel="noopener noreferrer">Oral bromide kinetics ↗</a><br><b>Pyridostigmine</b> · Single IV　<a href="https://pubmed.ncbi.nlm.nih.gov/3394965/" target="_blank" rel="noopener noreferrer">Reversal trial with atropine ↗</a><br><b>Pyridostigmine</b> · Infusion　<a href="https://pubmed.ncbi.nlm.nih.gov/34292475/" target="_blank" rel="noopener noreferrer">Myasthenic crisis observational data ↗</a><br><b>Pyridostigmine</b> · Oral　<a href="https://pubmed.ncbi.nlm.nih.gov/1550532/" target="_blank" rel="noopener noreferrer">Oral HR and kinetics studies ↗</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/3524957/" target="_blank" rel="noopener noreferrer">More ↗</a></p></details><h3>From binding to response</h3>
 <p>Muted blue shows endogenous binding; site color and pink stripes show agonist- and blocker-class binding; dark space is unbound. Drug occupancy only counts binding. Activation weights binding by intrinsic efficacy. Blockers with intrinsic sympathomimetic activity (ISA) occupy the pink segment but still contribute activation. Select a receptor to see target tissues and the change in activation in percentage points (pp) relative to drug-free activation at the same neural drive. Drug share includes all external activation contributions; for an ISA drug the selected contribution is occupancy × efficacy.</p>
@@ -17728,24 +17762,34 @@ function paintPatientAxes(g,axes,w,h){
     if(typeof scenario!=='string'||!Object.prototype.hasOwnProperty.call(SCENARIOS,scenario))throw new RangeError('Unknown symbolic AChE teaching scenario');
     return SCENARIOS[scenario];
   }
-  return Object.freeze({opTeachingView,scenarios:KEYS});
+  // Explicit finite categorical comparison transition, never a real dose, clock or kinetics.
+  function advanceExperiment(current,command,preset){
+    if(typeof current!=='string')throw new RangeError('Unknown symbolic AChE teaching scenario');
+    opTeachingView(current);
+    if(command==='reset'&&preset===undefined)return 'reference';
+    if(command==='applyIllustration'&&['inhibited','nonreactivatable'].includes(preset))return preset;
+    if(command==='reactivate'&&preset===undefined)return current==='inhibited'?'partialReactivation':current;
+    throw new RangeError('Unknown conceptual lesson operation');
+  }
+  return Object.freeze({opTeachingView,advanceExperiment,scenarios:KEYS});
 });
-// Heart Dynamics: read-only literature reference. No dose action, PK evaluator or live-state access.
+// Heart Dynamics: isolated single oral research-condition teaching experiment.
+// No live dose action, drug catalog agent, effect-site fit or clinical response.
 const rxYohId='yoh-ref';
 const rxYohOwn=id=>id===rxYohId;
-const rxYohCaption=()=>epLang('育亨宾（口服研究参考）','Yohimbine (oral study reference)');
-const rxYohGroup=()=>epLang('B · α 受体阻滞剂 · 研究资料','B · Alpha blockers · study reference');
+const rxYohCaption=()=>epLang('育亨宾（口服机制实验）','Yohimbine (oral mechanism experiment)');
+const rxYohGroup=()=>epLang('B · α 受体阻滞剂 · 研究实验','B · Alpha blockers · study experiment');
 function rxYohOptionGroup(el){
  if(rxYoung())return;
  const g=document.createElement('optgroup');g.label=rxYohGroup();
- const op=new Option('B3  '+rxYohCaption(),rxYohId);op.title=epLang('α₂ 突触前拮抗，非模拟给药','Presynaptic α₂ antagonism; not simulated dosing');g.append(op);el.append(g);
+ const op=new Option('B3  '+rxYohCaption(),rxYohId);op.title=epLang('α₂ 突触前拮抗 · 单次口服教学实验','Presynaptic α₂ antagonism · single oral teaching experiment');g.append(op);el.append(g);
 }
 function rxYohIndexGroup(el,groups){
  if(rxYoung())return;
  const section=document.createElement('details'),title=document.createElement('summary');
  section.dataset.branch='0';title.textContent=rxYohGroup();title.append(document.createElement('small'));section.append(title);
  const btn=document.createElement('button');btn.type='button';btn.dataset.pick=rxYohId;btn.dataset.teaching='true';btn.setAttribute('aria-pressed',rxTeachingActive()&&rxTeachingKey===rxYohId);
- for(const [tag,txt] of [['small','B3'],['span',rxYohCaption()],['small',epLang('口服盐酸盐 · α₂ 拮抗','Oral hydrochloride · α₂ antagonist')],['b',epLang('仅研究资料','Reference only')]]){
+ for(const [tag,txt] of [['small','B3'],['span',rxYohCaption()],['small',epLang('口服盐酸盐 · α₂ 拮抗','Oral hydrochloride · α₂ antagonist')],['b',epLang('口服 · 实验','PO · Experiment')]]){
   const n=document.createElement(tag);n.textContent=txt;btn.append(n);
  }
  btn.dataset.search='B3 育亨宾 盐酸育亨宾 口服 α2 α₂ alpha2 yohimbine hydrochloride YOH oral α 受体阻滞剂 alpha blocker 交感效应 adrenergic CYP2D6 研究资料'.normalize('NFKC').toLowerCase();
@@ -17758,35 +17802,105 @@ const rxYohHalfLife=Object.freeze([
  Object.freeze({group:'IM',zh:'中间代谢型',en:'Intermediate metabolizers',n:2,parent:'0.96 (0.05–18.5)',metabolite:'14.8 (4.6–48.2)'}),
  Object.freeze({group:'PM',zh:'慢代谢型',en:'Poor metabolizers',n:4,parent:'6.59 (5.20–8.35)',metabolite:'31.2 (11.5–84.7)'})
 ]);
+// A bounded, independent diagram clock. The label 5 mg identifies the published
+// setup only; it is never converted into a model amount, Ce, receptor occupancy,
+// numerical NE, HR or BP. Shapes are independently normalized didactic proxies,
+// not fitted concentration curves or a chemical mass-balance model.
+let rxYohDemo={status:'idle',progress:0,last:null,frame:0};
+function rxYohShape(p){
+ p=Math.max(0,Math.min(1,p));
+ const cp=p*(1-p)**4/(.2*.8**4),met=p*p*(1-p)**2/(.5**4);
+ return {cp,met};
+}
+const rxYohBlocked=()=>rxYoung()||rxList().length>0||rxUI.queue.length>0;
+function rxYohReset(){
+ cancelAnimationFrame(rxYohDemo.frame);rxYohDemo={status:'idle',progress:0,last:null,frame:0};
+ if($('rxYohGive'))rxYohPaint();
+}
+function rxYohGive(){
+ if(!rxYohOwn(rxTeachingKey)||!rxShown()||rxYohBlocked()||rxYohDemo.status!=='idle')return false;
+ rxYohDemo.status='running';rxYohDemo.progress=0;rxYohDemo.last=null;rxYohPaint();rxYohDemo.frame=requestAnimationFrame(rxYohTick);return true;
+}
+function rxYohPause(){
+ if(!rxYohOwn(rxTeachingKey)||!rxShown())return false;
+ if(rxYohDemo.status==='running'){cancelAnimationFrame(rxYohDemo.frame);rxYohDemo.status='paused';rxYohDemo.frame=0;rxYohDemo.last=null;}
+ else if(rxYohDemo.status==='paused'&&!rxYohBlocked()){rxYohDemo.status='running';rxYohDemo.last=null;rxYohDemo.frame=requestAnimationFrame(rxYohTick);}
+ else return false;
+ rxYohPaint();return true;
+}
+function rxYohClear(){
+ if(!rxYohOwn(rxTeachingKey)||rxYohDemo.status==='idle'||rxYohDemo.status==='cleared')return false;
+ cancelAnimationFrame(rxYohDemo.frame);rxYohDemo={status:'cleared',progress:0,last:null,frame:0};rxYohPaint();return true;
+}
+function rxYohNew(){
+ // Only a finished/removed stand-alone lesson can be reset to a new neutral
+ // experiment. There is no additional dose, accumulation or restart while active.
+ if(!rxYohOwn(rxTeachingKey)||!['finished','cleared'].includes(rxYohDemo.status)||rxYohBlocked())return false;
+ rxYohReset();return true;
+}
+function rxYohTick(now){
+ if(!rxYohOwn(rxTeachingKey)||!rxShown()||rxYohBlocked()){rxYohReset();return;}
+ if(rxYohDemo.status!=='running')return;
+ // Only presentation time, not real PK time. Hidden tabs suspend progress;
+ // cap the animation increment, never leap forward from a long frame.
+ const elapsed=rxYohDemo.last===null||document.hidden?0:Math.min(100,Math.max(0,now-rxYohDemo.last));
+ rxYohDemo.last=now;rxYohDemo.progress=Math.min(1,rxYohDemo.progress+elapsed/12000);
+ if(rxYohDemo.progress===1){rxYohDemo.status='finished';rxYohDemo.last=null;rxYohDemo.frame=0;}
+ rxYohPaint();if(rxYohDemo.status==='running')rxYohDemo.frame=requestAnimationFrame(rxYohTick);
+}
+function rxYohSnapshot(){
+ const s=rxYohDemo,v=rxYohShape(s.progress),active=(s.status==='running'||s.status==='paused')&&s.progress>0&&s.progress<1;
+ return {status:s.status,progress:s.progress,Cp:v.cp,metabolite:v.met,feedback:active?'disinhibition':'reference',neDirection:active?'up-at-equal-conditions':'reference',blocked:rxYohBlocked()};
+}
+function rxYohPaint(){
+ if(!$('rxYohGive'))return;
+ const l=epLang,s=rxYohSnapshot(),active=s.feedback==='disinhibition',p=s.progress;
+ $('rxYohGive').disabled=s.blocked||s.status!=='idle';$('rxYohPause').disabled=s.status!=='running'&&(s.status!=='paused'||s.blocked);
+ $('rxYohClear').disabled=s.status==='idle'||s.status==='cleared';$('rxYohNew').disabled=s.blocked||!['finished','cleared'].includes(s.status);
+ read('rxYohGive',l('模拟给药','Simulate oral dose'));read('rxYohPause',s.status==='paused'?l('▶ 继续','▶ Resume'):l('Ⅱ 暂停','Ⅱ Pause'));
+ read('rxYohClear',l('移除 / 归零','Remove / zero'));read('rxYohNew',l('新独立实验','New independent trial'));
+ $('rxYohPause').setAttribute('aria-pressed',s.status==='paused'?'true':'false');
+ const status={idle:l('待开始 · 参考反馈','Ready · reference feedback'),running:l('口服概念实验进行中','Oral concept experiment running'),paused:l('概念动画已暂停','Concept animation paused'),finished:l('单次示意结束 · 回到参考','Single illustration complete · reference'),cleared:l('已移除 · 指标归零','Removed · indicators reset')}[s.status];
+ read('rxYohStatus',s.blocked?l('当前有原药物或待给清单 / 年龄限制。先在原实验中清药，再开始独立示教；不自动改动。','Existing medication, queue or age restriction: clear the original trial before starting this separate lesson. No automatic changes.'):status+(active?l(' · α₂ 反馈趋弱 → NE 释放趋增（同等条件）',' · α₂ feedback weaker → NE release tends ↑ at equal conditions'):''));
+ const phase=p===0?l('参考','Reference'):p>=1?l('示意结束','Illustration complete'):p<.30?l('吸收过程（示意）','Absorption (illustration)'):p<.65?l('分布与代谢（示意）','Distribution & metabolism (illustration)'):l('逐步退出（示意）','Return toward reference (illustration)');
+ read('rxYohPhase',phase);read('rxYohCp',s.Cp.toFixed(2));read('rxYohMet',s.metabolite.toFixed(2));
+ $('rxYohProgress').value=p;$('rxYohCpBar').style.width=(s.Cp*100).toFixed(1)+'%';$('rxYohMetBar').style.width=(s.metabolite*100).toFixed(1)+'%';
+ $('rxYohMechanism').classList.toggle('rxYohActive',active);
+ read('rxYohFeedback',active?l('α₂ 反馈制动趋弱','α₂ feedback brake tends to weaken'):l('α₂ 自身反馈抑制继续释放','α₂ autoreceptor inhibits further release'));
+ read('rxYohNe',active?l('同等其他条件下，NE 释放趋增 ↑','At equal other conditions, NE release tends to increase ↑'):l('参考 NE 释放','Reference NE release'));
+ read('rxYohB1',active?l('β₁：交感促进心率及收缩的倾向 ↑','β₁: tendency toward sympathetic rate/inotropy ↑'):l('β₁：参考调节','β₁: reference modulation'));
+ read('rxYohA1',active?l('α₁：外周血管收缩倾向 ↑','α₁: tendency toward peripheral constriction ↑'):l('α₁：参考调节','α₁: reference modulation'));
+ read('rxYohHeartLimit',l('上述为局部机制方向，净心率、血压取决于反射、中枢及其他作用，并非一定升高。旁侧整心和波形保留原状态，不由本实验推算。','These are local mechanistic tendencies, not necessarily net HR or BP increases: reflexes, central and other effects matter. The adjacent full heart and traces remain the prior state; this lesson does not predict them.'));
+}
 function rxYohRender(panel){
  panel.replaceChildren();
- const l=epLang,make=(tag,cls,txt,parent=panel)=>{
-  const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;parent.append(e);return e;
- };
+ const l=epLang,make=(tag,cls,txt,parent=panel)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;parent.append(e);return e;};
+ const put=(tag,id,cls,txt,parent=panel)=>{const e=make(tag,cls,txt,parent);e.id=id;return e;};
  make('strong','rxTeachingHeading',rxYohCaption());
- make('p','rxTeachingScope',l('人体公开研究资料。非建议用量，不施加药物、不改变旁侧心脏或波形；不能用来推算个人暴露或真实反应。','Published human study reference, not a recommended dose. No drug is administered and the adjacent heart and traces are not changed; no personal exposure or response prediction.'));
- make('strong','rxYohDose',l('原研究条件：单次口服盐酸育亨宾 5 mg','Study condition: single oral 5 mg yohimbine hydrochloride'));
- make('p','rxYohText',l('Vay 等（2020），16 名健康成人，23–59 岁。这里只摘录无 CYP2D6 抑制阶段的基线药代统计；不是个人用药方案。','Vay et al. (2020), 16 healthy adults, age 23–59. Only baseline PK summaries without CYP2D6 inhibition are shown; not an individual regimen.'));
- make('h4','rxYohSub',l('终末半衰期 t½（h）','Terminal half-life t½ (h)'));
- make('p','rxYohMeta',l('几何均值（95% 置信区间），三组是研究分组，不是当前模型体质或可选代谢参数。','Geometric mean (95% CI). These are study groups, not the current model phenotype or adjustable metabolism.'));
- const grid=make('div','rxYohGrid','');
- for(const g of rxYohHalfLife){
-  const box=make('div','rxYohGroup','',grid);
-  make('b','rxYohGroupTitle',g.group+' · '+l(g.zh,g.en)+'  n='+g.n,box);
-  make('small','',l('母药','Parent'),box);make('span','rxYohNumber',g.parent,box);
-  make('small','','11-OH-yohimbine',box);make('span','rxYohNumber',g.metabolite,box);
+ const fixed=make('div','rxYohFixed','');
+ make('b','rxYohRoute',l('口服 PO','Oral PO'),fixed);
+ make('b','rxYohDose',l('盐酸育亨宾 5 mg · 固定单次研究条件','5 mg yohimbine HCl · Fixed single study condition'),fixed);
+ make('p','rxYohMeta',l('Vay 2020 人体研究标签；不是用量建议，不决定下方代理强度。','Vay 2020 study label; not a dosing recommendation and does not determine the proxy strength below.'),fixed);
+ const actions=make('div','rxYohActions','');
+ for(const [id,handler] of [['rxYohGive',rxYohGive],['rxYohPause',rxYohPause],['rxYohClear',rxYohClear],['rxYohNew',rxYohNew]]){const btn=put('button',id,'','',actions);btn.type='button';btn.onclick=handler;}
+ const status=put('div','rxYohStatus','rxYohStatus','');status.setAttribute('role','status');
+ const kinetics=make('div','rxYohKinetics','');make('b','',l('口服过程 · 相对形状（各自归一化）','Oral process · relative shapes (separately normalized)'),kinetics);
+ put('small','rxYohPhase','','',kinetics);const prog=put('progress','rxYohProgress','','',kinetics);prog.max=1;prog.value=0;prog.setAttribute('aria-label',l('概念教学进度，不是真实药代时间','Teaching animation progress, not PK time'));
+ for(const [name,id,bar,cls] of [[l('母药相对 Cp','Relative parent Cp'),'rxYohCp','rxYohCpBar','parent'],[l('形成的 11-OH 概念过程','Formed 11-OH conceptual profile'),'rxYohMet','rxYohMetBar','met']]){
+  const row=make('div','rxYohKineticRow','',kinetics);make('span','',name,row);put('b',id,'','',row);const track=make('div','rxYohTrack '+cls,'',row);put('i',bar,'','',track);
  }
- make('p','rxYohText',l('IM 组仅两人，区间很宽。半衰期不是药效持续时间。没有可核验的个体原始波形用于此卡；不构造浓度曲线。','The IM subgroup has only two participants and broad intervals. Half-life is not duration of effect. No verified subject-level raw traces are embedded; no concentration curve is generated.'));
- make('h4','rxYohSub',l('α₂ 机制（定性示意）','α₂ mechanism (qualitative)'));
- const path=make('div','rxYohFlow','');
- for(const t of [
-  l('正常反馈：交感神经释放 NE → α₂ 自受体','Normal feedback: NE release → α₂ autoreceptor'),
-  l('α₂ / Gi/o 反馈抑制释放','α₂ / Gi/o feedback inhibits release'),
-  l('育亨宾拮抗 α₂ → 反馈制动减弱','Yohimbine antagonizes α₂ → weaker feedback'),
-  l('在其他条件相同时，NE 释放趋增','At otherwise equal conditions, NE release tends to increase')
- ])make('div','',t,path);
- make('p','rxYohText',l('此处没有计算突触占有率、NE 浓度、心率、血压、配伍或中毒反应。中枢和突触后 α₂ 等也可能参与真实效应。','No receptor occupancy, NE concentration, heart rate, pressure, drug combinations or toxic response is computed. Central and postjunctional α₂ can also contribute to real effects.'));
- const notes=make('details','rxTeachingNotes','');make('summary','',l('方法与来源','Methods and sources'),notes);
+ make('p','rxYohMeta',l('动画进度不是真实时间。相对曲线只示意口服吸收、母药较快下降和代谢物较慢过程；各自峰值归一化。不拟合浓度、形成/清除率、质量账或 Ce。','Animation progress is not real time. Relative profiles illustrate absorption, faster parent decline and a slower metabolite profile; each is peak-normalized. No concentration, formation/clearance fit, mass balance or Ce prediction.'),kinetics);
+ const mech=put('section','rxYohMechanism','rxYohMechanism','');make('b','',l('α₂ 突触前负反馈 · 概念受体作用','Presynaptic α₂ feedback · conceptual receptor action'),mech);
+ const flow=make('div','rxYohFeedbackFlow','',mech);make('span','',l('交感末梢释放 NE','Sympathetic terminal releases NE'),flow);make('i','','→',flow);make('span','rxYohAutoreceptor',l('α₂ / Gi/o','α₂ / Gi/o'),flow);make('i','','⊣',flow);put('span','rxYohFeedback','','',flow);
+ put('b','rxYohNe','rxYohNe','',mech);const effects=make('div','rxYohEffects','',mech);put('span','rxYohB1','','',effects);put('span','rxYohA1','','',effects);put('p','rxYohHeartLimit','rxYohText','',mech);
+ make('p','rxTeachingScope',l('独立定性实验：不是实际给药，不模拟占有率、个人暴露、联合用药、病理或中毒反应。','Independent qualitative experiment: not real dosing. No occupancy, personal exposure, drug combinations, pathology or toxic response is simulated.'));
+ const notes=make('details','rxTeachingNotes','');make('summary','',l('研究资料、方法与来源','Study data, methods and sources'),notes);
+ make('p','rxYohText',l('Vay 等（2020）：16 名健康成人，23–59 岁。单次口服盐酸育亨宾研究，无 CYP2D6 抑制的基线资料。下表仅是群体统计，不是个人给药建议。','Vay et al. (2020): 16 healthy adults aged 23–59, baseline oral-study data without CYP2D6 inhibition. These are group statistics; not a personal regimen.'),notes);
+ make('h4','rxYohSub',l('终末半衰期 t½（h）','Terminal half-life t½ (h)'),notes);
+ make('p','rxYohMeta',l('几何均值（95% 置信区间），不是当前体质或可选参数。','Geometric mean (95% CI), not selectable metabolic parameters.'),notes);
+ const grid=make('div','rxYohGrid','',notes);
+ for(const g of rxYohHalfLife){const box=make('div','rxYohGroup','',grid);make('b','rxYohGroupTitle',g.group+' · '+l(g.zh,g.en)+'  n='+g.n,box);make('small','',l('母药','Parent'),box);make('span','rxYohNumber',g.parent,box);make('small','','11-OH-yohimbine',box);make('span','rxYohNumber',g.metabolite,box)}
+ make('p','rxYohText',l('IM 组仅两人。半衰期不是药效持续时间；未用群体统计反推个体曲线。上下图为概念形状而非测量数据。','IM has only two participants. Half-life is not effect duration; no personal curve is inferred from the group summary. The displayed curves are conceptual shapes, not measurements.'),notes);
  for(const t of [
   l('CYP2D6 参与母药 11-羟化；不同基因型的药代参数差异明显。口服生物利用度个体差异大，吸收及首过代谢均可能参与。','CYP2D6 contributes to 11-hydroxylation of the parent drug; observed PK differed across genotypes. Oral bioavailability is variable, with absorption and first-pass metabolism as possible contributors.'),
   l('11-OH 代谢物具有 α₂ 拮抗活性（人血小板和脂肪细胞实验）；不能忽略母药之外的作用，也不能把该活性直接映射为人体心脏效应。','11-OH-yohimbine has α₂ antagonist activity in human platelet and adipocyte assays. Activity beyond the parent drug matters, but these tests do not establish cardiac effects.'),
@@ -17801,17 +17915,21 @@ function rxYohRender(panel){
  ]){
   const a1=make('a','',l(a,b),notes);a1.href=u;a1.target='_blank';a1.rel='noopener noreferrer';make('br','','',notes);
  }
+ rxYohPaint();
 }
 // Heart Dynamics, independent qualitative teaching UI. Never enters the live drug state.
 const rxTeachingEntries=Object.freeze({
- 'ache-teach':Object.freeze({code:'F1',zh:'有机磷（机制示教）',en:'Organophosphorus (mechanism lesson)',abbr:'AChE',desc:['酶受抑、ACh 清除减弱','Enzyme inhibition and reduced ACh clearance'],states:['reference','inhibited','nonreactivatable'],initial:'inhibited'}),
- 'pam-teach':Object.freeze({code:'F2',zh:'解磷定（机制示教）',en:'Pralidoxime (mechanism lesson)',abbr:'2-PAM',desc:['符合条件的酶再活化','Eligible enzyme reactivation'],states:['reference','inhibited','partialReactivation','nonreactivatable'],initial:'partialReactivation'})
+ 'ache-teach':Object.freeze({code:'F1',zh:'有机磷（机制示教）',en:'Organophosphorus (mechanism lesson)',abbr:'AChE',desc:['酶受抑、ACh 清除减弱','Enzyme inhibition and reduced ACh clearance'],states:['reference','inhibited','nonreactivatable']}),
+ 'pam-teach':Object.freeze({code:'F2',zh:'解磷定（机制示教）',en:'Pralidoxime (mechanism lesson)',abbr:'2-PAM',desc:['符合条件的酶再活化','Eligible enzyme reactivation'],states:['reference','inhibited','partialReactivation','nonreactivatable']})
 });
-let rxTeachingKey=null,rxTeachingState=null,rxTeachingStamp='';
+let rxTeachingKey=null,rxTeachingState='reference',rxTeachingPending='inhibited',rxTeachingLast='ready',rxTeachingStamp='';
 const rxTeachingOwn=id=>rxYohOwn(id)||(typeof id==='string'&&Object.hasOwn(rxTeachingEntries,id));
 const rxTeachingActive=()=>rxTeachingOwn(rxTeachingKey)&&!rxYoung();
 const rxTeachingGroup=()=>epLang('F · 胆碱酯酶机制示教','F · AChE mechanism lessons');
-function rxTeachingReset(){rxTeachingKey=null;rxTeachingState=null;rxTeachingStamp='';}
+// Leaving ordinary or another teaching view discards the isolated YOH animation,
+// while the finite categorical enzyme pool persists until its explicit reset.
+function rxTeachingLeave(){if(rxYohOwn(rxTeachingKey)||rxYohDemo.status!=='idle')rxYohReset();rxTeachingKey=null;rxTeachingStamp='';}
+function rxTeachingReset(){rxTeachingLeave();rxTeachingState='reference';rxTeachingPending='inhibited';rxTeachingLast='ready';}
 function rxTeachingCaption(id){return rxYohOwn(id)?rxYohCaption():rxTeachingEntries[id][epLang('zh','en')];}
 function rxTeachingOptionGroup(el){
  if(rxYoung())return;
@@ -17839,13 +17957,14 @@ function rxTeachingIndexGroup(el,groups){
 function rxTeachingEnter(id){
  if(!rxTeachingOwn(id))return false;
  if(rxYoung()){rxTeachingReset();$('rxDrug').value=rxUI.key;return true;}
- if(id!==rxTeachingKey){rxTeachingKey=id;rxTeachingState=rxYohOwn(id)?null:rxTeachingEntries[id].initial;rxTeachingStamp='';}
+ if(id!==rxTeachingKey){if(rxYohOwn(rxTeachingKey))rxYohReset();rxTeachingKey=id;rxTeachingStamp='';}
  rxSync();invalidate();
  return true;
 }
 function rxTeachingSync(){
  const pane=$('rxPane'),panel=$('rxTeachingPanel');if(!pane||!panel)return;
- if(rxYoung()&&rxTeachingKey)rxTeachingReset();
+ if(rxYoung())rxTeachingReset();
+ if(rxYohOwn(rxTeachingKey)&&!rxShown()&&rxYohDemo.status!=='idle')rxYohReset();
  const on=rxTeachingActive();
  pane.classList.toggle('rxTeachingMode',on);
  panel.hidden=!on;
@@ -17854,23 +17973,58 @@ function rxTeachingSync(){
  for(const node of controls)node.inert=on;
  if(!on){rxTeachingStamp='';return}
  $('rxOverlay').hidden=true;$('rxVasc').hidden=true;
- read('rxTime',rxYohOwn(rxTeachingKey)?epLang('仅研究资料 · 不给药','Study reference · no dosing'):epLang('仅机制 · 无单位','Mechanism only · unitless'));
- const lang=epLang('zh','en'),stamp=rxTeachingKey+'/'+rxTeachingState+'/'+lang;
- if(stamp===rxTeachingStamp)return;
+ read('rxTime',rxYohOwn(rxTeachingKey)?epLang('单次口服 · 机制实验','Single PO · mechanism experiment'):epLang('仅机制 · 无单位','Mechanism only · unitless'));
+ const lang=epLang('zh','en'),stamp=rxYohOwn(rxTeachingKey)?rxTeachingKey+'/'+lang:rxTeachingKey+'/'+rxTeachingState+'/'+rxTeachingPending+'/'+rxTeachingLast+'/'+lang;
+ if(stamp===rxTeachingStamp){if(rxYohOwn(rxTeachingKey))rxYohPaint();return}
  rxTeachingStamp=stamp;
  if(rxYohOwn(rxTeachingKey)){rxYohRender(panel);return;}
  const item=rxTeachingEntries[rxTeachingKey],view=HeartOpTeaching.opTeachingView(rxTeachingState),t=x=>x[lang];
  panel.replaceChildren();
  const make=(tag,cls,parent=panel)=>{const e=document.createElement(tag);if(cls)e.className=cls;parent.append(e);return e};
  const heading=make('strong','rxTeachingHeading');heading.textContent=rxTeachingCaption(rxTeachingKey);
- const scope=make('p','rxTeachingScope');scope.textContent=epLang('无单位概念比较，不是给药或中毒模拟。旁边心脏与波形仍是原有生理/药物状态，和本示教无关。','Unitless conceptual comparison, not dosing or poisoning simulation. The heart and waveforms remain the existing physiological/drug state, unrelated to this lesson.');
- const label=make('label','rxTeachingLabel');label.textContent=epLang('选择定性酶状态（独立概念图）','Choose a qualitative enzyme state (independent diagrams)');
- const select=make('select','rxTeachingSelect');select.id='rxTeachingState';label.htmlFor=select.id;select.setAttribute('aria-label',label.textContent);
- for(const key of item.states){const v=HeartOpTeaching.opTeachingView(key);const o=new Option(t(v.label),key);select.append(o);}
- select.value=rxTeachingState;select.onchange=()=>{
-  if(!item.states.includes(select.value))return;
-  rxTeachingState=select.value;rxTeachingStamp='';rxTeachingSync();$('rxTeachingState')?.focus();
+ const scope=make('p','rxTeachingScope');scope.textContent=epLang('无单位状态机实验；仅改变下方示教酶池。旁边心脏与波形不联动，不是现实中毒或治疗。','Unitless state-machine experiment; only the lesson enzyme pool changes below. The heart and waveforms are not coupled; no real poisoning or treatment.');
+ const operation=make('div','rxTeachingOperation'),actionTitle=make('strong','rxTeachingActionTitle',operation);
+ actionTitle.textContent=epLang('实验操作','Experiment controls');
+ if(rxTeachingKey==='ache-teach'){
+  const label=make('label','rxTeachingLabel',operation);label.textContent=epLang('待施加的定性状态（非真实程度）','Pending qualitative state (not actual severity)');
+  const select=make('select','rxTeachingSelect',operation);select.id='rxTeachingState';label.htmlFor=select.id;
+  select.append(new Option(epLang('酶受抑：可再活化与不可再活化混合示意','Inhibited: eligible and non-reactivatable mixed pool'),'inhibited'),
+     new Option(epLang('不可再活化酶池：静态机制对照','Non-reactivatable pool: static comparison'),'nonreactivatable'));
+  select.value=rxTeachingPending;select.onchange=()=>{
+   if(!['inhibited','nonreactivatable'].includes(select.value))return;
+   rxTeachingPending=select.value;rxTeachingStamp='';rxTeachingSync();$('rxTeachingState')?.focus();
+  };
+ }else{
+  const help=make('p','rxTeachingOperationHint',operation);help.textContent=epLang('对同一已施加的概念酶池执行有限再活化。仅混合受抑示意中符合条件的状态可部分恢复。','Apply finite conceptual reactivation to the same existing enzyme pool. Only eligible states in the mixed inhibited illustration can partially recover.');
+ }
+ const actions=make('div','rxTeachingActions',operation);
+ const apply=make('button','rxTeachingApply',actions);apply.type='button';apply.id='rxTeachingApply';
+ apply.textContent=rxTeachingKey==='pam-teach'?epLang('再活化（示教）','Reactivate (lesson)'):rxTeachingPending==='nonreactivatable'?epLang('载入不可再活化对照（示教）','Load non-reactivatable comparison (lesson)'):epLang('施加抑制（示教）','Apply inhibition (lesson)');
+ apply.onclick=()=>{
+  const before=rxTeachingState,command=rxTeachingKey==='pam-teach'?'reactivate':'applyIllustration';
+  rxTeachingState=HeartOpTeaching.advanceExperiment(before,command,command==='applyIllustration'?rxTeachingPending:undefined);
+  rxTeachingLast=command==='reactivate'?(before==='inhibited'?'partlyRestored':before==='reference'?'noInhibition':before==='nonreactivatable'?'noEligible':'alreadyCompared'):(before===rxTeachingState?'sameIllustration':'appliedIllustration');
+  rxTeachingStamp='';rxTeachingSync();$('rxTeachingApply')?.focus({preventScroll:true});
  };
+ const reset=make('button','rxTeachingReset',actions);reset.type='button';reset.id='rxTeachingClear';reset.textContent=epLang('清除示教 / 参考复位','Clear lesson / Reset reference');
+ reset.onclick=()=>{rxTeachingState=HeartOpTeaching.advanceExperiment(rxTeachingState,'reset');rxTeachingPending='inhibited';rxTeachingLast='cleared';rxTeachingStamp='';rxTeachingSync();$('rxTeachingClear')?.focus({preventScroll:true});};
+ const note=make('p','rxTeachingOperationHint',operation);
+ note.textContent=rxTeachingKey==='ache-teach'?epLang('选择尚未改变下方状态；点击后载入固定概念图，不是叠加给药。','Selection alone does not change the state below. Clicking loads a fixed conceptual illustration, never cumulative administration.'):epLang('重复再活化不累积，不保证完全恢复。不可再活化状态只是静态机制对照。','Repeated reactivation does not accumulate or guarantee complete recovery. The non-reactivatable pool is a static mechanism comparison.');
+ const current=make('div','rxTeachingCurrent');current.id='rxTeachingCurrent';current.setAttribute('role','status');current.setAttribute('aria-live','polite');
+ const currentLabel=make('small','',current);currentLabel.textContent=epLang('已施加 · 当前概念酶池','Applied · current conceptual enzyme pool');
+ const cur=make('strong','',current);cur.textContent=t(view.label);
+ const feedback=make('p','rxTeachingFeedback',current);feedback.id='rxTeachingFeedback';
+ const messages={
+  ready:['选择条件并点击操作；切换 F1/F2 共用当前酶池。','Choose a condition and use the action; F1/F2 share the same current pool.'],
+  appliedIllustration:['概念图已更新。请观察 AChE、ACh 与 M₂ 的方向。','Conceptual state updated. Observe the AChE, ACh and M₂ tendencies.'],
+  sameIllustration:['已是该概念图；不进行叠加。','This illustration is already displayed; no accumulation.'],
+  partlyRestored:['符合条件的酶可部分恢复；仍保留不可再活化状态。ACh 作用可向参考方向变化。','Eligible enzyme may partially recover; non-reactivatable states remain. ACh action may move toward reference.'],
+  noInhibition:['参考酶池无受抑示意，不产生再活化变化。','The reference pool depicts no inhibition; no reactivation change.'],
+  noEligible:['当前对照未示意符合条件的酶；不能由此机制恢复。','The current comparison depicts no eligible enzyme; this mechanism establishes no restoration.'],
+  alreadyCompared:['已显示部分再活化对照；重复操作不额外恢复。','Partial reactivation is already illustrated; repeating does not restore more.'],
+  cleared:['仅示教池返回参考；原模拟药物、队列和心脏状态不变。','Only the lesson pool returned to reference; ordinary drugs, queue and cardiac state are unchanged.']
+ };
+ feedback.textContent=epLang(...messages[rxTeachingLast]);
  const blocks=make('div','rxTeachingBlocks');
  const row=(zh,en,value)=>{const box=make('div','rxTeachingCard',blocks),name=make('small','',box),v=make('b','',box);name.textContent=epLang(zh,en);v.textContent=t(value);};
  row('AChE 可用酶 / 受抑','Available AChE / inhibition',view.active);
@@ -18221,7 +18375,7 @@ function rxReselect(){
 function rxSelect(id,preferQueue=false){
  if(rxTeachingEnter(id))return;
  const kinds=rxKinds(id,bodySim.adultVariant);if(!kinds.length)return;
- rxTeachingReset();
+ rxTeachingLeave();
  const x=rxList().find(x=>x.id===id),draft=rxUI.queue.find(r=>r.id===id);
  const kind=x?.rate?'pump':kinds.includes(x?.lastKind)?x.lastKind:kinds[0];
  if(draft&&(preferQueue||!x))rxSetInput(id,draft.kind,draft.level);
@@ -18744,7 +18898,7 @@ function rxInitDrugTips(){
  window.addEventListener('resize',close);window.addEventListener('blur',close)
 }
 function rxClear(){
- if(!bodySim.rxSession){rxUI.queue=[];rxUI.notice=null;rxSync();return}
+ if(!bodySim.rxSession){rxTeachingReset();rxUI.queue=[];rxUI.notice=null;rxSync();return}
  rxBoundary();delete bodySim.start.rx;bodySim.rxSession=null;rxCleanUI();recalc();
  rxUI.notice=['已移除药物，循环由当前状态继续调整。','Drugs removed. The circulation continues from its current state.'];rxSync()
 }
